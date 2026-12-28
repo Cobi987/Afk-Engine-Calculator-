@@ -559,15 +559,15 @@ $1https://idleontoolbox.com/data/UISkillIcon460.png$2Choppin' · Log On Logs</bu
 </div>
 <div class="records-pager" id="recordsPager"></div>
 </section>
-<div class="library-search-only" id="libraryView"><div class="library-carousel-wrap"><div class="carousel-shell" id="carouselShell"><div class="carousel-track" id="carouselTrack">
+<div class="library-search-only" id="libraryView"><div class="library-carousel-wrap"><div class="carousel-shell" id="libraryCarouselShell"><div class="carousel-track" id="libraryCarouselTrack">
 <article class="talent-slide" data-talent="pick"><img alt="Big Pick" decoding="async" loading="eager" onerror="this.onerror=null;this.src='https://idleontoolbox.com/data/UISkillIcon12.png';this.classList.add('sprite-fallback');" src="https://idleontoolbox.com/data/UISkillIcon100.png"/><div class="talent-classification"><span class="class-dot">•</span><span>Mining</span></div><button aria-label="Big Pick information" class="qmark">?</button><div class="talent-name">Big Pick</div><div class="talent-skill">WARRIOR · BRANCH A</div></article>
 <article class="talent-slide active" data-talent="worm"><img alt="Worming Undercover" decoding="async" loading="eager" onerror="this.onerror=null;this.src='https://idleontoolbox.com/data/UISkillIcon12.png';this.classList.add('sprite-fallback');" src="https://idleontoolbox.com/data/UISkillIcon115.png"/><button aria-label="Worming Undercover information" class="qmark">?</button><div class="talent-classification"><img alt="Fishing icon" decoding="async" loading="eager" onerror="this.onerror=null;this.src='https://idleontoolbox.com/data/Fish1.png';" src="https://idleontoolbox.com/data/Fish1.png"/><span class="class-dot">•</span><span>Fishing</span></div><div class="talent-name">Worming Undercover</div><div class="talent-skill">BARBARIAN · BRANCH A</div></article>
 <article class="talent-slide" data-talent="logs"><img alt="Log On Logs" decoding="async" loading="eager" onerror="this.onerror=null;this.src='https://idleontoolbox.com/data/UISkillIcon12.png';this.classList.add('sprite-fallback');" src="https://idleontoolbox.com/data/UISkillIcon460.png"/><div class="talent-classification"><span class="class-dot">•</span><span>Choppin'</span></div><button aria-label="Log On Logs information" class="qmark">?</button><div class="talent-name">Log On Logs</div><div class="talent-skill">MAGE · BRANCH B</div></article>
 <article class="talent-slide" data-talent="aos"><img alt="Attacks on Simmer" decoding="async" loading="eager" src="https://idleontoolbox.com/data/UISkillIcon624.png"/><button aria-label="Attacks on Simmer information" class="qmark">?</button><div class="talent-classification"><img alt="Star Talent classification" decoding="async" loading="eager" src="https://idleontoolbox.com/data/TalentBook1.png"/><span>Star Talent</span></div><div class="talent-name">Attacks on Simmer</div><div class="talent-skill">TALENT MODIFIER</div></article>
 </div></div>
-<div class="carousel-controls"><button id="carouselPrev">‹</button><span class="play-state" id="carouselState">AUTO SCROLL</span><button id="carouselNext">›</button></div></div><div class="library-search-wrap"><div class="library-search-bar"><img alt="Library" class="library-search-icon" decoding="async" loading="eager" onerror="this.onerror=null;this.src='https://idleontoolbox.com/data/UISkillIcon12.png';" src="https://idleontoolbox.com/data/UISkillIcon12.png"/><div class="library-search-row">
+<div class="carousel-controls"><button id="libraryCarouselPrev">‹</button><span class="play-state" id="libraryCarouselState">AUTO SCROLL</span><button id="libraryCarouselNext">›</button></div></div><div class="library-search-wrap"><div class="library-search-bar"><img alt="Library" class="library-search-icon" decoding="async" loading="eager" onerror="this.onerror=null;this.src='https://idleontoolbox.com/data/UISkillIcon12.png';" src="https://idleontoolbox.com/data/UISkillIcon12.png"/><div class="library-search-row">
 <input aria-label="Search what's available..." autocomplete="off" id="librarySearchInput" placeholder="Search what's available..." type="search"/>
-</div></div><section aria-label="Recent searches" class="recent-searches"><div class="recent-searches-title">RECENT SEARCHES</div><div aria-live="polite" class="recent-search-list" id="recentSearchList"></div></section><div id="librarySearchResults"></div><div id="librarySearchDetail"></div></div></div><!-- libraryView -->
+</div></div><section aria-label="Recent searches" class="recent-searches"><div class="recent-searches-title">RECENT SEARCHES</div><div aria-live="polite" class="recent-search-list" id="recentSearchList"></div></section></div><div id="librarySearchResults"></div><div id="librarySearchDetail"></div></div><!-- libraryView -->
 <script>
 const $=id=>document.getElementById(id);
 const num=id=>$(id).value.trim()===''?NaN:Number($(id).value);
@@ -863,6 +863,83 @@ $('closeDid').onclick=()=>$('didYouKnowModal').classList.remove('open');$('didYo
 let touchX=0;$('carouselShell').addEventListener('touchstart',e=>touchX=e.touches[0].clientX,{passive:true});$('carouselShell').addEventListener('touchend',e=>{let dx=e.changedTouches[0].clientX-touchX;if(Math.abs(dx)>35){carouselPaused=true;stepCarousel(dx<0?1:-1)}},{passive:true});
 window.addEventListener('resize',paintCarousel);
 setTimeout(()=>{paintCarousel();startCarousel()},100);
+
+
+// Independent Library carousel controller. It owns its own track, controls and state.
+(function initLibraryCarousel(){
+ const track=$('libraryCarouselTrack'),shell=$('libraryCarouselShell');
+ const prev=$('libraryCarouselPrev'),next=$('libraryCarouselNext'),state=$('libraryCarouselState');
+ if(!track||!shell||!prev||!next||!state)return;
+ const order=['pick','worm','logs','aos'];
+ const source=[...track.querySelectorAll('.talent-slide')];
+ const unique=order.map(id=>source.find(slide=>slide.dataset.talent===id)).filter(Boolean);
+ if(unique.length!==4)return;
+ track.innerHTML='';
+ const clone=slide=>{const copy=slide.cloneNode(true);copy.classList.remove('active');copy.dataset.carouselClone='true';return copy;};
+ unique.forEach(slide=>track.appendChild(clone(slide)));
+ unique.forEach(slide=>track.appendChild(slide));
+ unique.forEach(slide=>track.appendChild(clone(slide)));
+ const slides=[...track.querySelectorAll('.talent-slide')],count=unique.length;
+ let index=count,paused=false,timer=null,dragging=false,dragStart=0,dragOffset=0;
+ const paint=(animate=true)=>{
+  slides.forEach((slide,i)=>slide.classList.toggle('active',i===index));
+  const active=slides[index];if(!active)return;
+  track.style.transition=animate?'':'none';
+  track.style.transform=`translateX(${shell.clientWidth/2-(active.offsetLeft+active.offsetWidth/2)}px)`;
+  if(!animate)requestAnimationFrame(()=>track.style.transition='');
+  state.textContent=paused?'PAUSED':'AUTO SCROLL';
+ };
+ const normalize=()=>{
+  if(index>=count*2){index-=count;paint(false);}
+  else if(index<count){index+=count;paint(false);}
+ };
+ const normalizeAfterTransition=()=>{
+  const handler=()=>{track.removeEventListener('transitionend',handler);normalize();};
+  track.addEventListener('transitionend',handler,{once:true});
+  setTimeout(()=>{track.removeEventListener('transitionend',handler);normalize();},650);
+ };
+ const step=direction=>{index+=direction;paint();normalizeAfterTransition();};
+ const start=()=>{clearInterval(timer);timer=setInterval(()=>{if(document.body.classList.contains('in-library')&&!paused&&!dragging)step(1);},3600);};
+ prev.onclick=()=>{paused=true;step(-1);};
+ next.onclick=()=>{paused=true;step(1);};
+ track.addEventListener('click',event=>{
+  const card=event.target.closest('.talent-slide');if(!card)return;
+  const talent=card.dataset.talent,position=order.indexOf(talent);if(position<0)return;
+  paused=true;index=count+position;paint();
+  if(event.target.closest('.qmark')){
+   const content=didContent[talent];if(!content)return;
+   $('didTitle').textContent=content[0];$('didBody').textContent=content[1];
+   $('didYouKnowModal').style.setProperty('--glow',({pick:'#8b25df',worm:'#d97942',logs:'#a9783a',aos:'#368bc8'})[talent]||'#368bc8');
+   $('didYouKnowModal').classList.add('open');return;
+  }
+  const ids={pick:'big-pick',worm:'worming-undercover',logs:'log-on-logs',aos:'attacks-on-simmer'};
+  if(ids[talent]&&typeof window.openTalentPage==='function')window.openTalentPage(ids[talent]);
+ });
+ shell.addEventListener('pointerdown',event=>{
+  if(event.target.closest('button'))return;
+  dragging=true;dragStart=event.clientX;dragOffset=0;
+  shell.setPointerCapture?.(event.pointerId);track.style.transition='none';
+ });
+ shell.addEventListener('pointermove',event=>{
+  if(!dragging)return;
+  dragOffset=event.clientX-dragStart;
+  const active=slides[index];
+  if(active)track.style.transform=`translateX(${shell.clientWidth/2-(active.offsetLeft+active.offsetWidth/2)+dragOffset}px)`;
+ });
+ const finishDrag=()=>{
+  if(!dragging)return;dragging=false;track.style.transition='';
+  if(Math.abs(dragOffset)>35){paused=true;step(dragOffset<0?1:-1);}else paint();
+  dragOffset=0;
+ };
+ shell.addEventListener('pointerup',finishDrag);
+ shell.addEventListener('pointercancel',finishDrag);
+ let touchX=0;
+ shell.addEventListener('touchstart',event=>{touchX=event.touches[0].clientX;},{passive:true});
+ shell.addEventListener('touchend',event=>{const dx=event.changedTouches[0].clientX-touchX;if(Math.abs(dx)>35){paused=true;step(dx<0?1:-1);}},{passive:true});
+ window.addEventListener('resize',()=>paint(false));
+ window.paintLibraryCarousel=paint;
+ setTimeout(()=>{paint(false);start();},100);
+})();
 
 function renderAll(){renderGlobal();renderBP();renderWU();renderLoL();renderBreak();renderValidation();renderHistory()}
 document.querySelectorAll('input,select').forEach(el=>el.addEventListener('input',renderAll));
@@ -1453,7 +1530,7 @@ $('ocrMode').dispatchEvent(new Event('change'));
 (function(){
  const $=id=>document.getElementById(id);
  const navIds={home:'navHome',library:'navLibrary',records:'navRecords',updates:'navUpdates',formulae:'navFormulae'};
- function page(p){document.body.classList.remove('in-library','in-records','in-updates','in-formulae','in-talent');if(p==='library')document.body.classList.add('in-library');if(p==='records')document.body.classList.add('in-records');if(p==='updates')document.body.classList.add('in-updates');if(p==='formulae')document.body.classList.add('in-formulae');document.querySelectorAll('.site-nav button').forEach(b=>b.classList.toggle('active',b.id===navIds[p]));if(p==='records'&&typeof renderRecordsUI==='function')renderRecordsUI();if(p==='library')requestAnimationFrame(()=>paintCarousel(false));}
+ function page(p){document.body.classList.remove('in-library','in-records','in-updates','in-formulae','in-talent');if(p==='library')document.body.classList.add('in-library');if(p==='records')document.body.classList.add('in-records');if(p==='updates')document.body.classList.add('in-updates');if(p==='formulae')document.body.classList.add('in-formulae');document.querySelectorAll('.site-nav button').forEach(b=>b.classList.toggle('active',b.id===navIds[p]));if(p==='records'&&typeof renderRecordsUI==='function')renderRecordsUI();if(p==='library')requestAnimationFrame(()=>{paintCarousel(false);window.paintLibraryCarousel?.(false);});}
  $('navHome').onclick=()=>page('home');$('navLibrary').onclick=()=>page('library');$('navRecords').onclick=()=>page('records');$('navUpdates').onclick=()=>page('updates');$('navFormulae').onclick=()=>{page('formulae');landing();};
  const A=`<h3>What it calculates</h3><p>Branch A calculates the multiplier applied to both gathering resources/hr and EXP/hr for Big Pick and Worming Undercover.</p><h3>Final formula</h3><div class="mathline">\[F(L_{inv})=\begin{cases}1,&L_{inv}=0\\1.39773980+1.44684254\left(\dfrac{L_{inv}}{L_{inv}+112.80747804}\right)^{0.95306389},&L_{inv}\geq1\end{cases}\]</div><div class="mathline">\[L_{inv}=L_{displayed}-\lfloor O_{passive}\rfloor\]</div><div class="mathline">\[R_{predicted}=R_0F(L_{inv})M_{AoS}\qquad EXP_{predicted}=EXP_0F(L_{inv})M_{AoS}\]</div><h3>Variables</h3><ul><li>\(L_{inv}\): raw points invested in the talent.</li><li>\(L_{displayed}\): displayed talent level.</li><li>\(O_{passive}\): passive overlevels.</li><li>\(R_0\), \(EXP_0\): zero-point baseline rates.</li><li>\(M_{AoS}\): AoS multiplier, only when baseline AoS is zero.</li></ul><div class="mathline">\[M_{AoS}=1+\frac{0.4A_{AoS}}{A_{AoS}+100}\]</div><h3>Worked example</h3><p>At 39 raw invested points, \(F(39)\approx${(1.39773980+1.44684254*Math.pow(39/(39+112.80747804),0.95306389)).toFixed(8)}\). A baseline of 1,000 resources/hr is multiplied by this value. EXP/hr uses the same multiplier.</p><h3>Experimental validation</h3><p>The same constants were used for Big Pick and Worming Undercover across Mining and Fishing observations, with approximately 99.95% average accuracy across the tested observations. The model scales resource/hr and EXP/hr 1:1.</p><h3>Mathematical conditions</h3><ul><li>Subtract floored passive overlevels before evaluating the active curve.</li><li>At zero raw points, use exactly 1.</li><li>Do not double-apply AoS. Its confirmed effect is limited to Big Pick and Worming Undercover.</li><li>AoS does not affect Log On Logs. Its effect on Catching is unconfirmed.</li><li>AFK Info display rounding affects comparisons against observed values.</li></ul><div class="model-history"><h4>Mathematical history</h4><p>I began with an exponential hypothesis. Its persistent discrepancy led to a hyperbolic saturation model. I then isolated raw invested points from displayed level, discovered the first-point activation jump, and rebuilt the relationship as a piecewise function. The same fitted curve then worked for Worming Undercover without retuning.</p><p><i>“Why was displayed level giving me the wrong answer?”</i> Passive overlevels were being counted as invested points.</p></div>`;
  const An=`<h3>Model structure</h3><div class="mathline">\[F(L)=\begin{cases}1,&L=0\\S_0+A\left(\dfrac{L}{L+C}\right)^n,&L\geq1\end{cases}\]</div><p>\(S_0=1.39773980\), \(A=1.44684254\), \(C=112.80747804\), \(n=0.95306389\).</p><h3>Input reconstruction</h3><div class="mathline">\[L_{inv}=L_{displayed}-\lfloor O_{passive}\rfloor\]</div><p>The independent variable is raw invested points. Passive overlevels are excluded from Branch A scaling.</p><h3>Derivation progression</h3><ol><li>Phase 1: exponential hypothesis \(1+1.613267(1-e^{-0.00782487B})\), with persistent residual discrepancy.</li><li>Phases 2–3: generalized hyperbolic fit; the steep exponent was later traced to passive overlevels in the calibration account.</li><li>Phase 4: controlled comparisons isolated raw invested points and the first-point activation jump.</li><li>Phases 5–6: shared constants across Big Pick and Worming Undercover, with 1:1 resource/EXP scaling.</li><li>Phase 7: Branch A retained while Choppin' was separated into quantized Branch B.</li></ol><h3>Historical fitted models</h3><div class="mathline">\[F_1(B)=1+1.613267(1-e^{-0.00782487B})\]</div><p>The initial 16-run average was 1.263244× versus a 1.232024× model prediction. The later three-class subset averaged 1.243564×.</p><div class="mathline">\[F_3(B)=1+1.75548547\left(\frac{B}{B+5.40856915}\right)^{12.66638611}\]</div><p>The steep exponent was associated with passive overlevels in the calibration account. Phase 4 then isolated the first-point activation jump and produced the intermediate fit \(S_0=1.41260077\), \(A=1.27868762\), \(C=34.39443477\), \(n=2.18989302\), with error below 0.25%.</p><p>The final shared Branch A constants are the values displayed above. All For Kill has no effect on gathering actives.</p><h3>Worked substitution</h3><div class="mathline">\[F(39)=1.39773980+1.44684254\left(\frac{39}{151.80747804}\right)^{0.95306389}\approx${(1.39773980+1.44684254*Math.pow(39/(39+112.80747804),0.95306389)).toFixed(8)}\]</div><h3>Rate equations</h3><div class="mathline">\[M_{AoS}=1+\frac{0.4A_{AoS}}{A_{AoS}+100}\]</div><div class="mathline">\[R=R_0F(L_{inv})M_{AoS}\qquad EXP=EXP_0F(L_{inv})M_{AoS}\]</div><h3>Validation</h3><p>Approximately 99.95% average accuracy across tested Mining and Fishing observations. Shared constants were retained across the two Branch A talents.</p><h3>Residual and percentage error</h3><div class="mathline">\[e_i=R_{observed,i}-R_{predicted,i}\qquad PE_i=\frac{|e_i|}{R_{observed,i}}\times100\%\]</div><p>Residuals are evaluated against the displayed AFK Info value, so display rounding is part of the comparison. The reported aggregate fit is approximately 99.95% average accuracy across the tested observations.</p><h3>Boundary conditions</h3><ul><li>\(F(0)=1\); active curve for \(L_{inv}\geq1\).</li><li>Passive overlevels are floored before subtraction.</li><li>AoS is only applied to a baseline measured at AoS level zero.</li><li>Displayed AFK Info rounding contributes comparison quantization.</li></ul>`;
