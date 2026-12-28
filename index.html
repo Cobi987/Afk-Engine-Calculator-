@@ -960,6 +960,14 @@ function scoreTalent(talent, rawQ){
   const keywords = (talent.keywords||[]).map(k=>k.toLowerCase());
   const desc = ((talent.description||'')+' '+(talent.practical||'')).toLowerCase();
 
+  // For a one-character query, only match visible talent names or aliases.
+  // This avoids noisy matches from descriptions and long mechanic keywords.
+  if(q.length===1){
+    if(nameL.includes(q)) return nameL.startsWith(q)?700:600;
+    if(aliases.some(a=>a.includes(q))) return aliases.some(a=>a.startsWith(q))?680:580;
+    return -1;
+  }
+
   // 1. Exact official name
   if(nameL === q) return 1000;
   // 2. Exact alias / abbreviation (boost short ones)
