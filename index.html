@@ -130,11 +130,6 @@ body.in-library #libraryView,body.in-updates #updatesView{display:block}
 @media(max-width:650px){#homeScreen{padding-top:8vh}.home-tagline{margin-bottom:55px}.carousel-track{gap:12px}.talent-slide{flex-basis:34vw}.talent-slide.active{transform:scale(1.08)}.talent-slide .talent-name{font-size:8px}.site-nav button{font-size:7px;padding:10px 8px}}
 @media(prefers-reduced-motion:reduce){.carousel-track,.talent-slide{transition:none}}
 
-.talent-classification{display:flex;align-items:center;justify-content:center;gap:7px;margin:13px auto 0;color:#f0f4fa;font:9px 'Press Start 2P',monospace;letter-spacing:.02em;text-transform:lowercase;text-shadow:0 2px 4px #000}
-.talent-classification img{width:23px;height:23px;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 1px 3px #000)}
-.talent-classification .class-dot{color:#7adbd1;font-size:12px}
-.talent-slide .talent-skill{text-shadow:0 2px 5px #000}
-
 /* === Intelligent Library Search === */
 .library-search-panel{margin:0 0 18px;padding:16px;background:var(--panel);border:1px solid var(--line);border-radius:12px}
 .library-search-panel h2{margin:0 0 8px;font-size:16px;display:flex;align-items:center;gap:10px}
@@ -210,7 +205,7 @@ body.in-records #navRecords{opacity:1;border-color:var(--accent);color:var(--acc
 .records-chart-detail{margin-top:8px;padding:10px 12px;border-radius:9px;background:rgba(255,255,255,.045);color:var(--muted);font-size:.9rem;overflow-wrap:anywhere}
 @media(max-width:600px){.records-chart-panel{padding:10px}.records-chart-filters>*{flex:1 1 44%}.records-chart-filters label{flex-direction:column;align-items:flex-start}.records-chart-filters input{width:100%}.records-chart svg{min-height:150px}}
 
-/* v0.0.2 research guide and sprite presentation */
+/* Research guide and sprite presentation */
 .talent-slide img{object-fit:contain;image-rendering:pixelated;background:transparent}
 .records-header h2 img,.library-search-panel h2 img,.site-nav .nav-icon{object-fit:contain;background:transparent}
 img.sprite-fallback{opacity:.85}
@@ -277,7 +272,6 @@ body.in-library.in-talent .library-carousel-wrap{display:none;}
 @media(max-width:650px){.library-search-wrap{padding-top:clamp(72px,18vh,150px)}.library-search-bar{padding:8px 12px}.library-search-icon{width:26px;height:26px;flex-basis:26px}.recent-search-list{gap:7px}.recent-search-chip{max-width:150px;padding:7px 11px}}
 
 /* Requested AFK Engine presentation */
-*{font-family:"Comic Sans MS","Comic Sans",cursive!important}
 .site-nav .nav-icon{width:22px;height:22px;vertical-align:middle;margin-right:6px;image-rendering:pixelated}
 .home-library-instruction{margin:24px 0 0;color:#edf2fa;font-size:clamp(15px,2vw,19px);font-weight:700}
 #calculatorWorkspace{display:none!important}
@@ -299,9 +293,15 @@ body.in-library.in-talent #libraryView .library-search-wrap{display:none}body.in
 <nav class="site-nav"><button class="active" id="navHome">HOME</button><button id="navLibrary"><img alt="Library" class="nav-icon" decoding="async" loading="eager" onerror="this.onerror=null;this.src='https://idleontoolbox.com/data/UISkillIcon12.png';this.classList.add('sprite-fallback');" src="https://idleontoolbox.com/data/ConTower1.png"/>LIBRARY</button><button id="navRecords"><img alt="Records" class="nav-icon" onerror="this.onerror=null;this.src='https://idleontoolbox.com/data/UISkillIcon32.png';this.classList.add('sprite-fallback');" src="https://idleontoolbox.com/data/Quest115.png"/>RECORDS</button><button id="navFormulae"><img alt="Formulae" class="nav-icon" decoding="async" loading="eager" src="https://idleontoolbox.com/data/Quest14.png"/>FORMULAE</button><button id="navUpdates">UPDATE NOTES</button></nav>
 <section id="homeScreen">
 <h1 class="home-title">AFK ENGINE<br/>CALCULATOR</h1>
-
-
-
+<p class="home-tagline">Calculate and predict your AFK gains!</p>
+<div class="carousel-shell" id="carouselShell"><div class="carousel-track" id="carouselTrack">
+<article class="talent-slide" data-talent="pick"><img alt="Big Pick" decoding="async" loading="eager" onerror="this.onerror=null;this.src='https://idleontoolbox.com/data/UISkillIcon12.png';this.classList.add('sprite-fallback');" src="https://idleontoolbox.com/data/UISkillIcon100.png"/><div class="talent-classification"><img alt="Mining icon" decoding="async" loading="eager" src="https://idleontoolbox.com/data/Copper.png"/><span class="class-dot">•</span><span>Mining</span></div><button aria-label="Big Pick information" class="qmark">?</button><div class="talent-name">Big Pick</div><div class="talent-skill">WARRIOR · BRANCH A</div></article>
+<article class="talent-slide active" data-talent="worm"><img alt="Worming Undercover" decoding="async" loading="eager" onerror="this.onerror=null;this.src='https://idleontoolbox.com/data/UISkillIcon12.png';this.classList.add('sprite-fallback');" src="https://idleontoolbox.com/data/UISkillIcon115.png"/><button aria-label="Worming Undercover information" class="qmark">?</button><div class="talent-classification"><img alt="Fishing icon" decoding="async" loading="eager" onerror="this.onerror=null;this.src='https://idleontoolbox.com/data/Fish1.png';" src="https://idleontoolbox.com/data/Fish1.png"/><span class="class-dot">•</span><span>Fishing</span></div><div class="talent-name">Worming Undercover</div><div class="talent-skill">BARBARIAN · BRANCH A</div></article>
+<article class="talent-slide" data-talent="logs"><img alt="Log On Logs" decoding="async" loading="eager" onerror="this.onerror=null;this.src='https://idleontoolbox.com/data/UISkillIcon12.png';this.classList.add('sprite-fallback');" src="https://idleontoolbox.com/data/UISkillIcon460.png"/><div class="talent-classification"><img alt="Choppin' icon" decoding="async" loading="eager" src="https://idleontoolbox.com/data/OakTree.png"/><span class="class-dot">•</span><span>Choppin'</span></div><button aria-label="Log On Logs information" class="qmark">?</button><div class="talent-name">Log On Logs</div><div class="talent-skill">MAGE · BRANCH B</div></article>
+<article class="talent-slide" data-talent="aos"><img alt="Attacks on Simmer" decoding="async" loading="eager" src="https://idleontoolbox.com/data/UISkillIcon624.png"/><div class="talent-classification"><img alt="Star Talent icon" decoding="async" loading="eager" src="https://idleontoolbox.com/data/TalentBook1.png"/><span class="class-dot">•</span><span>Star Talent</span></div><button aria-label="Attacks on Simmer information" class="qmark">?</button><div class="talent-name">Attacks on Simmer</div><div class="talent-skill">GLOBAL MODIFIER</div></article>
+</div></div>
+<div class="carousel-controls"><button id="carouselPrev">‹</button><span class="play-state" id="carouselState">AUTO SCROLL</span><button id="carouselNext">›</button></div>
+<p class="home-library-instruction">Go to the library to search for anything, then calculate!</p>
 <div class="wrap calculator-workspace" id="calculatorWorkspace">
 <div class="library-search-panel library-search-minimal" id="librarySearchPanel">
 </div>
@@ -371,7 +371,7 @@ $1https://idleontoolbox.com/data/UISkillIcon460.png$2Choppin' · Log On Logs</bu
 <label>Baseline ores/hr at BP raw 0</label><input id="bpOre" min="0" step="any" type="number"/>
 <div class="muted">Enter ordinary numbers or scientific notation (for example 2.81e21) with Raw number selected, or use a suffix unit. Keep the same ore, efficiency, AFK gains, prayers and other conditions as the target prediction.</div>
 </div>
-<div class="card"><h2>Prediction</h2><p class="sub">Phase 7 universal Branch A formula.</p><div class="result" id="bpResult"></div><div class="formula">F(L) = 1.39773980 + 1.44684254 × (L / (L + 112.80747804))^0.95306389<br/>F(0) = 1</div></div>
+<div class="card"><h2>Prediction</h2><p class="sub">Phase 7 universal Branch A formula.</p><div class="result" id="bpResult"></div><div class="formula">\(F(L)=1.39773980+1.44684254\left(\frac{L}{L+112.80747804}\right)^{0.95306389}\)<br/>\(F(0)=1\)</div></div>
 </div>
 <div class="card guide">
 <div class="card">
@@ -383,9 +383,9 @@ $1https://idleontoolbox.com/data/UISkillIcon460.png$2Choppin' · Log On Logs</bu
 </div>
 <h2>Why do unchanged bonuses cancel?</h2>
 <p>Suppose your baseline AFK output is the product of many factors you may not know individually:</p>
-<div class="formula">E₀ = X₁ × X₂ × ··· × X₁₂</div>
+<div class="formula">\(E_0=X_1\times X_2\times\cdots\times X_{12}\)</div>
 <p>If the talent applies its multiplier F(L) to that same output, then:</p>
-<div class="formula">E(L) = E₀ × F(L)<br/> E(L) / E₀ = [E₀ × F(L)] / E₀ = F(L)</div>
+<div class="formula">\(E(L)=E_0\times F(L)\)<br/>\(\frac{E(L)}{E_0}=\frac{E_0\times F(L)}{E_0}=F(L)\)</div>
 <p>Your baseline could be 1,000, 100M, or 10²². Its absolute size does not matter: it cancels in the ratio.</p>
 <p class="what"><b>What does this mean?</b> You do not need to know or calculate every card, alchemy, or account bonus to isolate the talent multiplier. You do need those factors to stay unchanged between the inactive baseline and active-talent reading. If a factor interacts nonlinearly with the talent, changes between readings, or introduces a cap or rounding effect, cancellation may not be exact.</p>
 </div>
@@ -405,7 +405,7 @@ $1https://idleontoolbox.com/data/UISkillIcon460.png$2Choppin' · Log On Logs</bu
 <div class="row"><div><label>Baseline EXP/hr at raw 0</label><input id="wuExp" inputmode="decimal" min="0" step="any" type="text"/></div><div><label>EXP unit</label><select id="wuExpUnit"><option value="1">Raw number / scientific input</option><option value="K">Thousand (K)</option><option value="M">Million (M)</option><option value="B">Billion (B)</option><option value="T">Trillion (T)</option><option value="Q">Quadrillion (Q)</option><option value="QQ">Quintillion (QQ)</option><option value="QQQ">Sextillion (QQQ)</option></select></div></div>
 <label>Baseline catches/hr at raw 0</label><input id="wuCatch" min="0" step="any" type="number"/>
 </div>
-<div class="card"><h2>Prediction</h2><p class="sub">EXP and catches scale 1:1 under the proposed model.</p><div class="result" id="wuResult"></div><div class="formula">F(L) = 1.39773980 + 1.44684254 × (L / (L + 112.80747804))^0.95306389<br/>F(0) = 1</div></div>
+<div class="card"><h2>Prediction</h2><p class="sub">EXP and catches scale 1:1 under the proposed model.</p><div class="result" id="wuResult"></div><div class="formula">\(F(L)=1.39773980+1.44684254\left(\frac{L}{L+112.80747804}\right)^{0.95306389}\)<br/>\(F(0)=1\)</div></div>
 </div>
 <div class="card guide">
 <h2>How to use! · Worming Undercover baseline and prediction</h2>
@@ -426,7 +426,7 @@ $1https://idleontoolbox.com/data/UISkillIcon460.png$2Choppin' · Log On Logs</bu
 <div><label>Tooltip bonus override (optional; leave blank for automatic)</label><input id="lolTooltip" placeholder="Auto: 14 + 1.86 × displayed level" step="any" type="number"/></div>
 <div class="muted">The Phase 7 model uses T = 14 + 1.86 × displayed level. This legacy field is retained for reference; the validated model formula is used.</div>
 </div>
-<div class="card"><h2>Prediction</h2><p class="sub">The model treats EXP as invariant to Log On Logs itself.</p><div class="result" id="lolResult"></div><div class="formula">Q_eff = floor(Q_base × (1 + T/100))<br/>Logs/hr = D_base × Q_eff<br/>D_base = Baseline Logs/hr ÷ floor(Q_base)</div></div>
+<div class="card"><h2>Prediction</h2><p class="sub">The model treats EXP as invariant to Log On Logs itself.</p><div class="result" id="lolResult"></div><div class="formula">\(Q_{\mathrm{eff}}=\left\lfloor Q_{\mathrm{base}}\left(1+\frac{T}{100}\right)\right\rfloor\)<br/>\(\mathrm{Logs/hr}=D_{\mathrm{base}}\times Q_{\mathrm{eff}}\)<br/>\(D_{\mathrm{base}}=\frac{\mathrm{Baseline\ Logs/hr}}{\lfloor Q_{\mathrm{base}}\rfloor}\)</div></div>
 </div>
 <div class="card guide">
 <h2>How to use! · Log On Logs baseline and prediction</h2>
@@ -859,8 +859,7 @@ window.addEventListener('resize',()=>paintCarousel(false));
 $('closeDid').onclick=()=>$('didYouKnowModal').classList.remove('open');$('didYouKnowModal').onclick=e=>{if(e.target.id==='didYouKnowModal')e.currentTarget.classList.remove('open')};
 let touchX=0;$('carouselShell').addEventListener('touchstart',e=>touchX=e.touches[0].clientX,{passive:true});$('carouselShell').addEventListener('touchend',e=>{let dx=e.changedTouches[0].clientX-touchX;if(Math.abs(dx)>35){carouselPaused=true;stepCarousel(dx<0?1:-1)}},{passive:true});
 window.addEventListener('resize',paintCarousel);
-function setPage(p){document.body.classList.toggle('in-library',p==='library');document.body.classList.toggle('in-updates',p==='updates');document.body.classList.toggle('in-records',p==='records');document.querySelectorAll('.site-nav button').forEach(b=>b.classList.toggle('active',b.id===({home:'navHome',library:'navLibrary',updates:'navUpdates',records:'navRecords'})[p]));if(p==='records'&&typeof renderRecordsUI==='function')renderRecordsUI();}
-$('navHome').onclick=()=>setPage('home');$('navLibrary').onclick=()=>setPage('library');$('navUpdates').onclick=()=>setPage('updates');setTimeout(()=>{paintCarousel();startCarousel()},100);
+setTimeout(()=>{paintCarousel();startCarousel()},100);
 
 function renderAll(){renderGlobal();renderBP();renderWU();renderLoL();renderBreak();renderValidation();renderHistory()}
 document.querySelectorAll('input,select').forEach(el=>el.addEventListener('input',renderAll));
@@ -1035,12 +1034,13 @@ function renderLibrarySearch(){
     return;
   }
   const talentSprite = t => ({'big-pick':'https://idleontoolbox.com/data/UISkillIcon100.png','worming-undercover':'https://idleontoolbox.com/data/UISkillIcon115.png','log-on-logs':'https://idleontoolbox.com/data/UISkillIcon460.png','attacks-on-simmer':'https://idleontoolbox.com/data/UISkillIcon624.png'}[t.id] || '');
+  const skillSprite = t => t.skill==='Mining' ? 'https://idleontoolbox.com/data/Copper.png' : (t.skill==="Choppin'" ? 'https://idleontoolbox.com/data/OakTree.png' : (t.skill==='Fishing' ? 'https://idleontoolbox.com/data/Fish1.png' : 'https://idleontoolbox.com/data/TalentBook1.png'));
   box.innerHTML = results.map(t=>`
     <div class="talent-result" data-tid="${t.id}">
       <img class="tr-talent-image" src="${talentSprite(t)}" alt="${t.name}" loading="lazy" onerror="this.style.visibility='hidden'">
       <div class="tr-body">
         <div class="tr-name">${highlightMatch(t.name, q)}</div>
-        <div class="tr-meta"><span class="tr-dot">•</span><span>${t.skill}</span></div>
+        <div class="tr-meta"><img class="tr-skill-icon" src="${skillSprite(t)}" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><span class="tr-dot">•</span><span>${t.skill}</span></div>
         <div class="tr-desc">${(t.description||'').slice(0,140)}${(t.description||'').length>140?'…':''}</div>
       </div>
     </div>`).join('');
@@ -1312,20 +1312,7 @@ function renderRecordsUI(){
   }
 }
 
-function setPageExtended(p){
-  document.body.classList.toggle('in-library', p==='library');
-  document.body.classList.toggle('in-updates', p==='updates');
-  document.body.classList.toggle('in-records', p==='records');
-  document.querySelectorAll('.site-nav button').forEach(b=>{
-    b.classList.toggle('active',
-      (p==='home' && b.id==='navHome') ||
-      (p==='library' && b.id==='navLibrary') ||
-      (p==='updates' && b.id==='navUpdates') ||
-      (p==='records' && b.id==='navRecords')
-    );
-  });
-  if(p==='records') renderRecordsUI();
-}
+
 
 // Wire Library search
 (function initLibrarySearch(){
@@ -1387,14 +1374,7 @@ function setPageExtended(p){
   }, 60*60*1000);
 })();
 
-// Extend navigation
-(function extendNav(){
-  const home = $('navHome'), lib = $('navLibrary'), upd = $('navUpdates'), rec = $('navRecords');
-  if(home) home.onclick = ()=> setPageExtended('home');
-  if(lib) lib.onclick = ()=> setPageExtended('library');
-  if(upd) upd.onclick = ()=> setPageExtended('updates');
-  if(rec) rec.onclick = ()=> setPageExtended('records');
-})();
+
 
 renderAll();
 $('ocrMode').dispatchEvent(new Event('change'));
@@ -1444,8 +1424,14 @@ $('ocrMode').dispatchEvent(new Event('change'));
  const list=document.getElementById('recentSearchList');
  if(!input||!list)return;
  const KEY='afkEngineLibraryRecentSearches';
+ const LEGACY_KEY='afkEngineRecentSearches_v1';
  let recent=[];
- try{const saved=JSON.parse(localStorage.getItem(KEY)||'[]');if(Array.isArray(saved))recent=saved.filter(x=>typeof x==='string'&&x.trim()).slice(0,3)}catch(e){}
+ try{
+  const current=localStorage.getItem(KEY);
+  const saved=JSON.parse(current||localStorage.getItem(LEGACY_KEY)||'[]');
+  if(Array.isArray(saved))recent=saved.filter(x=>typeof x==='string'&&x.trim()).slice(0,3);
+  if(!current&&recent.length)localStorage.setItem(KEY,JSON.stringify(recent));
+ }catch(e){}
  function render(){
   list.replaceChildren();
   recent.slice(0,3).forEach(q=>{
@@ -1471,19 +1457,15 @@ $('ocrMode').dispatchEvent(new Event('change'));
  const B=`<h3>What it calculates</h3><p>Branch B calculates effective whole-number logs per drop. The talent changes logs/hr through quantity quantization; EXP/hr remains unchanged.</p><h3>Final formula</h3><div class="mathline">\[L_{disp}=\lfloor O_{passive}\rfloor+L_{inv}\]</div><div class="mathline">\[T(L_{disp})=14+1.86L_{disp}\]</div><div class="mathline">\[Q_{eff}=\begin{cases}\lfloor Q_{base}\rfloor,&L_{inv}=0\\\left\lfloor Q_{base}\left(1+\dfrac{T(L_{disp})}{100}\right)\right\rfloor,&L_{inv}\geq1\end{cases}\]</div><div class="mathline">\[D_{base}=\frac{R_{0,logs}}{\lfloor Q_{base}\rfloor}\qquad R_{logs}=D_{base}Q_{eff}\qquad EXP_{predicted}=EXP_0\]</div><h3>Variables</h3><ul><li>\(L_{inv}\): raw invested points, used to determine activation.</li><li>\(L_{disp}\): displayed level, used by the tooltip relationship.</li><li>\(Q_{base}\): unrounded base quantity.</li><li>\(Q_{eff}\): floored effective quantity per drop.</li><li>\(D_{base}\): baseline drop rate.</li></ul><h3>Worked example</h3><p>At displayed level 41, \(T=14+1.86(41)=90.26\%\). With \(Q_{base}=4.007\), the unrounded product is approximately 7.624, so \(Q_{eff}=\lfloor7.624\rfloor=7\).</p><h3>Experimental validation</h3><p>Level 41 and 42 both produce effective quantity 7 and approximately 14,351 logs/hr. At level 100, quantity reaches 12 and logs/hr approximately 24,602. At level 140, quantity reaches 15 and logs/hr approximately 30,752. EXP/hr remained 118K in the cited observations.</p><h3>Mathematical conditions</h3><ul><li>Use displayed level in the tooltip term.</li><li>Passive overlevels contribute to displayed level once at least one raw point is invested.</li><li>At zero raw points, floor the base quantity directly.</li><li>The floor operation is essential. Do not round to the nearest integer.</li><li>Attacks on Simmer does not affect Log On Logs.</li></ul><div class="model-history"><h4>Mathematical history</h4><p>I observed logs/hr increasing in steps while EXP/hr stayed unchanged. The steps came from the quantity-per-drop calculation followed by an integer floor. That explained the plateaus where the tooltip rose but effective quantity did not.</p><p><i>“Why did another level give me no extra logs?”</i> The unrounded product had not crossed the next integer boundary.</p></div>`;
  const Bn=`<h3>Formal model</h3><div class="mathline">\[T(L_{disp})=14+1.86L_{disp}\]</div><div class="mathline">\[Q_{eff}=\begin{cases}\lfloor Q_{base}\rfloor,&L_{inv}=0\\\left\lfloor Q_{base}\left(1+\frac{T(L_{disp})}{100}\right)\right\rfloor,&L_{inv}\geq1\end{cases}\]</div><h3>Variable reconstruction</h3><div class="mathline">\[L_{disp}=\lfloor O_{passive}\rfloor+L_{inv}\]</div><p>Raw investment determines whether the talent is active. Displayed level determines the tooltip percentage once active.</p><h3>Worked substitution</h3><div class="mathline">\[T(41)=14+1.86(41)=90.26\%\]</div><div class="mathline">\[Q_{raw}=4.007(1+0.9026)=7.624\]</div><div class="mathline">\[Q_{eff}=\lfloor7.624\rfloor=7\]</div><div class="mathline">\[D_{base}=\frac{8200.57}{\lfloor4.007\rfloor}=2050.1425\]</div><div class="mathline">\[R_{logs}=2050.1425(7)\approx14351\]</div><h3>Validation observations</h3><table><thead><tr><th>Displayed level</th><th>Tooltip</th><th>Effective quantity</th><th>Logs/hr</th></tr></thead><tbody><tr><td>41</td><td>90.26%</td><td>7</td><td>14,351</td></tr><tr><td>42</td><td>92.12%</td><td>7</td><td>14,351</td></tr><tr><td>100</td><td>200%</td><td>12</td><td>24,602</td></tr><tr><td>140</td><td>274%</td><td>15</td><td>30,752</td></tr></tbody></table><p>EXP/hr remained at 118K across the cited observations.</p><h3>Boundary conditions</h3><ul><li>Inactive case is evaluated separately at \(L_{inv}=0\).</li><li>Floor quantization creates plateaus.</li><li>AoS is excluded.</li><li>EXP/hr is invariant to Log On Logs in the observed model.</li></ul>`;
  function landing(){ $('formulaeLanding').classList.remove('hidden');$('formulaDetail').classList.add('hidden');$('formulaDetail').innerHTML=''; }
- function formula(branch,mode='noob'){const detail=$('formulaDetail');const content=branch==='A'?(mode==='noob'?A:An):(mode==='noob'?B:Bn);$('formulaeLanding').classList.add('hidden');detail.classList.remove('hidden');detail.innerHTML=`<button class="formula-back" id="formulaBack">← Formulae</button><div class="formula-mode-row"><div><div class="kicker">${branch==='A'?'Big Pick · Worming Undercover':'Log On Logs · Choppin\''}</div><h2>Branch ${branch} Formula</h2></div><div class="formula-mode-toggle"><button data-mode="noob" class="${mode==='noob'?'active':''}">🐣 Noob mode</button><button data-mode="nerd" class="${mode==='nerd'?'active':''}">🤓 Nerd mode</button></div></div>${content}`;$('formulaBack').onclick=landing;detail.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>formula(branch,b.dataset.mode));if(window.MathJax?.typesetPromise)window.MathJax.typesetPromise([detail]);}
+ function formula(branch,mode='noob'){const detail=$('formulaDetail');const content=branch==='A'?(mode==='noob'?A:An):(mode==='noob'?B:Bn);$('formulaeLanding').classList.add('hidden');detail.classList.remove('hidden');detail.innerHTML=`<button class="formula-back" id="formulaBack">← Formulae</button><div class="formula-mode-row"><div><div class="kicker">${branch==='A'?'Big Pick · Worming Undercover':'Log On Logs · Choppin\''}</div><h2>Branch ${branch} Formula</h2></div><div class="formula-mode-toggle"><button data-mode="noob" class="${mode==='noob'?'active':''}">🐣 Noob mode</button><button data-mode="nerd" class="${mode==='nerd'?'active':''}">🤓 Nerd mode</button></div></div>${content}`;$('formulaBack').onclick=landing;detail.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>formula(branch,b.dataset.mode));if(window.MathJax?.startup?.promise){window.MathJax.startup.promise.then(()=>window.MathJax.typesetPromise([detail]));}else if(window.MathJax?.typesetPromise){window.MathJax.typesetPromise([detail]);}}
  document.querySelectorAll('.formula-branch-card').forEach(b=>b.onclick=()=>formula(b.dataset.branch));
  const calc={ 'big-pick':['screenshotScanner','global','mining'], 'worming-undercover':['screenshotScanner','global','fishing'], 'log-on-logs':['screenshotScanner','chop','breakpoints'], 'attacks-on-simmer':['global'] };
-  function openTalent(id){const db=(typeof TALENT_DB!=='undefined')?TALENT_DB:[];const t=db.find(x=>x.id===id);if(!t)return;page('library');document.body.classList.add('in-talent');const detail=$('librarySearchDetail');const branch=id==='log-on-logs'?'B':'A';const branchLabel=id==='attacks-on-simmer'?'Global modifier':branch==='A'?'Branch A':'Branch B';const finding=id==='attacks-on-simmer'?'Attacks on Simmer modifies Big Pick and Worming Undercover only; it has no effect on Log On Logs.':id==='log-on-logs'?'Logs/hr changes through integer quantity steps while EXP/hr remains unchanged.':'Resource/hr and EXP/hr follow the same Branch A multiplier.';const formulaLabel=id==='attacks-on-simmer'?'View Branch A and AoS multiplier formula':'Open Branch '+branch+' Formula';detail.innerHTML=`<article class="talent-detail-card"><button class="formula-back" id="talentBack">← Library</button><h2>${t.name}</h2><div class="talent-detail-meta">${t.class} · ${t.skill} · ${branchLabel}</div><p>${t.description}</p><p>${t.practical}</p><p><strong>Research finding:</strong> ${t.evidence}. ${finding}</p><p><a href="#" class="talent-formula-link" id="talentFormula">${formulaLabel} →</a></p><div class="talent-calculator-host" id="talentCalculatorHost"><h3>Calculate ${t.name}</h3></div></article>`; $('talentBack').onclick=()=>{document.body.classList.remove('in-talent');detail.innerHTML='';page('library')};$('talentFormula').onclick=e=>{e.preventDefault();page('formulae');formula(branch)};const host=$('talentCalculatorHost');(calc[id]||[]).forEach(x=>{const el=$(x);if(el)host.appendChild(el)});if(window.MathJax?.typesetPromise)window.MathJax.typesetPromise([detail]);}
+  function openTalent(id){const db=(typeof TALENT_DB!=='undefined')?TALENT_DB:[];const t=db.find(x=>x.id===id);if(!t)return;page('library');document.body.classList.add('in-talent');const detail=$('librarySearchDetail');const branch=id==='log-on-logs'?'B':'A';const branchLabel=id==='attacks-on-simmer'?'Global modifier':branch==='A'?'Branch A':'Branch B';const finding=id==='attacks-on-simmer'?'Attacks on Simmer modifies Big Pick and Worming Undercover only; it has no effect on Log On Logs.':id==='log-on-logs'?'Logs/hr changes through integer quantity steps while EXP/hr remains unchanged.':'Resource/hr and EXP/hr follow the same Branch A multiplier.';const formulaLabel=id==='attacks-on-simmer'?'View Branch A and AoS multiplier formula':'Open Branch '+branch+' Formula';detail.innerHTML=`<article class="talent-detail-card"><button class="formula-back" id="talentBack">← Library</button><h2>${t.name}</h2><div class="talent-detail-meta">${t.class} · ${t.skill} · ${branchLabel}</div><p>${t.description}</p><p>${t.practical}</p><p><strong>Research finding:</strong> ${t.evidence}. ${finding}</p><p><a href="#" class="talent-formula-link" id="talentFormula">${formulaLabel} →</a></p><div class="talent-calculator-host" id="talentCalculatorHost"><h3>Calculate ${t.name}</h3></div></article>`; $('talentBack').onclick=()=>{document.body.classList.remove('in-talent');detail.innerHTML='';page('library')};$('talentFormula').onclick=e=>{e.preventDefault();page('formulae');formula(branch)};const host=$('talentCalculatorHost');(calc[id]||[]).forEach(x=>{const el=$(x);if(el)host.appendChild(el)});if(window.MathJax?.startup?.promise){window.MathJax.startup.promise.then(()=>window.MathJax.typesetPromise([detail]));}else if(window.MathJax?.typesetPromise){window.MathJax.typesetPromise([detail]);}}
  window.openTalentPage=openTalent;
 
  $('librarySearchResults')?.addEventListener('click',e=>{const row=e.target.closest('.talent-result');if(row)openTalent(row.dataset.tid)});
- // Search history is capped at three entries.
- const input=$('librarySearchInput'),recent=$('recentSearchList'),key='afkEngineRecentSearches_v1';let items=[];try{items=JSON.parse(localStorage.getItem(key)||'[]')}catch(e){};function paintRecent(){if(recent)recent.innerHTML=items.slice(0,3).map((v,i)=>`<button class="recent-search-chip" data-i="${i}">${v.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}</button>`).join('')};paintRecent();input?.addEventListener('change',()=>{const v=input.value.trim();if(v){items=[v,...items.filter(x=>x.toLowerCase()!==v.toLowerCase())].slice(0,3);try{localStorage.setItem(key,JSON.stringify(items))}catch(e){}paintRecent()}});recent?.addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b&&input){input.value=items[+b.dataset.i];input.dispatchEvent(new Event('input',{bubbles:true}))}});
+ // 
 })();
 </script>
 
-<style id="comic-sans-global-fix">
-html, body, body * , body *::before, body *::after { font-family: "Comic Sans MS", "Comic Sans", cursive !important; }
-</style>
 </body></html>
