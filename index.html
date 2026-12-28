@@ -6,12 +6,12 @@
 <meta content="width=device-width,initial-scale=1" name="viewport"/>
 <title>AFK Engine Calculator v0.0.1</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap');
+
 :root{--bg:#10141d;--panel:#191f2b;--panel2:#202838;--text:#edf2fa;--muted:#c8d4e8;--line:#344155;--accent:#8ed5ff;--good:#8ce0b1;--warn:#ffd27d;--bad:#ff9b9b}
-*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,rgba(8,18,31,.70),rgba(8,15,27,.88)),url('https://idleon.wiki/images/2/26/Background.png') center center/cover fixed;color:var(--text);font:20px/1.25 'VT323',monospace}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,rgba(8,18,31,.70),rgba(8,15,27,.88)),url('https://idleon.wiki/images/2/26/Background.png') center center/cover fixed;color:var(--text);font:700 16px/1.5 system-ui,-apple-system,'Segoe UI',sans-serif}
 .wrap{position:relative}
 .hero{background:linear-gradient(135deg,rgba(19,43,64,.94),rgba(17,27,43,.94));border:2px solid #8fb8d0;box-shadow:0 0 0 4px #101b2b,0 18px 50px #0009}
-.kicker,.hero h1,.card h2,.section-title,.tab,.pill{font-family:'Press Start 2P',monospace}
+.kicker,.hero h1,.card h2,.section-title,.tab,.pill{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;font-weight:700}
 .kicker{font-size:9px;line-height:1.8}
 .hero h1{font-size:clamp(16px,2.6vw,25px);line-height:1.7}
 .hero p{font-size:22px}
@@ -19,14 +19,14 @@
 .card h2{font-size:12px;line-height:1.8}
 .section-title{font-size:13px;line-height:1.8}
 label{font-size:19px}
-input,select{font:20px 'VT323',monospace;border-radius:3px}
+input,select{font:700 16px system-ui,-apple-system,'Segoe UI',sans-serif;border-radius:3px}
 .tab{font-size:8px;line-height:1.8;border-radius:3px}
 .tab.active{background:#345b78;border-color:#a3d7f3;box-shadow:0 3px 0 #14283b}
 .pill{font-size:7px;line-height:1.8;border-radius:3px}
 .sub,.muted,.footer{font-size:17px}
 .result,.formula,.notice{border-radius:4px}
-.result .big{font-family:'Press Start 2P',monospace;font-size:16px;line-height:1.8}
-button.action{font:9px 'Press Start 2P',monospace;line-height:2;border-radius:3px}
+.result .big{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;font-weight:700;font-size:16px;line-height:1.8}
+button.action{font:700 14px system-ui,-apple-system,'Segoe UI',sans-serif;line-height:2;border-radius:3px}
 .talent-heading{display:flex;align-items:center;gap:12px;margin-bottom:7px}
 .talent-icon{width:58px;height:58px;object-fit:contain;image-rendering:pixelated;border:2px solid #718da2;border-radius:5px;background:#0d1724;box-shadow:0 3px 0 #07101b}
 .talent-tab-icon{width:25px;height:25px;object-fit:contain;image-rendering:pixelated;vertical-align:middle;margin-right:7px;filter:drop-shadow(0 2px 1px #000)}
@@ -52,8 +52,8 @@ button.action{background:#8ed5ff;color:#0b1722;border:0;border-radius:10px;paddi
 .formula-reference{margin-top:18px}
 .formula-reference .mathline{overflow-x:auto;padding:13px 10px;margin:10px 0;background:#0b1623;border:1px solid #526c83;border-radius:4px;text-align:center}
 .guide{margin-top:14px}
-.guide h2{font-family:'Press Start 2P',monospace;font-size:11px;line-height:1.9}
-.guide h3{font-family:'Press Start 2P',monospace;font-size:9px;line-height:1.9;color:#a9dcf6}
+.guide h2{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;font-weight:700;font-size:11px;line-height:1.9}
+.guide h3{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;font-weight:700;font-size:9px;line-height:1.9;color:#a9dcf6}
 .guide-step{padding:12px 14px;margin:10px 0;background:#111e2c;border-left:4px solid #83c7ed;border-radius:3px}
 .guide-step p{margin:6px 0}
 .guide .what{color:#b9c8d7;font-size:18px}
@@ -74,7 +74,7 @@ button.action{background:#8ed5ff;color:#0b1722;border:0;border-radius:10px;paddi
 .ocr-how[open] summary{margin-bottom:9px}
 .ocr-reference{display:block;width:100%;max-width:760px;height:auto;margin:10px auto;border:1px solid #526c83;border-radius:4px}
 .ocr-review{margin-top:16px;padding:14px;background:#101b29;border:1px solid #526c83;border-radius:4px}
-.ocr-review h3{font-family:'Press Start 2P',monospace;font-size:10px;line-height:1.8;color:#a9dcf6}
+.ocr-review h3{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;font-weight:700;font-size:10px;line-height:1.8;color:#a9dcf6}
 .hidden{display:none!important}
 
 /* v0.3.2 interaction polish */
@@ -96,11 +96,11 @@ input:focus,select:focus{box-shadow:0 0 0 3px #8ed5ff25,0 0 18px #8ed5ff12}
 
 /* AFK Engine homepage and talent carousel */
 .site-nav{position:sticky;top:0;z-index:100;background:rgba(8,11,20,.97);border-bottom:1px solid #263344;padding:10px;display:flex;gap:9px;justify-content:center}
-.site-nav button{font:9px 'Press Start 2P',monospace;color:#cbd5e4;background:#121a27;border:1px solid #344155;padding:12px 14px;border-radius:4px;cursor:pointer}
+.site-nav button{font:700 14px system-ui,-apple-system,'Segoe UI',sans-serif;color:#cbd5e4;background:#121a27;border:1px solid #344155;padding:12px 14px;border-radius:4px;cursor:pointer}
 .site-nav button.active{border-color:#58c7bd;color:#70ded0;box-shadow:0 0 14px #49c8bc33}
 #homeScreen{min-height:calc(100vh - 54px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:9vh 12px 45px;overflow:hidden;background:linear-gradient(180deg,rgba(5,10,19,.12) 0%,rgba(5,10,19,.2) 34%,rgba(5,10,19,.82) 100%),url('https://idleon.wiki/images/2/26/Background.png') center center/cover no-repeat fixed}
-.home-title{font:clamp(20px,4vw,34px) 'Press Start 2P',monospace;color:#e4e9f4;margin:0;text-shadow:0 3px #30394a}
-.home-tagline{font:clamp(17px,2.6vw,23px) 'VT323',monospace;color:#c5d0e4;margin:0 0 70px}
+.home-title{font:700 clamp(24px,4vw,36px) system-ui,-apple-system,'Segoe UI',sans-serif;color:#e4e9f4;margin:0;text-shadow:0 3px #30394a}
+.home-tagline{font:700 clamp(16px,2.6vw,21px) system-ui,-apple-system,'Segoe UI',sans-serif;color:#c5d0e4;margin:0 0 70px}
 .carousel-shell{width:min(100%,950px);position:relative;overflow:hidden;padding:18px 0 28px;touch-action:pan-y;user-select:none}
 .carousel-track{display:flex;align-items:center;gap:clamp(14px,4vw,48px);transition:transform .55s cubic-bezier(.2,.7,.2,1);will-change:transform}
 .talent-slide{position:relative;flex:0 0 clamp(112px,24vw,220px);opacity:.48;transform:scale(.72);transition:transform .55s ease,opacity .55s ease;cursor:pointer}
@@ -110,20 +110,20 @@ input:focus,select:focus{box-shadow:0 0 0 3px #8ed5ff25,0 0 18px #8ed5ff12}
 .talent-slide.active[data-talent="worm"] img{box-shadow:0 0 0 2px #ffb58a,0 0 18px 8px #e18a4aaa,0 0 48px 17px #b85a3288,0 9px 0 #0008}
 .talent-slide.active[data-talent="logs"] img{box-shadow:0 0 0 2px #d2b17b,0 0 18px 8px #a9783aaa,0 0 48px 17px #79502488,0 9px 0 #0008}
 .talent-slide.active[data-talent="aos"] img{box-shadow:0 0 0 2px #75c8ff,0 0 18px 8px #368bcaaa,0 0 48px 17px #23628b88,0 9px 0 #0008}
-.talent-slide .qmark{position:absolute;right:-12px;top:-12px;width:38px;height:38px;border-radius:50%;border:2px solid #57c8c1;background:#0b1420;color:#6fe0d5;font:22px 'VT323',monospace;box-shadow:0 0 14px #48c8bf55;cursor:pointer;z-index:5}
-.talent-slide .talent-name{font:10px 'Press Start 2P',monospace;color:#cbd5e4;margin-top:22px;line-height:1.8}
-.talent-slide .talent-skill{font:12px 'Press Start 2P',monospace;color:#60c9bf;margin-top:8px}
+.talent-slide .qmark{position:absolute;right:-12px;top:-12px;width:38px;height:38px;border-radius:50%;border:2px solid #57c8c1;background:#0b1420;color:#6fe0d5;font:700 22px system-ui,-apple-system,'Segoe UI',sans-serif;box-shadow:0 0 14px #48c8bf55;cursor:pointer;z-index:5}
+.talent-slide .talent-name{font:700 14px system-ui,-apple-system,'Segoe UI',sans-serif;color:#cbd5e4;margin-top:22px;line-height:1.8}
+.talent-slide .talent-skill{font:700 13px system-ui,-apple-system,'Segoe UI',sans-serif;color:#60c9bf;margin-top:8px}
 .carousel-controls{display:flex;align-items:center;gap:14px;margin-top:30px}
-.carousel-controls button{background:#101a27;color:#dbe4f0;border:1px solid #3b5364;border-radius:4px;padding:10px 18px;font:11px 'Press Start 2P',monospace;cursor:pointer}
-.carousel-controls .play-state{font:12px 'VT323',monospace;color:#8794a7;min-width:92px}
+.carousel-controls button{background:#101a27;color:#dbe4f0;border:1px solid #3b5364;border-radius:4px;padding:10px 18px;font:700 14px system-ui,-apple-system,'Segoe UI',sans-serif;cursor:pointer}
+.carousel-controls .play-state{font:700 14px system-ui,-apple-system,'Segoe UI',sans-serif;color:#8794a7;min-width:92px}
 #libraryView,#updatesView{display:none}
 #libraryView .hero{display:none}
 #didYouKnowModal{display:none;position:fixed;inset:0;z-index:300;background:#02050bd9;align-items:center;justify-content:center;padding:20px}
 #didYouKnowModal.open{display:flex}
 #didYouKnowModal .modal-card{width:min(620px,100%);background:#121b29;border:1px solid #4d7789;box-shadow:0 0 35px #000b,0 0 22px var(--glow);padding:24px;border-radius:8px;text-align:left}
-#didYouKnowModal h2{font:12px/1.8 'Press Start 2P',monospace;color:#e5edf7}
-#didYouKnowModal p{color:#b8c6d7;font:20px/1.35 'VT323',monospace}
-#didYouKnowModal button{background:#1d3446;color:#e8f5ff;border:1px solid #56859b;padding:10px 16px;cursor:pointer;font:10px 'Press Start 2P',monospace}
+#didYouKnowModal h2{font:700 16px/1.5 system-ui,-apple-system,'Segoe UI',sans-serif;color:#e5edf7}
+#didYouKnowModal p{color:#b8c6d7;font:700 16px/1.5 system-ui,-apple-system,'Segoe UI',sans-serif}
+#didYouKnowModal button{background:#1d3446;color:#e8f5ff;border:1px solid #56859b;padding:10px 16px;cursor:pointer;font:700 14px system-ui,-apple-system,'Segoe UI',sans-serif}
 #updatesView{max-width:900px;margin:40px auto;padding:20px}
 body.in-library #homeScreen,body.in-updates #homeScreen{display:none}
 body.in-library #libraryView,body.in-updates #updatesView{display:block}
@@ -135,9 +135,9 @@ body.in-library #libraryView,body.in-updates #updatesView{display:block}
 .library-search-panel h2{margin:0 0 8px;font-size:16px;display:flex;align-items:center;gap:10px}
 .library-search-panel h2 img{width:36px;height:36px;image-rendering:pixelated;object-fit:contain}
 .library-search-row{display:flex;gap:8px;align-items:center}
-.library-search-row input{flex:1;padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:var(--panel2);color:var(--text);font-size:15px;font-family:VT323,monospace}
+.library-search-row input{flex:1;padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:var(--panel2);color:var(--text);font-size:15px;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;font-weight:700}
 .library-search-row input::placeholder{color:#8a9bb5}
-.library-search-row button{padding:10px 14px;border-radius:8px;border:1px solid var(--line);background:var(--panel2);color:var(--text);cursor:pointer;font-family:VT323,monospace;font-size:15px}
+.library-search-row button{padding:10px 14px;border-radius:8px;border:1px solid var(--line);background:var(--panel2);color:var(--text);cursor:pointer;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;font-weight:700;font-size:15px}
 .library-search-row button:hover{border-color:var(--accent);color:var(--accent)}
 #librarySearchResults{margin-top:12px}
 .talent-result{display:flex;gap:12px;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--panel2);margin-bottom:8px;cursor:pointer;transition:border-color .15s}
@@ -164,10 +164,10 @@ body.in-records #navRecords{opacity:1;border-color:var(--accent);color:var(--acc
 .records-header h2{margin:0;display:flex;align-items:center;gap:10px;font-size:20px}
 .records-header h2 img{width:40px;height:40px;image-rendering:pixelated;object-fit:contain}
 .records-actions{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
-.records-actions button,.rec-btn{padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:var(--panel2);color:var(--text);cursor:pointer;font-family:VT323,monospace;font-size:14px}
+.records-actions button,.rec-btn{padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:var(--panel2);color:var(--text);cursor:pointer;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;font-weight:700;font-size:14px}
 .records-actions button:hover,.rec-btn:hover{border-color:var(--accent)}
 .records-search-row{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
-.records-search-row input,.records-search-row select{padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--panel2);color:var(--text);font-family:VT323,monospace;font-size:14px}
+.records-search-row input,.records-search-row select{padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--panel2);color:var(--text);font-family:system-ui,-apple-system,'Segoe UI',sans-serif;font-weight:700;font-size:14px}
 .records-search-row input{flex:1;min-width:140px}
 .records-table-wrap{overflow:auto;max-height:60vh;border:1px solid var(--line);border-radius:10px}
 .records-table{width:100%;border-collapse:collapse;font-size:13px}
@@ -233,7 +233,7 @@ img.sprite-fallback{opacity:.85}
 @media(max-width:600px){.library-research-guide{padding:12px}.library-guide-grid{grid-template-columns:1fr}.library-quick-links button{flex:1 1 44%}}
 
 /* Skill classification rows: sprite immediately beside the label. */
-.talent-classification{display:flex;align-items:center;justify-content:center;gap:5px;margin:13px auto 8px;color:#f0f4fa;font:9px 'Press Start 2P',monospace;letter-spacing:.02em;text-transform:uppercase;text-shadow:0 2px 4px #000}
+.talent-classification{display:flex;align-items:center;justify-content:center;gap:5px;margin:13px auto 8px;color:#f0f4fa;font:700 14px system-ui,-apple-system,'Segoe UI',sans-serif;letter-spacing:.02em;text-transform:uppercase;text-shadow:0 2px 4px #000}
 .talent-classification img{width:25px;height:25px;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 1px 3px #000)}
 .talent-classification .class-dot{color:#7adbd1;font-size:12px}
 .talent-result{align-items:center}
@@ -298,7 +298,7 @@ body.in-library.in-talent #libraryView .library-search-wrap{display:none}body.in
 <article class="talent-slide" data-talent="pick"><img alt="Big Pick" decoding="async" loading="eager" onerror="this.onerror=null;this.src='https://idleontoolbox.com/data/UISkillIcon12.png';this.classList.add('sprite-fallback');" src="https://idleontoolbox.com/data/UISkillIcon100.png"/><div class="talent-classification"><img alt="Mining icon" decoding="async" loading="eager" src="https://idleontoolbox.com/data/Copper.png"/><span class="class-dot">•</span><span>Mining</span></div><button aria-label="Big Pick information" class="qmark">?</button><div class="talent-name">Big Pick</div><div class="talent-skill">WARRIOR · BRANCH A</div></article>
 <article class="talent-slide active" data-talent="worm"><img alt="Worming Undercover" decoding="async" loading="eager" onerror="this.onerror=null;this.src='https://idleontoolbox.com/data/UISkillIcon12.png';this.classList.add('sprite-fallback');" src="https://idleontoolbox.com/data/UISkillIcon115.png"/><button aria-label="Worming Undercover information" class="qmark">?</button><div class="talent-classification"><img alt="Fishing icon" decoding="async" loading="eager" onerror="this.onerror=null;this.src='https://idleontoolbox.com/data/Fish1.png';" src="https://idleontoolbox.com/data/Fish1.png"/><span class="class-dot">•</span><span>Fishing</span></div><div class="talent-name">Worming Undercover</div><div class="talent-skill">BARBARIAN · BRANCH A</div></article>
 <article class="talent-slide" data-talent="logs"><img alt="Log On Logs" decoding="async" loading="eager" onerror="this.onerror=null;this.src='https://idleontoolbox.com/data/UISkillIcon12.png';this.classList.add('sprite-fallback');" src="https://idleontoolbox.com/data/UISkillIcon460.png"/><div class="talent-classification"><img alt="Choppin' icon" decoding="async" loading="eager" src="https://idleontoolbox.com/data/OakTree.png"/><span class="class-dot">•</span><span>Choppin'</span></div><button aria-label="Log On Logs information" class="qmark">?</button><div class="talent-name">Log On Logs</div><div class="talent-skill">MAGE · BRANCH B</div></article>
-<article class="talent-slide" data-talent="aos"><img alt="Attacks on Simmer" decoding="async" loading="eager" src="https://idleontoolbox.com/data/UISkillIcon624.png"/><div class="talent-classification"><img alt="Star Talent icon" decoding="async" loading="eager" src="https://idleontoolbox.com/data/TalentBook1.png"/><span class="class-dot">•</span><span>Star Talent</span></div><button aria-label="Attacks on Simmer information" class="qmark">?</button><div class="talent-name">Attacks on Simmer</div><div class="talent-skill">GLOBAL MODIFIER</div></article>
+<article class="talent-slide" data-talent="aos"><img alt="Attacks on Simmer" decoding="async" loading="eager" src="https://idleontoolbox.com/data/UISkillIcon624.png"/><div class="talent-classification"><img alt="Star Talent icon" decoding="async" loading="eager" src="https://idleontoolbox.com/data/TalentBook1.png"/><span class="class-dot">•</span><span>Star Talent</span></div><button aria-label="Attacks on Simmer information" class="qmark">?</button><div class="talent-name">Attacks on Simmer</div><div class="talent-skill">BIG PICK + WORMING UNDERCOVER</div></article>
 </div></div>
 <div class="carousel-controls"><button id="carouselPrev">‹</button><span class="play-state" id="carouselState">AUTO SCROLL</span><button id="carouselNext">›</button></div>
 <p class="home-library-instruction">Go to the library to search for anything, then calculate!</p>
@@ -351,7 +351,7 @@ $1https://idleontoolbox.com/data/UISkillIcon460.png$2Choppin' · Log On Logs</bu
 <p class="small-note">Privacy note: OCR runs in your browser using Tesseract.js. The image is not uploaded to a server by this scanner. If the OCR library cannot load, enter values manually as usual.</p>
 </section>
 <section class="card" id="global">
-<h2 class="panel-heading"><img alt="Attacks on Simmer talent icon" class="talent-icon" decoding="async" loading="lazy" src="https://idleontoolbox.com/data/UISkillIcon624.png"/>Global settings</h2><p class="sub">Set these once; they apply to all three gathering calculators.</p>
+<h2 class="panel-heading"><img alt="Attacks on Simmer talent icon" class="talent-icon" decoding="async" loading="lazy" src="https://idleontoolbox.com/data/UISkillIcon624.png"/>Global settings</h2><p class="sub">AoS applies only to Big Pick (Mining) and Worming Undercover (Fishing).</p>
 <div class="row">
 <div><label for="numberFormat">Large-number display</label><select id="numberFormat"><option value="suffix" selected>IdleOn-style suffixes (K–QQQ, then scientific)</option><option value="sci">Scientific notation</option><option value="full">Full expanded number</option></select></div>
 </div>
@@ -393,7 +393,7 @@ $1https://idleontoolbox.com/data/UISkillIcon460.png$2Choppin' · Log On Logs</bu
 <div class="guide-step"><h3>Step 1 — Lock your setup</h3><p>Keep cards, alchemy, skill EXP multipliers, prayers, equipment, AFK gains, ore, and all other relevant bonuses unchanged between the baseline and target readings.</p><p class="what"><b>What is this?</b> These factors can change the absolute AFK rate. Holding them constant makes the comparison meaningful and helps isolate Big Pick's effect.</p></div>
 <div class="guide-step"><h3>Step 2 — Record the baseline</h3><p>Set Big Pick to 0 raw invested points (or unequip it if the game treats that as inactive), then record Mining EXP/hr and Ores/hr from AFK Info. Enter those two rates above.</p><p class="what"><b>What is a baseline?</b> It is the AFK output with the talent inactive, under the exact setup you intend to compare against.</p></div>
 <div class="guide-step"><h3>Step 3 — Enter the target talent level</h3><p>Enter the displayed Big Pick level and the character's effective passive-overlevel floor. The calculator subtracts overlevels to estimate raw invested points.</p><p class="what"><b>What are raw invested points?</b> The model uses directly invested talent points, not the overlevelled display number: \(L_{inv}=L_{disp}-\lfloor O\rfloor\).</p></div>
-<div class="guide-step"><h3>Step 4 — Check AoS and read the prediction</h3><p>Enter Attacks on Simmer level. Choose whether your baseline was measured with AoS at level 0 or already includes your current AoS level. Then compare predicted EXP/hr and Ores/hr with AFK Info.</p><p class="what"><b>What is the AoS setting?</b> It prevents applying the global skilling multiplier twice. If the baseline already includes your current AoS, the calculator leaves it alone.</p></div>
+<div class="guide-step"><h3>Step 4 — Check AoS and read the prediction</h3><p>Enter Attacks on Simmer level. Choose whether your baseline was measured with AoS at level 0 or already includes your current AoS level. Then compare predicted EXP/hr and Ores/hr with AFK Info.</p><p class="what"><b>What is the AoS setting?</b> It prevents applying the AoS multiplier twice to Big Pick or Worming Undercover. If the baseline already includes your current AoS, the calculator leaves it alone.</p></div>
 <p class="small-note"><b>Experiment note:</b> A fixed card/alchemy/skill-multiplier setup is important for baseline-to-target tests. If a factor affects both readings equally, it may cancel in a ratio; changing it between readings can invalidate that assumption.</p>
 </div>
 </section>
@@ -412,7 +412,7 @@ $1https://idleontoolbox.com/data/UISkillIcon460.png$2Choppin' · Log On Logs</bu
 <div class="guide-step"><h3>Step 1 — Lock your setup</h3><p>Keep cards, alchemy, skill EXP multipliers, fishing power/efficiency, AFK gains, prayers, equipment, and all other relevant bonuses unchanged.</p><p class="what"><b>What is this?</b> Those settings affect the baseline rate. Keep them fixed so the comparison isolates the talent-level change.</p></div>
 <div class="guide-step"><h3>Step 2 — Record the baseline</h3><p>Set Worming Undercover to 0 raw invested points (or ensure it is inactive), then record Fishing EXP/hr and catches/hr. Enter both baseline values above.</p><p class="what"><b>What is a baseline?</b> The AFK output before the talent's active-gathering effect is applied.</p></div>
 <div class="guide-step"><h3>Step 3 — Enter the target level</h3><p>Enter the displayed Worming Undercover level and the effective passive-overlevel floor. The calculator derives raw invested points automatically.</p><p class="what"><b>Why subtract overlevels?</b> The Branch A model is indexed on directly invested talent points: \(L_{inv}=L_{disp}-\lfloor O\rfloor\).</p></div>
-<div class="guide-step"><h3>Step 4 — Set AoS baseline mode</h3><p>Enter Attacks on Simmer level and specify whether the baseline already includes it. Read the predicted EXP/hr and catches/hr.</p><p class="what"><b>What does AoS do here?</b> It is treated as a global skilling multiplier. The baseline mode avoids double-counting it.</p></div>
+<div class="guide-step"><h3>Step 4 — Set AoS baseline mode</h3><p>Enter Attacks on Simmer level and specify whether the baseline already includes it. Read the predicted EXP/hr and catches/hr.</p><p class="what"><b>What does AoS do here?</b> It affects Big Pick and Worming Undercover only, not Log On Logs. The baseline mode avoids double-counting it.</p></div>
 <p class="small-note">For clean experiments, change only the talent level between the baseline and target measurements. If other bonuses change, re-measure the baseline.</p>
 </div>
 </section>
@@ -447,7 +447,7 @@ $1https://idleontoolbox.com/data/UISkillIcon460.png$2Choppin' · Log On Logs</bu
 <div class="mathline">\[\text{Predicted EXP/hr}=\text{Baseline EXP/hr}\times F(L_{inv})\times M_{AoS}\]</div>
 <div class="mathline">\[\text{Predicted resources/hr}=\text{Baseline resources/hr}\times F(L_{inv})\times M_{AoS}\]</div>
 <div class="model-history"><h4>How Branch A developed</h4><p>I started with an exponential model to explain the rising multiplier. The early fit left a persistent discrepancy, so I moved to a hyperbolic saturation model. The major breakthrough came when I separated displayed talent level from raw invested points: passive overlevels were not driving Big Pick's scaling. The first invested point also produced a distinct activation jump, so I rebuilt the model as a piecewise function. I then tested the same fitted curve on Worming Undercover and retained the shared constants.</p><p class="small-note"><i>“Why was the displayed level giving me the wrong answer?”</i> Because Branch A follows raw invested points, not the total displayed level.</p></div>
-<h3>Global skilling modifier — Attacks on Simmer</h3>
+<h3>Attacks on Simmer — Big Pick + Worming Undercover only</h3>
 <div class="mathline">\[M_{AoS}=1+\dfrac{0.4\,A}{A+100}\]</div>
 <p class="small-note">Attacks on Simmer affects Big Pick and Worming Undercover when not already included in the baseline. It does not affect Log On Logs. Its effect on Catching has not been confirmed.</p>
 <h3>Branch B — Log On Logs</h3>
@@ -560,7 +560,7 @@ $1https://idleontoolbox.com/data/UISkillIcon460.png$2Choppin' · Log On Logs</bu
 <article class="talent-slide" data-talent="pick"><img alt="Big Pick" decoding="async" loading="eager" onerror="this.onerror=null;this.src='https://idleontoolbox.com/data/UISkillIcon12.png';this.classList.add('sprite-fallback');" src="https://idleontoolbox.com/data/UISkillIcon100.png"/><div class="talent-classification"><span class="class-dot">•</span><span>Mining</span></div><button aria-label="Big Pick information" class="qmark">?</button><div class="talent-name">Big Pick</div><div class="talent-skill">WARRIOR · BRANCH A</div></article>
 <article class="talent-slide active" data-talent="worm"><img alt="Worming Undercover" decoding="async" loading="eager" onerror="this.onerror=null;this.src='https://idleontoolbox.com/data/UISkillIcon12.png';this.classList.add('sprite-fallback');" src="https://idleontoolbox.com/data/UISkillIcon115.png"/><button aria-label="Worming Undercover information" class="qmark">?</button><div class="talent-classification"><img alt="Fishing icon" decoding="async" loading="eager" onerror="this.onerror=null;this.src='https://idleontoolbox.com/data/Fish1.png';" src="https://idleontoolbox.com/data/Fish1.png"/><span class="class-dot">•</span><span>Fishing</span></div><div class="talent-name">Worming Undercover</div><div class="talent-skill">BARBARIAN · BRANCH A</div></article>
 <article class="talent-slide" data-talent="logs"><img alt="Log On Logs" decoding="async" loading="eager" onerror="this.onerror=null;this.src='https://idleontoolbox.com/data/UISkillIcon12.png';this.classList.add('sprite-fallback');" src="https://idleontoolbox.com/data/UISkillIcon460.png"/><div class="talent-classification"><span class="class-dot">•</span><span>Choppin'</span></div><button aria-label="Log On Logs information" class="qmark">?</button><div class="talent-name">Log On Logs</div><div class="talent-skill">MAGE · BRANCH B</div></article>
-<article class="talent-slide" data-talent="aos"><img alt="Attacks on Simmer" decoding="async" loading="eager" src="https://idleontoolbox.com/data/UISkillIcon624.png"/><button aria-label="Attacks on Simmer information" class="qmark">?</button><div class="talent-classification"><img alt="Star Talent classification" decoding="async" loading="eager" src="https://idleontoolbox.com/data/TalentBook1.png"/><span>Star Talent</span></div><div class="talent-name">Attacks on Simmer</div><div class="talent-skill">GLOBAL · MULTIPLIER</div></article>
+<article class="talent-slide" data-talent="aos"><img alt="Attacks on Simmer" decoding="async" loading="eager" src="https://idleontoolbox.com/data/UISkillIcon624.png"/><button aria-label="Attacks on Simmer information" class="qmark">?</button><div class="talent-classification"><img alt="Star Talent classification" decoding="async" loading="eager" src="https://idleontoolbox.com/data/TalentBook1.png"/><span>Star Talent</span></div><div class="talent-name">Attacks on Simmer</div><div class="talent-skill">BIG PICK + WORMING UNDERCOVER</div></article>
 </div></div>
 <div class="carousel-controls"><button id="carouselPrev">‹</button><span class="play-state" id="carouselState">AUTO SCROLL</span><button id="carouselNext">›</button></div></div><div class="library-search-wrap"><div class="library-search-bar"><img alt="Library" class="library-search-icon" decoding="async" loading="eager" onerror="this.onerror=null;this.src='https://idleontoolbox.com/data/UISkillIcon12.png';" src="https://idleontoolbox.com/data/UISkillIcon12.png"/><div class="library-search-row">
 <input aria-label="Search what's available..." autocomplete="off" id="librarySearchInput" placeholder="Search what's available..." type="search"/>
@@ -799,7 +799,7 @@ const baseSlides=[...carouselTrack.querySelectorAll('.talent-slide')].filter(s=>
 const slides=[...carouselTrack.querySelectorAll('.talent-slide')];
 const carouselCount=baseSlides.length;
 let carouselIndex=carouselCount,carouselPaused=false,carouselTimer,carouselDragging=false,carouselDragStart=0,carouselDragOffset=0;
- const didContent={pick:["Big Pick · Mining","Branch A scales Mining EXP and ore output by the same fitted talent multiplier F(L). AoS also affects Mining when it is not already included in the baseline."],worm:["Worming Undercover · Fishing","Branch A scales Fishing EXP and catches by the same fitted talent multiplier F(L). Attacks on Simmer affects Worming Undercover when it is not already included in the baseline."],logs:["Log On Logs · Choppin'","Log On Logs follows Branch B. Its resource prediction uses an integer-floor operation, creating plateaus where the tooltip percentage rises but effective quantity per drop stays unchanged. AoS does not affect Log On Logs."],aos:["Attacks on Simmer · Star Talent","Attacks on Simmer is a global multiplier for Big Pick and Worming Undercover only. It does not affect Log On Logs, and the baseline setting prevents applying the multiplier twice."]};
+ const didContent={pick:["Big Pick · Mining","Branch A scales Mining EXP and ore output by the same fitted talent multiplier F(L). AoS also affects Mining when it is not already included in the baseline."],worm:["Worming Undercover · Fishing","Branch A scales Fishing EXP and catches by the same fitted talent multiplier F(L). Attacks on Simmer affects Worming Undercover when it is not already included in the baseline."],logs:["Log On Logs · Choppin'","Log On Logs follows Branch B. Its resource prediction uses an integer-floor operation, creating plateaus where the tooltip percentage rises but effective quantity per drop stays unchanged. AoS does not affect Log On Logs."],aos:["Attacks on Simmer · Star Talent","Attacks on Simmer is not a global modifier. It affects Big Pick and Worming Undercover only, not Log On Logs."]};
 function paintCarousel(animate=true){
   slides.forEach((s,i)=>s.classList.toggle('active',i===carouselIndex));
   const active=slides[carouselIndex],shell=$('carouselShell');
@@ -1460,7 +1460,7 @@ $('ocrMode').dispatchEvent(new Event('change'));
  function formula(branch,mode='noob'){const detail=$('formulaDetail');const content=branch==='A'?(mode==='noob'?A:An):(mode==='noob'?B:Bn);$('formulaeLanding').classList.add('hidden');detail.classList.remove('hidden');detail.innerHTML=`<button class="formula-back" id="formulaBack">← Formulae</button><div class="formula-mode-row"><div><div class="kicker">${branch==='A'?'Big Pick · Worming Undercover':'Log On Logs · Choppin\''}</div><h2>Branch ${branch} Formula</h2></div><div class="formula-mode-toggle"><button data-mode="noob" class="${mode==='noob'?'active':''}">🐣 Noob mode</button><button data-mode="nerd" class="${mode==='nerd'?'active':''}">🤓 Nerd mode</button></div></div>${content}`;$('formulaBack').onclick=landing;detail.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>formula(branch,b.dataset.mode));if(window.MathJax?.startup?.promise){window.MathJax.startup.promise.then(()=>window.MathJax.typesetPromise([detail]));}else if(window.MathJax?.typesetPromise){window.MathJax.typesetPromise([detail]);}}
  document.querySelectorAll('.formula-branch-card').forEach(b=>b.onclick=()=>formula(b.dataset.branch));
  const calc={ 'big-pick':['screenshotScanner','global','mining'], 'worming-undercover':['screenshotScanner','global','fishing'], 'log-on-logs':['screenshotScanner','chop','breakpoints'], 'attacks-on-simmer':['global'] };
-  function openTalent(id){const db=(typeof TALENT_DB!=='undefined')?TALENT_DB:[];const t=db.find(x=>x.id===id);if(!t)return;page('library');document.body.classList.add('in-talent');const detail=$('librarySearchDetail');const branch=id==='log-on-logs'?'B':'A';const branchLabel=id==='attacks-on-simmer'?'Global modifier':branch==='A'?'Branch A':'Branch B';const finding=id==='attacks-on-simmer'?'Attacks on Simmer modifies Big Pick and Worming Undercover only; it has no effect on Log On Logs.':id==='log-on-logs'?'Logs/hr changes through integer quantity steps while EXP/hr remains unchanged.':'Resource/hr and EXP/hr follow the same Branch A multiplier.';const formulaLabel=id==='attacks-on-simmer'?'View Branch A and AoS multiplier formula':'Open Branch '+branch+' Formula';detail.innerHTML=`<article class="talent-detail-card"><button class="formula-back" id="talentBack">← Library</button><h2>${t.name}</h2><div class="talent-detail-meta">${t.class} · ${t.skill} · ${branchLabel}</div><p>${t.description}</p><p>${t.practical}</p><p><strong>Research finding:</strong> ${t.evidence}. ${finding}</p><p><a href="#" class="talent-formula-link" id="talentFormula">${formulaLabel} →</a></p><div class="talent-calculator-host" id="talentCalculatorHost"><h3>Calculate ${t.name}</h3></div></article>`; $('talentBack').onclick=()=>{document.body.classList.remove('in-talent');detail.innerHTML='';page('library')};$('talentFormula').onclick=e=>{e.preventDefault();page('formulae');formula(branch)};const host=$('talentCalculatorHost');(calc[id]||[]).forEach(x=>{const el=$(x);if(el)host.appendChild(el)});if(window.MathJax?.startup?.promise){window.MathJax.startup.promise.then(()=>window.MathJax.typesetPromise([detail]));}else if(window.MathJax?.typesetPromise){window.MathJax.typesetPromise([detail]);}}
+  function openTalent(id){const db=(typeof TALENT_DB!=='undefined')?TALENT_DB:[];const t=db.find(x=>x.id===id);if(!t)return;page('library');document.body.classList.add('in-talent');const detail=$('librarySearchDetail');const branch=id==='log-on-logs'?'B':'A';const branchLabel=id==='attacks-on-simmer'?'Big Pick + Worming Undercover only':branch==='A'?'Branch A':'Branch B';const finding=id==='attacks-on-simmer'?'Attacks on Simmer modifies Big Pick and Worming Undercover only; it has no effect on Log On Logs.':id==='log-on-logs'?'Logs/hr changes through integer quantity steps while EXP/hr remains unchanged.':'Resource/hr and EXP/hr follow the same Branch A multiplier.';const formulaLabel=id==='attacks-on-simmer'?'View Branch A and AoS multiplier formula':'Open Branch '+branch+' Formula';detail.innerHTML=`<article class="talent-detail-card"><button class="formula-back" id="talentBack">← Library</button><h2>${t.name}</h2><div class="talent-detail-meta">${t.class} · ${t.skill} · ${branchLabel}</div><p>${t.description}</p><p>${t.practical}</p><p><strong>Research finding:</strong> ${t.evidence}. ${finding}</p><p><a href="#" class="talent-formula-link" id="talentFormula">${formulaLabel} →</a></p><div class="talent-calculator-host" id="talentCalculatorHost"><h3>Calculate ${t.name}</h3></div></article>`; $('talentBack').onclick=()=>{document.body.classList.remove('in-talent');detail.innerHTML='';page('library')};$('talentFormula').onclick=e=>{e.preventDefault();page('formulae');formula(branch)};const host=$('talentCalculatorHost');(calc[id]||[]).forEach(x=>{const el=$(x);if(el)host.appendChild(el)});if(window.MathJax?.startup?.promise){window.MathJax.startup.promise.then(()=>window.MathJax.typesetPromise([detail]));}else if(window.MathJax?.typesetPromise){window.MathJax.typesetPromise([detail]);}}
  window.openTalentPage=openTalent;
 
  $('librarySearchResults')?.addEventListener('click',e=>{const row=e.target.closest('.talent-result');if(row)openTalent(row.dataset.tid)});
