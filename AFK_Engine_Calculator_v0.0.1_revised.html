@@ -1,0 +1,1489 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>AFK Engine Calculator v0.0.1</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap');
+:root{--bg:#10141d;--panel:#191f2b;--panel2:#202838;--text:#edf2fa;--muted:#c8d4e8;--line:#344155;--accent:#8ed5ff;--good:#8ce0b1;--warn:#ffd27d;--bad:#ff9b9b}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,rgba(8,18,31,.70),rgba(8,15,27,.88)),url('https://idleon.wiki/images/2/26/Background.png') center center/cover fixed;color:var(--text);font:20px/1.25 'VT323',monospace}
+.wrap{position:relative}
+.hero{background:linear-gradient(135deg,rgba(19,43,64,.94),rgba(17,27,43,.94));border:2px solid #8fb8d0;box-shadow:0 0 0 4px #101b2b,0 18px 50px #0009}
+.kicker,.hero h1,.card h2,.section-title,.tab,.pill{font-family:'Press Start 2P',monospace}
+.kicker{font-size:9px;line-height:1.8}
+.hero h1{font-size:clamp(16px,2.6vw,25px);line-height:1.7}
+.hero p{font-size:22px}
+.card{background:linear-gradient(180deg,rgba(22,34,49,.96),rgba(13,24,37,.96));border:2px solid #526c83;box-shadow:0 5px 0 #08121e}
+.card h2{font-size:12px;line-height:1.8}
+.section-title{font-size:13px;line-height:1.8}
+label{font-size:19px}
+input,select{font:20px 'VT323',monospace;border-radius:3px}
+.tab{font-size:8px;line-height:1.8;border-radius:3px}
+.tab.active{background:#345b78;border-color:#a3d7f3;box-shadow:0 3px 0 #14283b}
+.pill{font-size:7px;line-height:1.8;border-radius:3px}
+.sub,.muted,.footer{font-size:17px}
+.result,.formula,.notice{border-radius:4px}
+.result .big{font-family:'Press Start 2P',monospace;font-size:16px;line-height:1.8}
+button.action{font:9px 'Press Start 2P',monospace;line-height:2;border-radius:3px}
+.talent-heading{display:flex;align-items:center;gap:12px;margin-bottom:7px}
+.talent-icon{width:58px;height:58px;object-fit:contain;image-rendering:pixelated;border:2px solid #718da2;border-radius:5px;background:#0d1724;box-shadow:0 3px 0 #07101b}
+.talent-tab-icon{width:25px;height:25px;object-fit:contain;image-rendering:pixelated;vertical-align:middle;margin-right:7px;filter:drop-shadow(0 2px 1px #000)}
+.panel-heading{display:flex;align-items:center;gap:10px}
+.panel-heading .talent-icon{width:46px;height:46px}
+@media(max-width:760px){.hero h1{font-size:15px}.talent-icon{width:48px;height:48px}}
+
+.wrap{max-width:1100px;margin:auto;padding:28px 18px 60px}.hero{padding:24px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(135deg,#202d40,#171e2a);box-shadow:0 18px 50px #0005}
+.kicker{color:var(--accent);font-weight:750;letter-spacing:.12em;text-transform:uppercase;font-size:12px}.hero h1{font-size:clamp(27px,5vw,43px);line-height:1.08;margin:8px 0}.hero p{color:var(--muted);max-width:760px;margin:10px 0 0}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:17px}.pill{border:1px solid var(--line);padding:5px 10px;border-radius:99px;color:var(--muted);font-size:12px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}.tab{border:1px solid var(--line);background:#171e29;color:var(--muted);padding:10px 14px;border-radius:12px;cursor:pointer;font-weight:700}.tab.active{background:#29435b;color:#fff;border-color:#5a91b7}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.card{background:linear-gradient(180deg,var(--panel),#151b25);border:1px solid var(--line);border-radius:18px;padding:18px;min-width:0}.card h2{font-size:19px;margin:0 0 4px}.sub{color:var(--muted);font-size:13px;margin:0 0 15px}
+label{display:block;color:#cbd5e4;font-size:13px;font-weight:650;margin:12px 0 5px}input,select{width:100%;background:#0f1520;color:var(--text);border:1px solid #40506a;border-radius:10px;padding:11px 12px;font:inherit;outline:none}input:focus,select:focus{border-color:var(--accent);box-shadow:0 0 0 3px #8ed5ff20}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.result{background:#101923;border:1px solid #35485e;border-radius:14px;padding:14px;margin-top:15px}.result .big{font-size:27px;font-weight:800;letter-spacing:-.03em}.muted{color:var(--muted);font-size:13px;opacity:1}.metric{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid #283548}.metric:last-child{border:0}.metric strong{font-variant-numeric:tabular-nums;text-align:right}
+.notice{padding:12px 14px;border-radius:12px;background:#2b271b;border:1px solid #66542d;color:#ffe3a8;font-size:13px;margin-top:14px}
+.ok{color:var(--good)}.bad{color:var(--bad)}.hidden{display:none!important}
+.section-title{margin:24px 0 12px;font-size:21px}.formula{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;background:#0d131c;border:1px solid var(--line);border-radius:10px;padding:11px;overflow-wrap:anywhere;color:#cfe9ff;font-size:13px}
+button.action{background:#8ed5ff;color:#0b1722;border:0;border-radius:10px;padding:10px 14px;font-weight:800;cursor:pointer;margin-top:12px}button.secondary{background:#263449;color:var(--text);border:1px solid var(--line)}
+.footer{color:var(--muted);font-size:12px;margin-top:22px}
+.validation table{width:100%;border-collapse:collapse;font-size:13px}.validation th,.validation td{text-align:right;padding:9px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}.validation th:first-child,.validation td:first-child{text-align:left}.validation input{min-width:90px;padding:7px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.row{grid-template-columns:1fr}.wrap{padding:16px 12px 40px}.hero{padding:19px}}
+
+.formula-reference{margin-top:18px}
+.formula-reference .mathline{overflow-x:auto;padding:13px 10px;margin:10px 0;background:#0b1623;border:1px solid #526c83;border-radius:4px;text-align:center}
+.guide{margin-top:14px}
+.guide h2{font-family:'Press Start 2P',monospace;font-size:11px;line-height:1.9}
+.guide h3{font-family:'Press Start 2P',monospace;font-size:9px;line-height:1.9;color:#a9dcf6}
+.guide-step{padding:12px 14px;margin:10px 0;background:#111e2c;border-left:4px solid #83c7ed;border-radius:3px}
+.guide-step p{margin:6px 0}
+.guide .what{color:#b9c8d7;font-size:18px}
+.small-note{font-size:17px;color:#c5d4e3}
+#formulaReference .kicker{color:#a9dcf6}
+@media(max-width:760px){.formula-reference .mathline{font-size:14px}}
+
+.scanner-card{border:1px dashed #6386a2;background:linear-gradient(145deg,#172535,#191f2b)}
+.scanner-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.scanner-head h2{margin-bottom:6px}
+.scanner-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.scanner-button{border:1px solid #6ca6c8;background:#23445d;color:#f1f8ff;padding:10px 14px;border-radius:4px;font:inherit;cursor:pointer}
+.scanner-button:hover{background:#2d5875}
+.scanner-button:disabled{opacity:.5;cursor:wait}
+.scanner-button.secondary{background:#293342;border-color:#526276}
+.ocr-how{margin-top:12px;padding:10px 12px;background:#101b29;border:1px solid #40556c;border-radius:5px}
+.ocr-how summary{cursor:pointer;color:#a9dcf6;font-weight:bold}
+.ocr-how[open] summary{margin-bottom:9px}
+.ocr-reference{display:block;width:100%;max-width:760px;height:auto;margin:10px auto;border:1px solid #526c83;border-radius:4px}
+.ocr-review{margin-top:16px;padding:14px;background:#101b29;border:1px solid #526c83;border-radius:4px}
+.ocr-review h3{font-family:'Press Start 2P',monospace;font-size:10px;line-height:1.8;color:#a9dcf6}
+.hidden{display:none!important}
+
+/* v0.3.2 interaction polish */
+html{scroll-behavior:smooth}
+button,.tab,.pill,.card,.result,input,select,.guide-step,.talent-icon{transition:background-color .22s ease,border-color .22s ease,color .22s ease,box-shadow .24s ease,transform .24s ease,opacity .22s ease}
+button.action,.scanner-button,.tab{transform:translateY(0);}
+button.action:hover,.scanner-button:hover,.tab:hover{transform:translateY(-2px);filter:brightness(1.08);}
+button.action:active,.scanner-button:active,.tab:active{transform:translateY(1px) scale(.99);}
+.card{transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+.card:hover{border-color:#58728e}
+input:focus,select:focus{box-shadow:0 0 0 3px #8ed5ff25,0 0 18px #8ed5ff12}
+.hidden{display:none!important}
+.ocr-review{animation:panelIn .28s ease both}
+@keyframes panelIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.talent-icon{transition:transform .25s ease,filter .25s ease}
+.talent-icon:hover{transform:translateY(-2px);filter:drop-shadow(0 4px 8px #0008)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+
+
+/* AFK Engine homepage and talent carousel */
+.site-nav{position:sticky;top:0;z-index:100;background:rgba(8,11,20,.97);border-bottom:1px solid #263344;padding:10px;display:flex;gap:9px;justify-content:center}
+.site-nav button{font:9px 'Press Start 2P',monospace;color:#cbd5e4;background:#121a27;border:1px solid #344155;padding:12px 14px;border-radius:4px;cursor:pointer}
+.site-nav button.active{border-color:#58c7bd;color:#70ded0;box-shadow:0 0 14px #49c8bc33}
+#homeScreen{min-height:calc(100vh - 54px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:9vh 12px 45px;overflow:hidden;background:linear-gradient(180deg,rgba(5,10,19,.12) 0%,rgba(5,10,19,.2) 34%,rgba(5,10,19,.82) 100%),url('https://idleon.wiki/images/2/26/Background.png') center center/cover no-repeat fixed}
+.home-title{font:clamp(20px,4vw,34px) 'Press Start 2P',monospace;color:#e4e9f4;margin:0;text-shadow:0 3px #30394a}
+.home-tagline{font:clamp(17px,2.6vw,23px) 'VT323',monospace;color:#c5d0e4;margin:0 0 70px}
+.carousel-shell{width:min(100%,950px);position:relative;overflow:hidden;padding:18px 0 28px;touch-action:pan-y;user-select:none}
+.carousel-track{display:flex;align-items:center;gap:clamp(14px,4vw,48px);transition:transform .55s cubic-bezier(.2,.7,.2,1);will-change:transform}
+.talent-slide{position:relative;flex:0 0 clamp(112px,24vw,220px);opacity:.48;transform:scale(.72);transition:transform .55s ease,opacity .55s ease;cursor:pointer}
+.talent-slide img{width:100%;aspect-ratio:1;object-fit:cover;image-rendering:pixelated;border:3px solid #d8dce3;border-radius:12px;box-shadow:0 0 0 2px #0b101a,0 8px 0 #0008;display:block}
+.talent-slide.active{opacity:1;transform:scale(1.13);z-index:2}
+.talent-slide.active[data-talent="pick"] img{box-shadow:0 0 0 2px #b65aff,0 0 18px 8px #8b25dfaa,0 0 48px 17px #6d18b866,0 9px 0 #0008}
+.talent-slide.active[data-talent="worm"] img{box-shadow:0 0 0 2px #ffb58a,0 0 18px 8px #e18a4aaa,0 0 48px 17px #b85a3288,0 9px 0 #0008}
+.talent-slide.active[data-talent="logs"] img{box-shadow:0 0 0 2px #d2b17b,0 0 18px 8px #a9783aaa,0 0 48px 17px #79502488,0 9px 0 #0008}
+.talent-slide.active[data-talent="aos"] img{box-shadow:0 0 0 2px #75c8ff,0 0 18px 8px #368bcaaa,0 0 48px 17px #23628b88,0 9px 0 #0008}
+.talent-slide .qmark{position:absolute;right:-12px;top:-12px;width:38px;height:38px;border-radius:50%;border:2px solid #57c8c1;background:#0b1420;color:#6fe0d5;font:22px 'VT323',monospace;box-shadow:0 0 14px #48c8bf55;cursor:pointer;z-index:5}
+.talent-slide .talent-name{font:10px 'Press Start 2P',monospace;color:#cbd5e4;margin-top:22px;line-height:1.8}
+.talent-slide .talent-skill{font:12px 'Press Start 2P',monospace;color:#60c9bf;margin-top:8px}
+.carousel-controls{display:flex;align-items:center;gap:14px;margin-top:30px}
+.carousel-controls button{background:#101a27;color:#dbe4f0;border:1px solid #3b5364;border-radius:4px;padding:10px 18px;font:11px 'Press Start 2P',monospace;cursor:pointer}
+.carousel-controls .play-state{font:12px 'VT323',monospace;color:#8794a7;min-width:92px}
+#libraryView,#updatesView{display:none}
+#libraryView .hero{display:none}
+#didYouKnowModal{display:none;position:fixed;inset:0;z-index:300;background:#02050bd9;align-items:center;justify-content:center;padding:20px}
+#didYouKnowModal.open{display:flex}
+#didYouKnowModal .modal-card{width:min(620px,100%);background:#121b29;border:1px solid #4d7789;box-shadow:0 0 35px #000b,0 0 22px var(--glow);padding:24px;border-radius:8px;text-align:left}
+#didYouKnowModal h2{font:12px/1.8 'Press Start 2P',monospace;color:#e5edf7}
+#didYouKnowModal p{color:#b8c6d7;font:20px/1.35 'VT323',monospace}
+#didYouKnowModal button{background:#1d3446;color:#e8f5ff;border:1px solid #56859b;padding:10px 16px;cursor:pointer;font:10px 'Press Start 2P',monospace}
+#updatesView{max-width:900px;margin:40px auto;padding:20px}
+body.in-library #homeScreen,body.in-updates #homeScreen{display:none}
+body.in-library #libraryView,body.in-updates #updatesView{display:block}
+@media(max-width:650px){#homeScreen{padding-top:8vh}.home-tagline{margin-bottom:55px}.carousel-track{gap:12px}.talent-slide{flex-basis:34vw}.talent-slide.active{transform:scale(1.08)}.talent-slide .talent-name{font-size:8px}.site-nav button{font-size:7px;padding:10px 8px}}
+@media(prefers-reduced-motion:reduce){.carousel-track,.talent-slide{transition:none}}
+
+.talent-classification{display:flex;align-items:center;justify-content:center;gap:7px;margin:13px auto 0;color:#f0f4fa;font:9px 'Press Start 2P',monospace;letter-spacing:.02em;text-transform:lowercase;text-shadow:0 2px 4px #000}
+.talent-classification img{width:23px;height:23px;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 1px 3px #000)}
+.talent-classification .class-dot{color:#7adbd1;font-size:12px}
+.talent-slide .talent-skill{text-shadow:0 2px 5px #000}
+
+/* === Intelligent Library Search === */
+.library-search-panel{margin:0 0 18px;padding:16px;background:var(--panel);border:1px solid var(--line);border-radius:12px}
+.library-search-panel h2{margin:0 0 8px;font-size:16px;display:flex;align-items:center;gap:10px}
+.library-search-panel h2 img{width:36px;height:36px;image-rendering:pixelated;object-fit:contain}
+.library-search-row{display:flex;gap:8px;align-items:center}
+.library-search-row input{flex:1;padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:var(--panel2);color:var(--text);font-size:15px;font-family:VT323,monospace}
+.library-search-row input::placeholder{color:#8a9bb5}
+.library-search-row button{padding:10px 14px;border-radius:8px;border:1px solid var(--line);background:var(--panel2);color:var(--text);cursor:pointer;font-family:VT323,monospace;font-size:15px}
+.library-search-row button:hover{border-color:var(--accent);color:var(--accent)}
+#librarySearchResults{margin-top:12px}
+.talent-result{display:flex;gap:12px;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--panel2);margin-bottom:8px;cursor:pointer;transition:border-color .15s}
+.talent-result:hover{border-color:var(--accent)}
+.talent-result img{width:48px;height:48px;image-rendering:pixelated;object-fit:contain;flex-shrink:0}
+.talent-result .tr-body{flex:1;min-width:0}
+.talent-result .tr-name{font-weight:700;color:var(--text);font-size:16px}
+.talent-result .tr-name mark{background:rgba(142,213,255,.25);color:var(--accent);padding:0 2px;border-radius:2px}
+.talent-result .tr-meta{color:var(--muted);font-size:13px;margin-top:2px}
+.talent-result .tr-desc{color:#d0d8e8;font-size:13px;margin-top:4px;line-height:1.35}
+.talent-detail-card{padding:14px;border:1px solid var(--accent);border-radius:12px;background:var(--panel);margin-top:10px}
+.talent-detail-card h3{margin:0 0 6px;display:flex;align-items:center;gap:8px}
+.no-results{color:var(--muted);padding:12px;text-align:center}
+.library-empty-hint{text-align:center;padding:20px 12px;color:var(--muted)}
+.library-empty-hint img{width:64px;height:64px;image-rendering:pixelated;margin-bottom:8px}
+
+/* === Records === */
+#recordsView{display:none;padding:12px;max-width:1100px;margin:0 auto}
+body.in-records #homeScreen,body.in-records #libraryView,body.in-records #updatesView{display:none}
+body.in-records #recordsView{display:block}
+body.in-records .site-nav button{opacity:.7}
+body.in-records #navRecords{opacity:1;border-color:var(--accent);color:var(--accent)}
+.records-header{display:flex;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.records-header h2{margin:0;display:flex;align-items:center;gap:10px;font-size:20px}
+.records-header h2 img{width:40px;height:40px;image-rendering:pixelated;object-fit:contain}
+.records-actions{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.records-actions button,.rec-btn{padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:var(--panel2);color:var(--text);cursor:pointer;font-family:VT323,monospace;font-size:14px}
+.records-actions button:hover,.rec-btn:hover{border-color:var(--accent)}
+.records-search-row{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.records-search-row input,.records-search-row select{padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--panel2);color:var(--text);font-family:VT323,monospace;font-size:14px}
+.records-search-row input{flex:1;min-width:140px}
+.records-table-wrap{overflow:auto;max-height:60vh;border:1px solid var(--line);border-radius:10px}
+.records-table{width:100%;border-collapse:collapse;font-size:13px}
+.records-table th,.records-table td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+.records-table th{background:var(--panel2);position:sticky;top:0;z-index:1;color:var(--accent);font-weight:600}
+.records-table tr:hover td{background:rgba(142,213,255,.06)}
+.rec-class{display:inline-block;padding:2px 8px;border-radius:6px;font-size:12px;font-weight:700}
+.rec-class.improvement{background:rgba(140,224,177,.2);color:var(--good)}
+.rec-class.decrease{background:rgba(255,155,155,.2);color:var(--bad)}
+.rec-class.mixed{background:rgba(255,210,125,.2);color:var(--warn)}
+.rec-class.unchanged{background:rgba(170,182,200,.15);color:var(--muted)}
+.rec-class.baseline{background:rgba(142,213,255,.2);color:var(--accent)}
+.records-empty{text-align:center;padding:40px 16px;color:var(--muted)}
+.rec-diff{font-size:12px;color:var(--muted)}
+.rec-diff.pos{color:var(--good)}
+.rec-diff.neg{color:var(--bad)}
+.records-pager{display:flex;gap:8px;align-items:center;justify-content:center;margin-top:10px;flex-wrap:wrap}
+.site-nav button img.nav-icon{width:18px;height:18px;vertical-align:middle;margin-right:4px;image-rendering:pixelated}
+@media(max-width:600px){
+ .records-table{font-size:12px}
+ .talent-result{flex-direction:column}
+}
+
+
+.records-chart-panel{margin:18px 0;padding:16px;border:1px solid var(--line);border-radius:14px;background:rgba(10,16,26,.48)}
+.records-chart-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.records-chart-head h3{margin:0 0 4px}.records-chart-head p{margin:0}
+.records-chart-filters{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0}
+.records-chart-filters label{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:.85rem}
+.records-chart-filters input,.records-chart-filters select,.records-chart-head select{max-width:100%;min-width:0}
+.records-chart{width:100%;min-height:180px;overflow:hidden}
+.records-chart svg{display:block;width:100%;height:auto;min-height:180px;touch-action:pan-y}
+.records-chart .chart-point{cursor:pointer;stroke:var(--panel);stroke-width:2}
+.records-chart .chart-point:focus{outline:none;stroke:var(--accent);stroke-width:4}
+.records-chart-detail{margin-top:8px;padding:10px 12px;border-radius:9px;background:rgba(255,255,255,.045);color:var(--muted);font-size:.9rem;overflow-wrap:anywhere}
+@media(max-width:600px){.records-chart-panel{padding:10px}.records-chart-filters>*{flex:1 1 44%}.records-chart-filters label{flex-direction:column;align-items:flex-start}.records-chart-filters input{width:100%}.records-chart svg{min-height:150px}}
+
+/* v0.0.2 research guide and sprite presentation */
+.talent-slide img{object-fit:contain;image-rendering:pixelated;background:transparent}
+.records-header h2 img,.library-search-panel h2 img,.site-nav .nav-icon{object-fit:contain;background:transparent}
+img.sprite-fallback{opacity:.85}
+.library-research-guide{margin:0 auto 18px;padding:16px;border:1px solid #365264;border-radius:12px;background:linear-gradient(145deg,#121d2b,#0e1722);color:var(--text)}
+.library-research-guide h2{margin:4px 0 5px;font-size:clamp(18px,3vw,25px)}
+.library-guide-sub{margin:0 0 14px;color:var(--muted)}
+.library-guide-search-label{display:block;margin:0 0 6px;color:#8edbd0;font-weight:700}
+.library-guide-search{width:100%;box-sizing:border-box;padding:12px 14px;border:1px solid #527487;border-radius:8px;background:#080f18;color:#eef5fc;font:inherit}
+.library-guide-results{display:none;margin-top:8px;padding:8px;border:1px solid #385366;border-radius:8px;background:#0a121d}
+.library-guide-results button{display:block;width:100%;text-align:left;padding:8px;border:0;border-radius:5px;background:transparent;color:#cfe8f2;cursor:pointer}
+.library-guide-results button:hover{background:#1b3040}
+.library-quick-links{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}
+.library-quick-links button{padding:8px 10px;border:1px solid #456779;border-radius:7px;background:#172737;color:#dcebf4;cursor:pointer;font:inherit;font-size:12px}
+.library-guide-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:10px}
+.library-guide-card{padding:12px;border:1px solid #2d4557;border-radius:9px;background:#101b29;min-width:0}
+.library-guide-card h3{margin:8px 0 6px;color:#edf5fc;font-size:15px}
+.library-guide-card p{margin:0 0 8px;color:#c0cedc;line-height:1.5;font-size:13px}
+.library-guide-card a{color:#80d6cd;font-size:12px}
+.library-guide-card code{display:block;white-space:normal;overflow-wrap:anywhere;margin-top:8px;padding:8px;background:#080f18;border-radius:6px;color:#e9d99b;font-size:11px}
+.guide-tag{display:inline-block;padding:4px 6px;border-radius:4px;font-size:9px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.guide-tag.verified{background:#173c36;color:#9de4cb}
+.guide-tag.experimental{background:#42351b;color:#f1d28a}
+.guide-tag.interpretation{background:#29334a;color:#b9caff}
+.library-guide-footnote{margin:12px 0 0;color:var(--muted);font-size:11px;line-height:1.5}
+@media(max-width:600px){.library-research-guide{padding:12px}.library-guide-grid{grid-template-columns:1fr}.library-quick-links button{flex:1 1 44%}}
+
+/* Skill classification rows: sprite immediately beside the label. */
+.talent-classification{display:flex;align-items:center;justify-content:center;gap:5px;margin:13px auto 8px;color:#f0f4fa;font:9px 'Press Start 2P',monospace;letter-spacing:.02em;text-transform:uppercase;text-shadow:0 2px 4px #000}
+.talent-classification img{width:25px;height:25px;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 1px 3px #000)}
+.talent-classification .class-dot{color:#7adbd1;font-size:12px}
+.talent-result{align-items:center}
+.talent-result .tr-talent-image{width:64px;height:64px;object-fit:contain;image-rendering:pixelated;flex:0 0 64px}
+.talent-result .tr-meta{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.talent-result .tr-skill-icon{width:21px;height:21px;object-fit:contain;image-rendering:pixelated;vertical-align:middle;margin-right:1px}
+.talent-result .tr-meta .tr-dot{color:#7adbd1;font-weight:700}
+.model-history{margin:16px 0 22px;padding:13px 15px;border-left:3px solid var(--accent,#8ed5ff);background:rgba(142,213,255,.055);border-radius:8px}.model-history h4{margin:0 0 7px;font-size:15px}.model-history p{margin:7px 0;line-height:1.55}.model-history .small-note{opacity:.9}
+</style>
+<script>
+window.MathJax = {tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};
+</script>
+<script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<style>
+/* Minimal Library tab: search field and three recent searches only. */
+#libraryView.library-search-only{min-height:calc(100vh - 54px);display:none;padding:0 16px 40px;}
+body.in-library #libraryView.library-search-only{display:block;}
+.library-search-wrap{width:min(760px,100%);margin:0 auto;padding-top:clamp(28px,5vh,48px);}
+.library-search-bar{display:flex;align-items:center;gap:12px;width:100%;padding:10px 16px;border:1px solid var(--line,rgba(255,255,255,.16));border-radius:16px;background:rgba(12,19,31,.92);box-shadow:0 10px 32px rgba(0,0,0,.24);}
+.library-search-icon{width:30px;height:30px;object-fit:contain;flex:0 0 30px;}
+.library-search-bar .library-search-panel{display:contents;}
+.library-search-bar .library-search-row{display:flex;flex:1;min-width:0;margin:0;}
+.library-search-bar #librarySearchInput{width:100%;min-width:0;border:0!important;outline:0!important;background:transparent!important;box-shadow:none!important;padding:8px 0!important;font-size:16px;}
+.recent-searches{margin:26px auto 0;text-align:center;}
+.recent-searches-title{font-size:10px;letter-spacing:.16em;color:var(--muted);margin-bottom:12px;font-weight:700;}
+.recent-search-list{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:nowrap;max-width:100%;overflow-x:auto;padding:2px 0 8px;}
+.recent-search-chip{flex:0 0 auto;max-width:210px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;border:1px solid var(--line,rgba(255,255,255,.16));border-radius:999px;padding:8px 14px;background:rgba(255,255,255,.045);color:var(--text,#fff);font:inherit;font-size:12px;cursor:pointer;}
+.recent-search-chip:hover{background:rgba(255,255,255,.10);}
+#librarySearchResults:empty,#librarySearchDetail:empty{display:none;}
+.library-carousel-wrap{width:min(100%,1050px);margin:18px auto 0;padding:0 12px;}
+body.in-library.in-talent .library-carousel-wrap{display:none;}
+#librarySearchResults,#librarySearchDetail{margin-top:16px;}
+#calculatorWorkspace{width:100%;max-width:1100px;margin:0 auto;padding:22px 12px 40px;overflow:visible;}
+#homeScreen{overflow:visible;}
+#homeScreen .home-title{flex:0 0 auto;}
+@media(max-width:650px){.library-search-wrap{padding-top:clamp(72px,18vh,150px)}.library-search-bar{padding:8px 12px}.library-search-icon{width:26px;height:26px;flex-basis:26px}.recent-search-list{gap:7px}.recent-search-chip{max-width:150px;padding:7px 11px}}
+
+/* Requested AFK Engine presentation */
+*{font-family:"Comic Sans MS","Comic Sans",cursive!important}
+.site-nav .nav-icon{width:22px;height:22px;vertical-align:middle;margin-right:6px;image-rendering:pixelated}
+.home-library-instruction{margin:24px 0 0;color:#edf2fa;font-size:clamp(15px,2vw,19px);font-weight:700}
+#calculatorWorkspace{display:none!important}
+#formulaeView{display:none;min-height:calc(100vh - 58px);padding:clamp(28px,7vh,76px) 16px 40px}
+body.in-formulae #formulaeView{display:block}body.in-formulae #homeScreen{display:none!important}
+body.in-library #homeScreen,body.in-records #homeScreen,body.in-updates #homeScreen{display:none!important}
+.formulae-landing{width:min(1000px,100%);margin:0 auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.formula-branch-card{min-height:190px;border:2px solid #526b83;border-radius:14px;background:linear-gradient(145deg,#1b2939,#101923);color:#f3f7fc;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;text-align:center;cursor:pointer;box-shadow:0 12px 28px #0004}
+.formula-branch-card:hover{border-color:#8ed5ff;transform:translateY(-3px)}.formula-branch-title{font-size:clamp(17px,2.4vw,25px);font-weight:900}.formula-branch-subtitle{font-size:15px;color:#b9c8d7}
+.formula-detail{width:min(1050px,100%);margin:0 auto;padding:22px;border:1px solid #40566e;border-radius:14px;background:#151e2b;color:#edf2fa}
+.formula-detail h2{font-size:clamp(22px,3vw,30px);margin:8px 0 16px}.formula-detail h3{font-size:19px;margin:22px 0 9px;color:#a9dcf6}.formula-detail p,.formula-detail li{font-size:16px;line-height:1.6}.formula-detail .mathline{font-size:16px;overflow-x:auto}
+.formula-mode-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.formula-mode-toggle{display:flex;gap:8px}.formula-mode-toggle button,.formula-back{border:1px solid #607a92;border-radius:8px;padding:9px 13px;background:#1d3042;color:#f1f6fc;cursor:pointer}.formula-mode-toggle button.active{background:#31536c;border-color:#9bd9ff}
+body.in-library.in-talent #libraryView .library-search-wrap{display:none}body.in-library.in-talent #librarySearchDetail{display:block;width:min(1050px,100%);margin:24px auto;padding:0 14px}body.in-library.in-talent #librarySearchResults,body.in-library.in-talent .recent-searches{display:none}
+.talent-detail-card{border:1px solid #40566e;border-radius:14px;background:#151e2b;padding:20px;color:#edf2fa}.talent-detail-card h2{font-size:clamp(23px,3vw,30px);margin:0 0 8px}.talent-detail-meta{color:#9edbd3;font-weight:700;margin-bottom:14px}.talent-detail-card p{font-size:16px;line-height:1.6}.talent-detail-actions{display:flex;gap:10px;flex-wrap:wrap;margin:15px 0}.talent-detail-actions button{border:1px solid #5c819b;border-radius:8px;background:#1c3447;color:#f3f8fd;padding:10px 14px;cursor:pointer}.talent-calculator-host{margin-top:20px}.talent-calculator-host .calc,.talent-calculator-host #global,.talent-calculator-host #screenshotScanner{display:block!important;margin:16px 0}.talent-calculator-host .calc.hidden{display:block!important}.talent-formula-link{font-weight:700;color:#9de2d7;text-decoration:underline;cursor:pointer}
+@media(max-width:700px){.formulae-landing{grid-template-columns:1fr;gap:14px}.formula-branch-card{min-height:135px}.formula-detail{padding:15px}.site-nav{gap:5px;padding:7px 4px;flex-wrap:wrap}.site-nav button{font-size:8px;padding:9px 8px}}
+
+</style></head>
+<body>
+<nav class="site-nav"><button class="active" id="navHome">HOME</button><button id="navLibrary"><img alt="Library" class="nav-icon" decoding="async" loading="eager" onerror="this.onerror=null;this.src='https://idleontoolbox.com/data/UISkillIcon12.png';this.classList.add('sprite-fallback');" src="https://idleontoolbox.com/data/ConTower1.png"/>LIBRARY</button><button id="navRecords"><img alt="Records" class="nav-icon" onerror="this.onerror=null;this.src='https://idleontoolbox.com/data/UISkillIcon32.png';this.classList.add('sprite-fallback');" src="https://idleontoolbox.com/data/Quest115.png"/>RECORDS</button><button id="navFormulae"><img alt="Formulae" class="nav-icon" decoding="async" loading="eager" src="https://idleontoolbox.com/data/Quest14.png"/>FORMULAE</button><button id="navUpdates">UPDATE NOTES</button></nav>
+<section id="homeScreen">
+<h1 class="home-title">AFK ENGINE<br/>CALCULATOR</h1>
+
+
+
+<div class="wrap calculator-workspace" id="calculatorWorkspace">
+<div class="library-search-panel library-search-minimal" id="librarySearchPanel">
+</div>
+<header class="hero">
+<div class="kicker">IdleOn · Experimental AFK model</div>
+<h1>AFK Engine Calculator <span style="color:var(--accent)">v0.0.1</span></h1>
+<p>Estimate Mining, Fishing and Choppin' AFK outputs with experimentally fitted skilling-talent models. Includes formula reference, guided setup, AoS scaling and validation tools.</p>
+<div class="pills"><span class="pill">Big Pick</span><span class="pill">Worming Undercover</span><span class="pill">Log On Logs</span><span class="pill">AoS</span><span class="pill">Validation mode</span></div>
+</header>
+<div class="tabs">
+<button class="tab active" data-tab="all">All calculators</button>
+$1https://idleontoolbox.com/data/UISkillIcon100.png$2Mining · Big Pick</button>
+$1https://idleontoolbox.com/data/UISkillIcon115.png$2Fishing · Worming Undercover</button>
+$1https://idleontoolbox.com/data/UISkillIcon460.png$2Choppin' · Log On Logs</button>
+<button class="tab" data-tab="validate">Validation lab</button>
+</div>
+<section class="card scanner-card" id="screenshotScanner">
+<div class="scanner-head"><div><div class="kicker">OPTIONAL TOOL · EXPERIMENTAL</div><h2>Screenshot Scanner</h2><p class="sub">Read AFK Info screenshots with browser-based OCR. Manual calculator inputs remain fully independent.</p></div><span class="pill">EXPERIMENTAL</span></div>
+<div class="row">
+<div><label for="ocrMode">Scanner mode</label><select id="ocrMode"><option value="baseline">Baseline Scanner</option><option value="validate">Prediction Validator</option></select></div>
+<div><label for="ocrSkill">Skill / calculator</label><select id="ocrSkill"><option value="mining">Mining · Big Pick</option><option value="fishing">Fishing · Worming Undercover</option><option value="chop">Choppin' · Log On Logs</option></select></div>
+</div>
+<div class="row">
+<div><label for="ocrFile">AFK Info screenshot</label><input accept="image/*" id="ocrFile" type="file"/>
+<details class="ocr-how"><summary>How does this work?</summary>
+<p class="muted">Upload a screenshot of your AFK Info panel. The scanner looks for the EXP/hr and resource/hr lines, then places its best OCR readings in the review panel. Check the digits and suffixes yourself before applying or comparing anything.</p>
+
+<p class="small-note">Reference: the two rate lines are the only part of the example screenshot shown. Your own screenshot can look different; OCR results are estimates, not guaranteed readings.</p>
+</details>
+</div>
+<div class="scanner-actions"><button class="scanner-button" id="scanScreenshot" type="button">Scan screenshot</button><span class="muted" id="ocrStatus" role="status">OCR loads only when you scan. You can keep using manual inputs.</span></div>
+</div>
+<div class="ocr-review hidden" id="ocrReview">
+<h3>Review extracted values</h3><p class="muted">Check and correct these values before using them. Nothing is applied automatically.</p>
+<div class="row">
+<div><label for="ocrExp">EXP/hr</label><input id="ocrExp" inputmode="decimal" placeholder="Not detected" type="text"/></div>
+<div><label for="ocrResource">Resource/hr (ores, catches, or logs)</label><input id="ocrResource" inputmode="decimal" placeholder="Not detected" type="text"/></div>
+</div>
+<div class="row ocr-suffix-row">
+<div><label for="ocrExpSuffix">EXP suffix correction (if OCR missed it)</label><select id="ocrExpSuffix"><option value="">Use OCR result</option><option value="K">K · thousand</option><option value="M">M · million</option><option value="B">B · billion</option><option value="T">T · trillion</option><option value="Q">Q · quadrillion</option><option value="QQ">QQ · quintillion</option><option value="QQQ">QQQ · sextillion</option></select></div>
+<div><label for="ocrResourceSuffix">Resource suffix correction</label><select id="ocrResourceSuffix"><option value="">Use OCR result</option><option value="K">K · thousand</option><option value="M">M · million</option><option value="B">B · billion</option><option value="T">T · trillion</option><option value="Q">Q · quadrillion</option><option value="QQ">QQ · quintillion</option><option value="QQQ">QQQ · sextillion</option></select></div>
+</div>
+<div class="muted" id="ocrDetails"></div>
+<div class="scanner-actions"><button class="scanner-button" id="applyOcr" type="button">Apply reviewed baseline</button><button class="scanner-button secondary" id="validateOcr" type="button">Compare with prediction</button></div>
+<div class="result" id="ocrResult"></div>
+</div>
+<p class="small-note">Privacy note: OCR runs in your browser using Tesseract.js. The image is not uploaded to a server by this scanner. If the OCR library cannot load, enter values manually as usual.</p>
+</section>
+<section class="card" id="global">
+<h2 class="panel-heading"><img alt="Attacks on Simmer talent icon" class="talent-icon" decoding="async" loading="lazy" src="https://idleontoolbox.com/data/UISkillIcon624.png"/>Global settings</h2><p class="sub">Set these once; they apply to all three gathering calculators.</p>
+<div class="row">
+<div><label for="numberFormat">Large-number display</label><select id="numberFormat"><option value="suffix" selected>IdleOn-style suffixes (K–QQQ, then scientific)</option><option value="sci">Scientific notation</option><option value="full">Full expanded number</option></select></div>
+</div>
+<div class="row">
+<div><label for="aos">Attacks on Simmer level</label><input id="aos" max="1000" min="0" step="1" type="number"/></div>
+<div><label for="baseMode">How are your baselines recorded?</label><select id="baseMode"><option value="same">Baseline already includes this AoS level (recommended)</option><option value="zero">Baseline measured at AoS level 0</option></select></div>
+</div>
+<div class="result"><div class="metric"><span>AoS multiplier</span><strong id="aosMult">1.000000×</strong></div><div class="muted">M_AoS = 1 + 0.4 × AoS level / (AoS level + 100). If your baseline was measured at the same AoS level, the multiplier is already embedded and will not be applied again.</div></div>
+</section>
+<section class="calc" id="mining">
+<h2 class="section-title panel-heading"><img alt="Big Pick talent icon" class="talent-icon" decoding="async" loading="lazy" src="https://idleontoolbox.com/data/UISkillIcon100.png"/>Mining · Big Pick</h2>
+<div class="grid">
+<div class="card">
+<h2>Inputs</h2><p class="sub">Branch A: continuous gathering-hit multiplier.</p>
+<div class="row"><div><label>Displayed Big Pick level</label><input id="bpDisp" min="0" type="number"/></div><div><label>Passive overlevels (effective floor)</label><input id="bpOver" min="0" type="number"/></div></div>
+<div class="row"><div><label>Baseline EXP/hr at BP raw 0</label><input id="bpExp" inputmode="decimal" min="0" step="any" type="text"/></div><div><label>EXP unit</label><select id="bpExpUnit"><option value="1">Raw number / scientific input</option><option value="K">Thousand (K)</option><option value="M">Million (M)</option><option value="B">Billion (B)</option><option value="T">Trillion (T)</option><option value="Q">Quadrillion (Q)</option><option value="QQ">Quintillion (QQ)</option><option value="QQQ">Sextillion (QQQ)</option></select></div></div>
+<label>Baseline ores/hr at BP raw 0</label><input id="bpOre" min="0" step="any" type="number"/>
+<div class="muted">Enter ordinary numbers or scientific notation (for example 2.81e21) with Raw number selected, or use a suffix unit. Keep the same ore, efficiency, AFK gains, prayers and other conditions as the target prediction.</div>
+</div>
+<div class="card"><h2>Prediction</h2><p class="sub">Phase 7 universal Branch A formula.</p><div class="result" id="bpResult"></div><div class="formula">F(L) = 1.39773980 + 1.44684254 × (L / (L + 112.80747804))^0.95306389<br/>F(0) = 1</div></div>
+</div>
+<div class="card guide">
+<div class="card">
+<div class="card">
+<h2>Large-number notation reference</h2>
+<p>For convenient entry, EXP baselines support K, M, B, T, Q, QQ, QQQ, and raw scientific notation. Choose the matching unit, or select Raw number / scientific input to enter values such as 2.81e21 directly.</p>
+<p>The suffix formatter used by a community IdleOn optimizer switches to scientific notation at 10²⁴ (after QQQ). This is a verified threshold in that published formatter, not a confirmed universal threshold for every in-game IdleOn display. The game may format different screens or stats differently.</p>
+<p class="what"><b>What does 2.81e21 mean?</b> It is 2.81 × 10²¹, which falls in the QQQ range in the suffix ladder above. Selecting Scientific notation preserves the exponent form; selecting Full expanded number shows every digit.</p>
+</div>
+<h2>Why do unchanged bonuses cancel?</h2>
+<p>Suppose your baseline AFK output is the product of many factors you may not know individually:</p>
+<div class="formula">E₀ = X₁ × X₂ × ··· × X₁₂</div>
+<p>If the talent applies its multiplier F(L) to that same output, then:</p>
+<div class="formula">E(L) = E₀ × F(L)<br/> E(L) / E₀ = [E₀ × F(L)] / E₀ = F(L)</div>
+<p>Your baseline could be 1,000, 100M, or 10²². Its absolute size does not matter: it cancels in the ratio.</p>
+<p class="what"><b>What does this mean?</b> You do not need to know or calculate every card, alchemy, or account bonus to isolate the talent multiplier. You do need those factors to stay unchanged between the inactive baseline and active-talent reading. If a factor interacts nonlinearly with the talent, changes between readings, or introduces a cap or rounding effect, cancellation may not be exact.</p>
+</div>
+<h2>How to use! · Big Pick baseline and prediction</h2>
+<div class="guide-step"><h3>Step 1 — Lock your setup</h3><p>Keep cards, alchemy, skill EXP multipliers, prayers, equipment, AFK gains, ore, and all other relevant bonuses unchanged between the baseline and target readings.</p><p class="what"><b>What is this?</b> These factors can change the absolute AFK rate. Holding them constant makes the comparison meaningful and helps isolate Big Pick's effect.</p></div>
+<div class="guide-step"><h3>Step 2 — Record the baseline</h3><p>Set Big Pick to 0 raw invested points (or unequip it if the game treats that as inactive), then record Mining EXP/hr and Ores/hr from AFK Info. Enter those two rates above.</p><p class="what"><b>What is a baseline?</b> It is the AFK output with the talent inactive, under the exact setup you intend to compare against.</p></div>
+<div class="guide-step"><h3>Step 3 — Enter the target talent level</h3><p>Enter the displayed Big Pick level and the character's effective passive-overlevel floor. The calculator subtracts overlevels to estimate raw invested points.</p><p class="what"><b>What are raw invested points?</b> The model uses directly invested talent points, not the overlevelled display number: \(L_{inv}=L_{disp}-\lfloor O\rfloor\).</p></div>
+<div class="guide-step"><h3>Step 4 — Check AoS and read the prediction</h3><p>Enter Attacks on Simmer level. Choose whether your baseline was measured with AoS at level 0 or already includes your current AoS level. Then compare predicted EXP/hr and Ores/hr with AFK Info.</p><p class="what"><b>What is the AoS setting?</b> It prevents applying the global skilling multiplier twice. If the baseline already includes your current AoS, the calculator leaves it alone.</p></div>
+<p class="small-note"><b>Experiment note:</b> A fixed card/alchemy/skill-multiplier setup is important for baseline-to-target tests. If a factor affects both readings equally, it may cancel in a ratio; changing it between readings can invalidate that assumption.</p>
+</div>
+</section>
+<section class="calc" id="fishing">
+<h2 class="section-title panel-heading"><img alt="Worming Undercover talent icon" class="talent-icon" decoding="async" loading="lazy" src="https://idleontoolbox.com/data/UISkillIcon115.png"/>Fishing · Worming Undercover</h2>
+<div class="grid">
+<div class="card"><h2>Inputs</h2><p class="sub">Branch A: same fitted continuous function as Big Pick.</p>
+<div class="row"><div><label>Displayed Worming Undercover level</label><input id="wuDisp" min="0" type="number"/></div><div><label>Passive overlevels (effective floor)</label><input id="wuOver" min="0" type="number"/></div></div>
+<div class="row"><div><label>Baseline EXP/hr at raw 0</label><input id="wuExp" inputmode="decimal" min="0" step="any" type="text"/></div><div><label>EXP unit</label><select id="wuExpUnit"><option value="1">Raw number / scientific input</option><option value="K">Thousand (K)</option><option value="M">Million (M)</option><option value="B">Billion (B)</option><option value="T">Trillion (T)</option><option value="Q">Quadrillion (Q)</option><option value="QQ">Quintillion (QQ)</option><option value="QQQ">Sextillion (QQQ)</option></select></div></div>
+<label>Baseline catches/hr at raw 0</label><input id="wuCatch" min="0" step="any" type="number"/>
+</div>
+<div class="card"><h2>Prediction</h2><p class="sub">EXP and catches scale 1:1 under the proposed model.</p><div class="result" id="wuResult"></div><div class="formula">F(L) = 1.39773980 + 1.44684254 × (L / (L + 112.80747804))^0.95306389<br/>F(0) = 1</div></div>
+</div>
+<div class="card guide">
+<h2>How to use! · Worming Undercover baseline and prediction</h2>
+<div class="guide-step"><h3>Step 1 — Lock your setup</h3><p>Keep cards, alchemy, skill EXP multipliers, fishing power/efficiency, AFK gains, prayers, equipment, and all other relevant bonuses unchanged.</p><p class="what"><b>What is this?</b> Those settings affect the baseline rate. Keep them fixed so the comparison isolates the talent-level change.</p></div>
+<div class="guide-step"><h3>Step 2 — Record the baseline</h3><p>Set Worming Undercover to 0 raw invested points (or ensure it is inactive), then record Fishing EXP/hr and catches/hr. Enter both baseline values above.</p><p class="what"><b>What is a baseline?</b> The AFK output before the talent's active-gathering effect is applied.</p></div>
+<div class="guide-step"><h3>Step 3 — Enter the target level</h3><p>Enter the displayed Worming Undercover level and the effective passive-overlevel floor. The calculator derives raw invested points automatically.</p><p class="what"><b>Why subtract overlevels?</b> The Branch A model is indexed on directly invested talent points: \(L_{inv}=L_{disp}-\lfloor O\rfloor\).</p></div>
+<div class="guide-step"><h3>Step 4 — Set AoS baseline mode</h3><p>Enter Attacks on Simmer level and specify whether the baseline already includes it. Read the predicted EXP/hr and catches/hr.</p><p class="what"><b>What does AoS do here?</b> It is treated as a global skilling multiplier. The baseline mode avoids double-counting it.</p></div>
+<p class="small-note">For clean experiments, change only the talent level between the baseline and target measurements. If other bonuses change, re-measure the baseline.</p>
+</div>
+</section>
+<section class="calc" id="chop">
+<h2 class="section-title panel-heading"><img alt="Log On Logs talent icon" class="talent-icon" decoding="async" loading="lazy" src="https://idleontoolbox.com/data/UISkillIcon460.png"/>Choppin' · Log On Logs</h2>
+<div class="grid">
+<div class="card"><h2>Inputs</h2><p class="sub">Branch B: post-efficiency quantity multiplier with integer floor quantization.</p>
+<div class="row"><div><label>Displayed Log On Logs level</label><input id="lolDisp" min="0" type="number"/></div><div><label>Passive overlevels</label><input id="lolOver" min="0" type="number"/></div></div>
+<div class="row"><div><label>Unrounded Q_base from efficiency</label><input id="qbase" min="0.000001" step="any" type="number"/></div><div><label>Baseline logs/hr (talent inactive)</label><input id="lolLogs" min="0" step="any" type="number"/></div></div>
+<div class="row"><div><label>Baseline EXP/hr (talent inactive)</label><input id="lolExp" inputmode="decimal" min="0" step="any" type="text"/></div><div><label>EXP unit</label><select id="lolExpUnit"><option value="1">Raw number / scientific input</option><option value="K">Thousand (K)</option><option value="M">Million (M)</option><option value="B">Billion (B)</option><option value="T">Trillion (T)</option><option value="Q">Quadrillion (Q)</option><option value="QQ">Quintillion (QQ)</option><option value="QQQ">Sextillion (QQQ)</option></select></div></div>
+<div><label>Tooltip bonus override (optional; leave blank for automatic)</label><input id="lolTooltip" placeholder="Auto: 14 + 1.86 × displayed level" step="any" type="number"/></div>
+<div class="muted">The Phase 7 model uses T = 14 + 1.86 × displayed level. This legacy field is retained for reference; the validated model formula is used.</div>
+</div>
+<div class="card"><h2>Prediction</h2><p class="sub">The model treats EXP as invariant to Log On Logs itself.</p><div class="result" id="lolResult"></div><div class="formula">Q_eff = floor(Q_base × (1 + T/100))<br/>Logs/hr = D_base × Q_eff<br/>D_base = Baseline Logs/hr ÷ floor(Q_base)</div></div>
+</div>
+<div class="card guide">
+<h2>How to use! · Log On Logs baseline and prediction</h2>
+<div class="guide-step"><h3>Step 1 — Lock your Choppin' setup</h3><p>Keep cards, alchemy, Choppin' Efficiency, skill EXP multipliers, AFK gains, prayers, equipment, and tree/map unchanged.</p><p class="what"><b>What is this?</b> Log On Logs changes the quantity of logs per drop in this model. Other setup changes can alter the underlying base drop rate or EXP.</p></div>
+<div class="guide-step"><h3>Step 2 — Record the inactive baseline</h3><p>Set Log On Logs to 0 raw invested points, then record Logs/hr and EXP/hr. Enter both values above.</p><p class="what"><b>What is a baseline?</b> The output before Log On Logs is activated. The model predicts logs from the baseline drop rate and leaves EXP unchanged by this talent.</p></div>
+<div class="guide-step"><h3>Step 3 — Enter the displayed level and overlevels</h3><p>Enter the displayed Log On Logs level and passive overlevels. Raw invested points are calculated as displayed level minus the floored passive-overlevel value.</p><p class="what"><b>What is quantization?</b> The reported model floors the unrounded multi-log product to an integer, so some talent levels sit on a plateau and give no extra logs.</p></div>
+<div class="guide-step"><h3>Step 4 — Enter your hidden base quantity</h3><p>Enter the unrounded \(Q_{base}\) derived from Choppin' Efficiency. Use the optional tooltip override only if the in-game tooltip does not match the automatic formula.</p><p class="what"><b>What is \(Q_{base}\)?</b> The pre-talent multi-log factor. The AFK Info screen displays a rounded integer, which is not precise enough to recover this value by itself.</p></div>
+<p class="small-note">Use the breakpoint finder to locate the next displayed level where the floored QTY PER DROP increases.</p>
+</div>
+</section>
+<section class="card formula-reference" id="formulaReference">
+<div class="kicker">Model reference · Phase 7</div>
+<h2 class="section-title">Formula library — actual variables</h2>
+<p class="sub">These are the fitted relationships used by the calculator. \(L_{inv}\) is the number of raw points invested directly in the active talent; \(L_{disp}\) is the displayed level; \(O\) is the effective passive-overlevel floor.</p>
+<h3>Branch A — Big Pick and Worming Undercover</h3>
+<div class="mathline">\[F(L_{inv})=\begin{cases}1,&amp;L_{inv}=0\\1.39773980+1.44684254\left(\dfrac{L_{inv}}{L_{inv}+112.80747804}\right)^{0.95306389},&amp;L_{inv}\geq1\end{cases}\]</div>
+<div class="mathline">\[L_{inv}=L_{disp}-\lfloor O\rfloor\]</div>
+<div class="mathline">\[\text{Predicted EXP/hr}=\text{Baseline EXP/hr}\times F(L_{inv})\times M_{AoS}\]</div>
+<div class="mathline">\[\text{Predicted resources/hr}=\text{Baseline resources/hr}\times F(L_{inv})\times M_{AoS}\]</div>
+<div class="model-history"><h4>How Branch A developed</h4><p>I started with an exponential model to explain the rising multiplier. The early fit left a persistent discrepancy, so I moved to a hyperbolic saturation model. The major breakthrough came when I separated displayed talent level from raw invested points: passive overlevels were not driving Big Pick's scaling. The first invested point also produced a distinct activation jump, so I rebuilt the model as a piecewise function. I then tested the same fitted curve on Worming Undercover and retained the shared constants.</p><p class="small-note"><i>“Why was the displayed level giving me the wrong answer?”</i> Because Branch A follows raw invested points, not the total displayed level.</p></div>
+<h3>Global skilling modifier — Attacks on Simmer</h3>
+<div class="mathline">\[M_{AoS}=1+\dfrac{0.4\,A}{A+100}\]</div>
+<p class="small-note">Attacks on Simmer affects Big Pick and Worming Undercover when not already included in the baseline. It does not affect Log On Logs. Its effect on Catching has not been confirmed.</p>
+<h3>Branch B — Log On Logs</h3>
+<div class="mathline">\[T(L_{disp})=14+1.86L_{disp}\quad (L_{inv}\geq1)\]</div>
+<div class="mathline">\[Q_{eff}=\begin{cases}\lfloor Q_{base}\rfloor,&amp;L_{inv}=0\\\left\lfloor Q_{base}\left(1+\dfrac{T(L_{disp})}{100}\right)\right\rfloor,&amp;L_{inv}\geq1\end{cases}\]</div>
+<div class="mathline">\[D_{base}=\dfrac{\text{Baseline Logs/hr}}{\lfloor Q_{base}\rfloor}\qquad \text{Predicted Logs/hr}=D_{base}\,Q_{eff}\]</div>
+<div class="mathline">\[\text{Predicted EXP/hr}=\text{Baseline EXP/hr}\]</div>
+<div class="model-history"><h4>How Branch B developed</h4><p>Log On Logs did not follow the Branch A curve. My observations showed that logs/hr increased in steps while EXP/hr stayed unchanged. I traced the steps to the quantity-per-drop calculation: the talent modifies the base quantity, then the result is floored to an integer. That explains the plateaus, where the tooltip rises but the effective quantity does not.</p><p class="small-note"><i>“Why did another level give me absolutely no extra logs?”</i> The unrounded quantity had increased, but it had not crossed the next integer boundary.</p></div>
+<p class="small-note">AFK Info displays rounded rates, so validation comparisons are made against the displayed values.</p>
+</section>
+<section class="calc" id="validate">
+<h2 class="section-title">Validation lab</h2>
+<div class="card validation">
+<h2>Compare predicted and observed outputs</h2><p class="sub">Enter any model prediction and the AFK Info display. Error is calculated against the observed value.</p>
+<div class="row"><div><label>Predicted value</label><input id="vPred" placeholder="e.g. 5915.755" step="any" type="number"/></div><div><label>Observed AFK display</label><input id="vObs" placeholder="e.g. 5915" step="any" type="number"/></div></div>
+<div class="result" id="vResult"><span class="muted">Enter both values to calculate error.</span></div>
+<h3 class="section-title" style="font-size:17px">Saved blind-test log</h3>
+<div class="muted">Your two recent Mining tests are preloaded as display-level comparisons.</div>
+<div style="overflow:auto;margin-top:8px"><table><thead><tr><th>Test</th><th>Metric</th><th>Predicted</th><th>Observed</th><th>Error</th></tr></thead><tbody id="history"></tbody></table></div>
+<button class="action secondary" id="clearHistory">Clear test log</button>
+</div>
+</section>
+<section class="card" id="breakpoints" style="margin-top:18px">
+<h2>Log On Logs · Next quantity breakpoint</h2><p class="sub">Find the first displayed talent level where the quantized quantity-per-drop increases from the current level.</p>
+<div class="row"><div><label>Q_base</label><input id="bqbase" step="any" type="number"/></div><div><label>Current displayed LoL level</label><input id="bcurrent" min="0" type="number"/></div></div>
+<div class="result" id="breakResult"></div>
+</section>
+<section class="card" style="margin-top:18px">
+<h2>Model notes &amp; assumptions</h2>
+<ul class="muted">
+<li>The calculator uses the Branch A continuous scaling model and the Branch B quantized quantity model described above.</li>
+<li>Branch A uses raw invested talent points: displayed level minus the effective passive-overlevel floor. A raw level of zero returns 1.0×.</li>
+<li>Branch A scales EXP and resources by the same multiplier, according to the reported Mining and Fishing tests.</li>
+<li>Branch B uses displayed level in the tooltip formula after at least one raw point is invested; at zero raw points the talent is treated as inactive.</li>
+<li>AoS affects Big Pick and Worming Undercover, but does not affect Log On Logs. Its effect on Catching is unconfirmed. All For Kill does not affect gathering actives.</li>
+<li>For Log On Logs, Q_base must be the unrounded multi-log factor derived from the character's Choppin' Efficiency. The calculator does not infer that hidden value from the displayed integer QTY PER DROP.</li>
+<li>Displayed AFK values are rounded. Error against the display is not necessarily the exact error against the game's internal rate.</li>
+</ul>
+</section>
+<div class="footer">AFK Engine Calculator · Phase 7 mathematical models</div>
+</div></section>
+<div aria-modal="true" id="didYouKnowModal" role="dialog"><div class="modal-card"><h2 id="didTitle"></h2><p id="didBody"></p><button id="closeDid">CLOSE</button></div></div>
+<section id="formulaeView" aria-label="Formulae"><div class="formulae-landing" id="formulaeLanding"><button type="button" class="formula-branch-card" data-branch="A"><span class="formula-branch-title">BRANCH A FORMULA</span><span class="formula-branch-subtitle">Big Pick · Worming Undercover</span></button><button type="button" class="formula-branch-card" data-branch="B"><span class="formula-branch-title">BRANCH B FORMULA</span><span class="formula-branch-subtitle">Log On Logs</span></button></div><article class="formula-detail hidden" id="formulaDetail"></article></section>
+<section id="updatesView"><div class="card"><div class="kicker">Release history</div><h2 class="section-title">Update Notes · v0.0.1</h2><p>Initial release.</p></div></section>
+<section id="recordsView">
+<div class="records-header">
+<h2><img alt="Records" decoding="async" loading="lazy" onerror="this.onerror=null;this.src='https://idleontoolbox.com/data/UISkillIcon32.png';this.classList.add('sprite-fallback');" src="https://idleontoolbox.com/data/Quest115.png"/>Records</h2>
+<span class="pill">Persistent AFK history</span>
+</div>
+<div class="records-actions">
+<button id="recSaveManual" type="button">Save current snapshot</button>
+<button id="recSetBaseline" type="button">Set selected as baseline</button>
+<button id="recDeleteSelected" type="button">Delete selected</button>
+<button id="recClearAll" type="button">Clear all records</button>
+</div>
+<div class="records-search-row">
+<input id="recSearch" placeholder="Search talent, level, classification, date…" type="search"/>
+<select id="recSort">
+<option value="newest">Newest first</option>
+<option value="oldest">Oldest first</option>
+<option value="resHigh">Highest resource</option>
+<option value="resLow">Lowest resource</option>
+<option value="expHigh">Highest EXP</option>
+<option value="class">By classification</option>
+</select>
+<select id="recFilterClass">
+<option value="">All classifications</option>
+<option value="improvement">Improvement</option>
+<option value="decrease">Decrease</option>
+<option value="mixed">Mixed</option>
+<option value="unchanged">Unchanged</option>
+<option value="baseline">Baseline</option>
+</select>
+</div>
+<section aria-labelledby="recordsChartHeading" class="records-chart-panel">
+<div class="records-chart-head">
+<div><h3 id="recordsChartHeading">Progress history</h3><p class="muted">Plots only measurements present in saved records.</p></div>
+<select aria-label="Chart metric" id="recChartMetric"><option value="resource">Resource/hr</option><option value="exp">EXP/hr</option></select>
+</div>
+<div class="records-chart-filters">
+<select aria-label="Filter chart by talent" id="recChartTalent"><option value="">All talents</option><option value="big-pick">Big Pick</option><option value="worming-undercover">Worming Undercover</option><option value="log-on-logs">Log On Logs</option></select>
+<select aria-label="Filter chart by calculator" id="recChartCalculator"><option value="">All calculators</option><option value="Mining">Mining</option><option value="Fishing">Fishing</option><option value="Choppin'">Choppin'</option></select>
+<label>From <input id="recChartFrom" type="date"/></label>
+<label>To <input id="recChartTo" type="date"/></label>
+</div>
+<div aria-label="Saved resource or experience output over time" class="records-chart" id="recordsChart" role="img"><p class="muted">Save records to build a progress chart.</p></div>
+<div aria-live="polite" class="records-chart-detail" id="recordsChartDetail">Select a chart point to inspect its saved measurement.</div>
+</section>
+<div class="records-empty" id="recordsEmpty">No records yet. Save a snapshot from a calculator or wait for the hourly auto-save.</div>
+<div class="records-table-wrap" id="recordsTableWrap" style="display:none">
+<table class="records-table">
+<thead>
+<tr>
+<th><input id="recSelectAll" title="Select all on page" type="checkbox"/></th>
+<th>Date / Time</th>
+<th>Talent</th>
+<th>Level / Inv</th>
+<th>Resource/hr</th>
+<th>EXP/hr</th>
+<th>vs Baseline</th>
+<th></th>
+</tr>
+</thead>
+<tbody id="recordsTbody"></tbody>
+</table>
+</div>
+<div class="records-pager" id="recordsPager"></div>
+</section>
+<div class="library-search-only" id="libraryView"><div class="library-carousel-wrap"><div class="carousel-shell" id="carouselShell"><div class="carousel-track" id="carouselTrack">
+<article class="talent-slide" data-talent="pick"><img alt="Big Pick" decoding="async" loading="eager" onerror="this.onerror=null;this.src='https://idleontoolbox.com/data/UISkillIcon12.png';this.classList.add('sprite-fallback');" src="https://idleontoolbox.com/data/UISkillIcon100.png"/><div class="talent-classification"><span class="class-dot">•</span><span>Mining</span></div><button aria-label="Big Pick information" class="qmark">?</button><div class="talent-name">Big Pick</div><div class="talent-skill">WARRIOR · BRANCH A</div></article>
+<article class="talent-slide active" data-talent="worm"><img alt="Worming Undercover" decoding="async" loading="eager" onerror="this.onerror=null;this.src='https://idleontoolbox.com/data/UISkillIcon12.png';this.classList.add('sprite-fallback');" src="https://idleontoolbox.com/data/UISkillIcon115.png"/><button aria-label="Worming Undercover information" class="qmark">?</button><div class="talent-classification"><img alt="Fishing icon" decoding="async" loading="eager" onerror="this.onerror=null;this.src='https://idleontoolbox.com/data/Fish1.png';" src="https://idleontoolbox.com/data/Fish1.png"/><span class="class-dot">•</span><span>Fishing</span></div><div class="talent-name">Worming Undercover</div><div class="talent-skill">BARBARIAN · BRANCH A</div></article>
+<article class="talent-slide" data-talent="logs"><img alt="Log On Logs" decoding="async" loading="eager" onerror="this.onerror=null;this.src='https://idleontoolbox.com/data/UISkillIcon12.png';this.classList.add('sprite-fallback');" src="https://idleontoolbox.com/data/UISkillIcon460.png"/><div class="talent-classification"><span class="class-dot">•</span><span>Choppin'</span></div><button aria-label="Log On Logs information" class="qmark">?</button><div class="talent-name">Log On Logs</div><div class="talent-skill">MAGE · BRANCH B</div></article>
+<article class="talent-slide" data-talent="aos"><img alt="Attacks on Simmer" decoding="async" loading="eager" src="https://idleontoolbox.com/data/UISkillIcon624.png"/><button aria-label="Attacks on Simmer information" class="qmark">?</button><div class="talent-classification"><span class="class-dot">•</span><span>Star Talent</span></div><div class="talent-name">Attacks on Simmer</div><div class="talent-skill">GLOBAL · MULTIPLIER</div></article>
+</div></div>
+<div class="carousel-controls"><button id="carouselPrev">‹</button><span class="play-state" id="carouselState">AUTO SCROLL</span><button id="carouselNext">›</button></div></div><div class="library-search-wrap"><div class="library-search-bar"><img alt="Library" class="library-search-icon" decoding="async" loading="eager" onerror="this.onerror=null;this.src='https://idleontoolbox.com/data/UISkillIcon12.png';" src="https://idleontoolbox.com/data/UISkillIcon12.png"/><div class="library-search-row">
+<input aria-label="Search what's available..." autocomplete="off" id="librarySearchInput" placeholder="Search what's available..." type="search"/>
+</div></div><section aria-label="Recent searches" class="recent-searches"><div class="recent-searches-title">RECENT SEARCHES</div><div aria-live="polite" class="recent-search-list" id="recentSearchList"></div></section><div id="librarySearchResults"></div><div id="librarySearchDetail"></div></div></div><!-- libraryView -->
+<script>
+const $=id=>document.getElementById(id);
+const num=id=>$(id).value.trim()===''?NaN:Number($(id).value);
+const fmt=(n,d=3)=>{
+ if(!Number.isFinite(n)) return '—';
+ const mode=$('numberFormat')?.value||'suffix';
+ if(mode==='sci') return n.toExponential(Math.max(0,Math.min(12,d)));
+ if(mode==='full') return n.toLocaleString('en-US',{maximumFractionDigits:d,useGrouping:true});
+ const a=Math.abs(n), sign=n<0?'-':'';
+ if(a>=1e24) return n.toExponential(2);
+ const tiers=[[1e21,'QQQ'],[1e18,'QQ'],[1e15,'Q'],[1e12,'T'],[1e9,'B'],[1e6,'M'],[1e3,'K']];
+ for(const [v,u] of tiers) if(a>=v) return sign+(a/v).toLocaleString('en-US',{maximumFractionDigits:Math.min(3,d)})+u;
+ return n.toLocaleString('en-US',{maximumFractionDigits:d});
+};
+const units={1:1,K:1e3,M:1e6,B:1e9,T:1e12,Q:1e15,QQ:1e18,QQQ:1e21};
+function F(L){if(L<=0)return 1;return 1.39773980+1.44684254*Math.pow(L/(L+112.80747804),0.95306389)}
+function aos(){let l=Math.max(0,Number.isFinite(num('aos'))?num('aos'):0);return 1+(0.4*l)/(l+100)}
+function aosFactor(){return $('baseMode').value==='zero'?aos():1}
+function metric(label,value,detail=''){return `<div class="metric"><span>${label}</span><strong>${value}</strong></div>${detail?`<div class="muted">${detail}</div>`:''}`}
+function renderGlobal(){$('aosMult').textContent=aos().toFixed(6)+'×';}
+function renderBP(){
+ if(!['bpDisp','bpOver','bpExp','bpOre'].every(id=>Number.isFinite(num(id)))){$('bpResult').innerHTML='<span class="muted">Enter your displayed level, passive overlevels, and baseline EXP/hr and ores/hr to calculate.</span>';return;}
+ let raw=num('bpDisp')-Math.floor(num('bpOver')),f=F(raw),g=aosFactor(),mult=f*g,exp=num('bpExp')*units[$('bpExpUnit').value]*mult,ore=num('bpOre')*mult;
+ $('bpResult').innerHTML=raw<0?'<span class="bad">Displayed level is below the entered passive-overlevel floor. Check the inputs.</span>':
+ metric('Raw invested points',fmt(raw,0))+metric('Talent multiplier F(L)',f.toFixed(8)+'×')+metric('Applied AoS factor',g.toFixed(6)+'×')+metric('Combined multiplier',mult.toFixed(8)+'×')+metric('Predicted EXP/hr',fmt(exp/units[$('bpExpUnit').value],4)+($('bpExpUnit').value==='1'?'':' '+$('bpExpUnit').value))+metric('Predicted ores/hr',fmt(ore,2));
+}
+function renderWU(){
+ if(!['wuDisp','wuOver','wuExp','wuCatch'].every(id=>Number.isFinite(num(id)))){$('wuResult').innerHTML='<span class="muted">Enter your displayed level, passive overlevels, and baseline EXP/hr and catches/hr to calculate.</span>';return;}
+ let raw=num('wuDisp')-Math.floor(num('wuOver')),f=F(raw),g=aosFactor(),mult=f*g,exp=num('wuExp')*units[$('wuExpUnit').value]*mult,catchh=num('wuCatch')*mult;
+ $('wuResult').innerHTML=raw<0?'<span class="bad">Displayed level is below the entered passive-overlevel floor. Check the inputs.</span>':
+ metric('Raw invested points',fmt(raw,0))+metric('Talent multiplier F(L)',f.toFixed(8)+'×')+metric('Applied AoS factor',g.toFixed(6)+'×')+metric('Combined multiplier',mult.toFixed(8)+'×')+metric('Predicted EXP/hr',fmt(exp/units[$('wuExpUnit').value],4)+($('wuExpUnit').value==='1'?'':' '+$('wuExpUnit').value))+metric('Predicted catches/hr',fmt(catchh,2));
+}
+function renderLoL(){
+ if(!['lolDisp','lolOver','qbase','lolLogs','lolExp'].every(id=>Number.isFinite(num(id)))){$('lolResult').innerHTML='<span class="muted">Enter the displayed level, passive overlevels, Q_base, baseline logs/hr, and baseline EXP/hr to calculate.</span>';return;}
+ let disp=num('lolDisp'),over=Math.floor(num('lolOver')),inv=disp-over,qb=num('qbase'),baseLogs=num('lolLogs'),baseExp=num('lolExp')*units[$('lolExpUnit').value];
+ let t=14+1.86*disp;
+ if(inv<0){$('lolResult').innerHTML='<span class="bad">Displayed level is below passive overlevels. Check the inputs.</span>';return;}
+ let q=inv===0?Math.floor(qb):Math.floor(qb*(1+t/100));
+ let q0=Math.floor(qb),d=baseLogs/q0,logs=d*q;
+ let exp=baseExp;
+ let status=(disp!==inv+over)?'<div class="notice">Displayed level does not equal raw points + passive overlevels. Check whether your effective overlevel floor is correct.</div>':'';
+ $('lolResult').innerHTML=metric('Tooltip bonus T',t.toFixed(2)+'%')+metric('Unrounded product', (inv<=0?qb:qb*(1+t/100)).toFixed(6))+metric('Effective QTY PER DROP',fmt(q,0))+metric('Base drops/hr',fmt(d,3))+metric('Predicted Logs/hr',fmt(logs,2))+metric('Predicted EXP/hr',fmt(exp/units[$('lolExpUnit').value],4)+($('lolExpUnit').value==='1'?'':' '+$('lolExpUnit').value))+status;
+}
+function renderBreak(){
+ let qb=num('bqbase'),cur=num('bcurrent'),t=14+1.86*cur,q=Math.floor(qb*(1+t/100)),next=q+1;
+ let targetT=100*(next/qb-1),targetLevel=Math.ceil((targetT-14)/1.86);
+ while(Math.floor(qb*(1+(14+1.86*targetLevel)/100))<=q)targetLevel++;
+ $('breakResult').innerHTML=metric('Current quantized quantity',fmt(q,0))+metric('Next quantity target',fmt(next,0))+metric('First displayed level reaching it',fmt(targetLevel,0))+metric('Levels remaining',fmt(Math.max(0,targetLevel-cur),0));
+}
+function renderValidation(){
+ let p=num('vPred'),o=num('vObs');
+ if(!$('vPred').value||!$('vObs').value||!Number.isFinite(p)||!Number.isFinite(o)||o===0){$('vResult').innerHTML='<span class="muted">Enter a predicted value and a nonzero observed value.</span>';return}
+ let e=(p-o)/o*100;
+ $('vResult').innerHTML=metric('Absolute percentage error',Math.abs(e).toFixed(5)+'%')+metric('Signed error',e.toFixed(5)+'%')+metric('Difference',fmt(p-o,6));
+}
+const history=[
+ ['BP 82','Ores/hr',5915.755,5915],['BP 82','EXP/hr (Q)',7.178341,7.180],
+ ['BP 97','Ores/hr',6216.652,6216],['BP 97','EXP/hr (Q)',7.543458,7.540]
+];
+function renderHistory(){
+ $('history').innerHTML=history.map(r=>{let e=(r[2]-r[3])/r[3]*100;return `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2].toLocaleString('en-US')}</td><td>${r[3].toLocaleString('en-US')}</td><td>${Math.abs(e).toFixed(5)}%</td></tr>`}).join('');
+}
+
+// Optional Screenshot Scanner. It never writes to calculator inputs without an explicit click.
+const ocrSuffixes={k:1e3,m:1e6,b:1e9,t:1e12,q:1e15,qq:1e18,qqq:1e21};
+function parseOcrNumber(raw){
+ if(!raw)return NaN;
+ let v=String(raw).trim().replace(/,/g,'').replace(/[×x]/g,'').replace(/[\u00a0\u202f]/g,' ');
+ // Match the longest IdleOn suffix first so Q, QQ and QQQ stay distinct.
+ // OCR sometimes mistakes the rounded Q glyph for O; accept O as Q at token end.
+ let m=v.match(/^([-+]?\d*\.?\d+)\s*(e[-+]?\d+|qqq|qq|q|k|m|b|t|o)?$/i);
+ if(!m)return NaN;
+ let n=Number(m[1]); if(!Number.isFinite(n))return NaN;
+ let u=(m[2]||'').toLowerCase();
+ if(u==='o')u='q';
+ if(u.startsWith('e'))return n*Math.pow(10,Number(u.slice(1)));
+ return n*(ocrSuffixes[u]||1);
+}
+function formatOcrNumber(n){
+ if(!Number.isFinite(n))return '';
+ if(n===0)return '0';
+ const units=[['QQQ',1e21],['QQ',1e18],['Q',1e15],['T',1e12],['B',1e9],['M',1e6],['K',1e3]];
+ for(const [u,v] of units)if(Math.abs(n)>=v)return (n/v).toPrecision(7).replace(/\.?0+$/,'')+u;
+ return String(Number(n.toPrecision(9)));
+}
+function extractOcrRate(text,kind){
+ const lines=text.split(/\n+/).map(x=>x.trim()).filter(Boolean);
+ const keys=kind==='exp'?/(exp(?:erience)?\s*(?:\/|per)\s*(?:hr|hour)|exp\s*\/\s*h|experience)/i:/(ore|fish|catch|log|wood|resource).*(?:\/|per)\s*(?:hr|hour)|(?:\/|per)\s*(?:hr|hour).*(ore|fish|catch|log|wood)/i;
+ for(const line of lines){
+  if(keys.test(line)){
+   const matches=line.match(/[-+]?\d[\d,]*(?:\.\d+)?(?:\s*(?:e[-+]?\d+|QQQ|QQ|Q|K|M|B|T|O))?/ig)||[];
+   const nums=matches.map(parseOcrNumber).filter(Number.isFinite);
+   if(nums.length)return {value:formatOcrNumber(nums[nums.length-1]),line};
+  }
+ }
+ return {value:'',line:''};
+}
+function preprocessOcrImages(file){
+ return new Promise((resolve,reject)=>{
+  const img=new Image(),url=URL.createObjectURL(file);
+  img.onload=()=>{
+   const scale=3,make=(mode)=>{
+    const c=document.createElement('canvas');c.width=img.naturalWidth*scale;c.height=img.naturalHeight*scale;
+    const ctx=c.getContext('2d',{willReadFrequently:true});ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';ctx.drawImage(img,0,0,c.width,c.height);
+    const data=ctx.getImageData(0,0,c.width,c.height),px=data.data;
+    if(mode==='gray'){
+     // Keep antialiased edges: aggressive thresholding can erase small suffix glyphs.
+     for(let i=0;i<px.length;i+=4){const g=px[i]*.299+px[i+1]*.587+px[i+2]*.114;const v=Math.max(0,Math.min(255,(g-105)*1.42+105));px[i]=px[i+1]=px[i+2]=v;}
+    }else{
+     for(let i=0;i<px.length;i+=4){const g=px[i]*.299+px[i+1]*.587+px[i+2]*.114;const v=g>155?255:Math.max(0,Math.min(255,(g-75)*2.1));px[i]=px[i+1]=px[i+2]=v;}
+    }
+    ctx.putImageData(data,0,0);return c;
+   };
+   URL.revokeObjectURL(url);resolve([make('gray'),make('threshold')]);
+  };
+  img.onerror=()=>{URL.revokeObjectURL(url);reject(new Error('Could not read the selected image.'))};img.src=url;
+ });
+}
+function reviewedOcrValue(inputId,suffixId){
+ let value=$(inputId).value.trim(),suffix=$(suffixId)?.value||'';
+ if(suffix&&!/(?:e[-+]?\d+|qqq|qq|q|k|m|b|t|o)$/i.test(value))value+=suffix;
+ return value;
+}
+async function runScreenshotOcr(){
+ const file=$('ocrFile').files[0]; if(!file){$('ocrStatus').textContent='Choose an AFK Info screenshot first.';return}
+ const btn=$('scanScreenshot');btn.disabled=true;$('ocrStatus').textContent='Loading OCR engine…';
+ try{
+  if(!window.Tesseract){await new Promise((resolve,reject)=>{const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';sc.onload=resolve;sc.onerror=()=>reject(new Error('Tesseract.js could not be loaded. Check your connection or use manual entry.'));document.head.appendChild(sc);});}
+  $('ocrStatus').textContent='Preparing high-resolution OCR passes…';
+  const canvases=await preprocessOcrImages(file),passes=[];
+  const whitelist='0123456789.,KMBTQkmbtqOoEePXRSHr:/+-';
+  for(let i=0;i<canvases.length;i++){
+   for(const psm of ['6','11']){
+    $('ocrStatus').textContent='Reading screenshot · pass '+(passes.length+1)+'/4…';
+    const result=await Tesseract.recognize(canvases[i],'eng',{
+     logger:m=>{if(m.status)$('ocrStatus').textContent=m.status+(m.progress!=null?' '+Math.round(m.progress*100)+'%':'');},
+     tessedit_pageseg_mode:psm,tessedit_char_whitelist:whitelist,preserve_interword_spaces:'1'
+    });
+    const exp=extractOcrRate(result.data.text,'exp'),res=extractOcrRate(result.data.text,'resource');
+    passes.push({exp,res,confidence:Number(result.data.confidence)||0,psm,variant:i===0?'grayscale':'contrast'});
+   }
+  }
+  const choose=kind=>passes.filter(x=>x[kind].value).sort((a,b)=>b.confidence-a.confidence)[0]||null;
+  const exp=choose('exp'),res=choose('res');
+  $('ocrExp').value=exp?exp.exp.value:'';$('ocrResource').value=res?res.res.value:'';
+  $('ocrExpSuffix').value='';$('ocrResourceSuffix').value='';
+  const unique=(kind)=>[...new Set(passes.map(x=>x[kind].value).filter(Boolean))];
+  const expOptions=unique('exp'),resOptions=unique('res');
+  const disagreements=[];
+  if(expOptions.length>1)disagreements.push('EXP candidates differed: '+expOptions.join(' / '));
+  if(resOptions.length>1)disagreements.push('Resource candidates differed: '+resOptions.join(' / '));
+  const lines=[];
+  if(exp)lines.push('EXP: '+exp.exp.line+' ['+exp.variant+', PSM '+exp.psm+', confidence '+exp.confidence.toFixed(1)+'%]');
+  if(res)lines.push('Resource: '+res.res.line+' ['+res.variant+', PSM '+res.psm+', confidence '+res.confidence.toFixed(1)+'%]');
+  $('ocrDetails').textContent=lines.join(' | ')+(disagreements.length?' | CHECK DIGITS: '+disagreements.join('; '):' | Multiple OCR passes completed.');
+  $('ocrReview').classList.remove('hidden');$('ocrResult').innerHTML='';
+  $('ocrStatus').textContent='Scan complete. Review the digits and suffixes; conflicting OCR readings are shown for manual checking.';
+ }catch(err){$('ocrStatus').textContent='OCR unavailable: '+err.message+' Manual input is still available.';}
+ finally{btn.disabled=false;}
+}
+function scannerTargets(){
+ const skill=$('ocrSkill').value;
+ if(skill==='mining')return {exp:'bpExp',expUnit:'bpExpUnit',resource:'bpOre',resourceName:'ores'};
+ if(skill==='fishing')return {exp:'wuExp',expUnit:'wuExpUnit',resource:'wuCatch',resourceName:'catches'};
+ return {exp:'lolExp',expUnit:'lolExpUnit',resource:'lolLogs',resourceName:'logs'};
+}
+function applyReviewedBaseline(){
+ const t=scannerTargets(),e=reviewedOcrValue('ocrExp','ocrExpSuffix'),r=reviewedOcrValue('ocrResource','ocrResourceSuffix'),unit=$(t.expUnit);
+ const targets=[[t.exp,e],[t.resource,r]],applied=[],skipped=[];
+ for(const [id,val] of targets){
+  if(!val)continue;
+  const el=$(id);
+  if(el.value.trim()!==''){skipped.push(id);continue;}
+  const n=parseOcrNumber(val);if(!Number.isFinite(n)){skipped.push(id);continue;}
+  if(id===t.exp && unit){el.value=String(n);unit.value='1';}
+  else el.value=String(n);
+  applied.push(id);
+ }
+ renderAll();
+ $('ocrResult').innerHTML='<div class="muted">Applied: '+(applied.join(', ')||'none')+'. Left unchanged (already populated or invalid): '+(skipped.join(', ')||'none')+'. Existing values were never overwritten.</div>';
+}
+function findPredictedMetric(resultId,label){
+ const root=$(resultId);if(!root)return NaN;
+ for(const metricEl of root.querySelectorAll('.metric')){
+  const name=metricEl.querySelector('span')?.textContent||'';
+  if(name.toLowerCase().includes(label.toLowerCase())){
+   const raw=metricEl.querySelector('strong')?.textContent||'';
+   const m=raw.match(/[-+]?\d[\d,]*(?:\.\d+)?(?:\s*(?:e[-+]?\d+|QQQ|QQ|Q|K|M|B|T|O))?/i);
+   if(m)return parseOcrNumber(m[0]);
+  }
+ }
+ return NaN;
+}
+function validateReviewedScreenshot(){
+ const skill=$('ocrSkill').value;
+ const resultId=skill==='mining'?'bpResult':skill==='fishing'?'wuResult':'lolResult';
+ const expPred=findPredictedMetric(resultId,'Predicted EXP/hr');
+ const resourceLabel=skill==='mining'?'Predicted Ores/hr':skill==='fishing'?'Predicted catches/hr':'Predicted Logs/hr';
+ const resourcePred=findPredictedMetric(resultId,resourceLabel);
+ const observedExp=parseOcrNumber(reviewedOcrValue('ocrExp','ocrExpSuffix')),observedResource=parseOcrNumber(reviewedOcrValue('ocrResource','ocrResourceSuffix'));
+ const rows=[];
+ for(const [label,p,o] of [['EXP/hr',expPred,observedExp],['Resource/hr',resourcePred,observedResource]]){
+  if(Number.isFinite(p)&&Number.isFinite(o)&&o!==0)rows.push('<div class="metric"><span>'+label+' absolute error</span><strong>'+Math.abs((p-o)/o*100).toFixed(5)+'%</strong></div><div class="muted">'+label+' predicted: '+formatOcrNumber(p)+' · observed: '+formatOcrNumber(o)+'</div>');
+  else rows.push('<div class="muted">'+label+': cannot compare yet. Ensure the calculator has a prediction and the OCR value is valid/nonzero.</div>');
+ }
+ $('ocrResult').innerHTML=rows.join('');
+}
+$('scanScreenshot').addEventListener('click',runScreenshotOcr);
+$('applyOcr').addEventListener('click',applyReviewedBaseline);
+$('validateOcr').addEventListener('click',validateReviewedScreenshot);
+$('ocrMode').addEventListener('change',()=>{
+ const baseline=$('ocrMode').value==='baseline';
+ $('applyOcr').classList.toggle('hidden',!baseline);
+ $('validateOcr').classList.toggle('hidden',baseline);
+});
+
+
+// Navigation and infinite-loop talent carousel.
+// The three non-clone cards below are the sole authoritative carousel entries.
+const carouselTrack=$('carouselTrack');
+const sourceSlides=[...carouselTrack.querySelectorAll('.talent-slide')];
+const talentOrder=['pick','worm','logs','aos'];
+const uniqueSlides=talentOrder.map(id=>sourceSlides.find(s=>s.dataset.talent===id)).filter(Boolean);
+if(uniqueSlides.length===4){
+  carouselTrack.innerHTML='';
+  const makeClone=s=>{const c=s.cloneNode(true);c.classList.remove('active');c.dataset.carouselClone='true';return c;};
+  uniqueSlides.forEach(s=>carouselTrack.appendChild(makeClone(s)));
+  uniqueSlides.forEach(s=>carouselTrack.appendChild(s));
+  uniqueSlides.forEach(s=>carouselTrack.appendChild(makeClone(s)));
+}
+const baseSlides=[...carouselTrack.querySelectorAll('.talent-slide')].filter(s=>!s.dataset.carouselClone);
+const slides=[...carouselTrack.querySelectorAll('.talent-slide')];
+const carouselCount=baseSlides.length;
+let carouselIndex=carouselCount,carouselPaused=false,carouselTimer,carouselDragging=false,carouselDragStart=0,carouselDragOffset=0;
+ const didContent={pick:["Big Pick · Mining","Branch A scales Mining EXP and ore output by the same fitted talent multiplier F(L). AoS also affects Mining when it is not already included in the baseline."],worm:["Worming Undercover · Fishing","Branch A scales Fishing EXP and catches by the same fitted talent multiplier F(L). Attacks on Simmer affects Worming Undercover when it is not already included in the baseline."],logs:["Log On Logs · Choppin'","Log On Logs follows Branch B. Its resource prediction uses an integer-floor operation, creating plateaus where the tooltip percentage rises but effective quantity per drop stays unchanged. AoS does not affect Log On Logs."],aos:["Attacks on Simmer · Star Talent","Attacks on Simmer is a global multiplier for Big Pick and Worming Undercover only. It does not affect Log On Logs, and the baseline setting prevents applying the multiplier twice."]};
+function paintCarousel(animate=true){
+  slides.forEach((s,i)=>s.classList.toggle('active',i===carouselIndex));
+  const active=slides[carouselIndex],shell=$('carouselShell');
+  if(!active||!shell)return;
+  carouselTrack.style.transition=animate?'':'none';
+  carouselTrack.style.transform=`translateX(${shell.clientWidth/2-(active.offsetLeft+active.offsetWidth/2)}px)`;
+  if(!animate) requestAnimationFrame(()=>carouselTrack.style.transition='');
+  $('carouselState').textContent=carouselPaused?'PAUSED':'AUTO SCROLL';
+}
+function normalizeCarouselIndex(){
+  if(carouselIndex>=carouselCount*2){carouselIndex-=carouselCount;paintCarousel(false);}
+  else if(carouselIndex<carouselCount){carouselIndex+=carouselCount;paintCarousel(false);}
+}
+function stepCarousel(d){carouselIndex+=d;paintCarousel();normalizeCarouselAfterTransition();}
+function normalizeCarouselAfterTransition(){
+  const handler=()=>{carouselTrack.removeEventListener('transitionend',handler);normalizeCarouselIndex();};
+  carouselTrack.addEventListener('transitionend',handler,{once:true});
+  // Fallback for browsers that do not emit transitionend (e.g. reduced motion).
+  setTimeout(()=>{carouselTrack.removeEventListener('transitionend',handler);normalizeCarouselIndex();},650);
+}
+function startCarousel(){clearInterval(carouselTimer);carouselTimer=setInterval(()=>{if(!carouselPaused&&!carouselDragging)stepCarousel(1)},3600);}
+$('carouselPrev').onclick=()=>{carouselPaused=true;stepCarousel(-1)};
+$('carouselNext').onclick=()=>{carouselPaused=true;stepCarousel(1)};
+carouselTrack.addEventListener('click',e=>{
+  const s=e.target.closest('.talent-slide');if(!s)return;
+  const talent=s.dataset.talent,idx=talentOrder.indexOf(talent);if(idx<0)return;
+  carouselPaused=true;carouselIndex=carouselCount+idx;paintCarousel();
+  if(e.target.closest('.qmark')){
+    const [t,b]=didContent[talent];$('didTitle').textContent=t;$('didBody').textContent=b;
+    $('didYouKnowModal').style.setProperty('--glow',({pick:'#8b25df',worm:'#d97942',logs:'#a9783a',aos:'#368bc8'})[talent]||'#368bc8');
+    $('didYouKnowModal').classList.add('open');
+    return;
+  }
+  const ids={pick:'big-pick',worm:'worming-undercover',logs:'log-on-logs',aos:'attacks-on-simmer'};
+  if(ids[talent]&&typeof window.openTalentPage==='function')window.openTalentPage(ids[talent]);
+});
+const carouselShell=$('carouselShell');
+carouselShell.addEventListener('pointerdown',e=>{
+  if(e.target.closest('button'))return;
+  carouselDragging=true;carouselDragStart=e.clientX;carouselDragOffset=0;
+  carouselShell.setPointerCapture?.(e.pointerId);carouselTrack.style.transition='none';
+});
+carouselShell.addEventListener('pointermove',e=>{
+  if(!carouselDragging)return;
+  carouselDragOffset=e.clientX-carouselDragStart;
+  const active=slides[carouselIndex];if(active)carouselTrack.style.transform=`translateX(${carouselShell.clientWidth/2-(active.offsetLeft+active.offsetWidth/2)+carouselDragOffset}px)`;
+});
+function finishCarouselDrag(){
+  if(!carouselDragging)return;carouselDragging=false;carouselTrack.style.transition='';
+  if(Math.abs(carouselDragOffset)>35){carouselPaused=true;stepCarousel(carouselDragOffset<0?1:-1);}
+  else paintCarousel();
+  carouselDragOffset=0;
+}
+carouselShell.addEventListener('pointerup',finishCarouselDrag);
+carouselShell.addEventListener('pointercancel',finishCarouselDrag);
+window.addEventListener('resize',()=>paintCarousel(false));
+$('closeDid').onclick=()=>$('didYouKnowModal').classList.remove('open');$('didYouKnowModal').onclick=e=>{if(e.target.id==='didYouKnowModal')e.currentTarget.classList.remove('open')};
+let touchX=0;$('carouselShell').addEventListener('touchstart',e=>touchX=e.touches[0].clientX,{passive:true});$('carouselShell').addEventListener('touchend',e=>{let dx=e.changedTouches[0].clientX-touchX;if(Math.abs(dx)>35){carouselPaused=true;stepCarousel(dx<0?1:-1)}},{passive:true});
+window.addEventListener('resize',paintCarousel);
+function setPage(p){document.body.classList.toggle('in-library',p==='library');document.body.classList.toggle('in-updates',p==='updates');document.body.classList.toggle('in-records',p==='records');document.querySelectorAll('.site-nav button').forEach(b=>b.classList.toggle('active',b.id===({home:'navHome',library:'navLibrary',updates:'navUpdates',records:'navRecords'})[p]));if(p==='records'&&typeof renderRecordsUI==='function')renderRecordsUI();}
+$('navHome').onclick=()=>setPage('home');$('navLibrary').onclick=()=>setPage('library');$('navUpdates').onclick=()=>setPage('updates');setTimeout(()=>{paintCarousel();startCarousel()},100);
+
+function renderAll(){renderGlobal();renderBP();renderWU();renderLoL();renderBreak();renderValidation();renderHistory()}
+document.querySelectorAll('input,select').forEach(el=>el.addEventListener('input',renderAll));
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{
+ document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));
+ let target=b.dataset.tab;
+ document.querySelectorAll('.calc').forEach(s=>s.classList.toggle('hidden',target!=='all'&&s.id!==target));
+ $('global').classList.toggle('hidden',target!=='all');
+ $('breakpoints').classList.toggle('hidden',target!=='all'&&target!=='chop');
+}));
+$('clearHistory').addEventListener('click',()=>{history.length=0;renderHistory()});
+
+// ========== AUTHORITATIVE TALENT DATABASE ==========
+const TALENT_DB = [
+{
+  id: 'big-pick',
+  name: 'Big Pick',
+  aliases: ['B','BP','Big','BigPick','Big Pick','Mining Efficiency','Pick'],
+  misspellings: ['Big Pic','Bigpik','Bigpikc','Bgpick','BigPik'],
+  class: 'Warrior',
+  category: 'Skilling',
+  skill: 'Mining',
+  description: 'Increases Mining Efficiency and Mining AFK gains through Branch A talent scaling.',
+  practical: 'Branch A talent. Uses invested talent points (displayed level minus passive overlevels). Multiplies both ore output and Mining EXP by the same fitted F(L) curve. AoS can apply when baseline is measured at AoS 0.',
+  keywords: ['mining','efficiency','ore','ores','afk gains','branch a','resource drops','talent levels','skilling'],
+  formula: 'F(L_inv) = 1.39773980 + 1.44684254 × (L_inv / (L_inv + 112.80747804))^0.95306389 ; F(0)=1. Applied 1:1 to resource and EXP. L_inv = L_disp − floor(O).',
+  evidence: 'Experimentally fitted Phase 7 model',
+  related: ['Attacks on Simmer']
+},
+{
+  id: 'worming-undercover',
+  name: 'Worming Undercover',
+  aliases: ['W','WU','Worm','Worming','Worming Undercover','Instant Catch','WormingUndercover'],
+  misspellings: ['Worming Undercov','WormingUnder','Wormin Undercover','Worming Undercvoer','Wroming'],
+  class: 'Barbarian',
+  category: 'Skilling',
+  skill: 'Fishing',
+  description: 'Scales Fishing EXP and catches through the same Branch A relationship established for Big Pick.',
+  practical: 'Branch A talent. Uses invested points. Scales Fishing EXP and catches by F(L). AoS may apply when baseline measured at AoS 0.',
+  keywords: ['fishing','instant catch','catch','catches','afk gains','branch a','efficiency','resource drops'],
+  formula: 'Same Branch A F(L_inv) as Big Pick. Applied 1:1 to catches and Fishing EXP.',
+  evidence: 'Experimentally fitted Phase 7 model',
+  related: ['Attacks on Simmer']
+},
+{
+  id: 'log-on-logs',
+  name: 'Log On Logs',
+  aliases: ['L','LOL','Logs','Log On','Log On Logs','Log Drops','LogOnLogs','Chopping'],
+  misspellings: ['Log on Log','Logon Logs','Log On Log','Logg On Logs','Log On Loggs'],
+  class: 'Mage',
+  category: 'Skilling',
+  skill: "Choppin'",
+  description: "Increases the quantity of logs obtained per Choppin' drop via tooltip percentage and integer flooring.",
+  practical: "Branch B talent. Uses displayed level for tooltip T = 14 + 1.86 × L_disp. Q_eff = floor(Q_base × (1 + T/100)). Logs/hr scaled by Q_eff; EXP/hr unchanged. Completely ignores Attacks on Simmer. Passive overlevels count through displayed level once active. Integer flooring creates output plateaus.",
+  keywords: ['choppin','chopping','logs','log drops','branch b','quantity','floor','plateau','resource drops'],
+  formula: 'T = 14 + 1.86 × L_disp; Q_eff = floor(Q_base × (1+T/100)) when L_inv≥1 else floor(Q_base). Logs/hr = (Baseline Logs/hr / floor(Q_base)) × Q_eff. EXP unchanged. No AoS.',
+  evidence: 'Experimentally validated Branch B model with integer plateaus',
+  related: []
+},
+{
+  id: 'attacks-on-simmer',
+  name: 'Attacks on Simmer',
+  aliases: ['A','AoS','Attacks on Simmer','AFK Gains','Attack on Simmer','Attacks On Simmer','AOS'],
+  misspellings: ['Attacks on Simer','Attack on Simmer','Attacks on Simmr','Attaks on Simmer'],
+  class: 'Star Talent',
+  category: 'Star Talent',
+  skill: 'Multiplier',
+  description: 'A confirmed multiplier for Big Pick and Worming Undercover when the baseline is measured at AoS level 0. It does not affect Log On Logs.',
+  practical: 'Confirmed multiplier for Big Pick and Worming Undercover only. M_AoS = 1 + 0.4 × A / (A + 100). Do not apply it to Log On Logs. Its effect on Catching has not been confirmed.',
+  keywords: ['afk gains','aos','attack','simmer','multiplier','branch a'],
+  formula: 'M_AoS = 1 + 0.4 × A / (A + 100). Multiplies Branch A resource and EXP only under zero-AoS baseline. Zero effect on LoL.',
+  evidence: 'In-game tooltip curve used in engine',
+  related: ['Big Pick','Worming Undercover']
+}
+];
+
+// Alias priority map for exact short matches
+const EXACT_ALIAS_PRIORITY = {
+  'b': 'big-pick', 'bp': 'big-pick',
+  'w': 'worming-undercover', 'wu': 'worming-undercover',
+  'l': 'log-on-logs', 'lol': 'log-on-logs',
+  'a': 'attacks-on-simmer', 'aos': 'attacks-on-simmer'
+};
+
+function normalizeQuery(q){
+  return (q||'').toString().toLowerCase().trim().replace(/['']/g,"'").replace(/\s+/g,' ');
+}
+
+function highlightMatch(text, query){
+  if(!query) return text;
+  const q = query.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+  try{
+    return text.replace(new RegExp('('+q+')','ig'), '<mark>$1</mark>');
+  }catch(e){ return text; }
+}
+
+function scoreTalent(talent, rawQ){
+  const q = normalizeQuery(rawQ);
+  if(!q) return -1;
+  const nameL = talent.name.toLowerCase();
+  const aliases = (talent.aliases||[]).map(a=>a.toLowerCase());
+  const miss = (talent.misspellings||[]).map(a=>a.toLowerCase());
+  const skillL = (talent.skill||'').toLowerCase();
+  const keywords = (talent.keywords||[]).map(k=>k.toLowerCase());
+  const desc = ((talent.description||'')+' '+(talent.practical||'')).toLowerCase();
+
+  // 1. Exact official name
+  if(nameL === q) return 1000;
+  // 2. Exact alias / abbreviation (boost short ones)
+  if(EXACT_ALIAS_PRIORITY[q] === talent.id) return 950;
+  if(aliases.includes(q)) return 900;
+  // 3. Exact skill or mechanic keyword
+  if(skillL === q) return 800;
+  if(keywords.includes(q)) return 780;
+  // 4. Prefix name
+  if(nameL.startsWith(q)) return 700;
+  if(aliases.some(a=>a.startsWith(q))) return 680;
+  // 5. Partial name
+  if(nameL.includes(q)) return 600;
+  if(aliases.some(a=>a.includes(q))) return 580;
+  // 6. Description / keyword partial
+  if(keywords.some(k=>k.includes(q) || q.includes(k))) return 500;
+  if(desc.includes(q)) return 450;
+  // 7. Fuzzy / misspelling
+  if(miss.some(m=>m===q || m.includes(q) || q.includes(m))) return 400;
+  // simple typo tolerance: edit-distance-ish for short queries
+  if(q.length >= 3){
+    for(const a of aliases.concat([nameL])){
+      if(Math.abs(a.length-q.length) <= 2 && a.includes(q.slice(0,3))) return 350;
+    }
+  }
+  return -1;
+}
+
+function searchTalents(query){
+  const q = normalizeQuery(query);
+  if(!q) return [];
+  const scored = TALENT_DB.map(t=>({t, s: scoreTalent(t, q)})).filter(x=>x.s>=0);
+  scored.sort((a,b)=>b.s-a.s || a.t.name.localeCompare(b.t.name));
+  // dedupe by id
+  const seen = new Set();
+  const out = [];
+  for(const x of scored){
+    if(seen.has(x.t.id)) continue;
+    seen.add(x.t.id);
+    out.push(x.t);
+  }
+  // short-alias hard priority: if exact short alias, put that talent first and limit noise
+  if(EXACT_ALIAS_PRIORITY[q]){
+    const prefer = EXACT_ALIAS_PRIORITY[q];
+    out.sort((a,b)=>(a.id===prefer?-1:0)-(b.id===prefer?-1:0));
+  }
+  return out;
+}
+
+function renderLibrarySearch(){
+  const input = $('librarySearchInput');
+  if(!input) return;
+  const q = input.value;
+  const box = $('librarySearchResults');
+  const detail = $('librarySearchDetail');
+  if(!box) return;
+  if(!q.trim()){
+    box.innerHTML = '';
+    if(detail) detail.innerHTML = '';
+    return;
+  }
+  const results = searchTalents(q);
+  if(!results.length){
+    box.innerHTML = '<div class="no-results">No talents matched &quot;' + q.replace(/</g,'&lt;') + '&quot;. Try a name, abbreviation (BP, WU, LOL, AoS), skill, or mechanic.</div>';
+    if(detail) detail.innerHTML = '';
+    return;
+  }
+  const talentSprite = t => ({'big-pick':'https://idleontoolbox.com/data/UISkillIcon100.png','worming-undercover':'https://idleontoolbox.com/data/UISkillIcon115.png','log-on-logs':'https://idleontoolbox.com/data/UISkillIcon460.png','attacks-on-simmer':'https://idleontoolbox.com/data/UISkillIcon624.png'}[t.id] || '');
+  box.innerHTML = results.map(t=>`
+    <div class="talent-result" data-tid="${t.id}">
+      <img class="tr-talent-image" src="${talentSprite(t)}" alt="${t.name}" loading="lazy" onerror="this.style.visibility='hidden'">
+      <div class="tr-body">
+        <div class="tr-name">${highlightMatch(t.name, q)}</div>
+        <div class="tr-meta"><span class="tr-dot">•</span><span>${t.skill}</span></div>
+        <div class="tr-desc">${(t.description||'').slice(0,140)}${(t.description||'').length>140?'…':''}</div>
+      </div>
+    </div>`).join('');
+  // Result clicks are handled once by the delegated Library listener below.
+}
+
+// ========== RECORDS SYSTEM ==========
+const RECORDS_KEY = 'afkEngineRecords_v1';
+const RECORDS_BASELINE_KEY = 'afkEngineBaselineId_v1';
+const RECORDS_PAGE_SIZE = 40;
+let recordsCache = [];
+let recordsBaselineId = null;
+let recordsPage = 0;
+
+function loadRecords(){
+  try{
+    recordsCache = JSON.parse(localStorage.getItem(RECORDS_KEY)||'[]');
+    if(!Array.isArray(recordsCache)) recordsCache = [];
+  }catch(e){ recordsCache = []; }
+  try{ recordsBaselineId = localStorage.getItem(RECORDS_BASELINE_KEY) || null; }catch(e){ recordsBaselineId = null; }
+}
+function saveRecordsStore(){
+  try{
+    localStorage.setItem(RECORDS_KEY, JSON.stringify(recordsCache));
+    if(recordsBaselineId) localStorage.setItem(RECORDS_BASELINE_KEY, recordsBaselineId);
+    else localStorage.removeItem(RECORDS_BASELINE_KEY);
+  }catch(e){}
+}
+
+function formatNumRec(n){
+  if(!Number.isFinite(n)) return '—';
+  if(Math.abs(n) >= 1e15) return n.toExponential(3);
+  if(Math.abs(n) >= 1e6) return n.toLocaleString(undefined,{maximumFractionDigits:2});
+  return n.toLocaleString(undefined,{maximumFractionDigits:4});
+}
+
+function captureCalculatorSnapshot(){
+  // Prefer the currently visible / last-edited calculator values
+  const snapshots = [];
+  // Big Pick
+  if(Number.isFinite(num('bpDisp'))){
+    const over = Number.isFinite(num('bpOver'))?Math.floor(num('bpOver')):0;
+    const inv = num('bpDisp') - over;
+    const f = F(inv);
+    const g = aosFactor();
+    const mult = f * g;
+    const exp = Number.isFinite(num('bpExp')) ? num('bpExp')*units[$('bpExpUnit').value]*mult : NaN;
+    const ore = Number.isFinite(num('bpOre')) ? num('bpOre')*mult : NaN;
+    snapshots.push({
+      talentId:'big-pick', talentName:'Big Pick', calculator:'Mining',
+      disp:num('bpDisp'), over, inv,
+      resource:ore, resourceLabel:'ores/hr', exp, aos:Number.isFinite(num('aos'))?num('aos'):0,
+      baseMode: $('baseMode')?$('baseMode').value:'',
+      inputs:{bpDisp:num('bpDisp'),bpOver:num('bpOver'),bpExp:num('bpExp'),bpOre:num('bpOre'),aos:num('aos')}
+    });
+  }
+  // Worming
+  if(Number.isFinite(num('wuDisp'))){
+    const over = Number.isFinite(num('wuOver'))?Math.floor(num('wuOver')):0;
+    const inv = num('wuDisp') - over;
+    const f = F(inv);
+    const g = aosFactor();
+    const mult = f * g;
+    const exp = Number.isFinite(num('wuExp')) ? num('wuExp')*units[$('wuExpUnit').value]*mult : NaN;
+    const catchh = Number.isFinite(num('wuCatch')) ? num('wuCatch')*mult : NaN;
+    snapshots.push({
+      talentId:'worming-undercover', talentName:'Worming Undercover', calculator:'Fishing',
+      disp:num('wuDisp'), over, inv,
+      resource:catchh, resourceLabel:'catches/hr', exp, aos:Number.isFinite(num('aos'))?num('aos'):0,
+      baseMode: $('baseMode')?$('baseMode').value:'',
+      inputs:{wuDisp:num('wuDisp'),wuOver:num('wuOver'),wuExp:num('wuExp'),wuCatch:num('wuCatch'),aos:num('aos')}
+    });
+  }
+  // LoL — never apply AoS
+  if(Number.isFinite(num('lolDisp'))){
+    const disp=num('lolDisp'), over=Number.isFinite(num('lolOver'))?Math.floor(num('lolOver')):0, inv=disp-over;
+    const qb=Number.isFinite(num('qbase'))?num('qbase'):NaN;
+    const baseLogs=Number.isFinite(num('lolLogs'))?num('lolLogs'):NaN;
+    const baseExp=Number.isFinite(num('lolExp'))?num('lolExp')*units[$('lolExpUnit').value]:NaN;
+    let t = 14+1.86*disp;
+    if(inv<0) return snapshots;
+    let q = inv===0 ? Math.floor(qb) : Math.floor(qb*(1+t/100));
+    let q0 = Math.floor(qb), d = baseLogs/q0, logs = d*q;
+    snapshots.push({
+      talentId:'log-on-logs', talentName:'Log On Logs', calculator:"Choppin'",
+      disp, over, inv, resource:logs, resourceLabel:'logs/hr', exp:baseExp, aos:0,
+      baseMode:'n/a (LoL ignores AoS)',
+      inputs:{lolDisp:disp,lolOver:over,qbase:qb,lolLogs:baseLogs,lolExp:num('lolExp'),tooltip:t}
+    });
+  }
+  return snapshots;
+}
+
+function classifyAgainstBaseline(rec, baseline){
+  if(!baseline || baseline.id === rec.id) return {class:'baseline', label:'Baseline', resPct:0, expPct:0, resAbs:0, expAbs:0};
+  if(baseline.talentId !== rec.talentId) return {class:'unchanged', label:'Different talent', resPct:NaN, expPct:NaN, resAbs:NaN, expAbs:NaN};
+  const r0 = baseline.resource, r1 = rec.resource;
+  const e0 = baseline.exp, e1 = rec.exp;
+  const resAbs = (Number.isFinite(r0)&&Number.isFinite(r1)) ? r1-r0 : NaN;
+  const expAbs = (Number.isFinite(e0)&&Number.isFinite(e1)) ? e1-e0 : NaN;
+  const resPct = (Number.isFinite(r0)&&r0!==0&&Number.isFinite(r1)) ? (r1-r0)/r0*100 : NaN;
+  const expPct = (Number.isFinite(e0)&&e0!==0&&Number.isFinite(e1)) ? (e1-e0)/e0*100 : NaN;
+  const resUp = Number.isFinite(resPct) && resPct > 0.05;
+  const resDown = Number.isFinite(resPct) && resPct < -0.05;
+  const expUp = Number.isFinite(expPct) && expPct > 0.05;
+  const expDown = Number.isFinite(expPct) && expPct < -0.05;
+  let cls = 'unchanged', label = 'Unchanged';
+  if((resUp||expUp) && (resDown||expDown)) { cls='mixed'; label='Mixed'; }
+  else if(resUp||expUp) { cls='improvement'; label='Improvement'; }
+  else if(resDown||expDown) { cls='decrease'; label='Decrease'; }
+  return {class:cls, label, resPct, expPct, resAbs, expAbs};
+}
+
+function recordsAreEqual(a,b){
+  if(!a||!b) return false;
+  return a.talentId===b.talentId && a.disp===b.disp && a.inv===b.inv && a.resource===b.resource && a.exp===b.exp;
+}
+
+function addRecordsFromSnapshots(snaps, source){
+  if(!snaps || !snaps.length) return 0;
+  const now = new Date();
+  let added = 0;
+  for(const s of snaps){
+    if(!Number.isFinite(s.resource) && !Number.isFinite(s.exp)) continue;
+    // Preserve repeated measurements: flat hourly readings are still meaningful history.
+    const rec = {
+      id: 'r_'+now.getTime()+'_'+Math.random().toString(36).slice(2,8),
+      ts: now.getTime(),
+      iso: now.toISOString(),
+      local: now.toLocaleString(),
+      source: source||'manual',
+      ...s
+    };
+    recordsCache.push(rec);
+    added++;
+  }
+  if(added){ saveRecordsStore(); renderRecordsUI(); }
+  return added;
+}
+
+function manualSaveRecords(){
+  const snaps = captureCalculatorSnapshot();
+  const n = addRecordsFromSnapshots(snaps, 'manual');
+  if(!n) alert('Nothing new to save (no calculator values, or identical to last record).');
+  else alert('Saved '+n+' record(s).');
+}
+
+function getBaseline(){
+  if(!recordsBaselineId) return null;
+  return recordsCache.find(r=>r.id===recordsBaselineId)||null;
+}
+
+function filteredSortedRecords(){
+  const q = normalizeQuery(($('recSearch')||{}).value||'');
+  const clsFilter = ($('recFilterClass')||{}).value||'';
+  const sort = ($('recSort')||{}).value||'newest';
+  const baseline = getBaseline();
+  let list = recordsCache.map(r=>{
+    const c = classifyAgainstBaseline(r, baseline);
+    return {...r, _class:c};
+  });
+  if(q){
+    list = list.filter(r=>{
+      const hay = [r.talentName,r.calculator,r.local,r.resourceLabel,String(r.disp),String(r.inv),r._class.label,r._class.class].join(' ').toLowerCase();
+      return hay.includes(q);
+    });
+  }
+  if(clsFilter){
+    list = list.filter(r=>r._class.class===clsFilter || (clsFilter==='baseline' && r.id===recordsBaselineId));
+  }
+  list.sort((a,b)=>{
+    if(sort==='oldest') return a.ts-b.ts;
+    if(sort==='resHigh') return (b.resource||0)-(a.resource||0);
+    if(sort==='resLow') return (a.resource||0)-(b.resource||0);
+    if(sort==='expHigh') return (b.exp||0)-(a.exp||0);
+    if(sort==='class') return a._class.label.localeCompare(b._class.label) || b.ts-a.ts;
+    return b.ts-a.ts;
+  });
+  return list;
+}
+
+
+function escapeHtml(v){return String(v??'').replace(/[&<>\"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',"'":'&#39;'}[c]));}
+function chartRecordsFiltered(){
+  const talent=$('recChartTalent')?.value||'',calc=$('recChartCalculator')?.value||'';
+  const from=$('recChartFrom')?.value||'',to=$('recChartTo')?.value||'';
+  const metric=$('recChartMetric')?.value||'resource';
+  const fromTs=from?new Date(from+'T00:00:00').getTime():-Infinity;
+  const toTs=to?new Date(to+'T23:59:59.999').getTime():Infinity;
+  return recordsCache.filter(r=>Number.isFinite(r.ts)&&Number.isFinite(r[metric])&&
+    (!talent||r.talentId===talent)&&(!calc||r.calculator===calc)&&r.ts>=fromTs&&r.ts<=toTs)
+    .sort((a,b)=>a.ts-b.ts);
+}
+function renderRecordsChart(){
+  const host=$('recordsChart');if(!host)return;
+  const metric=$('recChartMetric')?.value||'resource';
+  const data=chartRecordsFiltered();
+  const label=metric==='exp'?'EXP/hr':(data[0]?.resourceLabel||'Resource/hr');
+  if(!data.length){host.innerHTML='<p class="muted">No saved measurements match these chart filters. No values are estimated or filled in.</p>';$('recordsChartDetail').textContent='Select a point when matching historical records are available.';return;}
+  const W=900,H=300,L=82,R=24,T=22,B=54,innerW=W-L-R,innerH=H-T-B;
+  const vals=data.map(r=>r[metric]),min=Math.min(...vals),max=Math.max(...vals),span=max-min||Math.max(Math.abs(max)*.05,1);
+  const x=i=>data.length===1?L+innerW/2:L+i*innerW/(data.length-1);
+  const y=v=>T+innerH-(v-(min-span*.08))/(span*1.16)*innerH;
+  const ticks=5,grid=Array.from({length:ticks},(_,i)=>{const v=min-span*.08+(span*1.16)*i/(ticks-1);const yy=y(v);return `<line x1="${L}" y1="${yy}" x2="${W-R}" y2="${yy}" stroke="currentColor" opacity=".16"/><text x="${L-10}" y="${yy+4}" text-anchor="end" fill="currentColor" opacity=".75" font-size="12">${escapeHtml(formatNumRec(v))}</text>`}).join('');
+  const pts=data.map((r,i)=>`${x(i)},${y(r[metric])}`).join(' ');
+  const circles=data.map((r,i)=>`<circle class="chart-point" tabindex="0" role="button" aria-label="${escapeHtml(r.talentName+' '+label+' '+formatNumRec(r[metric]))}" data-chart-index="${i}" cx="${x(i)}" cy="${y(r[metric])}" r="6" fill="#8ed5ff"><title>${escapeHtml(r.talentName+' · '+new Date(r.ts).toLocaleString()+' · '+label+': '+formatNumRec(r[metric]))}</title></circle>`).join('');
+  const first=new Date(data[0].ts).toLocaleDateString(),last=new Date(data[data.length-1].ts).toLocaleDateString();
+  host.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="group" aria-label="${label} history chart">${grid}<line x1="${L}" y1="${T+innerH}" x2="${W-R}" y2="${T+innerH}" stroke="currentColor" opacity=".5"/><polyline points="${pts}" fill="none" stroke="#8ed5ff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>${circles}<text x="${L}" y="${H-18}" fill="currentColor" opacity=".75" font-size="12">${escapeHtml(first)}</text><text x="${W-R}" y="${H-18}" text-anchor="end" fill="currentColor" opacity=".75" font-size="12">${escapeHtml(last)}</text><text x="18" y="${T+innerH/2}" transform="rotate(-90 18 ${T+innerH/2})" fill="currentColor" font-size="12">${escapeHtml(label)}</text></svg>`;
+  const detail=$('recordsChartDetail');
+  const showPoint=i=>{const r=data[i];if(!r)return;detail.textContent=`${new Date(r.ts).toLocaleString()} · ${r.talentName} · ${r.calculator} · Displayed level ${r.disp} · Invested points ${r.inv} · ${label}: ${formatNumRec(r[metric])}`;};
+  host.querySelectorAll('[data-chart-index]').forEach(el=>{
+    el.addEventListener('click',()=>showPoint(Number(el.dataset.chartIndex)));
+    el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();showPoint(Number(el.dataset.chartIndex));}});
+  });
+  showPoint(data.length-1);
+}
+function renderRecordsUI(){
+  renderRecordsChart();
+  const empty = $('recordsEmpty');
+  const wrap = $('recordsTableWrap');
+  const tbody = $('recordsTbody');
+  const pager = $('recordsPager');
+  if(!tbody) return;
+  const list = filteredSortedRecords();
+  if(!list.length){
+    if(empty) empty.style.display='block';
+    if(wrap) wrap.style.display='none';
+    if(pager) pager.innerHTML='';
+    return;
+  }
+  if(empty) empty.style.display='none';
+  if(wrap) wrap.style.display='block';
+  const pages = Math.max(1, Math.ceil(list.length / RECORDS_PAGE_SIZE));
+  if(recordsPage >= pages) recordsPage = pages-1;
+  const slice = list.slice(recordsPage*RECORDS_PAGE_SIZE, (recordsPage+1)*RECORDS_PAGE_SIZE);
+  tbody.innerHTML = slice.map(r=>{
+    const c = r._class;
+    const isBase = r.id === recordsBaselineId;
+    const cls = isBase ? 'baseline' : c.class;
+    const label = isBase ? 'Baseline' : c.label;
+    const resDiff = Number.isFinite(c.resPct) ? `<div class="rec-diff ${c.resPct>0?'pos':c.resPct<0?'neg':''}">${c.resPct>0?'+':''}${c.resPct.toFixed(2)}%</div>` : '';
+    const expDiff = Number.isFinite(c.expPct) ? `<div class="rec-diff ${c.expPct>0?'pos':c.expPct<0?'neg':''}">${c.expPct>0?'+':''}${c.expPct.toFixed(2)}%</div>` : '';
+    return `<tr data-rid="${r.id}">
+      <td><input type="checkbox" class="rec-check" data-rid="${r.id}"></td>
+      <td>${r.local}<div class="rec-diff">${r.source}</div></td>
+      <td><b>${r.talentName}</b><div class="rec-diff">${r.calculator}</div></td>
+      <td>Disp ${r.disp}<div class="rec-diff">Inv ${Number.isFinite(r.inv)?r.inv.toFixed(0):'—'} · O ${r.over||0}</div></td>
+      <td>${formatNumRec(r.resource)} ${r.resourceLabel||''}${resDiff}</td>
+      <td>${formatNumRec(r.exp)}${expDiff}</td>
+      <td><span class="rec-class ${cls}">${label}</span></td>
+      <td><button type="button" class="rec-btn rec-del-one" data-rid="${r.id}">✕</button></td>
+    </tr>`;
+  }).join('');
+  tbody.querySelectorAll('.rec-del-one').forEach(btn=>{
+    btn.onclick = ()=>{
+      if(!confirm('Delete this record?')) return;
+      recordsCache = recordsCache.filter(r=>r.id!==btn.dataset.rid);
+      if(recordsBaselineId===btn.dataset.rid) recordsBaselineId=null;
+      saveRecordsStore(); renderRecordsUI();
+    };
+  });
+  if(pager){
+    pager.innerHTML = `<button type="button" class="rec-btn" id="recPrevPage" ${recordsPage<=0?'disabled':''}>Prev</button>
+      <span class="muted">Page ${recordsPage+1} / ${pages} · ${list.length} records</span>
+      <button type="button" class="rec-btn" id="recNextPage" ${recordsPage>=pages-1?'disabled':''}>Next</button>`;
+    const prev=$('recPrevPage'), next=$('recNextPage');
+    if(prev) prev.onclick=()=>{recordsPage--;renderRecordsUI();};
+    if(next) next.onclick=()=>{recordsPage++;renderRecordsUI();};
+  }
+}
+
+function setPageExtended(p){
+  document.body.classList.toggle('in-library', p==='library');
+  document.body.classList.toggle('in-updates', p==='updates');
+  document.body.classList.toggle('in-records', p==='records');
+  document.querySelectorAll('.site-nav button').forEach(b=>{
+    b.classList.toggle('active',
+      (p==='home' && b.id==='navHome') ||
+      (p==='library' && b.id==='navLibrary') ||
+      (p==='updates' && b.id==='navUpdates') ||
+      (p==='records' && b.id==='navRecords')
+    );
+  });
+  if(p==='records') renderRecordsUI();
+}
+
+// Wire Library search
+(function initLibrarySearch(){
+  const input = $('librarySearchInput');
+  const clear = $('librarySearchClear');
+  if(input){
+    input.addEventListener('input', renderLibrarySearch);
+    input.addEventListener('keydown', e=>{ if(e.key==='Escape'){ input.value=''; renderLibrarySearch(); }});
+  }
+  if(clear) clear.addEventListener('click', ()=>{ if(input){ input.value=''; renderLibrarySearch(); input.focus(); }});
+})();
+
+// Wire Records
+(function initRecords(){
+  loadRecords();
+  const saveBtn = $('recSaveManual');
+  if(saveBtn) saveBtn.addEventListener('click', manualSaveRecords);
+  const setBase = $('recSetBaseline');
+  if(setBase) setBase.addEventListener('click', ()=>{
+    const checked = [...document.querySelectorAll('.rec-check:checked')];
+    if(checked.length!==1){ alert('Select exactly one record to set as baseline.'); return; }
+    recordsBaselineId = checked[0].dataset.rid;
+    saveRecordsStore(); renderRecordsUI();
+  });
+  const delSel = $('recDeleteSelected');
+  if(delSel) delSel.addEventListener('click', ()=>{
+    const ids = [...document.querySelectorAll('.rec-check:checked')].map(c=>c.dataset.rid);
+    if(!ids.length){ alert('No records selected.'); return; }
+    if(!confirm('Delete '+ids.length+' selected record(s)?')) return;
+    recordsCache = recordsCache.filter(r=>!ids.includes(r.id));
+    if(ids.includes(recordsBaselineId)) recordsBaselineId=null;
+    saveRecordsStore(); renderRecordsUI();
+  });
+  const clearAll = $('recClearAll');
+  if(clearAll) clearAll.addEventListener('click', ()=>{
+    if(!recordsCache.length) return;
+    if(!confirm('Clear ALL records permanently?')) return;
+    recordsCache = []; recordsBaselineId=null; saveRecordsStore(); renderRecordsUI();
+  });
+  const search = $('recSearch');
+  if(search) search.addEventListener('input', ()=>{ recordsPage=0; renderRecordsUI(); });
+  const sort = $('recSort');
+  if(sort) sort.addEventListener('change', ()=>{ recordsPage=0; renderRecordsUI(); });
+  const filt = $('recFilterClass');
+  if(filt) filt.addEventListener('change', ()=>{ recordsPage=0; renderRecordsUI(); });
+  const selAll = $('recSelectAll');
+  if(selAll) selAll.addEventListener('change', ()=>{
+    document.querySelectorAll('.rec-check').forEach(c=>{ c.checked = selAll.checked; });
+  });
+
+  // Independent chart filters redraw from the saved historical records.
+  ['recChartMetric','recChartTalent','recChartCalculator','recChartFrom','recChartTo'].forEach(id=>{
+    const el=$(id);if(el)el.addEventListener('change',renderRecordsChart);
+  });
+  // Hourly auto-save
+  setInterval(()=>{
+    const snaps = captureCalculatorSnapshot();
+    addRecordsFromSnapshots(snaps, 'auto');
+  }, 60*60*1000);
+})();
+
+// Extend navigation
+(function extendNav(){
+  const home = $('navHome'), lib = $('navLibrary'), upd = $('navUpdates'), rec = $('navRecords');
+  if(home) home.onclick = ()=> setPageExtended('home');
+  if(lib) lib.onclick = ()=> setPageExtended('library');
+  if(upd) upd.onclick = ()=> setPageExtended('updates');
+  if(rec) rec.onclick = ()=> setPageExtended('records');
+})();
+
+renderAll();
+$('ocrMode').dispatchEvent(new Event('change'));
+</script>
+<script>
+(function(){
+  const input=document.getElementById('libraryGuideSearch');
+  const results=document.getElementById('libraryGuideResults');
+  const cards=[...document.querySelectorAll('.library-guide-card')];
+  const targets=[
+    {name:'Big Pick · Mining calculator',terms:'big pick mining efficiency',selector:'#mining'},
+    {name:'Worming Undercover · Fishing calculator',terms:'worming undercover fishing instant catch',selector:'#fishing'},
+    {name:'Log On Logs · Choppin calculator',terms:'log on logs choppin logs quantity',selector:'#chop'},
+    {name:'Branch A · Formula reference',terms:'branch a continuous multiplier fitted formula',selector:'#formulaReference'},
+    {name:'Branch B · Formula reference',terms:'branch b quantized quantity floor breakpoint',selector:'#formulaReference'},
+    {name:'Validation lab',terms:'validation observed prediction error',selector:'#validate'}
+  ];
+  function go(selector){
+    const el=document.querySelector(selector);
+    if(!el)return;
+    const tab=el.closest('.calc-panel');
+    if(tab && tab.id){
+      const key=tab.id;
+      const btn=document.querySelector('[data-tab="'+key+'"]');
+      if(btn)btn.click();
+    }
+    el.scrollIntoView({behavior:'smooth',block:'start'});
+  }
+  document.querySelectorAll('.library-quick-links [data-jump]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.jump)));
+  if(input&&results){
+    input.addEventListener('input',()=>{
+      const q=input.value.trim().toLowerCase();
+      results.innerHTML='';
+      if(!q){results.style.display='none';return;}
+      const matches=[];
+      cards.forEach(c=>{const hay=(c.innerText+' '+(c.dataset.search||'')).toLowerCase();if(hay.includes(q))matches.push({name:c.querySelector('h3')?.innerText||'Research result',action:()=>c.scrollIntoView({behavior:'smooth',block:'center'})});});
+      targets.forEach(t=>{if((t.name+' '+t.terms).toLowerCase().includes(q))matches.push({name:t.name,action:()=>go(t.selector)});});
+      if(!matches.length){results.textContent='No matching research or calculator section.';}
+      else matches.slice(0,10).forEach(m=>{const b=document.createElement('button');b.type='button';b.textContent='↳ '+m.name;b.addEventListener('click',m.action);results.appendChild(b);});
+      results.style.display='block';
+    });
+  }
+})();
+</script><script>
+(()=>{
+ const input=document.getElementById('librarySearchInput');
+ const list=document.getElementById('recentSearchList');
+ if(!input||!list)return;
+ const KEY='afkEngineLibraryRecentSearches';
+ let recent=[];
+ try{const saved=JSON.parse(localStorage.getItem(KEY)||'[]');if(Array.isArray(saved))recent=saved.filter(x=>typeof x==='string'&&x.trim()).slice(0,3)}catch(e){}
+ function render(){
+  list.replaceChildren();
+  recent.slice(0,3).forEach(q=>{
+   const b=document.createElement('button');b.type='button';b.className='recent-search-chip';b.textContent=q;b.title=q;
+   b.addEventListener('click',()=>{input.value=q;input.dispatchEvent(new Event('input',{bubbles:true}));input.focus();});
+   list.appendChild(b);
+  });
+  list.parentElement.hidden=recent.length===0;
+ }
+ function add(q){q=(q||'').trim().replace(/\s+/g,' ');if(!q)return;recent=[q,...recent.filter(x=>x.toLowerCase()!==q.toLowerCase())].slice(0,3);try{localStorage.setItem(KEY,JSON.stringify(recent))}catch(e){}render();}
+ input.addEventListener('keydown',e=>{if(e.key==='Enter'){add(input.value);}});
+ input.addEventListener('change',()=>add(input.value));
+ render();
+})();
+</script><script>
+(function(){
+ const $=id=>document.getElementById(id);
+ const navIds={home:'navHome',library:'navLibrary',records:'navRecords',updates:'navUpdates',formulae:'navFormulae'};
+ function page(p){document.body.classList.remove('in-library','in-records','in-updates','in-formulae','in-talent');if(p==='library')document.body.classList.add('in-library');if(p==='records')document.body.classList.add('in-records');if(p==='updates')document.body.classList.add('in-updates');if(p==='formulae')document.body.classList.add('in-formulae');document.querySelectorAll('.site-nav button').forEach(b=>b.classList.toggle('active',b.id===navIds[p]));if(p==='records'&&typeof renderRecordsUI==='function')renderRecordsUI();if(p==='library')requestAnimationFrame(()=>paintCarousel(false));}
+ $('navHome').onclick=()=>page('home');$('navLibrary').onclick=()=>page('library');$('navRecords').onclick=()=>page('records');$('navUpdates').onclick=()=>page('updates');$('navFormulae').onclick=()=>{page('formulae');landing();};
+ const A=`<h3>What it calculates</h3><p>Branch A calculates the multiplier applied to both gathering resources/hr and EXP/hr for Big Pick and Worming Undercover.</p><h3>Final formula</h3><div class="mathline">\[F(L_{inv})=\begin{cases}1,&L_{inv}=0\\1.39773980+1.44684254\left(\dfrac{L_{inv}}{L_{inv}+112.80747804}\right)^{0.95306389},&L_{inv}\geq1\end{cases}\]</div><div class="mathline">\[L_{inv}=L_{displayed}-\lfloor O_{passive}\rfloor\]</div><div class="mathline">\[R_{predicted}=R_0F(L_{inv})M_{AoS}\qquad EXP_{predicted}=EXP_0F(L_{inv})M_{AoS}\]</div><h3>Variables</h3><ul><li>\(L_{inv}\): raw points invested in the talent.</li><li>\(L_{displayed}\): displayed talent level.</li><li>\(O_{passive}\): passive overlevels.</li><li>\(R_0\), \(EXP_0\): zero-point baseline rates.</li><li>\(M_{AoS}\): AoS multiplier, only when baseline AoS is zero.</li></ul><div class="mathline">\[M_{AoS}=1+\frac{0.4A_{AoS}}{A_{AoS}+100}\]</div><h3>Worked example</h3><p>At 39 raw invested points, \(F(39)\approx${(1.39773980+1.44684254*Math.pow(39/(39+112.80747804),0.95306389)).toFixed(8)}\). A baseline of 1,000 resources/hr is multiplied by this value. EXP/hr uses the same multiplier.</p><h3>Experimental validation</h3><p>The same constants were used for Big Pick and Worming Undercover across Mining and Fishing observations, with approximately 99.95% average accuracy across the tested observations. The model scales resource/hr and EXP/hr 1:1.</p><h3>Mathematical conditions</h3><ul><li>Subtract floored passive overlevels before evaluating the active curve.</li><li>At zero raw points, use exactly 1.</li><li>Do not double-apply AoS. Its confirmed effect is limited to Big Pick and Worming Undercover.</li><li>AoS does not affect Log On Logs. Its effect on Catching is unconfirmed.</li><li>AFK Info display rounding affects comparisons against observed values.</li></ul><div class="model-history"><h4>Mathematical history</h4><p>I began with an exponential hypothesis. Its persistent discrepancy led to a hyperbolic saturation model. I then isolated raw invested points from displayed level, discovered the first-point activation jump, and rebuilt the relationship as a piecewise function. The same fitted curve then worked for Worming Undercover without retuning.</p><p><i>“Why was displayed level giving me the wrong answer?”</i> Passive overlevels were being counted as invested points.</p></div>`;
+ const An=`<h3>Model structure</h3><div class="mathline">\[F(L)=\begin{cases}1,&L=0\\S_0+A\left(\dfrac{L}{L+C}\right)^n,&L\geq1\end{cases}\]</div><p>\(S_0=1.39773980\), \(A=1.44684254\), \(C=112.80747804\), \(n=0.95306389\).</p><h3>Input reconstruction</h3><div class="mathline">\[L_{inv}=L_{displayed}-\lfloor O_{passive}\rfloor\]</div><p>The independent variable is raw invested points. Passive overlevels are excluded from Branch A scaling.</p><h3>Derivation progression</h3><ol><li>Phase 1: exponential hypothesis \(1+1.613267(1-e^{-0.00782487B})\), with persistent residual discrepancy.</li><li>Phases 2–3: generalized hyperbolic fit; the steep exponent was later traced to passive overlevels in the calibration account.</li><li>Phase 4: controlled comparisons isolated raw invested points and the first-point activation jump.</li><li>Phases 5–6: shared constants across Big Pick and Worming Undercover, with 1:1 resource/EXP scaling.</li><li>Phase 7: Branch A retained while Choppin' was separated into quantized Branch B.</li></ol><h3>Historical fitted models</h3><div class="mathline">\[F_1(B)=1+1.613267(1-e^{-0.00782487B})\]</div><p>The initial 16-run average was 1.263244× versus a 1.232024× model prediction. The later three-class subset averaged 1.243564×.</p><div class="mathline">\[F_3(B)=1+1.75548547\left(\frac{B}{B+5.40856915}\right)^{12.66638611}\]</div><p>The steep exponent was associated with passive overlevels in the calibration account. Phase 4 then isolated the first-point activation jump and produced the intermediate fit \(S_0=1.41260077\), \(A=1.27868762\), \(C=34.39443477\), \(n=2.18989302\), with error below 0.25%.</p><p>The final shared Branch A constants are the values displayed above. All For Kill has no effect on gathering actives.</p><h3>Worked substitution</h3><div class="mathline">\[F(39)=1.39773980+1.44684254\left(\frac{39}{151.80747804}\right)^{0.95306389}\approx${(1.39773980+1.44684254*Math.pow(39/(39+112.80747804),0.95306389)).toFixed(8)}\]</div><h3>Rate equations</h3><div class="mathline">\[M_{AoS}=1+\frac{0.4A_{AoS}}{A_{AoS}+100}\]</div><div class="mathline">\[R=R_0F(L_{inv})M_{AoS}\qquad EXP=EXP_0F(L_{inv})M_{AoS}\]</div><h3>Validation</h3><p>Approximately 99.95% average accuracy across tested Mining and Fishing observations. Shared constants were retained across the two Branch A talents.</p><h3>Residual and percentage error</h3><div class="mathline">\[e_i=R_{observed,i}-R_{predicted,i}\qquad PE_i=\frac{|e_i|}{R_{observed,i}}\times100\%\]</div><p>Residuals are evaluated against the displayed AFK Info value, so display rounding is part of the comparison. The reported aggregate fit is approximately 99.95% average accuracy across the tested observations.</p><h3>Boundary conditions</h3><ul><li>\(F(0)=1\); active curve for \(L_{inv}\geq1\).</li><li>Passive overlevels are floored before subtraction.</li><li>AoS is only applied to a baseline measured at AoS level zero.</li><li>Displayed AFK Info rounding contributes comparison quantization.</li></ul>`;
+ const B=`<h3>What it calculates</h3><p>Branch B calculates effective whole-number logs per drop. The talent changes logs/hr through quantity quantization; EXP/hr remains unchanged.</p><h3>Final formula</h3><div class="mathline">\[L_{disp}=\lfloor O_{passive}\rfloor+L_{inv}\]</div><div class="mathline">\[T(L_{disp})=14+1.86L_{disp}\]</div><div class="mathline">\[Q_{eff}=\begin{cases}\lfloor Q_{base}\rfloor,&L_{inv}=0\\\left\lfloor Q_{base}\left(1+\dfrac{T(L_{disp})}{100}\right)\right\rfloor,&L_{inv}\geq1\end{cases}\]</div><div class="mathline">\[D_{base}=\frac{R_{0,logs}}{\lfloor Q_{base}\rfloor}\qquad R_{logs}=D_{base}Q_{eff}\qquad EXP_{predicted}=EXP_0\]</div><h3>Variables</h3><ul><li>\(L_{inv}\): raw invested points, used to determine activation.</li><li>\(L_{disp}\): displayed level, used by the tooltip relationship.</li><li>\(Q_{base}\): unrounded base quantity.</li><li>\(Q_{eff}\): floored effective quantity per drop.</li><li>\(D_{base}\): baseline drop rate.</li></ul><h3>Worked example</h3><p>At displayed level 41, \(T=14+1.86(41)=90.26\%\). With \(Q_{base}=4.007\), the unrounded product is approximately 7.624, so \(Q_{eff}=\lfloor7.624\rfloor=7\).</p><h3>Experimental validation</h3><p>Level 41 and 42 both produce effective quantity 7 and approximately 14,351 logs/hr. At level 100, quantity reaches 12 and logs/hr approximately 24,602. At level 140, quantity reaches 15 and logs/hr approximately 30,752. EXP/hr remained 118K in the cited observations.</p><h3>Mathematical conditions</h3><ul><li>Use displayed level in the tooltip term.</li><li>Passive overlevels contribute to displayed level once at least one raw point is invested.</li><li>At zero raw points, floor the base quantity directly.</li><li>The floor operation is essential. Do not round to the nearest integer.</li><li>Attacks on Simmer does not affect Log On Logs.</li></ul><div class="model-history"><h4>Mathematical history</h4><p>I observed logs/hr increasing in steps while EXP/hr stayed unchanged. The steps came from the quantity-per-drop calculation followed by an integer floor. That explained the plateaus where the tooltip rose but effective quantity did not.</p><p><i>“Why did another level give me no extra logs?”</i> The unrounded product had not crossed the next integer boundary.</p></div>`;
+ const Bn=`<h3>Formal model</h3><div class="mathline">\[T(L_{disp})=14+1.86L_{disp}\]</div><div class="mathline">\[Q_{eff}=\begin{cases}\lfloor Q_{base}\rfloor,&L_{inv}=0\\\left\lfloor Q_{base}\left(1+\frac{T(L_{disp})}{100}\right)\right\rfloor,&L_{inv}\geq1\end{cases}\]</div><h3>Variable reconstruction</h3><div class="mathline">\[L_{disp}=\lfloor O_{passive}\rfloor+L_{inv}\]</div><p>Raw investment determines whether the talent is active. Displayed level determines the tooltip percentage once active.</p><h3>Worked substitution</h3><div class="mathline">\[T(41)=14+1.86(41)=90.26\%\]</div><div class="mathline">\[Q_{raw}=4.007(1+0.9026)=7.624\]</div><div class="mathline">\[Q_{eff}=\lfloor7.624\rfloor=7\]</div><div class="mathline">\[D_{base}=\frac{8200.57}{\lfloor4.007\rfloor}=2050.1425\]</div><div class="mathline">\[R_{logs}=2050.1425(7)\approx14351\]</div><h3>Validation observations</h3><table><thead><tr><th>Displayed level</th><th>Tooltip</th><th>Effective quantity</th><th>Logs/hr</th></tr></thead><tbody><tr><td>41</td><td>90.26%</td><td>7</td><td>14,351</td></tr><tr><td>42</td><td>92.12%</td><td>7</td><td>14,351</td></tr><tr><td>100</td><td>200%</td><td>12</td><td>24,602</td></tr><tr><td>140</td><td>274%</td><td>15</td><td>30,752</td></tr></tbody></table><p>EXP/hr remained at 118K across the cited observations.</p><h3>Boundary conditions</h3><ul><li>Inactive case is evaluated separately at \(L_{inv}=0\).</li><li>Floor quantization creates plateaus.</li><li>AoS is excluded.</li><li>EXP/hr is invariant to Log On Logs in the observed model.</li></ul>`;
+ function landing(){ $('formulaeLanding').classList.remove('hidden');$('formulaDetail').classList.add('hidden');$('formulaDetail').innerHTML=''; }
+ function formula(branch,mode='noob'){const detail=$('formulaDetail');const content=branch==='A'?(mode==='noob'?A:An):(mode==='noob'?B:Bn);$('formulaeLanding').classList.add('hidden');detail.classList.remove('hidden');detail.innerHTML=`<button class="formula-back" id="formulaBack">← Formulae</button><div class="formula-mode-row"><div><div class="kicker">${branch==='A'?'Big Pick · Worming Undercover':'Log On Logs · Choppin\''}</div><h2>Branch ${branch} Formula</h2></div><div class="formula-mode-toggle"><button data-mode="noob" class="${mode==='noob'?'active':''}">🐣 Noob mode</button><button data-mode="nerd" class="${mode==='nerd'?'active':''}">🤓 Nerd mode</button></div></div>${content}`;$('formulaBack').onclick=landing;detail.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>formula(branch,b.dataset.mode));if(window.MathJax?.typesetPromise)window.MathJax.typesetPromise([detail]);}
+ document.querySelectorAll('.formula-branch-card').forEach(b=>b.onclick=()=>formula(b.dataset.branch));
+ const calc={ 'big-pick':['screenshotScanner','global','mining'], 'worming-undercover':['screenshotScanner','global','fishing'], 'log-on-logs':['screenshotScanner','chop','breakpoints'], 'attacks-on-simmer':['global'] };
+  function openTalent(id){const db=(typeof TALENT_DB!=='undefined')?TALENT_DB:[];const t=db.find(x=>x.id===id);if(!t)return;page('library');document.body.classList.add('in-talent');const detail=$('librarySearchDetail');const branch=id==='log-on-logs'?'B':'A';const branchLabel=id==='attacks-on-simmer'?'Global modifier':branch==='A'?'Branch A':'Branch B';const finding=id==='attacks-on-simmer'?'Attacks on Simmer modifies Big Pick and Worming Undercover only; it has no effect on Log On Logs.':id==='log-on-logs'?'Logs/hr changes through integer quantity steps while EXP/hr remains unchanged.':'Resource/hr and EXP/hr follow the same Branch A multiplier.';const formulaLabel=id==='attacks-on-simmer'?'View Branch A and AoS multiplier formula':'Open Branch '+branch+' Formula';detail.innerHTML=`<article class="talent-detail-card"><button class="formula-back" id="talentBack">← Library</button><h2>${t.name}</h2><div class="talent-detail-meta">${t.class} · ${t.skill} · ${branchLabel}</div><p>${t.description}</p><p>${t.practical}</p><p><strong>Research finding:</strong> ${t.evidence}. ${finding}</p><p><a href="#" class="talent-formula-link" id="talentFormula">${formulaLabel} →</a></p><div class="talent-calculator-host" id="talentCalculatorHost"><h3>Calculate ${t.name}</h3></div></article>`; $('talentBack').onclick=()=>{document.body.classList.remove('in-talent');detail.innerHTML='';page('library')};$('talentFormula').onclick=e=>{e.preventDefault();page('formulae');formula(branch)};const host=$('talentCalculatorHost');(calc[id]||[]).forEach(x=>{const el=$(x);if(el)host.appendChild(el)});if(window.MathJax?.typesetPromise)window.MathJax.typesetPromise([detail]);}
+ window.openTalentPage=openTalent;
+
+ $('librarySearchResults')?.addEventListener('click',e=>{const row=e.target.closest('.talent-result');if(row)openTalent(row.dataset.tid)});
+ // Search history is capped at three entries.
+ const input=$('librarySearchInput'),recent=$('recentSearchList'),key='afkEngineRecentSearches_v1';let items=[];try{items=JSON.parse(localStorage.getItem(key)||'[]')}catch(e){};function paintRecent(){if(recent)recent.innerHTML=items.slice(0,3).map((v,i)=>`<button class="recent-search-chip" data-i="${i}">${v.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}</button>`).join('')};paintRecent();input?.addEventListener('change',()=>{const v=input.value.trim();if(v){items=[v,...items.filter(x=>x.toLowerCase()!==v.toLowerCase())].slice(0,3);try{localStorage.setItem(key,JSON.stringify(items))}catch(e){}paintRecent()}});recent?.addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b&&input){input.value=items[+b.dataset.i];input.dispatchEvent(new Event('input',{bubbles:true}))}});
+})();
+</script>
+
+<style id="comic-sans-global-fix">
+html, body, body * , body *::before, body *::after { font-family: "Comic Sans MS", "Comic Sans", cursive !important; }
+</style>
+</body></html>
