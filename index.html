@@ -262,7 +262,7 @@ body.in-records #navRecords{opacity:1;border-color:var(--accent);color:var(--acc
 .records-chart-filters label{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:.85rem}
 .records-chart-filters input,.records-chart-filters select,.records-chart-head select{max-width:100%;min-width:0}
 .records-chart{width:100%;min-height:180px;overflow:hidden}
-.records-chart svg{display:block;width:100%;height:auto;min-height:180px;touch-action:pan-y}
+.records-chart svg{display:block;width:100%;height:auto;min-height:220px;touch-action:pan-y}
 .records-chart .chart-point{cursor:pointer;stroke:var(--panel);stroke-width:2}
 .records-chart .chart-point:focus{outline:none;stroke:var(--accent);stroke-width:4}
 .records-chart-detail{margin-top:8px;padding:10px 12px;border-radius:9px;background:rgba(255,255,255,.045);color:var(--muted);font-size:.9rem;overflow-wrap:anywhere}
@@ -855,19 +855,10 @@ updateOcrSkillPresentation();
 function initRegistryCarousel(){
  const track=$('carouselTrack'),shell=$('carouselShell');
  if(!track||!shell||!Array.isArray(TALENT_DB)||!Array.isArray(LIBRARY_CLASSIFICATIONS))return;
- const didContent={
-  'big-pick':["Big Pick · Mining","Branch A scales Mining EXP and ore output by the same fitted talent multiplier F(L). AoS also affects Mining when it is not already included in the baseline."],
-  'worming-undercover':["Worming Undercover · Fishing","Branch A scales Fishing EXP and catches by the same fitted talent multiplier F(L). Attacks on Simmer affects Worming Undercover when it is not already included in the baseline."],
-  'log-on-logs':["Log On Logs · Choppin'","Log On Logs follows Branch B. Its resource prediction uses an integer-floor operation, creating plateaus where the tooltip percentage rises but effective quantity per drop stays unchanged. AoS does not affect Log On Logs."],
-  'attacks-on-simmer':["Attacks on Simmer · Star Talent","Attacks on Simmer is not a global modifier. It affects Big Pick and Worming Undercover only, not Log On Logs."]
- };
+ const didContent={};
  TALENT_DB.forEach(t=>{
-  if(!didContent[t.id]){
-   const classification=LIBRARY_CLASSIFICATIONS.find(c=>c.members.includes(t.id));
-   const source=String(t.practical||t.description||("This entry belongs to the "+(classification?.name||t.category||"Library")+" system."));
-   const brief=source.length>260?source.slice(0,257).trimEnd()+"…":source;
-   didContent[t.id]=[t.name+" · "+(classification?.name||t.category||"Library entry"),brief];
-  }
+  const classification=LIBRARY_CLASSIFICATIONS.find(c=>c.members.includes(t.id));
+  didContent[t.id]=[t.name+" · "+(classification?.name||t.category||"Library entry"),libraryGeneralInfo(t)];
  });
  const items=TALENT_DB.map(t=>({key:'entry:'+t.id,entry:t}));
  const chemistrySet=TALENT_DB.find(t=>t.id==='my-1st-chemistry-set');
@@ -1395,23 +1386,54 @@ function renderLibrarySearch(){
  if(detail)detail.innerHTML='';
 }
 const LIBRARY_GENERAL_INFO={
- 'big-pick':"A Warrior talent that can improve Mining EXP and ore gains while active.",
- 'worming-undercover':"A Fishing talent that can improve Fishing EXP and catch gains when on the hotbar.",
- 'log-on-logs':"A Choppin' talent that can increase the number of logs gained from each drop when on the hotbar.",
- 'attacks-on-simmer':"A talent modifier that can strengthen certain active gathering talents.",
- 'exp-converter':"A star talent that converts skill exp into class exp. Given the current mining expansion, it may seem relevant.",
- 'convert-better-darnit':"A star talent that can improve the Class EXP gained through Exp Converter.",
- 'sandy-pot-card':"A card that can increase the EXP conversion bonus.",
- 'forest-fibre-card':"A card that can increase the EXP conversion bonus.",
- 'thumb-pow':"A vial that can improve the Class EXP gained through Exp Converter.",
- 'my-1st-chemistry-set':"A Laboratory bonus that can strengthen the effects of Alchemy Vials.",
- 'vial-mastery':"A Rift bonus that can improve Alchemy Vial bonuses.",
- 'vial-overtune':"An Upgrade Vault upgrade that can increase Alchemy Vial bonuses.",
- 'pot-of-gold-pack':"A bundle that can increase the Upgrade Vault's maximum upgrade level.",
- 'omega-motherboard':"An Omega chip that can double a card bonus in a specific slot.",
- 'omega-nanochip':"An Omega chip that can double a card bonus in a specific slot."
+ 'big-pick':"A Warrior talent that boosts Mining Efficiency and can increase both ore gains and Mining EXP when assigned to the active bar.",
+ 'worming-undercover':"A Fishing talent that can increase both catch gains and Fishing EXP when placed on the active bar.",
+ 'log-on-logs':"A Choppin' talent that increases logs gained per drop, which can raise Logs/hr. It does not increase EXP/hr.",
+ 'attacks-on-simmer':"A Star Talent that boosts AFK gains from certain active talents. My tests confirm it affects Big Pick and Worming Undercover, but not Log On Logs.",
+ 'exp-converter':"A Star Talent that converts Skill EXP into Class EXP. Its displayed value tells you how much Class EXP is gained per 100 Skill EXP.",
+ 'convert-better-darnit':"A Star Talent that improves the Class EXP produced by Exp Converter, with its bonus scaling alongside the relevant skill level.",
+ 'sandy-pot-card':"A card that gives +12% EXP Conversion from Talent at base tier. Higher card tiers increase this bonus.",
+ 'forest-fibre-card':"The Forest Tree Card gives +8% EXP Conversion from Talent at base tier. Higher card tiers increase this bonus.",
+ 'thumb-pow':"An Alchemy Vial that gives extra Class EXP when Skill EXP is converted through Exp Converter.",
+ 'my-1st-chemistry-set':"A Laboratory mainframe bonus that doubles the bonuses of all Alchemy Vials, including Thumb POW.",
+ 'vial-mastery':"A Rift bonus that gives each Gold Crown Vial a 1.02× boost to all Vial Bonuses.",
+ 'vial-overtune':"An Upgrade Vault upgrade that boosts all Vial Bonuses, from 1.10× at level 1 up to 1.30× at its normal level-3 cap.",
+ 'pot-of-gold-pack':"A premium bundle that gives the Potluck Pet, 1,500 Pet Crystals, 3,200 gems, +10 Upgrade Vault maximum levels, and +10 Event Plays.",
+ 'omega-motherboard':"An Omega chip that doubles the bonus of the card equipped in the bottom-right card slot. Only one can be equipped per player.",
+ 'omega-nanochip':"An Omega chip that doubles the bonus of the card equipped in the top-left card slot. Only one can be equipped per player."
 };
 function libraryGeneralInfo(entry){return LIBRARY_GENERAL_INFO[entry.id]||entry.description||"No brief experimental finding has been recorded for this entry yet.";}
+const LIBRARY_WIKI_REFERENCES={
+ 'big-pick':{url:"https://idleontoolbox.com/wiki/talent/big-pick",label:"Big Pick"},
+ 'worming-undercover':{url:"https://idleontoolbox.com/wiki/class/barbarian",label:"Barbarian talents"},
+ 'log-on-logs':{url:"https://idleontoolbox.com/wiki/talent/log-on-logs",label:"Log On Logs"},
+ 'attacks-on-simmer':{url:"https://idleon.guide/attacks-on-simmer/",label:"Attacks on Simmer"},
+ 'exp-converter':{url:"https://idleontoolbox.com/wiki",label:"Idleon Toolbox Wiki"},
+ 'convert-better-darnit':{url:"https://idleontoolbox.com/wiki/task-board/merit-shops/yum-yum-desert-merit-shop",label:"Yum-Yum Desert Merit Shop"},
+ 'sandy-pot-card':{url:"https://idleontoolbox.com/wiki/item/sandy-pot-card",label:"Sandy Pot Card"},
+ 'forest-fibre-card':{url:"https://idleontoolbox.com/wiki/item/forest-tree-card",label:"Forest Tree Card"},
+ 'thumb-pow':{url:"https://idleontoolbox.com/account/world-2/vials",label:"Alchemy Vials"},
+ 'my-1st-chemistry-set':{url:"https://idleontoolbox.com/wiki/laboratory/bonuses",label:"Laboratory Bonuses"},
+ 'vial-mastery':{url:"https://idleontoolbox.com/wiki/rift/bonuses/vial-mastery",label:"Vial Mastery"},
+ 'vial-overtune':{url:"https://idleontoolbox.com/wiki/upgrade-vault",label:"Upgrade Vault"},
+ 'pot-of-gold-pack':{url:"https://www.digitaltq.com/wiki/idleon/gem-shop-guide",label:"Gem Shop and Pot of Gold Pack"},
+ 'omega-motherboard':{url:"https://idleontoolbox.com/wiki/laboratory/chips",label:"Laboratory Chips"},
+ 'omega-nanochip':{url:"https://idleontoolbox.com/wiki/laboratory/chips",label:"Laboratory Chips"}
+};
+const LIBRARY_CLASS_WIKI_REFERENCES={
+ 'class-star-talent':{url:"https://idleontoolbox.com/wiki",label:"Idleon Toolbox Wiki"},
+ 'class-mining':{url:"https://idleontoolbox.com/wiki/talent/big-pick",label:"Mining talent reference"},
+ 'class-fishing':{url:"https://idleontoolbox.com/wiki/class/barbarian",label:"Barbarian and Fishing talents"},
+ 'class-choppin':{url:"https://idleontoolbox.com/wiki/talent/log-on-logs",label:"Choppin' talent reference"},
+ 'class-cards':{url:"https://idleontoolbox.com/wiki/item/sandy-pot-card",label:"Card reference"},
+ 'class-vials':{url:"https://idleontoolbox.com/account/world-2/vials",label:"Alchemy Vials"},
+ 'class-vial-bonus':{url:"https://idleontoolbox.com/wiki/rift/bonuses",label:"Rift Vial Bonuses"},
+ 'class-bundles':{url:"https://www.digitaltq.com/wiki/idleon/gem-shop-guide",label:"Gem Shop bundles"},
+ 'class-chip':{url:"https://idleontoolbox.com/wiki/laboratory/chips",label:"Laboratory Chips"}
+};
+function libraryWikiReference(entry){const ref=entry&&LIBRARY_WIKI_REFERENCES[entry.id];return ref?'<p class="library-source">Wiki reference: <a href="'+ref.url+'" target="_blank" rel="noopener">'+ref.label+'</a></p>':'';}
+function libraryClassWikiReference(entry){const ref=entry&&LIBRARY_CLASS_WIKI_REFERENCES[entry.id];return ref?'<p class="library-source">Wiki reference: <a href="'+ref.url+'" target="_blank" rel="noopener">'+ref.label+'</a></p>':'';}
+
 function initExpConverterCalculator(detail){
  const input=detail.querySelector('#expConverterSkillExp');
  const conversionInput=detail.querySelector('#expConverterRate');
@@ -1524,7 +1546,7 @@ function openLibraryItem(id){
   const target=libraryEntry(r.targetId)||libraryClass(r.targetId);if(!target)return '';
   return '<button class="library-related-item" type="button" data-related-id="'+target.id+'">'+libraryImage(target)+'<span class="library-related-copy"><strong>'+target.name+'</strong><small>'+r.type+' · '+r.reason+'</small></span></button>';
  }).join(''):'<p class="library-classification-note">No verified relationships are currently registered.</p>';
- const source=t.source?'<p class="library-source">Wiki reference: <a href="'+t.source+'" target="_blank" rel="noopener">View source description</a></p>':'';
+ const source=libraryWikiReference(t);
  const calculator=id==='exp-converter'?'<section class="library-section exp-converter-calculator"><h3>Exp Converter Calculator</h3><p>Enter your Skill EXP/hr and the displayed Class EXP conversion while Exp Converter is on your hotbar. The displayed conversion is Class EXP gained per 100 Skill EXP.</p><label for="expConverterSkillExp">Skill EXP/hr</label><div class="exp-converter-input-row"><input id="expConverterSkillExp" type="text" inputmode="decimal" autocomplete="off" placeholder="Enter Skill EXP/hr"><div class="exp-converter-suffix-buttons" aria-label="Skill EXP suffix"><button type="button" data-exp-suffix="K">K</button><button type="button" data-exp-suffix="M">M</button><button type="button" data-exp-suffix="B">B</button><button type="button" data-exp-suffix="T">T</button><button type="button" data-exp-suffix="Q">Q</button><button type="button" data-exp-suffix="QQ">QQ</button><button type="button" data-exp-suffix="QQQ">QQQ</button><button type="button" data-exp-custom-toggle aria-expanded="false">Custom</button></div><div class="exp-converter-custom hidden" data-exp-custom-wrap><label for="expConverterCustomMultiplier">Custom number</label><div class="exp-custom-input-wrap"><input id="expConverterCustomMultiplier" type="text" inputmode="decimal" autocomplete="off" placeholder="Enter a number"><button type="button" class="exp-custom-e-button" data-exp-exponent-open aria-label="Choose scientific exponent" aria-haspopup="dialog" aria-expanded="false">e</button></div><div class="exp-exponent-overlay hidden" data-exp-exponent-overlay><div class="exp-exponent-popup" role="dialog" aria-modal="true" aria-label="Choose scientific exponent"><div class="exp-exponent-popup-head"><strong>Choose exponent</strong><button type="button" data-exp-exponent-close aria-label="Close exponent selector">×</button></div><p>Select a power of ten from 1e1 to 1e41.</p><div class="exp-exponent-options" data-exp-exponent-options></div></div></div></div></div><label for="expConverterRate">Displayed Class EXP conversion (per 100 Skill EXP)</label><div class="exp-converter-input-row"><input id="expConverterRate" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 3,026"><div class="exp-converter-suffix-buttons" aria-label="Conversion suffix"><button type="button" data-conversion-suffix="K">K</button><button type="button" data-conversion-suffix="M">M</button></div></div><div class="result exp-converter-results"><div class="metric"><span>Class EXP per hour</span><strong data-exp-period="hour">—</strong></div><div class="metric"><span>Class EXP per day</span><strong data-exp-period="day">—</strong></div><div class="metric"><span>Class EXP per week</span><strong data-exp-period="week">—</strong></div><div class="metric"><span>Class EXP per month</span><strong data-exp-period="month">—</strong></div><div class="metric"><span>Class EXP per year</span><strong data-exp-period="year">—</strong></div></div><p class="muted">Month = 30 days. Year = 365 days. Skill EXP supports K, M, B, T, Q, QQ, and QQQ, plus a Custom scientific multiplier with selectable exponents from 1e1 to 1e41. Read the conversion value from the talent tooltip while Exp Converter is on your hotbar.</p></section>':'';
  detail.innerHTML='<article class="talent-detail-card"><button class="formula-back" id="talentBack">← Library</button><div class="library-entry-heading">'+libraryImage(t)+'<div><div class="library-entry-kicker">'+t.category+' · '+t.skill+'</div><h2>'+t.name+'</h2></div></div><section class="library-section"><h3>General Info</h3><p>'+libraryGeneralInfo(t)+'</p>'+source+'</section>'+calculator+'<div class="talent-calculator-host" id="talentCalculatorHost"></div>'+(links.length?'<section class="library-section"><h3>Relevant Stuff</h3><div class="library-related-list">'+related+'</div></section>':'')+'</article>';
  const toolHost=$('talentCalculatorHost');
@@ -1548,7 +1570,7 @@ function openLibraryClassification(id){
   const target=libraryEntry(r.targetId)||libraryClass(r.targetId);if(!target)return '';
   return '<button class="library-related-item" type="button" data-related-id="'+target.id+'">'+libraryImage(target)+'<span class="library-related-copy"><strong>'+target.name+'</strong><small>'+r.type+' · '+r.reason+'</small></span></button>';
  }).join(''):'<p class="library-classification-note">No verified cross-classification relationships are currently registered.</p>';
- detail.innerHTML='<article class="talent-detail-card"><button class="formula-back" id="talentBack">← Library</button><div class="library-entry-heading">'+libraryImage(c)+'<div><div class="library-entry-kicker">Classification</div><h2>'+c.name+'</h2></div></div><p>'+c.description+'</p><section class="library-section"><h3>Entries</h3><div class="library-related-list">'+members.map(m=>'<button class="library-related-item" type="button" data-related-id="'+m.id+'">'+libraryImage(m)+'<span class="library-related-copy"><strong>'+m.name+'</strong><small>'+m.category+' · '+m.skill+'</small></span></button>').join('')+'</div></section>'+(links.length?'<section class="library-section"><h3>Relevant Stuff</h3><div class="library-related-list">'+related+'</div></section>':'')+'</article>';
+ detail.innerHTML='<article class="talent-detail-card"><button class="formula-back" id="talentBack">← Library</button><div class="library-entry-heading">'+libraryImage(c)+'<div><div class="library-entry-kicker">Classification</div><h2>'+c.name+'</h2></div></div><p>'+c.description+'</p>'+libraryClassWikiReference(c)+'<section class="library-section"><h3>Entries</h3><div class="library-related-list">'+members.map(m=>'<button class="library-related-item" type="button" data-related-id="'+m.id+'">'+libraryImage(m)+'<span class="library-related-copy"><strong>'+m.name+'</strong><small>'+m.category+' · '+m.skill+'</small></span></button>').join('')+'</div></section>'+(links.length?'<section class="library-section"><h3>Relevant Stuff</h3><div class="library-related-list">'+related+'</div></section>':'')+'</article>';
  $('talentBack').onclick=()=>{document.body.classList.remove('in-talent');detail.innerHTML='';$('navLibrary')?.click();};
  detail.querySelectorAll('[data-related-id]').forEach(b=>b.addEventListener('click',()=>{
   const targetId=b.dataset.relatedId;
@@ -1712,24 +1734,24 @@ function filteredSortedRecords(ds){
   return list;
 }
 function renderDatasetChart(ds){
-  const host=$('recordsChart-'+ds.id),detail=$('recordsChartDetail-'+ds.id);if(!host||!detail)return;
-  const metric=$('recChartMetric-'+ds.id)?.value||'resource';
-  const data=ds.records.filter(r=>Number.isFinite(r.ts)&&Number.isFinite(r[metric])).sort((a,b)=>a.ts-b.ts);
-  const label=metric==='exp'?'EXP/hr':(data[0]?.resourceLabel||'Resource/hr');
-  if(!data.length){host.innerHTML='<p class="muted">No saved measurements for this metric yet.</p>';detail.textContent='Select a chart point to inspect its saved measurement.';return;}
-  const W=900,H=300,L=112,R=24,T=22,B=54,innerW=W-L-R,innerH=H-T-B;
-  const vals=data.map(r=>r[metric]),min=Math.min(...vals),max=Math.max(...vals),span=max-min||Math.max(Math.abs(max)*.05,1);
-  const x=i=>data.length===1?L+innerW/2:L+i*innerW/(data.length-1);
-  const y=v=>T+innerH-(v-(min-span*.08))/(span*1.16)*innerH;
-  const ticks=5,grid=Array.from({length:ticks},(_,i)=>{const v=min-span*.08+(span*1.16)*i/(ticks-1),yy=y(v);return '<line x1="'+L+'" y1="'+yy+'" x2="'+(W-R)+'" y2="'+yy+'" stroke="currentColor" opacity=".16"/><text x="'+(L-16)+'" y="'+(yy+4)+'" text-anchor="end" fill="currentColor" opacity=".75" font-size="12">'+escapeHtml(formatChartTick(v))+'</text>';}).join('');
-  const pts=data.map((r,i)=>x(i)+','+y(r[metric])).join(' ');
-  const circles=data.map((r,i)=>'<circle class="chart-point" tabindex="0" role="button" aria-label="'+escapeHtml(r.talentName+' '+label+' '+formatNumRec(r[metric]))+'" data-chart-index="'+i+'" cx="'+x(i)+'" cy="'+y(r[metric])+'" r="6" fill="#8ed5ff"><title>'+escapeHtml(r.talentName+' · '+new Date(r.ts).toLocaleString()+' · '+label+': '+formatNumRec(r[metric]))+'</title></circle>').join('');
-  const first=new Date(data[0].ts).toLocaleDateString(),last=new Date(data[data.length-1].ts).toLocaleDateString();
-  host.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" role="group" aria-label="'+escapeHtml(label)+' history chart">'+grid+'<line x1="'+L+'" y1="'+(T+innerH)+'" x2="'+(W-R)+'" y2="'+(T+innerH)+'" stroke="currentColor" opacity=".5"/><polyline points="'+pts+'" fill="none" stroke="#8ed5ff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/> '+circles+'<text x="'+L+'" y="'+(H-18)+'" fill="currentColor" opacity=".75" font-size="12">'+escapeHtml(first)+'</text><text x="'+(W-R)+'" y="'+(H-18)+'" text-anchor="end" fill="currentColor" opacity=".75" font-size="12">'+escapeHtml(last)+'</text><text x="24" y="'+(T+innerH/2)+'" transform="rotate(-90 24 '+(T+innerH/2)+')" fill="currentColor" font-size="12">'+escapeHtml(label)+'</text></svg>';
-  const showPoint=i=>{const rec=data[i];if(rec)detail.textContent=new Date(rec.ts).toLocaleString()+' · '+rec.talentName+' · '+rec.calculator+' · Displayed level '+rec.disp+' · Invested points '+rec.inv+' · '+label+': '+formatNumRec(rec[metric]);};
-  host.querySelectorAll('[data-chart-index]').forEach(el=>{el.addEventListener('click',()=>showPoint(Number(el.dataset.chartIndex)));el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();showPoint(Number(el.dataset.chartIndex));}});});
-  showPoint(data.length-1);
-}
+   const host=$('recordsChart-'+ds.id),detail=$('recordsChartDetail-'+ds.id);if(!host||!detail)return;
+   const metric=$('recChartMetric-'+ds.id)?.value||'resource';
+   const data=ds.records.filter(r=>Number.isFinite(r.ts)&&Number.isFinite(r[metric])).sort((a,b)=>a.ts-b.ts);
+   const label=metric==='exp'?'EXP/hr':(data[0]?.resourceLabel||'Resource/hr');
+   if(!data.length){host.innerHTML='<p class="muted">No saved measurements for this metric yet.</p>';detail.textContent='Select a chart point to inspect its saved measurement.';return;}
+   const measuredWidth=Math.floor(host.getBoundingClientRect().width);
+   const W=Math.max(320,measuredWidth||900),H=280,L=Math.max(76,Math.min(112,Math.round(W*.19))),R=14,T=22,B=48,innerW=Math.max(1,W-L-R),innerH=H-T-B;
+   const vals=data.map(r=>r[metric]),min=Math.min(...vals),max=Math.max(...vals),span=max-min||Math.max(Math.abs(max)*.05,1),low=min-span*.08,high=max+span*.08;
+   const x=i=>data.length===1?L+innerW/2:L+i*innerW/(data.length-1),y=v=>T+innerH-(v-low)/(high-low||1)*innerH;
+   const ticks=5,grid=Array.from({length:ticks},(_,i)=>{const v=low+(high-low)*i/(ticks-1),yy=y(v);return '<line x1="'+L+'" y1="'+yy+'" x2="'+(W-R)+'" y2="'+yy+'" stroke="currentColor" opacity=".18"/><text x="'+(L-8)+'" y="'+(yy+4)+'" text-anchor="end" fill="currentColor" opacity=".82" font-size="11">'+escapeHtml(formatChartTick(v))+'</text>';}).join('');
+   const pts=data.map((r,i)=>x(i)+','+y(r[metric])).join(' ');
+   const circles=data.map((r,i)=>'<circle class="chart-point" tabindex="0" role="button" aria-label="'+escapeHtml(r.talentName+' '+label+' '+formatNumRec(r[metric]))+'" data-chart-index="'+i+'" cx="'+x(i)+'" cy="'+y(r[metric])+'" r="5.5" fill="#8ed5ff"><title>'+escapeHtml(r.talentName+' · '+new Date(r.ts).toLocaleString()+' · '+label+': '+formatNumRec(r[metric]))+'</title></circle>').join('');
+   const first=new Date(data[0].ts).toLocaleDateString(),last=new Date(data[data.length-1].ts).toLocaleDateString(),axisFont=W<420?10:11;
+   host.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" role="group" aria-label="'+escapeHtml(label)+' history chart" preserveAspectRatio="none"><line x1="'+L+'" y1="'+(T+innerH)+'" x2="'+(W-R)+'" y2="'+(T+innerH)+'" stroke="currentColor" opacity=".55"/>'+grid+'<polyline points="'+pts+'" fill="none" stroke="#8ed5ff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/> '+circles+'<text x="'+L+'" y="'+(H-15)+'" fill="currentColor" opacity=".8" font-size="'+axisFont+'">'+escapeHtml(first)+'</text><text x="'+(W-R)+'" y="'+(H-15)+'" text-anchor="end" fill="currentColor" opacity=".8" font-size="'+axisFont+'">'+escapeHtml(last)+'</text><text x="15" y="'+(T+innerH/2)+'" transform="rotate(-90 15 '+(T+innerH/2)+')" text-anchor="middle" fill="currentColor" font-size="11">'+escapeHtml(label)+'</text></svg>';
+   const showPoint=i=>{const rec=data[i];if(rec)detail.textContent=new Date(rec.ts).toLocaleString()+' · '+rec.talentName+' · '+rec.calculator+' · Displayed level '+rec.disp+' · Invested points '+rec.inv+' · '+label+': '+formatNumRec(rec[metric]);};
+   host.querySelectorAll('[data-chart-index]').forEach(el=>{el.addEventListener('click',()=>showPoint(Number(el.dataset.chartIndex)));el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();showPoint(Number(el.dataset.chartIndex));}});});
+   showPoint(data.length-1);
+ }
 function renderDatasetTable(ds){
   const tbody=$('recordsTbody-'+ds.id),empty=$('recordsEmpty-'+ds.id),wrap=$('recordsTableWrap-'+ds.id),pager=$('recordsPager-'+ds.id);if(!tbody)return;
   const list=filteredSortedRecords(ds),page=recordsPages[ds.id]||0,pages=Math.max(1,Math.ceil(list.length/RECORDS_PAGE_SIZE));
@@ -1754,6 +1776,7 @@ function renderDatasetTable(ds){
   pager.querySelector('[data-page="prev"]')?.addEventListener('click',()=>{recordsPages[ds.id]=Math.max(0,current-1);renderDatasetTable(ds);});
   pager.querySelector('[data-page="next"]')?.addEventListener('click',()=>{recordsPages[ds.id]=Math.min(pages-1,current+1);renderDatasetTable(ds);});
 }
+window.addEventListener('resize',()=>{if(window.__afkRecordsChartResize)cancelAnimationFrame(window.__afkRecordsChartResize);window.__afkRecordsChartResize=requestAnimationFrame(()=>recordsDatasets.forEach(ds=>renderDatasetChart(ds)));},{passive:true});
 function renderRecordsUI(){
   syncActiveDataset();
   const root=$('recordsDatasetsRoot');if(!root)return;
@@ -1771,6 +1794,7 @@ function renderRecordsUI(){
   }).join('');
   root.querySelectorAll('[data-ds-action="rename"]').forEach(b=>b.onclick=e=>{e.preventDefault();e.stopPropagation();renameRecordsDataset(b.dataset.dsid);});
   root.querySelectorAll('[data-ds-action="delete"]').forEach(b=>b.onclick=e=>{e.preventDefault();e.stopPropagation();deleteRecordsDataset(b.dataset.dsid);});
+  root.querySelectorAll('details.record-dataset').forEach(el=>el.addEventListener('toggle',()=>{if(el.open){const ds=recordsDatasets.find(item=>item.id===el.dataset.dsid);if(ds)requestAnimationFrame(()=>renderDatasetChart(ds));}}));
   recordsDatasets.forEach(ds=>{
     $('recChartMetric-'+ds.id)?.addEventListener('change',()=>renderDatasetChart(ds));
     renderDatasetChart(ds);renderDatasetTable(ds);
