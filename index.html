@@ -1079,7 +1079,7 @@ const TALENT_DB = [
   "description": "A Laboratory mainframe bonus that doubles the bonuses of all Alchemy Vials. The displayed vial bonus descriptions reflect the doubling.",
   "practical": "My EXP Converter model applies this as a 2× multiplier to the combined Vial Mastery and Vial Overtune bonus pool that strengthens Thumb POW.",
   "keywords": ["my 1st chemistry set", "chemistry set", "laboratory", "mainframe", "vials", "vial bonus", "thumb pow", "exp converter"],
-  "sprite": "https://idleon.wiki/images/f/f2/My_1st_Chemistry_Set_Lab_Bonus.png"
+  "sprite": "https://idleontoolbox.com/data/LabBonus10.png"
 },
 {
   "id": "vial-mastery",
@@ -1100,7 +1100,7 @@ const TALENT_DB = [
     "rift",
     "exp converter"
   ],
-  "sprite": "https://idleon.wiki/images/a/a9/Rift_Bonus_7.png?20261008011851",
+  "sprite": "https://idleontoolbox.com/etc/Rift_6.png",
 },
 {
   "id": "vial-overtune",
@@ -1305,15 +1305,15 @@ const LIBRARY_CLASS_MEMBERSHIP = LIBRARY_CLASSIFICATIONS.flatMap(c=>c.members.ma
 function libraryEntry(id){return TALENT_DB.find(x=>x.id===id)||null;}
 function libraryClass(id){return LIBRARY_CLASSIFICATIONS.find(x=>x.id===id)||null;}
 function libraryFallbackSprite(item){
- if(item?.id==="vial-mastery")return "https://idleon.wiki/images/a/a9/Rift_Bonus_7.png?20261008011851";
- if(item?.id==="my-1st-chemistry-set")return "https://idleon.wiki/images/f/f2/My_1st_Chemistry_Set_Lab_Bonus.png";
+ if(item?.id==="vial-mastery")return "https://idleontoolbox.com/etc/Rift_6.png";
+ if(item?.id==="my-1st-chemistry-set")return "https://idleontoolbox.com/data/LabBonus10.png";
  const key=((item?.category||item?.skill||item?.name||"")+" "+(item?.name||"")).toLowerCase();
  if(key.includes("mining"))return "https://idleontoolbox.com/data/Copper.png";
  if(key.includes("fishing"))return "https://idleontoolbox.com/data/Fish1.png";
  if(key.includes("choppin")||key.includes("chopping"))return "https://idleontoolbox.com/data/OakTree.png";
  if(key.includes("forest fibre")||key.includes("forest fibres"))return "https://idleontoolbox.com/data/CardsC7.png";
  if(key.includes("vial bonus")||key.includes("vials"))return "https://idleontoolbox.com/data/aVials1.png";
- if(key.includes("vial"))return "https://idleon.wiki/images/a/a9/Rift_Bonus_7.png?20261008011851";
+ if(key.includes("vial"))return "https://idleontoolbox.com/etc/Rift_6.png";
  if(key.includes("card"))return "https://idleontoolbox.com/data/CardsA0.png";
  if(key.includes("bundle"))return "https://idleontoolbox.com/data/PremiumGem.png";
  if(key.includes("chip")||key.includes("laboratory"))return "https://idleontoolbox.com/data/ConsoleChip0.png";
@@ -1321,7 +1321,7 @@ function libraryFallbackSprite(item){
  return "https://idleontoolbox.com/data/UISkillIcon12.png";
 }
 function librarySprite(item){
- const individual={"big-pick":"https://idleontoolbox.com/data/UISkillIcon100.png","worming-undercover":"https://idleontoolbox.com/data/UISkillIcon115.png","log-on-logs":"https://idleontoolbox.com/data/UISkillIcon460.png","attacks-on-simmer":"https://idleontoolbox.com/data/UISkillIcon624.png","vial-mastery":"https://idleon.wiki/images/a/a9/Rift_Bonus_7.png?20261008011851","my-1st-chemistry-set":"https://idleon.wiki/images/f/f2/My_1st_Chemistry_Set_Lab_Bonus.png"};
+ const individual={"big-pick":"https://idleontoolbox.com/data/UISkillIcon100.png","worming-undercover":"https://idleontoolbox.com/data/UISkillIcon115.png","log-on-logs":"https://idleontoolbox.com/data/UISkillIcon460.png","attacks-on-simmer":"https://idleontoolbox.com/data/UISkillIcon624.png","vial-mastery":"https://idleontoolbox.com/etc/Rift_6.png","my-1st-chemistry-set":"https://idleontoolbox.com/data/LabBonus10.png"};
  const raw=individual[item?.id]||item?.sprite||item?.imageSprite||"";
  return raw&&/\.(png|jpe?g|gif|webp|svg)(?:[?#].*)?$/i.test(raw)?raw:libraryFallbackSprite(item);
 }
