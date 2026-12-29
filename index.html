@@ -833,6 +833,8 @@ function initRegistryCarousel(){
   'attacks-on-simmer':["Attacks on Simmer · Star Talent","Attacks on Simmer is not a global modifier. It affects Big Pick and Worming Undercover only, not Log On Logs."]
  };
  const items=TALENT_DB.map(t=>({key:'entry:'+t.id,entry:t}));
+ const chemistrySet=TALENT_DB.find(t=>t.id==='my-1st-chemistry-set');
+ if(chemistrySet&&!items.some(item=>item.entry.id==='my-1st-chemistry-set'))items.push({key:'entry:my-1st-chemistry-set',entry:chemistrySet});
  track.innerHTML=items.map(item=>{
   const t=item.entry;
   const labels=[t.skill,t.category,t.class].map(x=>String(x||'').toLowerCase().replace(/[^a-z0-9]/g,''));
@@ -1295,6 +1297,8 @@ const LIBRARY_CLASS_MEMBERSHIP = LIBRARY_CLASSIFICATIONS.flatMap(c=>c.members.ma
 function libraryEntry(id){return TALENT_DB.find(x=>x.id===id)||null;}
 function libraryClass(id){return LIBRARY_CLASSIFICATIONS.find(x=>x.id===id)||null;}
 function libraryFallbackSprite(item){
+ if(item?.id==="vial-mastery")return "https://idleon.wiki/images/a/a9/Rift_Bonus_7.png?20261008011851";
+ if(item?.id==="my-1st-chemistry-set")return "https://idleon.wiki/images/f/f2/My_1st_Chemistry_Set_Lab_Bonus.png";
  const key=((item?.category||item?.skill||item?.name||"")+" "+(item?.name||"")).toLowerCase();
  if(key.includes("mining"))return "https://idleontoolbox.com/data/Copper.png";
  if(key.includes("fishing"))return "https://idleontoolbox.com/data/Fish1.png";
