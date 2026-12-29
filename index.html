@@ -1111,6 +1111,7 @@ function deleteRecordsDataset(id){
   activeDatasetId=recordsDatasets[0]?.id||null;
   saveRecordsStore();renderRecordsUI();
 }
+function escapeHtml(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function formatNumRec(n){
   if(!Number.isFinite(n))return '—';
   if(Math.abs(n)>=1e15)return n.toExponential(3);
