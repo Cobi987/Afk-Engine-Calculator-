@@ -1762,8 +1762,11 @@ function renderDatasetChart(ds){
    const label=metric==='exp'?'EXP/hr':metric==='classExp'?'Class EXP/hr':(data[0]?.resourceLabel||'Resource/hr');
    if(!data.length){host.innerHTML='<p class="muted">No saved measurements for this metric yet.</p>';detail.textContent='Select a chart point to inspect its saved measurement.';return;}
    const measuredWidth=Math.floor(host.getBoundingClientRect().width);
-   const W=Math.max(320,measuredWidth||900),H=280,L=Math.max(76,Math.min(112,Math.round(W*.19))),R=14,T=22,B=48,innerW=Math.max(1,W-L-R),innerH=H-T-B;
-   const vals=data.map(r=>r[metric]),min=Math.min(...vals),max=Math.max(...vals),span=max-min||Math.max(Math.abs(max)*.05,1),low=min-span*.08,high=max+span*.08;
+   const W=Math.max(320,measuredWidth||900),H=280,R=14,T=22,B=48;
+   const vals=data.map(r=>r[metric]),min=Math.min(...vals),max=Math.max(...vals);
+   const yLabelChars=Math.max(formatChartTick(min).length,formatChartTick(max).length);
+   const L=Math.max(104,Math.min(168,Math.round(yLabelChars*7+42))),innerW=Math.max(1,W-L-R),innerH=H-T-B;
+   const span=max-min||Math.max(Math.abs(max)*.05,1),low=min-span*.08,high=max+span*.08;
    const x=i=>data.length===1?L+innerW/2:L+i*innerW/(data.length-1),y=v=>T+innerH-(v-low)/(high-low||1)*innerH;
    const ticks=5,grid=Array.from({length:ticks},(_,i)=>{const v=low+(high-low)*i/(ticks-1),yy=y(v);return '<line x1="'+L+'" y1="'+yy+'" x2="'+(W-R)+'" y2="'+yy+'" stroke="currentColor" opacity=".18"/><text x="'+(L-8)+'" y="'+(yy+4)+'" text-anchor="end" fill="currentColor" opacity=".82" font-size="11">'+escapeHtml(formatChartTick(v))+'</text>';}).join('');
    const pts=data.map((r,i)=>x(i)+','+y(r[metric])).join(' ');
