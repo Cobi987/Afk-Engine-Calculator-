@@ -284,9 +284,11 @@ img.sprite-fallback{opacity:.85}
 @media(max-width:600px){.library-research-guide{padding:12px}.library-guide-grid{grid-template-columns:1fr}.library-quick-links button{flex:1 1 44%}}
 
 /* Skill classification rows: sprite immediately beside the label. */
-.talent-classification{display:flex;align-items:center;justify-content:center;gap:5px;margin:13px auto 8px;color:#f0f4fa;font:700 14px system-ui,-apple-system,'Segoe UI',sans-serif;letter-spacing:.02em;text-transform:uppercase;text-shadow:0 2px 4px #000}
-.talent-classification img{width:25px;height:25px;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 1px 3px #000)}
-.talent-classification .class-dot{color:#7adbd1;font-size:12px}
+.talent-classification{display:flex;align-items:center;justify-content:center;gap:8px;margin:13px auto 8px;color:#f0f4fa;font:700 14px system-ui,-apple-system,'Segoe UI',sans-serif;letter-spacing:.02em;text-transform:uppercase;text-shadow:0 2px 4px #000;white-space:nowrap}
+.talent-classification .class-icon{width:48px;height:48px;flex:0 0 48px;display:flex;align-items:center;justify-content:center;border:3px solid #e9a477;border-radius:50%;background:#0b1420;box-shadow:0 0 0 2px #111b28,0 3px 9px #0009}
+.talent-classification .class-icon img{width:25px;height:25px;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 1px 3px #000)}
+.talent-classification .class-plus{color:#7adbd1;font-size:19px;line-height:1}
+.talent-classification .class-name{display:inline-block}
 .talent-result{align-items:center}
 .talent-result .tr-talent-image{width:64px;height:64px;object-fit:contain;image-rendering:pixelated;flex:0 0 64px}
 .talent-result .tr-meta{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
@@ -814,7 +816,7 @@ function initRegistryCarousel(){
   const t=item.entry;
   const labels=[t.skill,t.category,t.class].map(x=>String(x||'').toLowerCase().replace(/[^a-z0-9]/g,''));
   const classification=LIBRARY_CLASSIFICATIONS.find(c=>c.members.includes(t.id)&&labels.includes(c.name.toLowerCase().replace(/[^a-z0-9]/g,'')))||LIBRARY_CLASSIFICATIONS.find(c=>c.members.includes(t.id));
-  const classificationLabel=classification?'<div class="talent-classification"><img alt="'+classification.name+' icon" decoding="async" loading="lazy" src="'+classification.sprite+'"/><span class="class-dot">•</span><span>'+classification.name+'</span></div>':'';
+  const classificationLabel=classification?'<div class="talent-classification"><span class="class-icon"><img alt="'+classification.name+' icon" decoding="async" loading="lazy" src="'+classification.sprite+'"/></span><span class="class-plus">+</span><span class="class-name">'+classification.name+'</span></div>':'';
   const q=didContent[t.id]?'<button aria-label="'+t.name+' information" class="qmark" type="button">?</button>':'';
   return '<article class="talent-slide" data-carousel-key="'+item.key+'" data-entry-id="'+t.id+'">'+libraryImage(t)+classificationLabel+'<div class="talent-name">'+t.name+'</div><div class="talent-skill">'+(t.skill||t.category||'')+'</div>'+q+'</article>';
  }).join('');
