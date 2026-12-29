@@ -1442,10 +1442,11 @@ function initExpConverterCalculator(detail){
  const update=()=>{
   const skill=parseValue(input.value);
   const conversion=parseValue(conversionInput.value);
-  const customBase=customMode&&customMultiplierInput?parseValue(customMultiplierInput.value):{value:1};
-  const customMultiplier=customMode&&customBase!==null?customBase.value*Math.pow(10,customExponent):customBase?.value;
-  const valid=skill!==null&&conversion!==null&&customBase!==null&&Number.isFinite(customMultiplier)&&input.value.trim()!==''&&conversionInput.value.trim()!==''&&(!customMode||customMultiplierInput.value.trim()!=='');
-  const skillValue=valid?skill.value*customMultiplier:NaN;
+  const customBase=customMode&&customMultiplierInput?parseValue(customMultiplierInput.value):null;
+  const customValue=customMode&&customBase!==null?customBase.value*Math.pow(10,customExponent):NaN;
+  const activeSkillValue=customMode?customValue:skill?.value;
+  const valid=conversion!==null&&Number.isFinite(activeSkillValue)&&conversionInput.value.trim()!==''&&(customMode?customMultiplierInput.value.trim()!=='':skill!==null&&input.value.trim()!=='');
+  const skillValue=valid?activeSkillValue:NaN;
   outputs.forEach(node=>{
    const period=node.dataset.expPeriod;
    node.textContent=valid?formatResult((skillValue*conversion.value/100)*hours[period],customMode):'—';
