@@ -1286,7 +1286,7 @@ function searchTalents(query){
 
 
 const LIBRARY_CLASSIFICATIONS = [
-{id:"class-star-talent",name:"Star Talents",sprite:"https://idleontoolbox.com/data/TalentBook1.png",description:"Talents in the Star Talent system.",members:["exp-converter","convert-better-darnit","big-pick","worming-undercover","log-on-logs","attacks-on-simmer"]},
+{id:"class-star-talent",name:"Star Talents",sprite:"https://idleontoolbox.com/data/TalentBook1.png",description:"Talents in the Star Talent system.",members:["exp-converter","convert-better-darnit","attacks-on-simmer"]},
 {id:"class-mining",name:"Mining",sprite:"https://idleontoolbox.com/data/Copper.png",description:"The Mining gathering skill and its related talents and mechanics.",members:["big-pick"]},
 {id:"class-fishing",name:"Fishing",sprite:"https://idleontoolbox.com/data/Fish1.png",description:"The Fishing gathering skill and its related talents and mechanics.",members:["worming-undercover"]},
 {id:"class-choppin",name:"Choppin'",sprite:"https://idleontoolbox.com/data/OakTree.png",description:"The Choppin' gathering skill and its related talents and mechanics.",members:["log-on-logs"]},
@@ -1360,8 +1360,7 @@ function typesetLibraryMath(element){
  else window.addEventListener("load",run,{once:true});
 }
 function libraryRelationsFor(id){
- const all=LIBRARY_RELATIONS.concat(LIBRARY_CLASS_MEMBERSHIP);
- return all.filter(r=>r.a===id||r.b===id).map(r=>({targetId:r.a===id?r.b:r.a,type:r.type,reason:r.a===id?r.aReason:r.bReason}));
+ return LIBRARY_RELATIONS.filter(r=>r.a===id||r.b===id).map(r=>({targetId:r.a===id?r.b:r.a,type:r.type,reason:r.a===id?r.aReason:r.bReason}));
 }
 let librarySearchMode="entries";
 function setLibrarySearchMode(mode){
@@ -1391,8 +1390,8 @@ function renderLibrarySearch(){
 }
 const LIBRARY_GENERAL_INFO={
  'big-pick':"A Warrior talent that can improve Mining EXP and ore gains while active.",
- 'worming-undercover':"A Fishing talent that can improve Fishing EXP and catch gains while active.",
- 'log-on-logs':"A Choppin' talent that can increase the number of logs gained from each drop.",
+ 'worming-undercover':"A Fishing talent that can improve Fishing EXP and catch gains when on the hotbar.",
+ 'log-on-logs':"A Choppin' talent that can increase the number of logs gained from each drop when on the hotbar.",
  'attacks-on-simmer':"A talent modifier that can strengthen certain active gathering talents.",
  'exp-converter':"A star talent that converts skill exp into class exp. Given the current mining expansion, it may seem relevant.",
  'convert-better-darnit':"A star talent that can improve the Class EXP gained through Exp Converter.",
@@ -1408,7 +1407,7 @@ const LIBRARY_GENERAL_INFO={
 };
 function libraryGeneralInfo(entry){return LIBRARY_GENERAL_INFO[entry.id]||entry.description||"No brief experimental finding has been recorded for this entry yet.";}
 function initExpConverterCalculator(detail){
- const input=detail.querySelector('#expConverterMiningExp');
+ const input=detail.querySelector('#expConverterSkillExp');
  if(!input)return;
  const outputs=detail.querySelectorAll('[data-exp-period]');
  const suffixButtons=detail.querySelectorAll('[data-exp-suffix]');
@@ -1419,11 +1418,11 @@ function initExpConverterCalculator(detail){
   const match=raw.match(/^([+]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?)(QQQ|QQ|Q|K|M|B|T)?$/i);
   const number=match?Number(match[1]):NaN;
   const suffix=match&&match[2]?match[2].toUpperCase():'';
-  const miningExp=number*(suffixes[suffix]||1);
-  const valid=raw!==''&&Number.isFinite(miningExp)&&miningExp>=0;
+  const skillExp=number*(suffixes[suffix]||1);
+  const valid=raw!==''&&Number.isFinite(skillExp)&&skillExp>=0;
   outputs.forEach(node=>{
    const period=node.dataset.expPeriod;
-   node.textContent=valid?formatOcrNumber((miningExp/100)*hours[period]):'—';
+   node.textContent=valid?formatOcrNumber((skillExp/100)*hours[period]):'—';
   });
   suffixButtons.forEach(button=>button.classList.toggle('active',button.dataset.expSuffix===suffix));
  };
@@ -1449,8 +1448,8 @@ function openLibraryItem(id){
   return '<button class="library-related-item" type="button" data-related-id="'+target.id+'">'+libraryImage(target)+'<span class="library-related-copy"><strong>'+target.name+'</strong><small>'+r.type+' · '+r.reason+'</small></span></button>';
  }).join(''):'<p class="library-classification-note">No verified relationships are currently registered.</p>';
  const source=t.source?'<p class="library-source">Wiki reference: <a href="'+t.source+'" target="_blank" rel="noopener">View source description</a></p>':'';
- const calculator=id==='exp-converter'?'<section class="library-section exp-converter-calculator"><h3>Exp Converter Calculator</h3><p>Enter Skill EXP per hour. The calculator converts it into Class EXP using the 1:100 relationship.</p><label for="expConverterMiningExp">Skill EXP/hr</label><div class="exp-converter-input-row"><input id="expConverterMiningExp" type="text" inputmode="decimal" autocomplete="off" placeholder="Enter Skill EXP/hr"><div class="exp-converter-suffix-buttons" aria-label="Number suffix"><button type="button" data-exp-suffix="K">K</button><button type="button" data-exp-suffix="M">M</button><button type="button" data-exp-suffix="B">B</button><button type="button" data-exp-suffix="T">T</button><button type="button" data-exp-suffix="Q">Q</button><button type="button" data-exp-suffix="QQ">QQ</button><button type="button" data-exp-suffix="QQQ">QQQ</button></div></div><div class="result exp-converter-results"><div class="metric"><span>Class EXP per hour</span><strong data-exp-period="hour">—</strong></div><div class="metric"><span>Class EXP per day</span><strong data-exp-period="day">—</strong></div><div class="metric"><span>Class EXP per week</span><strong data-exp-period="week">—</strong></div><div class="metric"><span>Class EXP per month</span><strong data-exp-period="month">—</strong></div><div class="metric"><span>Class EXP per year</span><strong data-exp-period="year">—</strong></div></div><p class="muted">Month = 30 days. Year = 365 days. IdleOn number suffixes are applied automatically.</p></section>':'';
- detail.innerHTML='<article class="talent-detail-card"><button class="formula-back" id="talentBack">← Library</button><div class="library-entry-heading">'+libraryImage(t)+'<div><div class="library-entry-kicker">'+t.category+' · '+t.skill+'</div><h2>'+t.name+'</h2></div></div><section class="library-section"><h3>General Info</h3><p>'+libraryGeneralInfo(t)+'</p>'+source+'</section>'+calculator+'<section class="library-section"><h3>Relevant Stuff</h3><div class="library-related-list">'+related+'</div></section></article>';
+ const calculator=id==='exp-converter'?'<section class="library-section exp-converter-calculator"><h3>Exp Converter Calculator</h3><p>Enter Skill EXP per hour. The calculator converts it into Class EXP using the 1:100 relationship.</p><label for="expConverterSkillExp">Skill EXP/hr</label><div class="exp-converter-input-row"><input id="expConverterSkillExp" type="text" inputmode="decimal" autocomplete="off" placeholder="Enter Skill EXP/hr"><div class="exp-converter-suffix-buttons" aria-label="Number suffix"><button type="button" data-exp-suffix="K">K</button><button type="button" data-exp-suffix="M">M</button><button type="button" data-exp-suffix="B">B</button><button type="button" data-exp-suffix="T">T</button><button type="button" data-exp-suffix="Q">Q</button><button type="button" data-exp-suffix="QQ">QQ</button><button type="button" data-exp-suffix="QQQ">QQQ</button></div></div><div class="result exp-converter-results"><div class="metric"><span>Class EXP per hour</span><strong data-exp-period="hour">—</strong></div><div class="metric"><span>Class EXP per day</span><strong data-exp-period="day">—</strong></div><div class="metric"><span>Class EXP per week</span><strong data-exp-period="week">—</strong></div><div class="metric"><span>Class EXP per month</span><strong data-exp-period="month">—</strong></div><div class="metric"><span>Class EXP per year</span><strong data-exp-period="year">—</strong></div></div><p class="muted">Month = 30 days. Year = 365 days. IdleOn number suffixes are applied automatically.</p></section>':'';
+ detail.innerHTML='<article class="talent-detail-card"><button class="formula-back" id="talentBack">← Library</button><div class="library-entry-heading">'+libraryImage(t)+'<div><div class="library-entry-kicker">'+t.category+' · '+t.skill+'</div><h2>'+t.name+'</h2></div></div><section class="library-section"><h3>General Info</h3><p>'+libraryGeneralInfo(t)+'</p>'+source+'</section>'+calculator+(links.length?'<section class="library-section"><h3>Relevant Stuff</h3><div class="library-related-list">'+related+'</div></section>':'')+'</article>';
  if(id==='exp-converter')initExpConverterCalculator(detail);
  $('talentBack').onclick=()=>{document.body.classList.remove('in-talent');detail.innerHTML='';$('navLibrary')?.click();};
  detail.querySelectorAll('[data-related-id]').forEach(b=>b.addEventListener('click',()=>{
@@ -1470,7 +1469,7 @@ function openLibraryClassification(id){
   const target=libraryEntry(r.targetId)||libraryClass(r.targetId);if(!target)return '';
   return '<button class="library-related-item" type="button" data-related-id="'+target.id+'">'+libraryImage(target)+'<span class="library-related-copy"><strong>'+target.name+'</strong><small>'+r.type+' · '+r.reason+'</small></span></button>';
  }).join(''):'<p class="library-classification-note">No verified cross-classification relationships are currently registered.</p>';
- detail.innerHTML='<article class="talent-detail-card"><button class="formula-back" id="talentBack">← Library</button><div class="library-entry-heading">'+libraryImage(c)+'<div><div class="library-entry-kicker">Classification</div><h2>'+c.name+'</h2></div></div><p>'+c.description+'</p><section class="library-section"><h3>Entries</h3><div class="library-related-list">'+members.map(m=>'<button class="library-related-item" type="button" data-related-id="'+m.id+'">'+libraryImage(m)+'<span class="library-related-copy"><strong>'+m.name+'</strong><small>'+m.category+' · '+m.skill+'</small></span></button>').join('')+'</div></section><section class="library-section"><h3>Relevant Stuff</h3><div class="library-related-list">'+related+'</div></section></article>';
+ detail.innerHTML='<article class="talent-detail-card"><button class="formula-back" id="talentBack">← Library</button><div class="library-entry-heading">'+libraryImage(c)+'<div><div class="library-entry-kicker">Classification</div><h2>'+c.name+'</h2></div></div><p>'+c.description+'</p><section class="library-section"><h3>Entries</h3><div class="library-related-list">'+members.map(m=>'<button class="library-related-item" type="button" data-related-id="'+m.id+'">'+libraryImage(m)+'<span class="library-related-copy"><strong>'+m.name+'</strong><small>'+m.category+' · '+m.skill+'</small></span></button>').join('')+'</div></section>'+(links.length?'<section class="library-section"><h3>Relevant Stuff</h3><div class="library-related-list">'+related+'</div></section>':'')+'</article>';
  $('talentBack').onclick=()=>{document.body.classList.remove('in-talent');detail.innerHTML='';$('navLibrary')?.click();};
  detail.querySelectorAll('[data-related-id]').forEach(b=>b.addEventListener('click',()=>{
   const targetId=b.dataset.relatedId;
@@ -1918,8 +1917,8 @@ $('ocrMode').dispatchEvent(new Event('change'));
 <ul><li>Raw investment controls activation; displayed level controls the tooltip percentage once active.</li><li>At \(L_{inv}=0\), use \(\lfloor Q_{base}\rfloor\) directly.</li><li>Use floor, not round-to-nearest.</li><li>EXP/hr is invariant to Log On Logs in the tested model.</li><li>Attacks on Simmer is excluded from Branch B.</li></ul>
 <p>The model is supported by the listed Forest Tree observations. The tooltip coefficients and quantization rule are empirical conclusions from those tests, not a claim of independently inspected game source code.</p>`;
  const C=String.raw`<h3>Exp Converter relationship</h3>
-<p>My experiments found that external bonuses affecting the final AFK output cancel out in this conversion relationship. The calculator therefore needs only Skill EXP/hr.</p>
-<div class="mathline">\[\mathrm{Class\ EXP/hr}=\frac{\mathrm{Mining\ EXP/hr}}{100}\]</div>
+<p>The calculator uses Skill EXP/hr to estimate the Class EXP produced by Exp Converter.</p>
+<div class="mathline">\[\mathrm{Class\ EXP/hr}=\frac{\mathrm{Skill\ EXP/hr}}{100}\]</div>
 <div class="mathline">\[\mathrm{Class\ EXP/day}=\mathrm{Class\ EXP/hr}\times24\]</div>
 <div class="mathline">\[\mathrm{Class\ EXP/week}=\mathrm{Class\ EXP/hr}\times168\]</div>
 <div class="mathline">\[\mathrm{Class\ EXP/month}=\mathrm{Class\ EXP/hr}\times720\]</div>
