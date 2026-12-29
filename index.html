@@ -162,6 +162,9 @@ body.in-library #libraryView,body.in-updates #updatesView{display:block}
 .library-search-row{display:flex;gap:8px;align-items:center}
 .library-search-row input{flex:1;padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:var(--panel2);color:var(--text);font-size:15px;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;font-weight:700}
 .library-search-row input::placeholder{color:#8a9bb5}
+.library-alias-filter{display:flex;align-items:center;gap:7px;flex:0 0 auto;margin:0 2px;color:var(--muted);font-size:12px;font-weight:650;white-space:nowrap}
+.library-alias-filter input{width:15px;height:15px;margin:0;accent-color:var(--accent)}
+.library-result mark{background:rgba(142,213,255,.25);color:var(--accent);padding:0 2px;border-radius:2px}
 .library-search-row button{padding:10px 14px;border-radius:8px;border:1px solid var(--line);background:var(--panel2);color:var(--text);cursor:pointer;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;font-weight:700;font-size:15px}
 .library-search-row button:hover{border-color:var(--accent);color:var(--accent)}
 #librarySearchResults{margin-top:12px}
@@ -608,7 +611,7 @@ $1https://idleontoolbox.com/data/UISkillIcon460.png$2Choppin' · Log On Logs</bu
 </section>
 <div class="library-search-only" id="libraryView"><div class="library-search-wrap"><div class="library-search-bar"><img alt="Library" class="library-search-icon" decoding="async" loading="eager" onerror="this.onerror=null;this.src='https://idleontoolbox.com/data/UISkillIcon12.png';" src="https://idleontoolbox.com/data/UISkillIcon12.png"/><div class="library-search-row">
 <input aria-label="Search what's available..." autocomplete="off" id="librarySearchInput" placeholder="Search entries..." type="search"/>
-</div><div class="library-mode-row" role="group" aria-label="Library search mode"><button type="button" class="active" id="libraryEntriesMode">Entries</button><button type="button" id="libraryClassesMode">Classifications</button></div></div></div><div id="librarySearchResults"></div><div id="librarySearchDetail"></div></div><!-- libraryView -->
+</div><label class="library-alias-filter"><input id="libraryExcludeAliases" type="checkbox"/> Exclude aliases</label><div class="library-mode-row" role="group" aria-label="Library search mode"><button type="button" class="active" id="libraryEntriesMode">Entries</button><button type="button" id="libraryClassesMode">Classifications</button></div></div></div><div id="librarySearchResults"></div><div id="librarySearchDetail"></div></div><!-- libraryView -->
 <script>
 const $=id=>document.getElementById(id);
 const num=id=>$(id).value.trim()===''?NaN:Number($(id).value);
@@ -1217,67 +1220,34 @@ function highlightMatch(text, query){
   }catch(e){ return text; }
 }
 
-function scoreTalent(talent, rawQ){
-  const q = normalizeQuery(rawQ);
-  if(!q) return -1;
-  const nameL = talent.name.toLowerCase();
-  const aliases = (talent.aliases||[]).map(a=>a.toLowerCase());
-  const miss = (talent.misspellings||[]).map(a=>a.toLowerCase());
-  const skillL = (talent.skill||'').toLowerCase();
-  const keywords = (talent.keywords||[]).map(k=>k.toLowerCase());
-  const desc = ((talent.description||'')+' '+(talent.practical||'')).toLowerCase();
-
-  // For a one-character query, only match visible talent names or aliases.
-  // This avoids noisy matches from descriptions and long mechanic keywords.
+function scoreTalent(talent, rawQ, includeAliases=true){
+  const q=normalizeQuery(rawQ);
+  if(!q)return -1;
+  const name=normalizeQuery(talent.name);
+  const aliases=includeAliases?(talent.aliases||[]).map(normalizeQuery):[];
+  const desc=normalizeQuery((talent.description||'')+' '+(talent.practical||''));
+  const skill=normalizeQuery(talent.skill||'');
+  const category=normalizeQuery(talent.category||'');
+  const keywords=(talent.keywords||[]).map(normalizeQuery);
+  // A single letter selects names beginning with that letter, keeping results precise.
   if(q.length===1){
-    if(nameL.includes(q)) return nameL.startsWith(q)?700:600;
-    if(aliases.some(a=>a.includes(q))) return aliases.some(a=>a.startsWith(q))?680:580;
+    if(name.startsWith(q))return 700;
+    if(aliases.some(a=>a.startsWith(q)))return 680;
     return -1;
   }
-
-  // 1. Exact official name
-  if(nameL === q) return 1000;
-  // 2. Exact alias / abbreviation (boost short ones)
-  if(EXACT_ALIAS_PRIORITY[q] === talent.id) return 950;
-  if(aliases.includes(q)) return 900;
-  // 3. Exact skill or mechanic keyword
-  if(skillL === q) return 800;
-  if(keywords.includes(q)) return 780;
-  // 4. Prefix name
-  if(nameL.startsWith(q)) return 700;
-  if(aliases.some(a=>a.startsWith(q))) return 680;
-  // 5. Partial name
-  if(nameL.includes(q)) return 600;
-  if(aliases.some(a=>a.includes(q))) return 580;
-  // 6. Description / keyword partial
-  if(keywords.some(k=>k.includes(q) || q.includes(k))) return 500;
-  if(desc.includes(q)) return 450;
-  // 7. Fuzzy / misspelling
-  if(miss.some(m=>m===q || m.includes(q) || q.includes(m))) return 400;
-  // simple typo tolerance: edit-distance-ish for short queries
-  if(q.length >= 3){
-    for(const a of aliases.concat([nameL])){
-      if(Math.abs(a.length-q.length) <= 2 && a.includes(q.slice(0,3))) return 350;
-    }
-  }
+  if(name.includes(q))return name.startsWith(q)?700:600;
+  if(aliases.some(a=>a.includes(q)))return 580;
+  if(desc.includes(q))return 500;
+  if(skill.includes(q)||category.includes(q))return 480;
+  if(keywords.some(k=>k.includes(q)||q.includes(k)))return 450;
   return -1;
 }
-
-function searchTalents(query){
-  const q = normalizeQuery(query);
-  if(!q) return [];
-  const scored = TALENT_DB.map(t=>({t, s: scoreTalent(t, q)})).filter(x=>x.s>=0);
-  scored.sort((a,b)=>a.t.name.localeCompare(b.t.name,undefined,{sensitivity:'base'}));
-  // dedupe by id
-  const seen = new Set();
-  const out = [];
-  for(const x of scored){
-    if(seen.has(x.t.id)) continue;
-    seen.add(x.t.id);
-    out.push(x.t);
-  }
-  out.sort((a,b)=>a.name.localeCompare(b.name,undefined,{sensitivity:'base'}));
-  return out;
+function searchTalents(query,includeAliases=true){
+  const q=normalizeQuery(query);
+  if(!q)return [];
+  return TALENT_DB
+    .filter(t=>scoreTalent(t,q,includeAliases)>=0)
+    .sort((a,b)=>a.name.localeCompare(b.name,undefined,{sensitivity:'base'}));
 }
 
 
@@ -1369,6 +1339,13 @@ function highlightResultInitial(name){
  const first=String(name||'').slice(0,1);
  return '<mark class="library-result-initial">'+first+'</mark>'+String(name||'').slice(1);
 }
+function highlightLibraryText(value,query){
+ const text=String(value||'');
+ if(!query)return text;
+ const escaped=query.replace(/[.*+?^$\\{}()|[\\]\\\\]/g,'\\function highlightResultInitial(name){
+ const first=String(name||'').slice(0,1);
+ return '<mark class="library-result-initial">'+first+'</mark>'+String(name||'').slice(1);
+}
 function renderLibrarySearch(){
  const input=$('librarySearchInput'),box=$('librarySearchResults'),detail=$('librarySearchDetail');
  if(!input||!box)return;
@@ -1383,6 +1360,32 @@ function renderLibrarySearch(){
  const results=searchTalents(q);
  if(!results.length){box.innerHTML='<div class="no-results">No entries matched that search. Try a name, abbreviation, skill, or mechanic.</div>';if(detail)detail.innerHTML='';return;}
  box.innerHTML='<div class="library-result-list">'+results.map(t=>'<button class="library-result" type="button" data-tid="'+t.id+'">'+libraryImage(t)+'<span><strong>'+highlightResultInitial(t.name)+'</strong><small>'+t.category+' · '+t.skill+' · '+(t.description||'')+'</small></span></button>').join('')+'</div>';
+ if(detail)detail.innerHTML='';
+}');
+ return text.replace(new RegExp('('+escaped+')','ig'),'<mark>$1</mark>');
+}
+function renderLibrarySearch(){
+ const input=$('librarySearchInput'),box=$('librarySearchResults'),detail=$('librarySearchDetail');
+ if(!input||!box)return;
+ const q=normalizeQuery(input.value);
+ const excludeAliases=!!$('libraryExcludeAliases')?.checked;
+ if(!q){box.innerHTML='';if(detail)detail.innerHTML='';return;}
+ if(librarySearchMode==='classes'){
+  const matches=LIBRARY_CLASSIFICATIONS.filter(c=>{
+   const name=normalizeQuery(c.name),desc=normalizeQuery(c.description);
+   const aliases=excludeAliases?[]:(c.aliases||[]).map(normalizeQuery);
+   return q.length===1?name.startsWith(q)||aliases.some(a=>a.startsWith(q)):name.includes(q)||desc.includes(q)||aliases.some(a=>a.includes(q));
+  }).sort((a,b)=>a.name.localeCompare(b.name,undefined,{sensitivity:'base'}));
+  box.innerHTML=matches.length?'<div class="library-result-list">'+matches.map(c=>'<button class="library-result" type="button" data-cid="'+c.id+'">'+libraryImage(c)+'<span><strong>'+highlightLibraryText(c.name,q)+'</strong><small>'+highlightLibraryText(c.description,q)+'</small></span></button>').join('')+'</div>':'<div class="no-results">No classifications matched that search.</div>';
+  if(detail)detail.innerHTML='';
+  return;
+ }
+ const results=searchTalents(q,!excludeAliases);
+ if(!results.length){box.innerHTML='<div class="no-results">No entries matched that search. Try a name, description, skill, or mechanic.</div>';if(detail)detail.innerHTML='';return;}
+ box.innerHTML='<div class="library-result-list">'+results.map(t=>{
+  const description=t.description||t.practical||'';
+  return '<button class="library-result" type="button" data-tid="'+t.id+'">'+libraryImage(t)+'<span><strong>'+highlightLibraryText(t.name,q)+'</strong><small>'+t.category+' · '+t.skill+' · '+highlightLibraryText(description,q)+'</small></span></button>';
+ }).join('')+'</div>';
  if(detail)detail.innerHTML='';
 }
 const LIBRARY_GENERAL_INFO={
@@ -1734,6 +1737,7 @@ async function importRecordsBackup(file){
   const clear = $('librarySearchClear');
   if(input){
     input.addEventListener('input', renderLibrarySearch);
+    $('libraryExcludeAliases')?.addEventListener('change',renderLibrarySearch);
     input.addEventListener('keydown', e=>{ if(e.key==='Escape'){ input.value=''; renderLibrarySearch(); }});
   }
   if(clear) clear.addEventListener('click', ()=>{ if(input){ input.value=''; renderLibrarySearch(); input.focus(); }});
