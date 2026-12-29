@@ -818,7 +818,7 @@ function initRegistryCarousel(){
   const classification=LIBRARY_CLASSIFICATIONS.find(c=>c.members.includes(t.id)&&labels.includes(c.name.toLowerCase().replace(/[^a-z0-9]/g,'')))||LIBRARY_CLASSIFICATIONS.find(c=>c.members.includes(t.id));
   const classificationLabel=classification?'<div class="talent-classification"><span class="class-icon"><img alt="'+classification.name+' icon" decoding="async" loading="lazy" src="'+classification.sprite+'"/></span><span class="class-plus">+</span><span class="class-name">'+classification.name+'</span></div>':'';
   const q=didContent[t.id]?'<button aria-label="'+t.name+' information" class="qmark" type="button">?</button>':'';
-  return '<article class="talent-slide" data-carousel-key="'+item.key+'" data-entry-id="'+t.id+'">'+libraryImage(t)+classificationLabel+'<div class="talent-name">'+t.name+'</div><div class="talent-skill">'+(t.skill||t.category||'')+'</div>'+q+'</article>';
+  return '<article class="talent-slide" data-carousel-key="'+item.key+'" data-entry-id="'+t.id+'">'+libraryImage(t)+classificationLabel+'<div class="talent-name">'+t.name+'</div>'+q+'</article>';
  }).join('');
  const baseSlides=[...track.querySelectorAll('.talent-slide')],count=baseSlides.length;if(!count)return;
  const clone=s=>{const c=s.cloneNode(true);c.classList.remove('active');c.dataset.carouselClone='true';return c;};
