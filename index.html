@@ -285,8 +285,8 @@ img.sprite-fallback{opacity:.85}
 
 /* Skill classification rows: sprite immediately beside the label. */
 .talent-classification{display:flex;align-items:center;justify-content:center;gap:5px;margin:13px auto 8px;color:#f0f4fa;font:700 14px system-ui,-apple-system,'Segoe UI',sans-serif;letter-spacing:.02em;text-transform:uppercase;text-shadow:0 2px 4px #000}
-.talent-classification img{width:25px;height:25px;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 1px 3px #000)}
-.talent-classification .class-dot{color:#7adbd1;font-size:12px}
+.talent-classification img{display:inline-block!important;width:25px!important;height:25px!important;max-width:25px!important;max-height:25px!important;min-width:0!important;min-height:0!important;object-fit:contain!important;image-rendering:pixelated;background:transparent!important;border:0!important;border-radius:0!important;padding:0!important;box-shadow:none!important;outline:0!important;filter:drop-shadow(0 1px 3px #000)}
+.talent-classification .class-dot{display:inline-block;color:#7adbd1;font-size:12px;line-height:1}
 .talent-result{align-items:center}
 .talent-result .tr-talent-image{width:64px;height:64px;object-fit:contain;image-rendering:pixelated;flex:0 0 64px}
 .talent-result .tr-meta{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
