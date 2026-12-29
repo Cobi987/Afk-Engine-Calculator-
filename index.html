@@ -88,6 +88,13 @@ button.action:active,.scanner-button:active,.tab:active{transform:translateY(1px
 input:focus,select:focus{box-shadow:0 0 0 3px #8ed5ff25,0 0 18px #8ed5ff12}
 .hidden{display:none!important}
 .ocr-review{animation:panelIn .28s ease both}
+.overlevel-field{position:relative;min-width:0}
+.overlevel-help{position:absolute;right:8px;top:37px;z-index:8}
+.overlevel-help>summary{list-style:none;display:grid;place-items:center;width:25px;height:25px;border:1px solid #65cfc5;border-radius:50%;background:#10232d;color:#8ce7dc;font:800 15px/1 system-ui,-apple-system,'Segoe UI',sans-serif;cursor:pointer;box-shadow:0 2px 7px #0008}
+.overlevel-help>summary::-webkit-details-marker{display:none}
+.overlevel-help[open]>summary{background:#24534f;color:#fff}
+.overlevel-help-pop{position:absolute;right:0;top:32px;width:min(290px,75vw);padding:11px 13px;border:1px solid #65cfc5;border-radius:9px;background:#101d2a;color:#e3edf6;font-size:12px;font-weight:600;line-height:1.45;box-shadow:0 8px 24px #000b}
+
 @keyframes panelIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 .talent-icon{transition:transform .25s ease,filter .25s ease}
 .talent-icon:hover{transform:translateY(-2px);filter:drop-shadow(0 4px 8px #0008)}
@@ -466,7 +473,7 @@ $1https://idleontoolbox.com/data/UISkillIcon460.png$2Choppin' · Log On Logs</bu
 <div class="grid">
 <div class="card">
 <h2>Inputs</h2><p class="sub">Branch A: continuous gathering-hit multiplier.</p>
-<div class="row"><div><label>Displayed Big Pick level</label><input id="bpDisp" min="0" type="number"/></div><div><label>Passive overlevels (effective floor)</label><input id="bpOver" min="0" type="number"/></div></div>
+<div class="row"><div><label>Displayed Big Pick level</label><input id="bpDisp" min="0" type="number"/></div><div class="overlevel-field"><label for="bpOver">Passive overlevels (effective floor)</label><input id="bpOver" min="0" type="number"/><details class="overlevel-help"><summary aria-label="How to find passive overlevels" title="How to find passive overlevels">?</summary><div class="overlevel-help-pop">Passive overlevels are talent levels granted by bonuses, not points you invest directly. To find them quickly, reset Big Pick, then invest exactly 1 point. If it is already level 0, just invest 1 point. Read its displayed level and subtract 1. The result is your passive overlevels.</div></details></div></div>
 <div class="row"><div><details class="baseline-tip"><summary>How to Measure Your Baseline (L_inv = 0)</summary><p>Tip: To get an exact baseline, set raw invested points in this talent to 0 (using a Talent Reset Potion if needed) while keeping your gear, prayers, cards, and passive overlevels identical, then read your AFK Info screen.</p></details><label>Baseline EXP/hr at BP raw 0</label><input id="bpExp" inputmode="decimal" min="0" step="any" type="text"/></div><div><label>EXP unit</label><select id="bpExpUnit"><option value="1">Raw number / scientific input</option><option value="K">Thousand (K)</option><option value="M">Million (M)</option><option value="B">Billion (B)</option><option value="T">Trillion (T)</option><option value="Q">Quadrillion (Q)</option><option value="QQ">Quintillion (QQ)</option><option value="QQQ">Sextillion (QQQ)</option></select></div></div>
 <label>Baseline ores/hr at BP raw 0</label><input id="bpOre" min="0" step="any" type="number"/>
 <div class="muted">Enter ordinary numbers or scientific notation (for example 2.81e21) with Raw number selected, or use a suffix unit. Keep the same ore, efficiency, AFK gains, prayers and other conditions as the target prediction.</div>
@@ -501,7 +508,7 @@ $1https://idleontoolbox.com/data/UISkillIcon460.png$2Choppin' · Log On Logs</bu
 <h2 class="section-title panel-heading"><img alt="Worming Undercover talent icon" class="talent-icon" decoding="async" loading="lazy" src="https://idleontoolbox.com/data/UISkillIcon115.png"/>Fishing · Worming Undercover</h2>
 <div class="grid">
 <div class="card"><h2>Inputs</h2><p class="sub">Branch A: same fitted continuous function as Big Pick.</p>
-<div class="row"><div><label>Displayed Worming Undercover level</label><input id="wuDisp" min="0" type="number"/></div><div><label>Passive overlevels (effective floor)</label><input id="wuOver" min="0" type="number"/></div></div>
+<div class="row"><div><label>Displayed Worming Undercover level</label><input id="wuDisp" min="0" type="number"/></div><div class="overlevel-field"><label for="wuOver">Passive overlevels (effective floor)</label><input id="wuOver" min="0" type="number"/><details class="overlevel-help"><summary aria-label="How to find passive overlevels" title="How to find passive overlevels">?</summary><div class="overlevel-help-pop">Passive overlevels are talent levels granted by bonuses, not points you invest directly. To find them quickly, reset Worming Undercover, then invest exactly 1 point. If it is already level 0, just invest 1 point. Read its displayed level and subtract 1. The result is your passive overlevels.</div></details></div></div>
 <div class="row"><div><details class="baseline-tip"><summary>How to Measure Your Baseline (L_inv = 0)</summary><p>Tip: To get an exact baseline, set raw invested points in this talent to 0 (using a Talent Reset Potion if needed) while keeping your gear, prayers, cards, and passive overlevels identical, then read your AFK Info screen.</p></details><label>Baseline EXP/hr at raw 0</label><input id="wuExp" inputmode="decimal" min="0" step="any" type="text"/></div><div><label>EXP unit</label><select id="wuExpUnit"><option value="1">Raw number / scientific input</option><option value="K">Thousand (K)</option><option value="M">Million (M)</option><option value="B">Billion (B)</option><option value="T">Trillion (T)</option><option value="Q">Quadrillion (Q)</option><option value="QQ">Quintillion (QQ)</option><option value="QQQ">Sextillion (QQQ)</option></select></div></div>
 <label>Baseline catches/hr at raw 0</label><input id="wuCatch" min="0" step="any" type="number"/>
 </div>
@@ -520,7 +527,7 @@ $1https://idleontoolbox.com/data/UISkillIcon460.png$2Choppin' · Log On Logs</bu
 <h2 class="section-title panel-heading"><img alt="Log On Logs talent icon" class="talent-icon" decoding="async" loading="lazy" src="https://idleontoolbox.com/data/UISkillIcon460.png"/>Choppin' · Log On Logs</h2>
 <div class="grid">
 <div class="card"><h2>Inputs</h2><p class="sub">Branch B: post-efficiency quantity multiplier with integer floor quantization.</p>
-<div class="row"><div><label>Displayed Log On Logs level</label><input id="lolDisp" min="0" type="number"/></div><div><label>Passive overlevels</label><input id="lolOver" min="0" type="number"/></div></div>
+<div><label>Displayed Log On Logs level</label><input id="lolDisp" min="0" type="number"/></div>
 <div class="row"><div><label>Unrounded Q_base from efficiency</label><input id="qbase" min="0.000001" step="any" type="number"/></div><div><label>Baseline logs/hr (talent inactive)</label><input id="lolLogs" min="0" step="any" type="number"/></div></div>
 <div class="row"><div><label>Baseline EXP/hr (talent inactive)</label><input id="lolExp" inputmode="decimal" min="0" step="any" type="text"/></div><div><label>EXP unit</label><select id="lolExpUnit"><option value="1">Raw number / scientific input</option><option value="K">Thousand (K)</option><option value="M">Million (M)</option><option value="B">Billion (B)</option><option value="T">Trillion (T)</option><option value="Q">Quadrillion (Q)</option><option value="QQ">Quintillion (QQ)</option><option value="QQQ">Sextillion (QQQ)</option></select></div></div>
 <div><label>Tooltip bonus override (optional; leave blank for automatic)</label><input id="lolTooltip" placeholder="Auto: 14 + 1.86 × displayed level" step="any" type="number"/></div>
@@ -532,7 +539,7 @@ $1https://idleontoolbox.com/data/UISkillIcon460.png$2Choppin' · Log On Logs</bu
 <h2>How to use! · Log On Logs baseline and prediction</h2>
 <div class="guide-step"><h3>Step 1 — Lock your Choppin' setup</h3><p>Keep cards, alchemy, Choppin' Efficiency, skill EXP multipliers, AFK gains, prayers, equipment, and tree/map unchanged.</p><p class="what"><b>What is this?</b> Log On Logs changes the quantity of logs per drop in this model. Other setup changes can alter the underlying base drop rate or EXP.</p></div>
 <div class="guide-step"><h3>Step 2 — Record the inactive baseline</h3><p>Set Log On Logs to 0 raw invested points, then record Logs/hr and EXP/hr. Enter both values above.</p><p class="what"><b>What is a baseline?</b> The output before Log On Logs is activated. The model predicts logs from the baseline drop rate and leaves EXP unchanged by this talent.</p></div>
-<div class="guide-step"><h3>Step 3 — Enter the displayed level and overlevels</h3><p>Enter the displayed Log On Logs level and passive overlevels. Raw invested points are calculated as displayed level minus the floored passive-overlevel value.</p><p class="what"><b>What is quantization?</b> The reported model floors the unrounded multi-log product to an integer, so some talent levels sit on a plateau and give no extra logs.</p></div>
+<div class="guide-step"><h3>Step 3 — Enter the displayed level</h3><p>Enter the displayed Log On Logs level. The game already accounts for passive overlevels, so no separate overlevel input is needed.</p><p class="what"><b>What is quantization?</b> The reported model floors the unrounded multi-log product to an integer, so some talent levels sit on a plateau and give no extra logs.</p></div>
 <div class="guide-step"><h3>Step 4 — Enter your hidden base quantity</h3><p>Enter the unrounded \(Q_{base}\) derived from Choppin' Efficiency. Use the optional tooltip override only if the in-game tooltip does not match the automatic formula.</p><p class="what"><b>What is \(Q_{base}\)?</b> The pre-talent multi-log factor. The AFK Info screen displays a rounded integer, which is not precise enough to recover this value by itself.</p></div>
 <p class="small-note">Use the breakpoint finder to locate the next displayed level where the floored QTY PER DROP increases.</p>
 </div>
@@ -645,15 +652,14 @@ function renderWU(){
  metric('Raw invested points',fmt(raw,0))+metric('Talent multiplier F(L)',f.toFixed(8)+'×')+metric('Applied AoS factor',g.toFixed(6)+'×')+metric('Combined multiplier',mult.toFixed(8)+'×')+metric('Predicted EXP/hr',fmt(exp/units[$('wuExpUnit').value],4)+($('wuExpUnit').value==='1'?'':' '+$('wuExpUnit').value))+metric('Predicted catches/hr',fmt(catchh,2));
 }
 function renderLoL(){
- if(!['lolDisp','lolOver','qbase','lolLogs','lolExp'].every(id=>Number.isFinite(num(id)))){$('lolResult').innerHTML='<span class="muted">Enter the displayed level, passive overlevels, Q_base, baseline logs/hr, and baseline EXP/hr to calculate.</span>';return;}
- let disp=num('lolDisp'),over=Math.floor(num('lolOver')),inv=disp-over,qb=num('qbase'),baseLogs=num('lolLogs'),baseExp=num('lolExp')*units[$('lolExpUnit').value];
+ if(!['lolDisp','qbase','lolLogs','lolExp'].every(id=>Number.isFinite(num(id)))){$('lolResult').innerHTML='<span class="muted">Enter the displayed level, Q_base, baseline logs/hr, and baseline EXP/hr to calculate.</span>';return;}
+ let disp=num('lolDisp'),inv=disp,qb=num('qbase'),baseLogs=num('lolLogs'),baseExp=num('lolExp')*units[$('lolExpUnit').value];
  let t=14+1.86*disp;
- if(inv<0){$('lolResult').innerHTML='<span class="bad">Displayed level is below passive overlevels. Check the inputs.</span>';return;}
  let q=inv===0?Math.floor(qb):Math.floor(qb*(1+t/100));
  let q0=Math.floor(qb),d=baseLogs/q0,logs=d*q;
  let exp=baseExp;
- let status=(disp!==inv+over)?'<div class="notice">Displayed level does not equal raw points + passive overlevels. Check whether your effective overlevel floor is correct.</div>':'';
- $('lolResult').innerHTML=metric('Tooltip bonus T',t.toFixed(2)+'%')+metric('Unrounded product', (inv<=0?qb:qb*(1+t/100)).toFixed(6))+metric('Effective QTY PER DROP',fmt(q,0))+metric('Base drops/hr',fmt(d,3))+metric('Predicted Logs/hr',fmt(logs,2))+metric('Predicted EXP/hr',fmt(exp/units[$('lolExpUnit').value],4)+($('lolExpUnit').value==='1'?'':' '+$('lolExpUnit').value))+status;
+
+ $('lolResult').innerHTML=metric('Tooltip bonus T',t.toFixed(2)+'%')+metric('Unrounded product', (inv<=0?qb:qb*(1+t/100)).toFixed(6))+metric('Effective QTY PER DROP',fmt(q,0))+metric('Base drops/hr',fmt(d,3))+metric('Predicted Logs/hr',fmt(logs,2))+metric('Predicted EXP/hr',fmt(exp/units[$('lolExpUnit').value],4)+($('lolExpUnit').value==='1'?'':' '+$('lolExpUnit').value));
 }
 function renderBreak(){
  let qb=num('bqbase'),cur=num('bcurrent'),t=14+1.86*cur,q=Math.floor(qb*(1+t/100)),next=q+1;
@@ -1609,10 +1615,10 @@ function captureCalculatorSnapshot(){
     snapshots.push({talentId:'worming-undercover',talentName:'Worming Undercover',calculator:'Fishing',disp:num('wuDisp'),over,inv,resource:catchh,resourceLabel:'catches/hr',exp,aos:Number.isFinite(num('aos'))?num('aos'):0,baseMode:$('baseMode')?$('baseMode').value:'',inputs:{wuDisp:num('wuDisp'),wuOver:num('wuOver'),wuExp:num('wuExp'),wuCatch:num('wuCatch'),aos:num('aos')}});
   }
   if(Number.isFinite(num('lolDisp'))){
-    const disp=num('lolDisp'),over=Number.isFinite(num('lolOver'))?Math.floor(num('lolOver')):0,inv=disp-over,qb=Number.isFinite(num('qbase'))?num('qbase'):NaN,baseLogs=Number.isFinite(num('lolLogs'))?num('lolLogs'):NaN,baseExp=Number.isFinite(num('lolExp'))?num('lolExp')*units[$('lolExpUnit').value]:NaN;
+    const disp=num('lolDisp'),inv=disp,qb=Number.isFinite(num('qbase'))?num('qbase'):NaN,baseLogs=Number.isFinite(num('lolLogs'))?num('lolLogs'):NaN,baseExp=Number.isFinite(num('lolExp'))?num('lolExp')*units[$('lolExpUnit').value]:NaN;
     const t=14+1.86*disp;if(inv<0)return snapshots;
     const q=inv===0?Math.floor(qb):Math.floor(qb*(1+t/100)),q0=Math.floor(qb),d=baseLogs/q0,logs=d*q;
-    snapshots.push({talentId:'log-on-logs',talentName:'Log On Logs',calculator:"Choppin'",disp,over,inv,resource:logs,resourceLabel:'logs/hr',exp:baseExp,aos:0,baseMode:'n/a (LoL ignores AoS)',inputs:{lolDisp:disp,lolOver:over,qbase:qb,lolLogs:baseLogs,lolExp:num('lolExp'),tooltip:t}});
+    snapshots.push({talentId:'log-on-logs',talentName:'Log On Logs',calculator:"Choppin'",disp,over,inv,resource:logs,resourceLabel:'logs/hr',exp:baseExp,aos:0,baseMode:'n/a (LoL ignores AoS)',inputs:{lolDisp:disp,qbase:qb,lolLogs:baseLogs,lolExp:num('lolExp'),tooltip:t}});
   }
   return snapshots;
 }
@@ -1900,7 +1906,7 @@ $('ocrMode').dispatchEvent(new Event('change'));
 </ul>
 <h3>How to work it out, step by step</h3>
 <div class="guide-step"><h3>Step 1 — Record the inactive baseline</h3><p>With zero raw points invested in Log On Logs, record baseline Logs/hr and EXP/hr. Keep Choppin' Efficiency and the rest of the setup fixed.</p><p class="what"><b>Why?</b> This is the output before Log On Logs activates. In my tests, the talent changed log quantity, not EXP/hr.</p></div>
-<div class="guide-step"><h3>Step 2 — Work out the displayed level</h3><div class="mathline">\[L_{disp}=L_{inv}+\lfloor O_{passive}\rfloor\]</div><p>Unlike Branch A, Branch B uses the displayed level in its tooltip relationship after at least one raw point is invested.</p></div>
+<div class="guide-step"><h3>Step 2 — Work out the displayed level</h3><p>Unlike Branch A, Branch B uses the displayed level in its tooltip relationship after at least one raw point is invested.</p></div>
 <div class="guide-step"><h3>Step 3 — Calculate the tooltip bonus</h3><div class="mathline">\[T(L_{disp})=14+1.86L_{disp}\]</div><p class="what"><b>Where did 14 and 1.86 come from?</b> I recorded the in-game tooltip at multiple displayed levels and identified the linear relationship that matched those observations.</p></div>
 <div class="guide-step"><h3>Step 4 — Apply the bonus to the base quantity</h3><div class="mathline">\[Q_{raw}=Q_{base}\left(1+\frac{T(L_{disp})}{100}\right)\]</div><p>\(Q_{base}\) comes from Choppin' Efficiency. It is an unrounded factor, not simply the integer shown on the AFK Info screen.</p></div>
 <div class="guide-step"><h3>Step 5 — Round down, not to the nearest integer</h3><div class="mathline">\[Q_{eff}=\lfloor Q_{raw}\rfloor\]</div><p>For example, your LoL 41 to 42 test raised the unrounded product, but both values still floored to 7. Logs/hr therefore stayed at 14,351.</p><p class="what"><b>Where did floor() come from?</b> The repeated whole-number plateaus in your observed QTY PER DROP and Logs/hr data supported a strict integer floor, not ordinary rounding.</p></div>
@@ -1909,9 +1915,9 @@ $('ocrMode').dispatchEvent(new Event('change'));
 <ul><li>Log On Logs is a separate Branch B mechanic, not the Branch A saturation curve.</li><li>It changes Logs/hr through whole-number quantity steps.</li><li>EXP/hr stayed at 118K/hr in the cited Forest Tree tests.</li><li>AoS did not change Log On Logs output in my controls.</li><li>Passive overlevels contribute through displayed level after the talent has at least one raw invested point.</li></ul>`;
  const Bn=String.raw`<h3>Variable definitions</h3>
 <ul>
-<li>\(L_{inv}\): raw invested points in Log On Logs; it determines activation.</li>
+<li>\(L_{inv}\): activation state for Log On Logs. The calculator uses the displayed level, which already includes passive overlevels.</li>
 <li>\(L_{disp}\): displayed talent level, including passive overlevels.</li>
-<li>\(O_{passive}\): total passive overlevels; the model uses their floor.</li>
+
 <li>\(T(L_{disp})\): tooltip bonus in percent.</li>
 <li>\(Q_{base}\): unrounded base multi-log factor derived from Choppin' Efficiency.</li>
 <li>\(Q_{raw}\): unrounded post-talent quantity product.</li>
@@ -1920,7 +1926,7 @@ $('ocrMode').dispatchEvent(new Event('change'));
 <li>\(R_{0,logs}\), \(EXP_0\): inactive baseline Logs/hr and EXP/hr.</li>
 </ul>
 <h3>Observed Branch B model</h3>
-<div class="mathline">\[L_{disp}=L_{inv}+\lfloor O_{passive}\rfloor\]</div>
+
 <div class="mathline">\[T(L_{disp})=14+1.86L_{disp}\]</div>
 <div class="mathline">\[Q_{eff}=\begin{cases}\lfloor Q_{base}\rfloor,&L_{inv}=0\\\left\lfloor Q_{base}\left(1+\dfrac{T(L_{disp})}{100}\right)\right\rfloor,&L_{inv}\geq1\end{cases}\]</div>
 <div class="mathline">\[D_{base}=\frac{R_{0,logs}}{\lfloor Q_{base}\rfloor}\qquad R_{predicted,logs}=D_{base}Q_{eff}\qquad EXP_{predicted}=EXP_0\]</div>
