@@ -62,7 +62,7 @@ button.action{background:#8ed5ff;color:#0b1722;border:0;border-radius:10px;paddi
 @media(max-width:760px){.formula-reference .mathline{font-size:14px}}
 
 .scanner-card{border:1px dashed #6386a2;background:linear-gradient(145deg,#172535,#191f2b)}
-.scanner-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.scanner-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.scanner-head .pill{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;white-space:nowrap;padding:5px 10px;line-height:1.2}
 .scanner-head h2{margin-bottom:6px}
 .scanner-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .scanner-button{border:1px solid #6ca6c8;background:#23445d;color:#f1f8ff;padding:10px 14px;border-radius:4px;font:inherit;cursor:pointer}
@@ -347,8 +347,8 @@ body.in-library #homeScreen,body.in-records #homeScreen,body.in-updates #homeScr
 .formula-detail h2{font-size:clamp(22px,3vw,30px);margin:8px 0 16px}.formula-detail h3{font-size:19px;margin:22px 0 9px;color:#a9dcf6}.formula-detail p,.formula-detail li{font-size:16px;line-height:1.6}.formula-detail .mathline{font-size:16px;overflow-x:auto}
 .formula-mode-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.formula-mode-toggle{display:flex;gap:8px}.formula-mode-toggle button,.formula-back{border:1px solid #607a92;border-radius:8px;padding:9px 13px;background:#1d3042;color:#f1f6fc;cursor:pointer}.formula-mode-toggle button.active{background:#31536c;border-color:#9bd9ff}
 body.in-library.in-talent #libraryView .library-search-wrap{display:none}body.in-library.in-talent #librarySearchDetail{display:block;width:100%;max-width:none;min-width:0;margin:24px auto;padding:0 clamp(8px,2vw,24px);box-sizing:border-box}body.in-library.in-talent #librarySearchResults,body.in-library.in-talent .recent-searches{display:none}
-.talent-detail-card{border:1px solid #40566e;border-radius:14px;background:#151e2b;padding:20px;color:#edf2fa}.talent-detail-card h2{font-size:clamp(23px,3vw,30px);margin:0 0 8px}.talent-detail-meta{color:#9edbd3;font-weight:700;margin-bottom:14px}.talent-detail-card p{font-size:16px;line-height:1.6}.talent-detail-actions{display:flex;gap:10px;flex-wrap:wrap;margin:15px 0}.talent-detail-actions button{border:1px solid #5c819b;border-radius:8px;background:#1c3447;color:#f3f8fd;padding:10px 14px;cursor:pointer}.talent-calculator-host{margin-top:20px}.talent-calculator-host .calc,.talent-calculator-host #global,.talent-calculator-host #screenshotScanner{display:block!important;margin:16px 0}.talent-calculator-host .calc.hidden{display:block!important}.talent-formula-link{font-weight:700;color:#9de2d7;text-decoration:underline;cursor:pointer}
-@media(max-width:700px){.formulae-landing{grid-template-columns:1fr;gap:14px}.formula-branch-card{min-height:135px}.formula-detail{padding:15px}.site-nav{gap:5px;padding:7px 4px;flex-wrap:wrap}.site-nav button{font-size:8px;padding:9px 8px}}
+.talent-detail-card{border:1px solid #40566e;border-radius:14px;background:#151e2b;padding:20px;color:#edf2fa}.talent-detail-card h2{font-size:clamp(23px,3vw,30px);margin:0 0 8px}.talent-detail-meta{color:#9edbd3;font-weight:700;margin-bottom:14px}.talent-detail-card p{font-size:16px;line-height:1.6}.talent-detail-actions{display:flex;gap:10px;flex-wrap:wrap;margin:15px 0}.talent-detail-actions button{border:1px solid #5c819b;border-radius:8px;background:#1c3447;color:#f3f8fd;padding:10px 14px;cursor:pointer}.talent-calculator-host{margin-top:20px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}.talent-calculator-host #global{grid-column:1/-1}.talent-calculator-host .calc,.talent-calculator-host #global,.talent-calculator-host #screenshotScanner{display:block!important;margin:0;min-width:0;width:100%;max-width:100%;box-sizing:border-box}.talent-calculator-host .calc.hidden{display:block!important}.talent-formula-link{font-weight:700;color:#9de2d7;text-decoration:underline;cursor:pointer}
+@media(max-width:700px){.talent-calculator-host{grid-template-columns:minmax(0,1fr);gap:14px}.talent-calculator-host #global{grid-column:auto}.formulae-landing{grid-template-columns:1fr;gap:14px}.formula-branch-card{min-height:135px}.formula-detail{padding:15px}.site-nav{gap:5px;padding:7px 4px;flex-wrap:wrap}.site-nav button{font-size:8px;padding:9px 8px}}
 /* Mobile Library talent calculator: prevent narrow nested columns */
 @media(max-width:700px){
  body.in-library.in-talent #librarySearchDetail{width:100%;max-width:none;min-width:0;padding:0 8px;margin:16px auto}
@@ -427,7 +427,7 @@ $1https://idleontoolbox.com/data/UISkillIcon460.png$2Choppin' · Log On Logs</bu
 <button class="tab" data-tab="validate">Validation lab</button>
 </div>
 <section class="card scanner-card" id="screenshotScanner">
-<div class="scanner-head"><div><div class="kicker">OPTIONAL TOOL · EXPERIMENTAL</div><h2>Screenshot Scanner</h2><p class="sub">Read AFK Info screenshots with browser-based OCR. Manual calculator inputs remain fully independent.</p></div><span class="pill">EXPERIMENTAL</span></div>
+<div class="scanner-head"><div><div class="kicker">OPTIONAL TOOL</div><h2>Screenshot Scanner</h2><p class="sub">Read AFK Info screenshots with browser-based OCR, or enter your baseline manually beside the scanner.</p></div><span class="pill">EXPERIMENTAL</span></div>
 <div class="row">
 <div><label for="ocrMode">Scanner mode</label><select id="ocrMode"><option value="baseline">Baseline Scanner</option><option value="validate">Prediction Validator</option></select></div>
 <div><label for="ocrSkill">Skill / calculator</label><select id="ocrSkill"><option value="mining">Mining · Big Pick</option><option value="fishing">Fishing · Worming Undercover</option><option value="chop">Choppin' · Log On Logs</option></select></div>
@@ -437,7 +437,7 @@ $1https://idleontoolbox.com/data/UISkillIcon460.png$2Choppin' · Log On Logs</bu
 <details class="ocr-how"><summary>How does this work?</summary>
 <p class="muted">Upload a screenshot of your AFK Info panel. The scanner looks for the EXP/hr and resource/hr lines, then places its best OCR readings in the review panel. Check the digits and suffixes yourself before applying or comparing anything.</p>
 
-<p class="small-note">Reference: the two rate lines are the only part of the example screenshot shown. Your own screenshot can look different; OCR results are estimates, not guaranteed readings.</p>
+<p class="small-note" id="ocrCropInstruction">Make sure to crop your screenshot on your exact ores/fish/logs and exp/hr.</p>
 </details>
 </div>
 <div class="scanner-actions"><button class="scanner-button" id="scanScreenshot" type="button">Scan screenshot</button><span class="muted" id="ocrStatus" role="status">OCR loads only when you scan. You can keep using manual inputs.</span></div>
@@ -445,11 +445,11 @@ $1https://idleontoolbox.com/data/UISkillIcon460.png$2Choppin' · Log On Logs</bu
 <div class="ocr-review hidden" id="ocrReview">
 <h3>Review extracted values</h3><p class="muted">Check and correct these values before using them. Nothing is applied automatically.</p>
 <div class="row">
-<div><label for="ocrExp">EXP/hr</label><input id="ocrExp" inputmode="decimal" placeholder="Not detected" type="text"/></div>
+<div id="ocrExpField"><label for="ocrExp">EXP/hr</label><input id="ocrExp" inputmode="decimal" placeholder="Not detected" type="text"/></div>
 <div><label for="ocrResource">Resource/hr (ores, catches, or logs)</label><input id="ocrResource" inputmode="decimal" placeholder="Not detected" type="text"/></div>
 </div>
 <div class="row ocr-suffix-row">
-<div><label for="ocrExpSuffix">EXP suffix correction (if OCR missed it)</label><select id="ocrExpSuffix"><option value="">Use OCR result</option><option value="K">K · thousand</option><option value="M">M · million</option><option value="B">B · billion</option><option value="T">T · trillion</option><option value="Q">Q · quadrillion</option><option value="QQ">QQ · quintillion</option><option value="QQQ">QQQ · sextillion</option></select></div>
+<div id="ocrExpSuffixField"><label for="ocrExpSuffix">EXP suffix correction (if OCR missed it)</label><select id="ocrExpSuffix"><option value="">Use OCR result</option><option value="K">K · thousand</option><option value="M">M · million</option><option value="B">B · billion</option><option value="T">T · trillion</option><option value="Q">Q · quadrillion</option><option value="QQ">QQ · quintillion</option><option value="QQQ">QQQ · sextillion</option></select></div>
 <div><label for="ocrResourceSuffix">Resource suffix correction</label><select id="ocrResourceSuffix"><option value="">Use OCR result</option><option value="K">K · thousand</option><option value="M">M · million</option><option value="B">B · billion</option><option value="T">T · trillion</option><option value="Q">Q · quadrillion</option><option value="QQ">QQ · quintillion</option><option value="QQQ">QQQ · sextillion</option></select></div>
 </div>
 <details class="ocr-debug"><summary>Show OCR debug log</summary><div class="muted" id="ocrDetails"></div></details>
@@ -622,7 +622,7 @@ $1https://idleontoolbox.com/data/UISkillIcon460.png$2Choppin' · Log On Logs</bu
 </div><label class="library-alias-filter"><input id="libraryExcludeAliases" type="checkbox"/> Exclude aliases</label><div class="library-mode-row" role="group" aria-label="Library search mode"><button type="button" class="active" id="libraryEntriesMode">Entries</button><button type="button" id="libraryClassesMode">Classifications</button></div></div></div><div id="librarySearchResults"></div><div id="librarySearchDetail"></div></div><!-- libraryView -->
 <script>
 const $=id=>document.getElementById(id);
-const num=id=>$(id).value.trim()===''?NaN:Number($(id).value);
+const num=id=>{const raw=$(id)?.value?.trim()??'';return raw===''?NaN:Number(raw.replace(/,/g,''));};
 const fmt=(n,d=3)=>{
  if(!Number.isFinite(n)) return '—';
  const mode=$('numberFormat')?.value||'suffix';
@@ -789,8 +789,8 @@ function scannerTargets(){
  return {exp:'lolExp',expUnit:'lolExpUnit',resource:'lolLogs',resourceName:'logs'};
 }
 function applyReviewedBaseline(){
- const t=scannerTargets(),e=reviewedOcrValue('ocrExp','ocrExpSuffix'),r=reviewedOcrValue('ocrResource','ocrResourceSuffix'),unit=$(t.expUnit);
- const targets=[[t.exp,e],[t.resource,r]],applied=[],skipped=[];
+ const t=scannerTargets(),logs=$('ocrSkill').value==='chop',e=logs?'':reviewedOcrValue('ocrExp','ocrExpSuffix'),r=reviewedOcrValue('ocrResource','ocrResourceSuffix'),unit=$(t.expUnit);
+ const targets=[...(logs?[]:[[t.exp,e]]),[t.resource,r]],applied=[],skipped=[];
  for(const [id,val] of targets){
   if(!val)continue;
   const el=$(id);
@@ -823,7 +823,8 @@ function validateReviewedScreenshot(){
  const resourcePred=findPredictedMetric(resultId,resourceLabel);
  const observedExp=parseOcrNumber(reviewedOcrValue('ocrExp','ocrExpSuffix')),observedResource=parseOcrNumber(reviewedOcrValue('ocrResource','ocrResourceSuffix'));
  const rows=[];
- for(const [label,p,o] of [['EXP/hr',expPred,observedExp],['Resource/hr',resourcePred,observedResource]]){
+ const comparisons=skill==='chop'?[['Resource/hr',resourcePred,observedResource]]:[['EXP/hr',expPred,observedExp],['Resource/hr',resourcePred,observedResource]];
+ for(const [label,p,o] of comparisons){
   if(Number.isFinite(p)&&Number.isFinite(o)&&o!==0)rows.push('<div class="metric"><span>'+label+' absolute error</span><strong>'+Math.abs((p-o)/o*100).toFixed(5)+'%</strong></div><div class="muted">'+label+' predicted: '+formatOcrNumber(p)+' · observed: '+formatOcrNumber(o)+'</div>');
   else rows.push('<div class="muted">'+label+': cannot compare yet. Ensure the calculator has a prediction and the OCR value is valid/nonzero.</div>');
  }
@@ -837,6 +838,16 @@ $('ocrMode').addEventListener('change',()=>{
  $('applyOcr').classList.toggle('hidden',!baseline);
  $('validateOcr').classList.toggle('hidden',baseline);
 });
+function updateOcrSkillPresentation(){
+ const logs=$('ocrSkill').value==='chop';
+ $('ocrExpField').classList.toggle('hidden',logs);
+ $('ocrExpSuffixField').classList.toggle('hidden',logs);
+ $('ocrCropInstruction').textContent=logs?'Make sure to crop your screenshot on your exact logs.':'Make sure to crop your screenshot on your exact ores/fish and exp/hr.';
+ $('ocrExp').disabled=logs;
+ $('ocrExpSuffix').disabled=logs;
+}
+$('ocrSkill').addEventListener('change',updateOcrSkillPresentation);
+updateOcrSkillPresentation();
 
 
 // Registry-driven carousel: entries only; classification sprites stay beside each entry's label.
@@ -900,7 +911,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
 
 function renderAll(){renderGlobal();renderBP();renderWU();renderLoL();renderBreak();renderValidation();renderHistory()}
-document.querySelectorAll('input,select').forEach(el=>el.addEventListener('input',renderAll));
+document.querySelectorAll('input,select').forEach(el=>{el.addEventListener('input',renderAll);el.addEventListener('change',renderAll);});
 document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{
  document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));
  let target=b.dataset.tab;
@@ -1498,9 +1509,9 @@ document.body.appendChild(talentToolStage);
  if(node)talentToolStage.appendChild(node);
 });
 function mountTalentTools(id,host){
- const ids=id==='big-pick'?['global','mining','screenshotScanner']:
-  id==='worming-undercover'?['global','fishing','screenshotScanner']:
-  id==='log-on-logs'?['chop','screenshotScanner']:[];
+ const ids=id==='big-pick'?['global','screenshotScanner','mining']:
+  id==='worming-undercover'?['global','screenshotScanner','fishing']:
+  id==='log-on-logs'?['screenshotScanner','chop']:[];
  ids.forEach(toolId=>{const node=$(toolId);if(node)host.appendChild(node);});
 }
 function openLibraryItem(id){
