@@ -1416,7 +1416,7 @@ function initExpConverterCalculator(detail){
  const suffixes={K:1e3,M:1e6,B:1e9,T:1e12,Q:1e15,QQ:1e18,QQQ:1e21};
  const update=()=>{
   const raw=input.value.trim().replace(/,/g,'');
-  const match=raw.match(/^([+]?(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:e[+-]?\\d+)?)(QQQ|QQ|Q|K|M|B|T)?$/i);
+  const match=raw.match(/^([+]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?)(QQQ|QQ|Q|K|M|B|T)?$/i);
   const number=match?Number(match[1]):NaN;
   const suffix=match&&match[2]?match[2].toUpperCase():'';
   const miningExp=number*(suffixes[suffix]||1);
