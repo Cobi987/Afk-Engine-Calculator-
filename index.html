@@ -1033,7 +1033,20 @@ const TALENT_DB = [
     "vial bonus",
     "thumb power"
   ],
-  "sprite": "https://idleontoolbox.com/wiki/vial/thumb-pow",
+  "sprite": "https://idleontoolbox.com/data/CraftMat5.png",
+},
+{
+  "id": "my-1st-chemistry-set",
+  "name": "My 1st Chemistry Set",
+  "aliases": ["My First Chemistry Set", "Chemistry Set"],
+  "misspellings": [],
+  "class": "Vial Bonus",
+  "category": "Vial Bonus",
+  "skill": "Laboratory",
+  "description": "A Laboratory mainframe bonus that doubles the bonuses of all Alchemy Vials. The displayed vial bonus descriptions reflect the doubling.",
+  "practical": "My EXP Converter model applies this as a 2× multiplier to the combined Vial Mastery and Vial Overtune bonus pool that strengthens Thumb POW.",
+  "keywords": ["my 1st chemistry set", "chemistry set", "laboratory", "mainframe", "vials", "vial bonus", "thumb pow", "exp converter"],
+  "sprite": "https://idleon.wiki/images/f/f2/My_1st_Chemistry_Set_Lab_Bonus.png"
 },
 {
   "id": "vial-mastery",
@@ -1238,8 +1251,8 @@ const LIBRARY_CLASSIFICATIONS = [
 {id:"class-fishing",name:"Fishing",sprite:"https://idleontoolbox.com/data/Fish1.png",description:"The Fishing gathering skill and its related talents and mechanics.",members:["worming-undercover"]},
 {id:"class-choppin",name:"Choppin'",sprite:"https://idleontoolbox.com/data/OakTree.png",description:"The Choppin' gathering skill and its related talents and mechanics.",members:["log-on-logs"]},
 {id:"class-cards",name:"Cards",sprite:"https://idleontoolbox.com/data/CardsA0.png",description:"Cards provide bonuses when equipped. Some Lab chips double bonuses in specific card slots.",members:["sandy-pot-card","forest-fibre-card"]},
-{id:"class-vials",name:"Vials",sprite:"https://idleontoolbox.com/account/world-2/vials",description:"Vials provide bonuses associated with collected resources and vial progression.",members:["thumb-pow"]},
-{id:"class-vial-bonus",name:"Vial Bonus",sprite:"https://idleontoolbox.com/account/world-2/vials",description:"Bonuses and systems that increase the effects supplied by Vials. Uses the existing Vials classification reference.",members:["vial-mastery","vial-overtune"]},
+{id:"class-vials",name:"Vials",sprite:"https://idleontoolbox.com/data/aVials1.png",description:"Vials provide bonuses associated with collected resources and vial progression.",members:["thumb-pow"]},
+{id:"class-vial-bonus",name:"Vial Bonus",sprite:"https://idleontoolbox.com/data/aVials1.png",description:"Bonuses and systems that increase the effects supplied by Vials.",members:["thumb-pow","vial-mastery","vial-overtune","my-1st-chemistry-set"]},
 {id:"class-bundles",name:"Bundles",sprite:"https://idleontoolbox.com/data/PremiumGem.png",description:"Premium bundles containing grouped account or progression rewards.",members:["pot-of-gold-pack"]},
 {id:"class-chip",name:"Chip",sprite:"https://idleontoolbox.com/data/ConsoleChip0.png",description:"Laboratory chips that provide effects while equipped in the Lab.",members:["omega-motherboard","omega-nanochip"]}
 ];
@@ -1250,6 +1263,7 @@ const LIBRARY_RELATIONS = [
 {a:"exp-converter",b:"thumb-pow",type:"Direct contribution",aReason:"Thumb POW increases the Class EXP gained through Exp Converter.",bReason:"Exp Converter is the mechanic whose Class EXP output receives the Thumb POW vial contribution."},
 {a:"thumb-pow",b:"vial-mastery",type:"Multiplier",aReason:"Vial Mastery strengthens all Vial Bonuses, including Thumb POW.",bReason:"Thumb POW is a Vial Bonus affected by Vial Mastery."},
 {a:"thumb-pow",b:"vial-overtune",type:"Multiplier",aReason:"Vial Overtune increases Vial bonuses, including Thumb POW.",bReason:"Thumb POW is a Vial Bonus affected by Vial Overtune."},
+{a:"thumb-pow",b:"my-1st-chemistry-set",type:"Multiplier",aReason:"My 1st Chemistry Set doubles all Alchemy Vial bonuses, including Thumb POW.",bReason:"Thumb POW is an Alchemy Vial bonus doubled by My 1st Chemistry Set."},
 {a:"vial-overtune",b:"pot-of-gold-pack",type:"Level-cap extension",aReason:"The bundle's additional Upgrade Vault levels can extend the available level cap for Vial Overtune.",bReason:"Vial Overtune is an Upgrade Vault upgrade whose available level cap can be extended by this bundle."},
 {a:"class-cards",b:"omega-motherboard",type:"Enhancement",aReason:"Omega Motherboard doubles the bonus of the card in the bottom-right slot.",bReason:"Cards in the bottom-right slot can have their bonus doubled by Omega Motherboard."},
 {a:"class-cards",b:"omega-nanochip",type:"Enhancement",aReason:"Omega Nanochip doubles the bonus of the card in the top-left slot.",bReason:"Cards in the top-left slot can have their bonus doubled by Omega Nanochip."}
