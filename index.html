@@ -1260,7 +1260,7 @@ async function importRecordsBackup(file){
     const parsed=JSON.parse(await file.text()),incoming=Array.isArray(parsed)?parsed:parsed.datasets;
     if(!Array.isArray(incoming)||incoming.length>3||incoming.some(ds=>!ds||!Array.isArray(ds.records)))throw new Error('Backup must contain between 0 and 3 valid datasets.');
     if(!confirm('Replace all current Records datasets with the imported backup? Export your current data first if you want to keep it.'))return;
-    recordsDatasets=incoming.map((ds,i)=>({id:String(ds.id||('imported-'+(i+1)+'-'+Date.now()),name:String(ds.name||('Dataset '+(i+1))).slice(0,48),records:ds.records,baselineId:ds.baselineId||null}));
+    recordsDatasets=incoming.map((ds,i)=>({id:String(ds.id||('imported-'+(i+1)+'-'+Date.now())),name:String(ds.name||('Dataset '+(i+1))).slice(0,48),records:ds.records,baselineId:ds.baselineId||null}));
     activeDatasetId=recordsDatasets[0]?.id||null;
     if(!recordsDatasets.length)recordsDatasets=[{id:'dataset-1',name:'Dataset 1',records:[],baselineId:null}];
     syncActiveDataset();saveRecordsStore();renderRecordsUI();alert('Backup imported successfully.');
