@@ -1445,6 +1445,22 @@ function initExpConverterCalculator(detail){
  }));
  update();
 }
+// Keep the original calculator DOM and its listeners, but stage it off-page until its Library entry is opened.
+const talentToolStage=document.createElement('div');
+talentToolStage.id='talentToolStage';
+talentToolStage.hidden=true;
+talentToolStage.setAttribute('aria-hidden','true');
+document.body.appendChild(talentToolStage);
+['global','screenshotScanner','mining','fishing','chop'].forEach(id=>{
+ const node=$(id);
+ if(node)talentToolStage.appendChild(node);
+});
+function mountTalentTools(id,host){
+ const ids=id==='big-pick'?['global','mining','screenshotScanner']:
+  id==='worming-undercover'?['global','fishing','screenshotScanner']:
+  id==='log-on-logs'?['chop','screenshotScanner']:[];
+ ids.forEach(toolId=>{const node=$(toolId);if(node)host.appendChild(node);});
+}
 function openLibraryItem(id){
  const t=libraryEntry(id);if(!t)return;
  $('navLibrary')?.click();
@@ -1456,7 +1472,9 @@ function openLibraryItem(id){
  }).join(''):'<p class="library-classification-note">No verified relationships are currently registered.</p>';
  const source=t.source?'<p class="library-source">Wiki reference: <a href="'+t.source+'" target="_blank" rel="noopener">View source description</a></p>':'';
  const calculator=id==='exp-converter'?'<section class="library-section exp-converter-calculator"><h3>Exp Converter Calculator</h3><p>Enter Skill EXP per hour. The calculator converts it into Class EXP using the 1:100 relationship.</p><label for="expConverterSkillExp">Skill EXP/hr</label><div class="exp-converter-input-row"><input id="expConverterSkillExp" type="text" inputmode="decimal" autocomplete="off" placeholder="Enter Skill EXP/hr"><div class="exp-converter-suffix-buttons" aria-label="Number suffix"><button type="button" data-exp-suffix="K">K</button><button type="button" data-exp-suffix="M">M</button><button type="button" data-exp-suffix="B">B</button><button type="button" data-exp-suffix="T">T</button><button type="button" data-exp-suffix="Q">Q</button><button type="button" data-exp-suffix="QQ">QQ</button><button type="button" data-exp-suffix="QQQ">QQQ</button></div></div><div class="result exp-converter-results"><div class="metric"><span>Class EXP per hour</span><strong data-exp-period="hour">—</strong></div><div class="metric"><span>Class EXP per day</span><strong data-exp-period="day">—</strong></div><div class="metric"><span>Class EXP per week</span><strong data-exp-period="week">—</strong></div><div class="metric"><span>Class EXP per month</span><strong data-exp-period="month">—</strong></div><div class="metric"><span>Class EXP per year</span><strong data-exp-period="year">—</strong></div></div><p class="muted">Month = 30 days. Year = 365 days. IdleOn number suffixes are applied automatically.</p></section>':'';
- detail.innerHTML='<article class="talent-detail-card"><button class="formula-back" id="talentBack">← Library</button><div class="library-entry-heading">'+libraryImage(t)+'<div><div class="library-entry-kicker">'+t.category+' · '+t.skill+'</div><h2>'+t.name+'</h2></div></div><section class="library-section"><h3>General Info</h3><p>'+libraryGeneralInfo(t)+'</p>'+source+'</section>'+calculator+(links.length?'<section class="library-section"><h3>Relevant Stuff</h3><div class="library-related-list">'+related+'</div></section>':'')+'</article>';
+ detail.innerHTML='<article class="talent-detail-card"><button class="formula-back" id="talentBack">← Library</button><div class="library-entry-heading">'+libraryImage(t)+'<div><div class="library-entry-kicker">'+t.category+' · '+t.skill+'</div><h2>'+t.name+'</h2></div></div><section class="library-section"><h3>General Info</h3><p>'+libraryGeneralInfo(t)+'</p>'+source+'</section>'+calculator+'<div class="talent-calculator-host" id="talentCalculatorHost"></div>'+(links.length?'<section class="library-section"><h3>Relevant Stuff</h3><div class="library-related-list">'+related+'</div></section>':'')+'</article>';
+ const toolHost=$('talentCalculatorHost');
+ if(toolHost)mountTalentTools(id,toolHost);
  if(id==='exp-converter')initExpConverterCalculator(detail);
  $('talentBack').onclick=()=>{document.body.classList.remove('in-talent');detail.innerHTML='';$('navLibrary')?.click();};
  detail.querySelectorAll('[data-related-id]').forEach(b=>b.addEventListener('click',()=>{
