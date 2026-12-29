@@ -645,13 +645,13 @@ function renderBP(){
  if(!['bpDisp','bpOver','bpExp','bpOre'].every(id=>Number.isFinite(num(id)))){$('bpResult').innerHTML='<span class="muted">Enter your displayed level, passive overlevels, and baseline EXP/hr and ores/hr to calculate.</span>';return;}
  let raw=num('bpDisp')-Math.floor(num('bpOver')),f=F(raw),g=aosFactor(),mult=f*g,exp=num('bpExp')*units[$('bpExpUnit').value]*mult,ore=num('bpOre')*mult;
  $('bpResult').innerHTML=raw<0?'<span class="bad">Displayed level is below the entered passive-overlevel floor. Check the inputs.</span>':
- metric('Raw invested points',fmt(raw,0))+metric('Talent multiplier F(L)',f.toFixed(8)+'×')+metric('Applied AoS factor',g.toFixed(6)+'×')+metric('Combined multiplier',mult.toFixed(8)+'×')+metric('Predicted EXP/hr',fmt(exp/units[$('bpExpUnit').value],4)+($('bpExpUnit').value==='1'?'':' '+$('bpExpUnit').value))+metric('Predicted ores/hr',fmt(ore,2));
+ metric('Raw invested points',fmt(raw,0))+metric('Talent multiplier F(L)',f.toFixed(8)+'×')+metric('Applied AoS factor',g.toFixed(6)+'×')+metric('Combined multiplier',mult.toFixed(8)+'×')+metric('Predicted EXP/hr',fmt(exp,4))+metric('Predicted ores/hr',fmt(ore,2));
 }
 function renderWU(){
  if(!['wuDisp','wuOver','wuExp','wuCatch'].every(id=>Number.isFinite(num(id)))){$('wuResult').innerHTML='<span class="muted">Enter your displayed level, passive overlevels, and baseline EXP/hr and catches/hr to calculate.</span>';return;}
  let raw=num('wuDisp')-Math.floor(num('wuOver')),f=F(raw),g=aosFactor(),mult=f*g,exp=num('wuExp')*units[$('wuExpUnit').value]*mult,catchh=num('wuCatch')*mult;
  $('wuResult').innerHTML=raw<0?'<span class="bad">Displayed level is below the entered passive-overlevel floor. Check the inputs.</span>':
- metric('Raw invested points',fmt(raw,0))+metric('Talent multiplier F(L)',f.toFixed(8)+'×')+metric('Applied AoS factor',g.toFixed(6)+'×')+metric('Combined multiplier',mult.toFixed(8)+'×')+metric('Predicted EXP/hr',fmt(exp/units[$('wuExpUnit').value],4)+($('wuExpUnit').value==='1'?'':' '+$('wuExpUnit').value))+metric('Predicted catches/hr',fmt(catchh,2));
+ metric('Raw invested points',fmt(raw,0))+metric('Talent multiplier F(L)',f.toFixed(8)+'×')+metric('Applied AoS factor',g.toFixed(6)+'×')+metric('Combined multiplier',mult.toFixed(8)+'×')+metric('Predicted EXP/hr',fmt(exp,4))+metric('Predicted catches/hr',fmt(catchh,2));
 }
 function renderLoL(){
  if(!['lolDisp','qbase','lolLogs','lolExp'].every(id=>Number.isFinite(num(id)))){$('lolResult').innerHTML='<span class="muted">Enter the displayed level, Q_base, baseline logs/hr, and baseline EXP/hr to calculate.</span>';return;}
@@ -661,7 +661,7 @@ function renderLoL(){
  let q0=Math.floor(qb),d=baseLogs/q0,logs=d*q;
  let exp=baseExp;
 
- $('lolResult').innerHTML=metric('Tooltip bonus T',t.toFixed(2)+'%')+metric('Unrounded product', (inv<=0?qb:qb*(1+t/100)).toFixed(6))+metric('Effective QTY PER DROP',fmt(q,0))+metric('Base drops/hr',fmt(d,3))+metric('Predicted Logs/hr',fmt(logs,2))+metric('Predicted EXP/hr',fmt(exp/units[$('lolExpUnit').value],4)+($('lolExpUnit').value==='1'?'':' '+$('lolExpUnit').value));
+ $('lolResult').innerHTML=metric('Tooltip bonus T',t.toFixed(2)+'%')+metric('Unrounded product', (inv<=0?qb:qb*(1+t/100)).toFixed(6))+metric('Effective QTY PER DROP',fmt(q,0))+metric('Base drops/hr',fmt(d,3))+metric('Predicted Logs/hr',fmt(logs,2))+metric('Predicted EXP/hr',fmt(exp,4));
 }
 function renderBreak(){
  let qb=num('bqbase'),cur=num('bcurrent'),t=14+1.86*cur,q=Math.floor(qb*(1+t/100)),next=q+1;
