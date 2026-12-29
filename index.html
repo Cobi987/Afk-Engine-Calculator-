@@ -105,6 +105,8 @@ input:focus,select:focus{box-shadow:0 0 0 3px #8ed5ff25,0 0 18px #8ed5ff12}
 .carousel-track{display:flex;align-items:center;gap:clamp(14px,4vw,48px);transition:transform .55s cubic-bezier(.2,.7,.2,1);will-change:transform}
 .talent-slide{position:relative;flex:0 0 clamp(112px,24vw,220px);opacity:.48;transform:scale(.72);transition:transform .55s ease,opacity .55s ease;cursor:pointer}
 .talent-slide img{width:100%;aspect-ratio:1;object-fit:cover;image-rendering:pixelated;border:3px solid #d8dce3;border-radius:12px;box-shadow:0 0 0 2px #0b101a,0 8px 0 #0008;display:block}
+/* Wide bundle artwork: let the frame follow the sprite's natural aspect ratio. */
+.talent-slide[data-entry-id="pot-of-gold-pack"]>img{aspect-ratio:auto;height:auto;object-fit:contain}
 .talent-slide.active{opacity:1;transform:scale(1.13);z-index:2}
 .talent-slide.active[data-talent="pick"] img{box-shadow:0 0 0 2px #b65aff,0 0 18px 8px #8b25dfaa,0 0 48px 17px #6d18b866,0 9px 0 #0008}
 .talent-slide.active[data-talent="worm"] img{box-shadow:0 0 0 2px #ffb58a,0 0 18px 8px #e18a4aaa,0 0 48px 17px #b85a3288,0 9px 0 #0008}
