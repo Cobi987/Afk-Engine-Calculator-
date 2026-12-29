@@ -130,6 +130,29 @@ body.in-library #libraryView,body.in-updates #updatesView{display:block}
 @media(max-width:650px){#homeScreen{padding-top:8vh}.home-tagline{margin-bottom:55px}.carousel-track{gap:12px}.talent-slide{flex-basis:34vw}.talent-slide.active{transform:scale(1.08)}.talent-slide .talent-name{font-size:8px}.site-nav button{font-size:7px;padding:10px 8px}}
 @media(prefers-reduced-motion:reduce){.carousel-track,.talent-slide{transition:none}}
 
+/* === Bidirectional Library and classification search === */
+.library-mode-row{display:flex;gap:6px;flex:0 0 auto}
+.library-mode-row button{border:1px solid var(--line);background:var(--panel2);color:var(--muted);padding:8px 10px;border-radius:9px;font:700 12px system-ui,-apple-system,'Segoe UI',sans-serif;cursor:pointer}
+.library-mode-row button.active{border-color:var(--accent);color:var(--accent);background:#20364a}
+.library-entry-heading{display:flex;align-items:center;gap:14px;margin:8px 0 18px}
+.library-entry-heading img{width:68px;height:68px;object-fit:contain;flex:0 0 68px;image-rendering:pixelated}
+.library-entry-heading h2{margin:0;font-size:clamp(22px,3vw,30px)}
+.library-entry-kicker{color:#9edbd3;font-size:13px;font-weight:700;margin-bottom:4px}
+.library-section{margin-top:22px;padding-top:16px;border-top:1px solid #344155}
+.library-section h3{font-size:18px;margin:0 0 10px;color:#a9dcf6}
+.library-related-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.library-related-item,.library-result{display:flex;align-items:center;gap:11px;min-width:0;padding:11px;border:1px solid #344155;border-radius:10px;background:#202838;color:#edf2fa;text-align:left;cursor:pointer}
+.library-related-item:hover,.library-result:hover{border-color:var(--accent)}
+.library-related-item img,.library-result img{width:42px;height:42px;object-fit:contain;flex:0 0 42px;image-rendering:pixelated}
+.library-related-copy{min-width:0;display:block}
+.library-related-copy strong,.library-result strong{display:block}
+.library-related-copy small{display:block;color:#b9c8d7;font-size:12px;line-height:1.4;margin-top:3px}
+.library-result-list{display:grid;gap:8px;margin-top:12px}
+.library-source{font-size:12px;color:#9edbd3}
+.library-source a{color:#9edbd3}
+.library-classification-note{color:#b9c8d7;font-size:13px;margin:0 0 12px}
+@media(max-width:650px){.library-search-bar{flex-wrap:wrap}.library-mode-row{width:100%;justify-content:flex-end}.library-related-list{grid-template-columns:1fr}.library-entry-heading img{width:54px;height:54px;flex-basis:54px}}
+
 /* === Intelligent Library Search === */
 .library-search-panel{margin:0 0 18px;padding:16px;background:var(--panel);border:1px solid var(--line);border-radius:12px}
 .library-search-panel h2{margin:0 0 8px;font-size:16px;display:flex;align-items:center;gap:10px}
@@ -554,8 +577,8 @@ $1https://idleontoolbox.com/data/UISkillIcon460.png$2Choppin' · Log On Logs</bu
 <div id="recordsDatasetsRoot"></div>
 </section>
 <div class="library-search-only" id="libraryView"><div class="library-search-wrap"><div class="library-search-bar"><img alt="Library" class="library-search-icon" decoding="async" loading="eager" onerror="this.onerror=null;this.src='https://idleontoolbox.com/data/UISkillIcon12.png';" src="https://idleontoolbox.com/data/UISkillIcon12.png"/><div class="library-search-row">
-<input aria-label="Search what's available..." autocomplete="off" id="librarySearchInput" placeholder="Search what's available..." type="search"/>
-</div></div></div><div id="librarySearchResults"></div><div id="librarySearchDetail"></div></div><!-- libraryView -->
+<input aria-label="Search what's available..." autocomplete="off" id="librarySearchInput" placeholder="Search entries..." type="search"/>
+</div><div class="library-mode-row" role="group" aria-label="Library search mode"><button type="button" class="active" id="libraryEntriesMode">Entries</button><button type="button" id="libraryClassesMode">Classifications</button></div></div></div><div id="librarySearchResults"></div><div id="librarySearchDetail"></div></div><!-- libraryView -->
 <script>
 const $=id=>document.getElementById(id);
 const num=id=>$(id).value.trim()===''?NaN:Number($(id).value);
@@ -929,6 +952,233 @@ const TALENT_DB = [
   evidence: 'In-game tooltip curve used in engine',
   related: ['Big Pick','Worming Undercover']
 }
+,
+{
+  "id": "exp-converter",
+  "name": "Exp Converter",
+  "aliases": [
+    "EXP Converter",
+    "Exp conversion",
+    "experience converter"
+  ],
+  "misspellings": [],
+  "class": "Star Talent",
+  "category": "Star Talent",
+  "skill": "Class EXP",
+  "description": "Converts a portion of skill EXP into Class EXP. The conversion amount is affected by the talent's level and applicable conversion bonuses.",
+  "practical": "My EXP Converter research models the conversion bonus pool from cards and vial-related effects, then applies Convert Better, Darnit! to the resulting conversion.",
+  "keywords": [
+    "class experience",
+    "skill experience",
+    "conversion",
+    "class exp",
+    "skill exp"
+  ],
+  "sprite": "https://idleontoolbox.com/data/UISkillIcon626.png",
+  "source": "https://idleontoolbox.com/wiki/talent/exp-converter"
+},
+{
+  "id": "convert-better-darnit",
+  "name": "Convert Better, Darnit!",
+  "aliases": [
+    "CBD",
+    "Convert Better Darnit",
+    "Convert Better"
+  ],
+  "misspellings": [],
+  "class": "Star Talent",
+  "category": "Star Talent",
+  "skill": "Class EXP",
+  "description": "Improves the Class EXP conversion from Exp Converter, with its contribution scaling with the relevant skill level.",
+  "practical": "My experiments found a continuous relationship based on raw invested talent points and the relevant skill level. Passive overlevels are excluded.",
+  "keywords": [
+    "exp converter",
+    "class exp",
+    "conversion multiplier",
+    "skill level"
+  ],
+  "sprite": "https://idleontoolbox.com/data/UISkillIcon630.png",
+  "source": "https://idleontoolbox.com/wiki/talent/convert-better-darnit"
+},
+{
+  "id": "sandy-pot-card",
+  "name": "Sandy Pot Card",
+  "aliases": [
+    "Sandy Pot",
+    "Sandy card"
+  ],
+  "misspellings": [],
+  "class": "Card",
+  "category": "Card",
+  "skill": "Cards",
+  "description": "Card bonus: +12% EXP Conversion from Talent at base tier. Higher card tiers increase the bonus.",
+  "practical": "My EXP Converter findings place this card's bonus in the additive card-conversion pool. Its equipped bonus can be doubled when placed in the slot affected by the matching Omega chip.",
+  "keywords": [
+    "exp converter",
+    "exp conversion",
+    "talent conversion",
+    "card bonus"
+  ],
+  "sprite": "https://idleon.wiki/images/c/c6/Sandy_Pot_Card.png",
+  "source": "https://idleontoolbox.com/wiki/item/sandy-pot-card"
+},
+{
+  "id": "forest-fibre-card",
+  "name": "Forest Fibre Card",
+  "aliases": [
+    "Forest Fibre",
+    "Forest Fibres Card",
+    "Forest Tree Card",
+    "Forest Tree"
+  ],
+  "misspellings": [],
+  "class": "Card",
+  "category": "Card",
+  "skill": "Cards",
+  "description": "A card bonus contributing additional EXP Conversion from Talent. Consult the card's current in-game tier for its active value.",
+  "practical": "My experiments include this card in the additive EXP-conversion card pool. Omega chip doubling depends on the card's equipped slot.",
+  "keywords": [
+    "exp converter",
+    "exp conversion",
+    "talent conversion",
+    "card bonus",
+    "forest tree"
+  ],
+  "sprite": "https://idleon.wiki/images/0/03/Forest_Fibres_Card.png",
+  "source": "https://idleontoolbox.com/wiki/item/forest-fibre-card"
+},
+{
+  "id": "thumb-pow",
+  "name": "Thumb POW",
+  "aliases": [
+    "Thumb POW vial",
+    "Thumb Power"
+  ],
+  "misspellings": [],
+  "class": "Vial",
+  "category": "Vial",
+  "skill": "Vials",
+  "description": "A vial bonus that increases Class EXP gained through Exp Converter.",
+  "practical": "My experiments found that Thumb POW's displayed bonus participates in the EXP Converter calculation with an experimentally derived 4× factor. This is a research finding, not a generic claim about every vial.",
+  "keywords": [
+    "exp converter",
+    "class exp",
+    "vial bonus",
+    "thumb power"
+  ],
+  "sprite": "https://idleontoolbox.com/wiki/vial/thumb-pow",
+  "source": "https://idleontoolbox.com/wiki/vial/thumb-pow"
+},
+{
+  "id": "vial-mastery",
+  "name": "Vial Mastery",
+  "aliases": [
+    "Vial Mastery rift bonus"
+  ],
+  "misspellings": [],
+  "class": "Vial Bonus",
+  "category": "Vial Bonus",
+  "skill": "Rift",
+  "description": "Each Gold Crown Vial provides a 1.02× boost to all Vial Bonuses.",
+  "practical": "My EXP Converter model includes Vial Mastery in the vial bonus pool that strengthens Thumb POW.",
+  "keywords": [
+    "thumb pow",
+    "vials",
+    "vial bonus",
+    "rift",
+    "exp converter"
+  ],
+  "sprite": "https://idleon.wiki/images/a/a9/Rift_Bonus_7.png",
+  "source": "https://idleontoolbox.com/wiki/rift"
+},
+{
+  "id": "vial-overtune",
+  "name": "Vial Overtune",
+  "aliases": [
+    "Overtune"
+  ],
+  "misspellings": [],
+  "class": "Vial Bonus",
+  "category": "Vial Bonus",
+  "skill": "Upgrade Vault",
+  "description": "Upgrade Vault bonus: all Vials give higher bonuses. The standard upgrade has a normal level cap, and the displayed multiplier increases with its level.",
+  "practical": "My EXP Converter model includes Vial Overtune as an amplifier of Thumb POW. Pot of Gold Pack is relevant because its additional Upgrade Vault levels can extend the upgrade's available level cap.",
+  "keywords": [
+    "thumb pow",
+    "vials",
+    "vial bonus",
+    "upgrade vault",
+    "exp converter"
+  ],
+  "sprite": "https://idleontoolbox.com/data/VaultUpg42.png",
+  "source": "https://idleontoolbox.com/wiki/upgrade-vault"
+},
+{
+  "id": "pot-of-gold-pack",
+  "name": "Pot of Gold Pack",
+  "aliases": [
+    "Pot of Gold",
+    "Gold Pack"
+  ],
+  "misspellings": [],
+  "class": "Bundle",
+  "category": "Bundle",
+  "skill": "Bundles",
+  "description": "A premium bundle that includes several account-wide or progression rewards, including additional maximum Upgrade Vault levels.",
+  "practical": "The additional Upgrade Vault capacity can indirectly raise the available level of Vial Overtune. It does not directly increase Thumb POW or EXP Converter output by itself.",
+  "keywords": [
+    "vial overtune",
+    "upgrade vault",
+    "vault level cap",
+    "bundle"
+  ],
+  "sprite": "https://idleontoolbox.com/data/bon_u.png",
+  "source": "https://idleontoolbox.com/wiki"
+},
+{
+  "id": "omega-motherboard",
+  "name": "Omega Motherboard",
+  "aliases": [
+    "OM",
+    "Omega MB"
+  ],
+  "misspellings": [],
+  "class": "Chip",
+  "category": "Chip",
+  "skill": "Laboratory",
+  "description": "Doubles the bonus of the card equipped in the bottom-right card slot. Only one can be equipped per player.",
+  "practical": "The Cards classification links to this chip because it can double a card bonus when that card occupies the bottom-right slot.",
+  "keywords": [
+    "cards",
+    "card bonus",
+    "bottom right",
+    "exp converter"
+  ],
+  "sprite": "https://idleontoolbox.com/data/ConsoleChip21.png",
+  "source": "https://idleontoolbox.com/wiki/laboratory/chips"
+},
+{
+  "id": "omega-nanochip",
+  "name": "Omega Nanochip",
+  "aliases": [
+    "ON",
+    "Omega Nano"
+  ],
+  "misspellings": [],
+  "class": "Chip",
+  "category": "Chip",
+  "skill": "Laboratory",
+  "description": "Doubles the bonus of the card equipped in the top-left card slot. Only one can be equipped per player.",
+  "practical": "The Cards classification links to this chip because it can double a card bonus when that card occupies the top-left slot.",
+  "keywords": [
+    "cards",
+    "card bonus",
+    "top left",
+    "exp converter"
+  ],
+  "sprite": "https://idleontoolbox.com/data/ConsoleChip20.png",
+  "source": "https://idleontoolbox.com/wiki/laboratory/chips"
+}
 ];
 
 // Alias priority map for exact short matches
@@ -1018,37 +1268,82 @@ function searchTalents(query){
   return out;
 }
 
-function renderLibrarySearch(){
-  const input = $('librarySearchInput');
-  if(!input) return;
-  const q = input.value;
-  const box = $('librarySearchResults');
-  const detail = $('librarySearchDetail');
-  if(!box) return;
-  if(!q.trim()){
-    box.innerHTML = '';
-    if(detail) detail.innerHTML = '';
-    return;
-  }
-  const results = searchTalents(q);
-  if(!results.length){
-    box.innerHTML = '<div class="no-results">No talents matched &quot;' + q.replace(/</g,'&lt;') + '&quot;. Try a name, abbreviation (BP, WU, LOL, AoS), skill, or mechanic.</div>';
-    if(detail) detail.innerHTML = '';
-    return;
-  }
-  const talentSprite = t => ({'big-pick':'https://idleontoolbox.com/data/UISkillIcon100.png','worming-undercover':'https://idleontoolbox.com/data/UISkillIcon115.png','log-on-logs':'https://idleontoolbox.com/data/UISkillIcon460.png','attacks-on-simmer':'https://idleontoolbox.com/data/UISkillIcon624.png'}[t.id] || '');
-  const skillSprite = t => t.skill==='Mining' ? 'https://idleontoolbox.com/data/Copper.png' : (t.skill==="Choppin'" ? 'https://idleontoolbox.com/data/OakTree.png' : (t.skill==='Fishing' ? 'https://idleontoolbox.com/data/Fish1.png' : 'https://idleontoolbox.com/data/TalentBook1.png'));
-  box.innerHTML = results.map(t=>`
-    <div class="talent-result" data-tid="${t.id}">
-      <img class="tr-talent-image" src="${talentSprite(t)}" alt="${t.name}" loading="lazy" onerror="this.style.visibility='hidden'">
-      <div class="tr-body">
-        <div class="tr-name">${highlightMatch(t.name, q)}</div>
-        <div class="tr-meta"><img class="tr-skill-icon" src="${skillSprite(t)}" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><span class="tr-dot">•</span><span>${t.skill}</span></div>
-        <div class="tr-desc">${(t.description||'').slice(0,140)}${(t.description||'').length>140?'…':''}</div>
-      </div>
-    </div>`).join('');
-  // Result clicks are handled once by the delegated Library listener below.
+
+const LIBRARY_CLASSIFICATIONS = [
+{id:"class-star-talent",name:"Star Talents",sprite:"https://idleontoolbox.com/data/UISkillIcon626.png",description:"Talents in the Star Talent system.",members:["exp-converter","convert-better-darnit","big-pick","worming-undercover","log-on-logs","attacks-on-simmer"]},
+{id:"class-cards",name:"Cards",sprite:"https://idleontoolbox.com/data/CardsA0.png",description:"Cards provide bonuses when equipped. Some Lab chips double bonuses in specific card slots.",members:["sandy-pot-card","forest-fibre-card"]},
+{id:"class-vials",name:"Vials",sprite:"https://idleontoolbox.com/account/world-2/vials",description:"Vials provide bonuses associated with collected resources and vial progression.",members:["thumb-pow"]},
+{id:"class-vial-bonus",name:"Vial Bonus",sprite:"https://idleontoolbox.com/account/world-2/vials",description:"Bonuses and systems that increase the effects supplied by Vials. Uses the existing Vials classification reference.",members:["vial-mastery","vial-overtune"]},
+{id:"class-bundles",name:"Bundles",sprite:"https://idleontoolbox.com/data/PremiumGem.png",description:"Premium bundles containing grouped account or progression rewards.",members:["pot-of-gold-pack"]},
+{id:"class-chip",name:"Chip",sprite:"https://idleontoolbox.com/data/ConsoleChip0.png",description:"Laboratory chips that provide effects while equipped in the Lab.",members:["omega-motherboard","omega-nanochip"]}
+];
+const LIBRARY_RELATIONS = [
+{a:"exp-converter",b:"convert-better-darnit",type:"Enhancement",aReason:"Convert Better, Darnit! increases the Class EXP conversion produced by Exp Converter.",bReason:"Exp Converter is the conversion talent whose Class EXP output this talent enhances."},
+{a:"exp-converter",b:"sandy-pot-card",type:"Direct contribution",aReason:"Sandy Pot Card adds EXP Conversion from Talent to the conversion bonus pool.",bReason:"Exp Converter is the talent conversion mechanic affected by this card bonus."},
+{a:"exp-converter",b:"forest-fibre-card",type:"Direct contribution",aReason:"My experiments include Forest Fibre Card in the additive EXP-conversion card pool.",bReason:"Exp Converter is the talent conversion mechanic affected by this card bonus."},
+{a:"exp-converter",b:"thumb-pow",type:"Direct contribution",aReason:"Thumb POW increases the Class EXP gained through Exp Converter.",bReason:"Exp Converter is the mechanic whose Class EXP output receives the Thumb POW vial contribution."},
+{a:"thumb-pow",b:"vial-mastery",type:"Multiplier",aReason:"Vial Mastery strengthens all Vial Bonuses, including Thumb POW.",bReason:"Thumb POW is a Vial Bonus affected by Vial Mastery."},
+{a:"thumb-pow",b:"vial-overtune",type:"Multiplier",aReason:"Vial Overtune increases Vial bonuses, including Thumb POW.",bReason:"Thumb POW is a Vial Bonus affected by Vial Overtune."},
+{a:"vial-overtune",b:"pot-of-gold-pack",type:"Level-cap extension",aReason:"The bundle's additional Upgrade Vault levels can extend the available level cap for Vial Overtune.",bReason:"Vial Overtune is an Upgrade Vault upgrade whose available level cap can be extended by this bundle."},
+{a:"class-cards",b:"omega-motherboard",type:"Enhancement",aReason:"Omega Motherboard doubles the bonus of the card in the bottom-right slot.",bReason:"Cards in the bottom-right slot can have their bonus doubled by Omega Motherboard."},
+{a:"class-cards",b:"omega-nanochip",type:"Enhancement",aReason:"Omega Nanochip doubles the bonus of the card in the top-left slot.",bReason:"Cards in the top-left slot can have their bonus doubled by Omega Nanochip."}
+];
+const LIBRARY_CLASS_MEMBERSHIP = LIBRARY_CLASSIFICATIONS.flatMap(c=>c.members.map(id=>({a:id,b:c.id,type:"Classification",aReason:"This entry belongs to the "+c.name+" classification.",bReason:"This is an entry in the "+c.name+" classification."})));
+function libraryEntry(id){return TALENT_DB.find(x=>x.id===id)||null;}
+function libraryClass(id){return LIBRARY_CLASSIFICATIONS.find(x=>x.id===id)||null;}
+function librarySprite(item){return item?.sprite||({"big-pick":"https://idleontoolbox.com/data/UISkillIcon100.png","worming-undercover":"https://idleontoolbox.com/data/UISkillIcon115.png","log-on-logs":"https://idleontoolbox.com/data/UISkillIcon460.png","attacks-on-simmer":"https://idleontoolbox.com/data/UISkillIcon624.png"}[item?.id]||"");}
+function libraryRelationsFor(id){
+ const all=LIBRARY_RELATIONS.concat(LIBRARY_CLASS_MEMBERSHIP);
+ return all.filter(r=>r.a===id||r.b===id).map(r=>({targetId:r.a===id?r.b:r.a,type:r.type,reason:r.a===id?r.aReason:r.bReason}));
 }
+let librarySearchMode="entries";
+function setLibrarySearchMode(mode){
+ librarySearchMode=mode;
+ const input=$('librarySearchInput');
+ $('libraryEntriesMode')?.classList.toggle('active',mode==='entries');
+ $('libraryClassesMode')?.classList.toggle('active',mode==='classes');
+ if(input){input.value='';input.placeholder=mode==='entries'?'Search entries...':'Search classifications...';input.setAttribute('aria-label',input.placeholder);}
+ $('librarySearchResults').innerHTML='';
+ $('librarySearchDetail').innerHTML='';
+}
+function renderLibrarySearch(){
+ const input=$('librarySearchInput'),box=$('librarySearchResults'),detail=$('librarySearchDetail');
+ if(!input||!box)return;
+ const q=normalizeQuery(input.value);
+ if(!q){box.innerHTML='';if(detail)detail.innerHTML='';return;}
+ if(librarySearchMode==='classes'){
+  const matches=LIBRARY_CLASSIFICATIONS.filter(c=>(c.name+' '+c.description).toLowerCase().includes(q));
+  box.innerHTML=matches.length?'<div class="library-result-list">'+matches.map(c=>'<button class="library-result" type="button" data-cid="'+c.id+'"><img src="'+c.sprite+'" alt="" onerror="this.style.visibility=\'hidden\'"><span><strong>'+c.name+'</strong><small>'+c.description+'</small></span></button>').join('')+'</div>':'<div class="no-results">No classifications matched that search.</div>';
+  if(detail)detail.innerHTML='';
+  return;
+ }
+ const results=searchTalents(q);
+ if(!results.length){box.innerHTML='<div class="no-results">No entries matched that search. Try a name, abbreviation, skill, or mechanic.</div>';if(detail)detail.innerHTML='';return;}
+ box.innerHTML='<div class="library-result-list">'+results.map(t=>'<button class="library-result" type="button" data-tid="'+t.id+'"><img src="'+librarySprite(t)+'" alt="" onerror="this.style.visibility=\'hidden\'"><span><strong>'+t.name+'</strong><small>'+t.category+' · '+t.skill+' · '+(t.description||'')+'</small></span></button>').join('')+'</div>';
+ if(detail)detail.innerHTML='';
+}
+function openLibraryItem(id){
+ const t=libraryEntry(id);if(!t)return;
+ page('library');document.body.classList.add('in-talent');
+ const detail=$('librarySearchDetail'),links=libraryRelationsFor(id);
+ const related=links.length?links.map(r=>{const target=libraryEntry(r.targetId)||libraryClass(r.targetId);if(!target)return '';return '<button class="library-related-item" type="button" data-related-id="'+target.id+'"><img src="'+librarySprite(target)+'" alt="" onerror="this.style.visibility=\'hidden\'"><span class="library-related-copy"><strong>'+target.name+'</strong><small>'+r.type+' · '+r.reason+'</small></span></button>';}).join(''):'<p class="library-classification-note">No verified relationships are currently registered.</p>';
+ const source=t.source?'<p class="library-source">Wiki reference: <a href="'+t.source+'" target="_blank" rel="noopener">View source description</a></p>':'';
+ detail.innerHTML='<article class="talent-detail-card"><button class="formula-back" id="talentBack">← Library</button><div class="library-entry-heading"><img src="'+librarySprite(t)+'" alt="" onerror="this.style.visibility=\'hidden\'"><div><div class="library-entry-kicker">'+t.category+' · '+t.skill+'</div><h2>'+t.name+'</h2></div></div><p>'+t.description+'</p><p>'+t.practical+'</p><p><strong>Research / mechanic note:</strong> '+(t.evidence||'Description combines the game wiki entry with the registered experimental findings.')+'</p>'+source+'<section class="library-section"><h3>Relevant Stuff</h3><div class="library-related-list">'+related+'</div></section></article>';
+ $('talentBack').onclick=()=>{document.body.classList.remove('in-talent');detail.innerHTML='';page('library')};
+ detail.querySelectorAll('[data-related-id]').forEach(b=>b.addEventListener('click',()=>{const id2=b.dataset.relatedId;if(libraryEntry(id2))openLibraryItem(id2);else openLibraryClassification(id2);}));
+}
+function openLibraryClassification(id){
+ const c=libraryClass(id);if(!c)return;
+ page('library');document.body.classList.add('in-talent');
+ const detail=$('librarySearchDetail');
+ const members=c.members.map(mid=>libraryEntry(mid)).filter(Boolean);
+ const links=libraryRelationsFor(id);
+ const related=links.length?links.map(r=>{const target=libraryEntry(r.targetId)||libraryClass(r.targetId);if(!target)return '';return '<button class="library-related-item" type="button" data-related-id="'+target.id+'"><img src="'+librarySprite(target)+'" alt="" onerror="this.style.visibility=\'hidden\'"><span class="library-related-copy"><strong>'+target.name+'</strong><small>'+r.type+' · '+r.reason+'</small></span></button>';}).join(''):'<p class="library-classification-note">No verified cross-classification relationships are currently registered.</p>';
+ detail.innerHTML='<article class="talent-detail-card"><button class="formula-back" id="talentBack">← Library</button><div class="library-entry-heading"><img src="'+c.sprite+'" alt="" onerror="this.style.visibility=\'hidden\'"><div><div class="library-entry-kicker">Classification</div><h2>'+c.name+'</h2></div></div><p>'+c.description+'</p><section class="library-section"><h3>Entries</h3><div class="library-related-list">'+members.map(m=>'<button class="library-related-item" type="button" data-related-id="'+m.id+'"><img src="'+librarySprite(m)+'" alt="" onerror="this.style.visibility=\'hidden\'"><span class="library-related-copy"><strong>'+m.name+'</strong><small>'+m.category+' · '+m.skill+'</small></span></button>').join('')+'</div></section><section class="library-section"><h3>Relevant Stuff</h3><div class="library-related-list">'+related+'</div></section></article>';
+ $('talentBack').onclick=()=>{document.body.classList.remove('in-talent');detail.innerHTML='';page('library')};
+ detail.querySelectorAll('[data-related-id]').forEach(b=>b.addEventListener('click',()=>{const id2=b.dataset.relatedId;if(libraryEntry(id2))openLibraryItem(id2);else openLibraryClassification(id2);}));
+}
+function openTalent(id){openLibraryItem(id);}
 
 // ========== MULTI-DATASET RECORDS SYSTEM ==========
 const RECORDS_KEY = 'afkEngineRecords_v1';
@@ -1492,10 +1787,13 @@ $('ocrMode').dispatchEvent(new Event('change'));
  function formula(branch,mode='noob'){const detail=$('formulaDetail');const content=branch==='A'?(mode==='noob'?A:An):(mode==='noob'?B:Bn);$('formulaeLanding').classList.add('hidden');detail.classList.remove('hidden');detail.innerHTML=`<button class="formula-back" id="formulaBack">← Formulae</button><div class="formula-mode-row"><div><div class="kicker">${branch==='A'?'Big Pick · Worming Undercover':'Log On Logs · Choppin\''}</div><h2>Branch ${branch} Formula</h2></div><div class="formula-mode-toggle"><button data-mode="noob" class="${mode==='noob'?'active':''}">🐣 Noob mode</button><button data-mode="nerd" class="${mode==='nerd'?'active':''}">🤓 Nerd mode</button></div></div>${content}`;$('formulaBack').onclick=landing;detail.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>formula(branch,b.dataset.mode));typesetMath(detail);}
  document.querySelectorAll('.formula-branch-card').forEach(b=>b.onclick=()=>formula(b.dataset.branch));
  const calc={ 'big-pick':['screenshotScanner','global','mining'], 'worming-undercover':['screenshotScanner','global','fishing'], 'log-on-logs':['screenshotScanner','chop','breakpoints'], 'attacks-on-simmer':['global'] };
-  function openTalent(id){const db=(typeof TALENT_DB!=='undefined')?TALENT_DB:[];const t=db.find(x=>x.id===id);if(!t)return;page('library');document.body.classList.add('in-talent');const detail=$('librarySearchDetail');const branch=id==='log-on-logs'?'B':'A';const branchLabel=id==='attacks-on-simmer'?'Big Pick + Worming Undercover only':branch==='A'?'Branch A':'Branch B';const finding=id==='attacks-on-simmer'?'Attacks on Simmer modifies Big Pick and Worming Undercover only; it has no effect on Log On Logs.':id==='log-on-logs'?'Logs/hr changes through integer quantity steps while EXP/hr remains unchanged.':'Resource/hr and EXP/hr follow the same Branch A multiplier.';const formulaLabel=id==='attacks-on-simmer'?'View Branch A and AoS multiplier formula':'Open Branch '+branch+' Formula';detail.innerHTML=`<article class="talent-detail-card"><button class="formula-back" id="talentBack">← Library</button><h2>${t.name}</h2><div class="talent-detail-meta">${t.class} · ${t.skill} · ${branchLabel}</div><p>${t.description}</p><p>${t.practical}</p><p><strong>Research finding:</strong> ${t.evidence}. ${finding}</p><p><a href="#" class="talent-formula-link" id="talentFormula">${formulaLabel} →</a></p><div class="talent-calculator-host" id="talentCalculatorHost"><h3>Calculate ${t.name}</h3></div></article>`; $('talentBack').onclick=()=>{document.body.classList.remove('in-talent');detail.innerHTML='';page('library')};$('talentFormula').onclick=e=>{e.preventDefault();page('formulae');formula(branch)};const host=$('talentCalculatorHost');(calc[id]||[]).forEach(x=>{const el=$(x);if(el)host.appendChild(el)});typesetMath(detail);}
+  function openTalent(id){openLibraryItem(id);}
  window.openTalentPage=openTalent;
 
- $('librarySearchResults')?.addEventListener('click',e=>{const row=e.target.closest('.talent-result');if(row)openTalent(row.dataset.tid)});
+
+ $('libraryEntriesMode')?.addEventListener('click',()=>setLibrarySearchMode('entries'));
+ $('libraryClassesMode')?.addEventListener('click',()=>setLibrarySearchMode('classes'));
+ $('librarySearchResults')?.addEventListener('click',e=>{const entry=e.target.closest('[data-tid]');const cls=e.target.closest('[data-cid]');if(entry)openLibraryItem(entry.dataset.tid);else if(cls)openLibraryClassification(cls.dataset.cid);});
  // 
 })();
 </script>
