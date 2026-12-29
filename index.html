@@ -1390,21 +1390,21 @@ function renderLibrarySearch(){
  if(detail)detail.innerHTML='';
 }
 const LIBRARY_GENERAL_INFO={
- 'big-pick':"My experiments found that Big Pick scales Mining EXP and ore output together using the same talent multiplier.",
- 'worming-undercover':"My experiments found that Worming Undercover scales Fishing EXP and catches together using the same talent multiplier.",
- 'log-on-logs':"My experiments found that Log On Logs changes log quantity through whole-number breakpoints, while Choppin' EXP/hr stays unchanged.",
- 'attacks-on-simmer':"My experiments found that Attacks on Simmer affects Big Pick and Worming Undercover, but not Log On Logs.",
- 'exp-converter':"My experiments found that external bonuses affecting final AFK output cancel out in this conversion relationship, leaving Skill EXP/hr divided by 100 as Class EXP/hr.",
- 'convert-better-darnit':"My experiments found that Convert Better, Darnit! increases Exp Converter's Class EXP output, with its effect scaling alongside the relevant skill level.",
- 'sandy-pot-card':"My experiments found that Sandy Pot Card contributes to the additive EXP-conversion card bonus pool.",
- 'forest-fibre-card':"My experiments found that Forest Fibre Card contributes to the additive EXP-conversion card bonus pool.",
- 'thumb-pow':"My experiments found that Thumb POW increases the Class EXP generated through Exp Converter.",
- 'my-1st-chemistry-set':"This Laboratory bonus doubles Alchemy Vial bonuses, strengthening the vial contribution to EXP conversion.",
- 'vial-mastery':"My experiments found that Vial Mastery boosts vial bonuses based on the number of Gold Crown Vials.",
- 'vial-overtune':"My experiments found that Vial Overtune increases the bonuses provided by Alchemy Vials.",
- 'pot-of-gold-pack':"This bundle can raise the Upgrade Vault's maximum level, allowing additional upgrades.",
- 'omega-motherboard':"My experiments found that Omega Motherboard doubles the card bonus in the bottom-right slot.",
- 'omega-nanochip':"My experiments found that Omega Nanochip doubles the card bonus in the top-left slot."
+ 'big-pick':"A Warrior talent that can improve Mining EXP and ore gains while active.",
+ 'worming-undercover':"A Fishing talent that can improve Fishing EXP and catch gains while active.",
+ 'log-on-logs':"A Choppin' talent that can increase the number of logs gained from each drop.",
+ 'attacks-on-simmer':"A talent modifier that can strengthen certain active gathering talents.",
+ 'exp-converter':"A star talent that converts skill exp into class exp. Given the current mining expansion, it may seem relevant.",
+ 'convert-better-darnit':"A star talent that can improve the Class EXP gained through Exp Converter.",
+ 'sandy-pot-card':"A card that can increase the EXP conversion bonus.",
+ 'forest-fibre-card':"A card that can increase the EXP conversion bonus.",
+ 'thumb-pow':"A vial that can improve the Class EXP gained through Exp Converter.",
+ 'my-1st-chemistry-set':"A Laboratory bonus that can strengthen the effects of Alchemy Vials.",
+ 'vial-mastery':"A Rift bonus that can improve Alchemy Vial bonuses.",
+ 'vial-overtune':"An Upgrade Vault upgrade that can increase Alchemy Vial bonuses.",
+ 'pot-of-gold-pack':"A bundle that can increase the Upgrade Vault's maximum upgrade level.",
+ 'omega-motherboard':"An Omega chip that can double a card bonus in a specific slot.",
+ 'omega-nanochip':"An Omega chip that can double a card bonus in a specific slot."
 };
 function libraryGeneralInfo(entry){return LIBRARY_GENERAL_INFO[entry.id]||entry.description||"No brief experimental finding has been recorded for this entry yet.";}
 function initExpConverterCalculator(detail){
