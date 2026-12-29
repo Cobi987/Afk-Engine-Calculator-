@@ -378,7 +378,14 @@ body.in-library.in-talent .library-math mjx-container[display="true"]{display:bl
 body.in-library.in-talent .library-math mjx-container svg{max-width:100%;height:auto}
 body.in-library.in-talent .talent-detail-card p{max-width:100%;overflow-wrap:anywhere}
 @media(max-width:700px){body.in-library.in-talent .library-math{font-size:12px;padding:9px 6px}body.in-library.in-talent .library-entry-heading{min-width:0}body.in-library.in-talent .library-entry-heading>div{min-width:0}body.in-library.in-talent .library-related-list{grid-template-columns:minmax(0,1fr)}}
-</style></head>
+</style><style>
+.exp-converter-calculator{padding:16px;background:#111c2a;border:1px solid #40566e;border-radius:12px}
+.exp-converter-calculator>p{font-size:14px}
+.exp-converter-calculator .exp-converter-results{margin-top:14px}
+.exp-converter-calculator .metric{gap:10px;align-items:center}
+.exp-converter-calculator .metric strong{overflow-wrap:anywhere}
+</style>
+</head>
 <body>
 <nav class="site-nav"><button class="active" id="navHome">HOME</button><button id="navLibrary"><img alt="Library" class="nav-icon" decoding="async" loading="eager" onerror="this.onerror=null;this.src='https://idleontoolbox.com/data/UISkillIcon12.png';this.classList.add('sprite-fallback');" src="https://idleontoolbox.com/data/ConTower1.png"/>LIBRARY</button><button id="navRecords"><img alt="Records" class="nav-icon" onerror="this.onerror=null;this.src='https://idleontoolbox.com/data/UISkillIcon32.png';this.classList.add('sprite-fallback');" src="https://idleontoolbox.com/data/Quest115.png"/>RECORDS</button><button id="navFormulae"><img alt="Formulae" class="nav-icon" decoding="async" loading="eager" src="https://idleontoolbox.com/data/Quest14.png"/>FORMULAE</button><button id="navUpdates">UPDATE NOTES</button></nav>
 <section id="homeScreen">
@@ -1382,6 +1389,40 @@ function renderLibrarySearch(){
  box.innerHTML='<div class="library-result-list">'+results.map(t=>'<button class="library-result" type="button" data-tid="'+t.id+'">'+libraryImage(t)+'<span><strong>'+t.name+'</strong><small>'+t.category+' · '+t.skill+' · '+(t.description||'')+'</small></span></button>').join('')+'</div>';
  if(detail)detail.innerHTML='';
 }
+const LIBRARY_GENERAL_INFO={
+ 'big-pick':"My experiments found that Big Pick scales Mining EXP and ore output together using the same talent multiplier.",
+ 'worming-undercover':"My experiments found that Worming Undercover scales Fishing EXP and catches together using the same talent multiplier.",
+ 'log-on-logs':"My experiments found that Log On Logs changes log quantity through whole-number breakpoints, while Choppin' EXP/hr stays unchanged.",
+ 'attacks-on-simmer':"My experiments found that Attacks on Simmer affects Big Pick and Worming Undercover, but not Log On Logs.",
+ 'exp-converter':"My experiments found that external bonuses affecting final AFK output cancel out in this conversion relationship, leaving Mining EXP/hr divided by 100 as Class EXP/hr.",
+ 'convert-better-darnit':"My experiments found that Convert Better, Darnit! increases Exp Converter's Class EXP output, with its effect scaling alongside the relevant skill level.",
+ 'sandy-pot-card':"My experiments found that Sandy Pot Card contributes to the additive EXP-conversion card bonus pool.",
+ 'forest-fibre-card':"My experiments found that Forest Fibre Card contributes to the additive EXP-conversion card bonus pool.",
+ 'thumb-pow':"My experiments found that Thumb POW increases the Class EXP generated through Exp Converter.",
+ 'my-1st-chemistry-set':"This Laboratory bonus doubles Alchemy Vial bonuses, strengthening the vial contribution to EXP conversion.",
+ 'vial-mastery':"My experiments found that Vial Mastery boosts vial bonuses based on the number of Gold Crown Vials.",
+ 'vial-overtune':"My experiments found that Vial Overtune increases the bonuses provided by Alchemy Vials.",
+ 'pot-of-gold-pack':"This bundle can raise the Upgrade Vault's maximum level, allowing additional upgrades.",
+ 'omega-motherboard':"My experiments found that Omega Motherboard doubles the card bonus in the bottom-right slot.",
+ 'omega-nanochip':"My experiments found that Omega Nanochip doubles the card bonus in the top-left slot."
+};
+function libraryGeneralInfo(entry){return LIBRARY_GENERAL_INFO[entry.id]||entry.description||"No brief experimental finding has been recorded for this entry yet.";}
+function initExpConverterCalculator(detail){
+ const input=detail.querySelector('#expConverterMiningExp');
+ if(!input)return;
+ const outputs=detail.querySelectorAll('[data-exp-period]');
+ const hours={hour:1,day:24,week:168,month:720,year:8760};
+ const update=()=>{
+  const raw=input.value.trim(),miningExp=Number(raw);
+  const valid=raw!==''&&Number.isFinite(miningExp)&&miningExp>=0;
+  outputs.forEach(node=>{
+   const period=node.dataset.expPeriod;
+   node.textContent=valid?formatOcrNumber((miningExp/100)*hours[period]):'—';
+  });
+ };
+ input.addEventListener('input',update);
+ update();
+}
 function openLibraryItem(id){
  const t=libraryEntry(id);if(!t)return;
  $('navLibrary')?.click();
@@ -1392,9 +1433,9 @@ function openLibraryItem(id){
   return '<button class="library-related-item" type="button" data-related-id="'+target.id+'">'+libraryImage(target)+'<span class="library-related-copy"><strong>'+target.name+'</strong><small>'+r.type+' · '+r.reason+'</small></span></button>';
  }).join(''):'<p class="library-classification-note">No verified relationships are currently registered.</p>';
  const source=t.source?'<p class="library-source">Wiki reference: <a href="'+t.source+'" target="_blank" rel="noopener">View source description</a></p>':'';
- const latex=LIBRARY_LATEX[id]?'<div class="library-math">'+LIBRARY_LATEX[id]+'</div>':'';
- detail.innerHTML='<article class="talent-detail-card"><button class="formula-back" id="talentBack">← Library</button><div class="library-entry-heading">'+libraryImage(t)+'<div><div class="library-entry-kicker">'+t.category+' · '+t.skill+'</div><h2>'+t.name+'</h2></div></div><section class="library-section"><h3>General Info</h3><p>'+t.description+'</p><p>'+t.practical+'</p>'+latex+'<p><strong>Research / mechanic note:</strong> '+(t.evidence||'Description combines the game wiki entry with the registered experimental findings.')+'</p>'+source+'</section><section class="library-section"><h3>Relevant Stuff</h3><div class="library-related-list">'+related+'</div></section></article>';
- typesetLibraryMath(detail);
+ const calculator=id==='exp-converter'?'<section class="library-section exp-converter-calculator"><h3>Exp Converter Calculator</h3><p>Enter Mining EXP per hour. The calculator converts it into Class EXP using the 1:100 relationship.</p><label for="expConverterMiningExp">Mining EXP/hr</label><input id="expConverterMiningExp" type="number" min="0" step="any" inputmode="decimal" placeholder="Enter Mining EXP/hr"><div class="result exp-converter-results"><div class="metric"><span>Class EXP per hour</span><strong data-exp-period="hour">—</strong></div><div class="metric"><span>Class EXP per day</span><strong data-exp-period="day">—</strong></div><div class="metric"><span>Class EXP per week</span><strong data-exp-period="week">—</strong></div><div class="metric"><span>Class EXP per month</span><strong data-exp-period="month">—</strong></div><div class="metric"><span>Class EXP per year</span><strong data-exp-period="year">—</strong></div></div><p class="muted">Month = 30 days. Year = 365 days. IdleOn number suffixes are applied automatically.</p></section>':'';
+ detail.innerHTML='<article class="talent-detail-card"><button class="formula-back" id="talentBack">← Library</button><div class="library-entry-heading">'+libraryImage(t)+'<div><div class="library-entry-kicker">'+t.category+' · '+t.skill+'</div><h2>'+t.name+'</h2></div></div><section class="library-section"><h3>General Info</h3><p>'+libraryGeneralInfo(t)+'</p>'+source+'</section>'+calculator+'<section class="library-section"><h3>Relevant Stuff</h3><div class="library-related-list">'+related+'</div></section></article>';
+ if(id==='exp-converter')initExpConverterCalculator(detail);
  $('talentBack').onclick=()=>{document.body.classList.remove('in-talent');detail.innerHTML='';$('navLibrary')?.click();};
  detail.querySelectorAll('[data-related-id]').forEach(b=>b.addEventListener('click',()=>{
   const targetId=b.dataset.relatedId;
