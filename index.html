@@ -1360,7 +1360,14 @@ function typesetLibraryMath(element){
  else window.addEventListener("load",run,{once:true});
 }
 function libraryRelationsFor(id){
- return LIBRARY_RELATIONS.filter(r=>r.a===id||r.b===id).map(r=>({targetId:r.a===id?r.b:r.a,type:r.type,reason:r.a===id?r.aReason:r.bReason}));
+ const all=LIBRARY_RELATIONS.concat(LIBRARY_CLASS_MEMBERSHIP);
+ return all.filter(r=>{
+  if(r.a!==id&&r.b!==id)return false;
+  const targetId=r.a===id?r.b:r.a;
+  // Big Pick, Worming Undercover, and Log On Logs are skill talents, not Star Talents.
+  if(r.type==="Classification"&&targetId==="class-star-talent"&&["big-pick","worming-undercover","log-on-logs"].includes(id))return false;
+  return true;
+ }).map(r=>({targetId:r.a===id?r.b:r.a,type:r.type,reason:r.a===id?r.aReason:r.bReason}));
 }
 let librarySearchMode="entries";
 function setLibrarySearchMode(mode){
