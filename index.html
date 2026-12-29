@@ -966,7 +966,7 @@ const TALENT_DB = [
   "category": "Star Talent",
   "skill": "Class EXP",
   "description": "Converts a portion of skill EXP into Class EXP. The conversion amount is affected by the talent's level and applicable conversion bonuses.",
-  "practical": "My EXP Converter research models the conversion bonus pool from cards and vial-related effects, then applies Convert Better, Darnit! to the resulting conversion.",
+  "practical": "My experimentally derived model is: Conversion% = EXP_Conv% × (1 + (SandyPot% + ForestFibre%)/100) × (1 + 4 × ThumbPow_displayed%/100) × M_CBD. Vial Mastery and Vial Overtune stack additively in the vial bonus pool before the My 1st Chemistry Set multiplier. M_CBD = 1 + ((1.7 × L_CBD)/150) × (Skill Level/5). This describes the general mechanics, not a recommended build.",
   "keywords": [
     "class experience",
     "skill experience",
@@ -990,7 +990,7 @@ const TALENT_DB = [
   "category": "Star Talent",
   "skill": "Class EXP",
   "description": "Improves the Class EXP conversion from Exp Converter, with its contribution scaling with the relevant skill level.",
-  "practical": "My experiments found a continuous relationship based on raw invested talent points and the relevant skill level. Passive overlevels are excluded.",
+  "practical": "My experiments found M_CBD = 1 + ((1.7 × L_CBD)/150) × (Skill Level/5). L_CBD is the raw number of points invested in this talent; passive overlevels are excluded. The relationship is continuous, not rounded in five-level steps.",
   "keywords": [
     "exp converter",
     "class exp",
@@ -1035,7 +1035,7 @@ const TALENT_DB = [
   "class": "Card",
   "category": "Card",
   "skill": "Cards",
-  "description": "A card bonus contributing additional EXP Conversion from Talent. Consult the card's current in-game tier for its active value.",
+  "description": "A card bonus contributing +8% EXP Conversion from Talent at base tier, according to my recorded game data. Check the current in-game tier for its active value.",
   "practical": "My experiments include this card in the additive EXP-conversion card pool. Omega chip doubling depends on the card's equipped slot.",
   "keywords": [
     "exp converter",
@@ -1079,7 +1079,7 @@ const TALENT_DB = [
   "class": "Vial Bonus",
   "category": "Vial Bonus",
   "skill": "Rift",
-  "description": "Each Gold Crown Vial provides a 1.02× boost to all Vial Bonuses.",
+  "description": "Each Gold Crown Vial provides a 1.02× boost to all Vial Bonuses. This is a Rift bonus and applies to Thumb POW as part of the vial bonus pool.",
   "practical": "My EXP Converter model includes Vial Mastery in the vial bonus pool that strengthens Thumb POW.",
   "keywords": [
     "thumb pow",
@@ -1101,7 +1101,7 @@ const TALENT_DB = [
   "class": "Vial Bonus",
   "category": "Vial Bonus",
   "skill": "Upgrade Vault",
-  "description": "Upgrade Vault bonus: all Vials give higher bonuses. The standard upgrade has a normal level cap, and the displayed multiplier increases with its level.",
+  "description": "Upgrade Vault bonus: all Vials give higher bonuses. The standard upgrade gives 1.10× at level 1 and reaches 1.30× at its normal level-3 cap.",
   "practical": "My EXP Converter model includes Vial Overtune as an amplifier of Thumb POW. Pot of Gold Pack is relevant because its additional Upgrade Vault levels can extend the upgrade's available level cap.",
   "keywords": [
     "thumb pow",
@@ -1124,7 +1124,7 @@ const TALENT_DB = [
   "class": "Bundle",
   "category": "Bundle",
   "skill": "Bundles",
-  "description": "A premium bundle that includes several account-wide or progression rewards, including additional maximum Upgrade Vault levels.",
+  "description": "A premium bundle that includes several progression rewards, including +10 maximum Upgrade Vault levels.",
   "practical": "The additional Upgrade Vault capacity can indirectly raise the available level of Vial Overtune. It does not directly increase Thumb POW or EXP Converter output by itself.",
   "keywords": [
     "vial overtune",
