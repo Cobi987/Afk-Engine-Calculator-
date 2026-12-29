@@ -1415,15 +1415,15 @@ function highlightResultInitial(name){
 }
 function highlightLibraryText(value,query){
  const text=String(value||'');
- if(!query)return text;
+ if(!query)return escapeHtml(text);
  const needle=String(query).toLowerCase();
  const lower=text.toLowerCase();
  let out='',cursor=0,index;
  while((index=lower.indexOf(needle,cursor))!==-1){
-  out+=text.slice(cursor,index)+'<mark>'+text.slice(index,index+needle.length)+'</mark>';
+  out+=escapeHtml(text.slice(cursor,index))+'<mark>'+escapeHtml(text.slice(index,index+needle.length))+'</mark>';
   cursor=index+needle.length;
  }
- return out+text.slice(cursor);
+ return out+escapeHtml(text.slice(cursor));
 }
 const LIBRARY_RECENT_SEARCHES_KEY='afkEngineLibraryRecentSearches';
 function getRecentLibrarySearches(){
