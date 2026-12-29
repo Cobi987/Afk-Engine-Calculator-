@@ -799,7 +799,7 @@ $('ocrMode').addEventListener('change',()=>{
 });
 
 
-// Registry-driven carousel: every entry and every classification gets a slide.
+// Registry-driven carousel: entries only; classification sprites stay beside each entry's label.
 function initRegistryCarousel(){
  const track=$('carouselTrack'),shell=$('carouselShell');
  if(!track||!shell||!Array.isArray(TALENT_DB)||!Array.isArray(LIBRARY_CLASSIFICATIONS))return;
@@ -809,14 +809,14 @@ function initRegistryCarousel(){
   'log-on-logs':["Log On Logs · Choppin'","Log On Logs follows Branch B. Its resource prediction uses an integer-floor operation, creating plateaus where the tooltip percentage rises but effective quantity per drop stays unchanged. AoS does not affect Log On Logs."],
   'attacks-on-simmer':["Attacks on Simmer · Star Talent","Attacks on Simmer is not a global modifier. It affects Big Pick and Worming Undercover only, not Log On Logs."]
  };
- const items=[...TALENT_DB.map(t=>({key:'entry:'+t.id,entry:t})),...LIBRARY_CLASSIFICATIONS.map(c=>({key:'class:'+c.id,classification:c}))];
+ const items=TALENT_DB.map(t=>({key:'entry:'+t.id,entry:t}));
  track.innerHTML=items.map(item=>{
-  if(item.entry){
-   const t=item.entry,q=didContent[t.id]?'<button aria-label="'+t.name+' information" class="qmark" type="button">?</button>':'';
-   return '<article class="talent-slide" data-carousel-key="'+item.key+'" data-entry-id="'+t.id+'">'+libraryImage(t)+'<div class="talent-name">'+t.name+'</div><div class="talent-skill">'+(t.skill||t.category||'')+'</div>'+q+'</article>';
-  }
-  const c=item.classification;
-  return '<article class="talent-slide" data-carousel-key="'+item.key+'" data-class-id="'+c.id+'">'+libraryImage(c)+'<div class="talent-name">'+c.name+'</div><div class="talent-skill">CLASSIFICATION</div></article>';
+  const t=item.entry;
+  const labels=[t.skill,t.category,t.class].map(x=>String(x||'').toLowerCase().replace(/[^a-z0-9]/g,''));
+  const classification=LIBRARY_CLASSIFICATIONS.find(c=>c.members.includes(t.id)&&labels.includes(c.name.toLowerCase().replace(/[^a-z0-9]/g,'')))||LIBRARY_CLASSIFICATIONS.find(c=>c.members.includes(t.id));
+  const classificationLabel=classification?'<div class="talent-classification"><img alt="'+classification.name+' icon" decoding="async" loading="lazy" src="'+classification.sprite+'"/><span class="class-dot">•</span><span>'+classification.name+'</span></div>':'';
+  const q=didContent[t.id]?'<button aria-label="'+t.name+' information" class="qmark" type="button">?</button>':'';
+  return '<article class="talent-slide" data-carousel-key="'+item.key+'" data-entry-id="'+t.id+'">'+libraryImage(t)+classificationLabel+'<div class="talent-name">'+t.name+'</div><div class="talent-skill">'+(t.skill||t.category||'')+'</div>'+q+'</article>';
  }).join('');
  const baseSlides=[...track.querySelectorAll('.talent-slide')],count=baseSlides.length;if(!count)return;
  const clone=s=>{const c=s.cloneNode(true);c.classList.remove('active');c.dataset.carouselClone='true';return c;};
