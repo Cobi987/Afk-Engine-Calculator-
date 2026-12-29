@@ -799,84 +799,54 @@ $('ocrMode').addEventListener('change',()=>{
 });
 
 
-// Navigation and infinite-loop talent carousel.
-// The three non-clone cards below are the sole authoritative carousel entries.
-const carouselTrack=$('carouselTrack');
-const sourceSlides=[...carouselTrack.querySelectorAll('.talent-slide')];
-const talentOrder=['pick','worm','logs','aos'];
-const uniqueSlides=talentOrder.map(id=>sourceSlides.find(s=>s.dataset.talent===id)).filter(Boolean);
-if(uniqueSlides.length===4){
-  carouselTrack.innerHTML='';
-  const makeClone=s=>{const c=s.cloneNode(true);c.classList.remove('active');c.dataset.carouselClone='true';return c;};
-  uniqueSlides.forEach(s=>carouselTrack.appendChild(makeClone(s)));
-  uniqueSlides.forEach(s=>carouselTrack.appendChild(s));
-  uniqueSlides.forEach(s=>carouselTrack.appendChild(makeClone(s)));
-}
-const baseSlides=[...carouselTrack.querySelectorAll('.talent-slide')].filter(s=>!s.dataset.carouselClone);
-const slides=[...carouselTrack.querySelectorAll('.talent-slide')];
-const carouselCount=baseSlides.length;
-let carouselIndex=carouselCount,carouselPaused=false,carouselTimer,carouselDragging=false,carouselDragStart=0,carouselDragOffset=0;
- const didContent={pick:["Big Pick · Mining","Branch A scales Mining EXP and ore output by the same fitted talent multiplier F(L). AoS also affects Mining when it is not already included in the baseline."],worm:["Worming Undercover · Fishing","Branch A scales Fishing EXP and catches by the same fitted talent multiplier F(L). Attacks on Simmer affects Worming Undercover when it is not already included in the baseline."],logs:["Log On Logs · Choppin'","Log On Logs follows Branch B. Its resource prediction uses an integer-floor operation, creating plateaus where the tooltip percentage rises but effective quantity per drop stays unchanged. AoS does not affect Log On Logs."],aos:["Attacks on Simmer · Star Talent","Attacks on Simmer is not a global modifier. It affects Big Pick and Worming Undercover only, not Log On Logs."]};
-function paintCarousel(animate=true){
-  slides.forEach((s,i)=>s.classList.toggle('active',i===carouselIndex));
-  const active=slides[carouselIndex],shell=$('carouselShell');
-  if(!active||!shell)return;
-  carouselTrack.style.transition=animate?'':'none';
-  carouselTrack.style.transform=`translateX(${shell.clientWidth/2-(active.offsetLeft+active.offsetWidth/2)}px)`;
-  if(!animate) requestAnimationFrame(()=>carouselTrack.style.transition='');
-  $('carouselState').textContent=carouselPaused?'PAUSED':'AUTO SCROLL';
-}
-function normalizeCarouselIndex(){
-  if(carouselIndex>=carouselCount*2){carouselIndex-=carouselCount;paintCarousel(false);}
-  else if(carouselIndex<carouselCount){carouselIndex+=carouselCount;paintCarousel(false);}
-}
-function stepCarousel(d){carouselIndex+=d;paintCarousel();normalizeCarouselAfterTransition();}
-function normalizeCarouselAfterTransition(){
-  const handler=()=>{carouselTrack.removeEventListener('transitionend',handler);normalizeCarouselIndex();};
-  carouselTrack.addEventListener('transitionend',handler,{once:true});
-  // Fallback for browsers that do not emit transitionend (e.g. reduced motion).
-  setTimeout(()=>{carouselTrack.removeEventListener('transitionend',handler);normalizeCarouselIndex();},650);
-}
-function startCarousel(){clearInterval(carouselTimer);carouselTimer=setInterval(()=>{if(!carouselPaused&&!carouselDragging)stepCarousel(1)},3600);}
-$('carouselPrev').onclick=()=>{carouselPaused=true;stepCarousel(-1)};
-$('carouselNext').onclick=()=>{carouselPaused=true;stepCarousel(1)};
-carouselTrack.addEventListener('click',e=>{
-  const s=e.target.closest('.talent-slide');if(!s)return;
-  const talent=s.dataset.talent,idx=talentOrder.indexOf(talent);if(idx<0)return;
-  carouselPaused=true;carouselIndex=carouselCount+idx;paintCarousel();
-  if(e.target.closest('.qmark')){
-    const [t,b]=didContent[talent];$('didTitle').textContent=t;$('didBody').textContent=b;
-    $('didYouKnowModal').style.setProperty('--glow',({pick:'#8b25df',worm:'#d97942',logs:'#a9783a',aos:'#368bc8'})[talent]||'#368bc8');
-    $('didYouKnowModal').classList.add('open');
-    return;
+// Registry-driven carousel: every entry and every classification gets a slide.
+function initRegistryCarousel(){
+ const track=$('carouselTrack'),shell=$('carouselShell');
+ if(!track||!shell||!Array.isArray(TALENT_DB)||!Array.isArray(LIBRARY_CLASSIFICATIONS))return;
+ const didContent={
+  'big-pick':["Big Pick · Mining","Branch A scales Mining EXP and ore output by the same fitted talent multiplier F(L). AoS also affects Mining when it is not already included in the baseline."],
+  'worming-undercover':["Worming Undercover · Fishing","Branch A scales Fishing EXP and catches by the same fitted talent multiplier F(L). Attacks on Simmer affects Worming Undercover when it is not already included in the baseline."],
+  'log-on-logs':["Log On Logs · Choppin'","Log On Logs follows Branch B. Its resource prediction uses an integer-floor operation, creating plateaus where the tooltip percentage rises but effective quantity per drop stays unchanged. AoS does not affect Log On Logs."],
+  'attacks-on-simmer':["Attacks on Simmer · Star Talent","Attacks on Simmer is not a global modifier. It affects Big Pick and Worming Undercover only, not Log On Logs."]
+ };
+ const items=[...TALENT_DB.map(t=>({key:'entry:'+t.id,entry:t})),...LIBRARY_CLASSIFICATIONS.map(c=>({key:'class:'+c.id,classification:c}))];
+ track.innerHTML=items.map(item=>{
+  if(item.entry){
+   const t=item.entry,q=didContent[t.id]?'<button aria-label="'+t.name+' information" class="qmark" type="button">?</button>':'';
+   return '<article class="talent-slide" data-carousel-key="'+item.key+'" data-entry-id="'+t.id+'">'+libraryImage(t)+'<div class="talent-name">'+t.name+'</div><div class="talent-skill">'+(t.skill||t.category||'')+'</div>'+q+'</article>';
   }
-  const ids={pick:'big-pick',worm:'worming-undercover',logs:'log-on-logs',aos:'attacks-on-simmer'};
-  if(ids[talent]&&typeof window.openTalentPage==='function')window.openTalentPage(ids[talent]);
-});
-const carouselShell=$('carouselShell');
-carouselShell.addEventListener('pointerdown',e=>{
-  if(e.target.closest('button'))return;
-  carouselDragging=true;carouselDragStart=e.clientX;carouselDragOffset=0;
-  carouselShell.setPointerCapture?.(e.pointerId);carouselTrack.style.transition='none';
-});
-carouselShell.addEventListener('pointermove',e=>{
-  if(!carouselDragging)return;
-  carouselDragOffset=e.clientX-carouselDragStart;
-  const active=slides[carouselIndex];if(active)carouselTrack.style.transform=`translateX(${carouselShell.clientWidth/2-(active.offsetLeft+active.offsetWidth/2)+carouselDragOffset}px)`;
-});
-function finishCarouselDrag(){
-  if(!carouselDragging)return;carouselDragging=false;carouselTrack.style.transition='';
-  if(Math.abs(carouselDragOffset)>35){carouselPaused=true;stepCarousel(carouselDragOffset<0?1:-1);}
-  else paintCarousel();
-  carouselDragOffset=0;
+  const c=item.classification;
+  return '<article class="talent-slide" data-carousel-key="'+item.key+'" data-class-id="'+c.id+'">'+libraryImage(c)+'<div class="talent-name">'+c.name+'</div><div class="talent-skill">CLASSIFICATION</div></article>';
+ }).join('');
+ const baseSlides=[...track.querySelectorAll('.talent-slide')],count=baseSlides.length;if(!count)return;
+ const clone=s=>{const c=s.cloneNode(true);c.classList.remove('active');c.dataset.carouselClone='true';return c;};
+ track.innerHTML='';baseSlides.forEach(s=>track.appendChild(clone(s)));baseSlides.forEach(s=>track.appendChild(s));baseSlides.forEach(s=>track.appendChild(clone(s)));
+ const slides=[...track.querySelectorAll('.talent-slide')];
+ let index=count,paused=false,timer=null,dragging=false,dragStart=0,dragOffset=0;
+ function paint(animate=true){
+  slides.forEach((s,i)=>s.classList.toggle('active',i===index));const active=slides[index];if(!active)return;
+  track.style.transition=animate?'':'none';track.style.transform='translateX('+(shell.clientWidth/2-(active.offsetLeft+active.offsetWidth/2))+'px)';
+  if(!animate)requestAnimationFrame(()=>track.style.transition='');$('carouselState').textContent=paused?'PAUSED':'AUTO SCROLL';
+ }
+ function normalize(){if(index>=count*2){index-=count;paint(false);}else if(index<count){index+=count;paint(false);}}
+ function step(delta){index+=delta;paint(true);let done=false;const finish=()=>{if(done)return;done=true;track.removeEventListener('transitionend',finish);normalize();};track.addEventListener('transitionend',finish,{once:true});setTimeout(finish,700);}
+ function start(){clearInterval(timer);timer=setInterval(()=>{if(!paused&&!dragging)step(1);},3600);}
+ $('carouselPrev').onclick=()=>{paused=true;step(-1);};$('carouselNext').onclick=()=>{paused=true;step(1);};
+ track.addEventListener('click',e=>{
+  const slide=e.target.closest('.talent-slide');if(!slide)return;const baseIndex=baseSlides.findIndex(x=>x.dataset.carouselKey===slide.dataset.carouselKey);if(baseIndex<0)return;
+  paused=true;index=count+baseIndex;paint(true);const entryId=slide.dataset.entryId,classId=slide.dataset.classId;
+  if(e.target.closest('.qmark')&&didContent[entryId]){const [title,body]=didContent[entryId];$('didTitle').textContent=title;$('didBody').textContent=body;$('didYouKnowModal').style.setProperty('--glow',({'big-pick':'#8b25df','worming-undercover':'#d97942','log-on-logs':'#a9783a','attacks-on-simmer':'#368bc8'})[entryId]||'#368bc8');$('didYouKnowModal').classList.add('open');return;}
+  if(classId)openLibraryClassification(classId);else if(entryId)openLibraryItem(entryId);
+ });
+ shell.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;dragging=true;dragStart=e.clientX;dragOffset=0;shell.setPointerCapture?.(e.pointerId);track.style.transition='none';});
+ shell.addEventListener('pointermove',e=>{if(!dragging)return;dragOffset=e.clientX-dragStart;const active=slides[index];if(active)track.style.transform='translateX('+(shell.clientWidth/2-(active.offsetLeft+active.offsetWidth/2)+dragOffset)+'px)';});
+ function finishDrag(){if(!dragging)return;dragging=false;track.style.transition='';if(Math.abs(dragOffset)>35){paused=true;step(dragOffset<0?1:-1);}else paint(false);dragOffset=0;}
+ shell.addEventListener('pointerup',finishDrag);shell.addEventListener('pointercancel',finishDrag);
+ let touchX=0;shell.addEventListener('touchstart',e=>{touchX=e.touches[0].clientX;},{passive:true});shell.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-touchX;if(Math.abs(dx)>35){paused=true;step(dx<0?1:-1);}},{passive:true});
+ window.addEventListener('resize',()=>paint(false));$('closeDid').onclick=()=>$('didYouKnowModal').classList.remove('open');$('didYouKnowModal').onclick=e=>{if(e.target.id==='didYouKnowModal')e.currentTarget.classList.remove('open');};
+ setTimeout(()=>{paint(false);start();},100);
 }
-carouselShell.addEventListener('pointerup',finishCarouselDrag);
-carouselShell.addEventListener('pointercancel',finishCarouselDrag);
-window.addEventListener('resize',()=>paintCarousel(false));
-$('closeDid').onclick=()=>$('didYouKnowModal').classList.remove('open');$('didYouKnowModal').onclick=e=>{if(e.target.id==='didYouKnowModal')e.currentTarget.classList.remove('open')};
-let touchX=0;$('carouselShell').addEventListener('touchstart',e=>touchX=e.touches[0].clientX,{passive:true});$('carouselShell').addEventListener('touchend',e=>{let dx=e.changedTouches[0].clientX-touchX;if(Math.abs(dx)>35){carouselPaused=true;stepCarousel(dx<0?1:-1)}},{passive:true});
-window.addEventListener('resize',paintCarousel);
-setTimeout(()=>{paintCarousel();startCarousel()},100);
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initRegistryCarousel,{once:true});else initRegistryCarousel();
 
 
 function renderAll(){renderGlobal();renderBP();renderWU();renderLoL();renderBreak();renderValidation();renderHistory()}
@@ -1263,7 +1233,10 @@ function searchTalents(query){
 
 
 const LIBRARY_CLASSIFICATIONS = [
-{id:"class-star-talent",name:"Star Talents",sprite:"",description:"Talents in the Star Talent system.",members:["exp-converter","convert-better-darnit","big-pick","worming-undercover","log-on-logs","attacks-on-simmer"]},
+{id:"class-star-talent",name:"Star Talents",sprite:"https://idleontoolbox.com/data/TalentBook1.png",description:"Talents in the Star Talent system.",members:["exp-converter","convert-better-darnit","big-pick","worming-undercover","log-on-logs","attacks-on-simmer"]},
+{id:"class-mining",name:"Mining",sprite:"https://idleontoolbox.com/data/Copper.png",description:"The Mining gathering skill and its related talents and mechanics.",members:["big-pick"]},
+{id:"class-fishing",name:"Fishing",sprite:"https://idleontoolbox.com/data/Fish1.png",description:"The Fishing gathering skill and its related talents and mechanics.",members:["worming-undercover"]},
+{id:"class-choppin",name:"Choppin'",sprite:"https://idleontoolbox.com/data/OakTree.png",description:"The Choppin' gathering skill and its related talents and mechanics.",members:["log-on-logs"]},
 {id:"class-cards",name:"Cards",sprite:"https://idleontoolbox.com/data/CardsA0.png",description:"Cards provide bonuses when equipped. Some Lab chips double bonuses in specific card slots.",members:["sandy-pot-card","forest-fibre-card"]},
 {id:"class-vials",name:"Vials",sprite:"https://idleontoolbox.com/account/world-2/vials",description:"Vials provide bonuses associated with collected resources and vial progression.",members:["thumb-pow"]},
 {id:"class-vial-bonus",name:"Vial Bonus",sprite:"https://idleontoolbox.com/account/world-2/vials",description:"Bonuses and systems that increase the effects supplied by Vials. Uses the existing Vials classification reference.",members:["vial-mastery","vial-overtune"]},
@@ -1284,7 +1257,50 @@ const LIBRARY_RELATIONS = [
 const LIBRARY_CLASS_MEMBERSHIP = LIBRARY_CLASSIFICATIONS.flatMap(c=>c.members.map(id=>({a:id,b:c.id,type:"Classification",aReason:"This entry belongs to the "+c.name+" classification.",bReason:"This is an entry in the "+c.name+" classification."})));
 function libraryEntry(id){return TALENT_DB.find(x=>x.id===id)||null;}
 function libraryClass(id){return LIBRARY_CLASSIFICATIONS.find(x=>x.id===id)||null;}
-function librarySprite(item){return item?.sprite||({"big-pick":"https://idleontoolbox.com/data/UISkillIcon100.png","worming-undercover":"https://idleontoolbox.com/data/UISkillIcon115.png","log-on-logs":"https://idleontoolbox.com/data/UISkillIcon460.png","attacks-on-simmer":"https://idleontoolbox.com/data/UISkillIcon624.png"}[item?.id]||"");}
+function libraryFallbackSprite(item){
+ const key=((item?.category||item?.skill||item?.name||"")+" "+(item?.name||"")).toLowerCase();
+ if(key.includes("mining"))return "https://idleontoolbox.com/data/Copper.png";
+ if(key.includes("fishing"))return "https://idleontoolbox.com/data/Fish1.png";
+ if(key.includes("choppin")||key.includes("chopping"))return "https://idleontoolbox.com/data/OakTree.png";
+ if(key.includes("card"))return "https://idleontoolbox.com/data/CardsA0.png";
+ if(key.includes("vial"))return "https://idleon.wiki/images/a/a9/Rift_Bonus_7.png";
+ if(key.includes("bundle"))return "https://idleontoolbox.com/data/PremiumGem.png";
+ if(key.includes("chip")||key.includes("laboratory"))return "https://idleontoolbox.com/data/ConsoleChip0.png";
+ if(key.includes("star talent")||key.includes("class"))return "https://idleontoolbox.com/data/TalentBook1.png";
+ return "https://idleontoolbox.com/data/UISkillIcon12.png";
+}
+function librarySprite(item){
+ const legacy={"big-pick":"https://idleontoolbox.com/data/UISkillIcon100.png","worming-undercover":"https://idleontoolbox.com/data/UISkillIcon115.png","log-on-logs":"https://idleontoolbox.com/data/UISkillIcon460.png","attacks-on-simmer":"https://idleontoolbox.com/data/UISkillIcon624.png"};
+ const raw=item?.imageSprite||item?.sprite||legacy[item?.id]||"";
+ return raw&&/\.(png|jpe?g|gif|webp|svg)(?:[?#].*)?$/i.test(raw)?raw:libraryFallbackSprite(item);
+}
+function libraryImage(item,className=""){
+ const src=librarySprite(item),fallback=libraryFallbackSprite(item),name=item?.name||"";
+ return '<img'+(className?' class="'+className+'"':'')+' src="'+src+'" data-fallback="'+fallback+'" alt="'+name.replace(/"/g,'&quot;')+'" onerror="if(this.dataset.fallback&&this.src!==this.dataset.fallback){this.src=this.dataset.fallback}else{this.style.visibility=\'hidden\'}">';
+}
+const LIBRARY_LATEX={
+ "big-pick":"\\[F(L_{\\mathrm{inv}})=\\begin{cases}1,&L_{\\mathrm{inv}}=0\\\\1.39773980+1.44684254\\left(\\frac{L_{\\mathrm{inv}}}{L_{\\mathrm{inv}}+112.80747804}\\right)^{0.95306389},&L_{\\mathrm{inv}}\\geq1\\end{cases}\\]",
+ "worming-undercover":"\\[F(L_{\\mathrm{inv}})=\\begin{cases}1,&L_{\\mathrm{inv}}=0\\\\1.39773980+1.44684254\\left(\\frac{L_{\\mathrm{inv}}}{L_{\\mathrm{inv}}+112.80747804}\\right)^{0.95306389},&L_{\\mathrm{inv}}\\geq1\\end{cases}\\]",
+ "log-on-logs":"\\[T(L_{\\mathrm{disp}})=14+1.86L_{\\mathrm{disp}}\\]\\[Q_{\\mathrm{eff}}=\\begin{cases}\\lfloor Q_{\\mathrm{base}}\\rfloor,&L_{\\mathrm{inv}}=0\\\\\\left\\lfloor Q_{\\mathrm{base}}\\left(1+\\frac{T(L_{\\mathrm{disp}})}{100}\\right)\\right\\rfloor,&L_{\\mathrm{inv}}\\geq1\\end{cases}\\]",
+ "attacks-on-simmer":"\\[M_{\\mathrm{AoS}}=1+\\frac{0.4A_{\\mathrm{AoS}}}{A_{\\mathrm{AoS}}+100}\\]",
+ "exp-converter":"\\[\\mathrm{Conversion}\\%=\\mathrm{EXP\\_Conv}\\%\\left(1+\\frac{\\mathrm{SandyPot}\\%+\\mathrm{ForestFibre}\\%}{100}\\right)\\left(1+4\\frac{\\mathrm{ThumbPow}_{\\mathrm{displayed}}\\%}{100}\\right)M_{\\mathrm{CBD}}\\]",
+ "convert-better-darnit":"\\[M_{\\mathrm{CBD}}=1+\\left(\\frac{1.7L_{\\mathrm{CBD}}}{150}\\right)\\left(\\frac{\\mathrm{Skill\\ Level}}{5}\\right)\\]",
+ "sandy-pot-card":"\\[\\mathrm{Base\\ EXP\\ Conversion\\ bonus}=12\\%\\]",
+ "forest-fibre-card":"\\[\\mathrm{Base\\ EXP\\ Conversion\\ bonus}=8\\%\\]",
+ "thumb-pow":"\\[M_{\\mathrm{Thumb\\ POW}}=1+4\\left(\\frac{\\mathrm{Displayed\\ bonus}}{100}\\right)\\]",
+ "vial-mastery":"\\[M_{\\mathrm{Vial\\ Mastery}}=1.02^{N_{\\mathrm{Gold\\ Crown\\ Vials}}}\\]",
+ "vial-overtune":"\\[M_{\\mathrm{Vial\\ Overtune}}=1+0.10L_{\\mathrm{Overtune}}\\]",
+ "pot-of-gold-pack":"\\[\\Delta L_{\\mathrm{Upgrade\\ Vault,max}}=+10\\]",
+ "omega-motherboard":"\\[M_{\\mathrm{card}}=2\\quad\\text{when the card occupies the bottom-right slot}\\]",
+ "omega-nanochip":"\\[M_{\\mathrm{card}}=2\\quad\\text{when the card occupies the top-left slot}\\]"
+};
+function typesetLibraryMath(element){
+ const run=()=>{const mj=window.MathJax;if(!mj?.typesetPromise)return;try{mj.typesetClear?.([element]);mj.typesetPromise([element]).catch(err=>console.error("Library MathJax error:",err));}catch(err){console.error("Library MathJax error:",err);}};
+ const mj=window.MathJax;
+ if(mj?.startup?.promise)mj.startup.promise.then(run).catch(err=>console.error("MathJax startup error:",err));
+ else if(mj?.typesetPromise)run();
+ else window.addEventListener("load",run,{once:true});
+}
 function libraryRelationsFor(id){
  const all=LIBRARY_RELATIONS.concat(LIBRARY_CLASS_MEMBERSHIP);
  return all.filter(r=>r.a===id||r.b===id).map(r=>({targetId:r.a===id?r.b:r.a,type:r.type,reason:r.a===id?r.aReason:r.bReason}));
@@ -1305,36 +1321,54 @@ function renderLibrarySearch(){
  const q=normalizeQuery(input.value);
  if(!q){box.innerHTML='';if(detail)detail.innerHTML='';return;}
  if(librarySearchMode==='classes'){
-  const matches=LIBRARY_CLASSIFICATIONS.filter(c=>(c.name+' '+c.description).toLowerCase().includes(q));
-  box.innerHTML=matches.length?'<div class="library-result-list">'+matches.map(c=>'<button class="library-result" type="button" data-cid="'+c.id+'"><img src="'+c.sprite+'" alt="" onerror="this.style.visibility=\'hidden\'"><span><strong>'+c.name+'</strong><small>'+c.description+'</small></span></button>').join('')+'</div>':'<div class="no-results">No classifications matched that search.</div>';
+  const matches=LIBRARY_CLASSIFICATIONS.filter(c=>normalizeQuery(c.name+' '+c.description+' '+(c.aliases||[]).join(' ')).includes(q));
+  box.innerHTML=matches.length?'<div class="library-result-list">'+matches.map(c=>'<button class="library-result" type="button" data-cid="'+c.id+'">'+libraryImage(c)+'<span><strong>'+c.name+'</strong><small>'+c.description+'</small></span></button>').join('')+'</div>':'<div class="no-results">No classifications matched that search.</div>';
   if(detail)detail.innerHTML='';
   return;
  }
  const results=searchTalents(q);
  if(!results.length){box.innerHTML='<div class="no-results">No entries matched that search. Try a name, abbreviation, skill, or mechanic.</div>';if(detail)detail.innerHTML='';return;}
- box.innerHTML='<div class="library-result-list">'+results.map(t=>'<button class="library-result" type="button" data-tid="'+t.id+'"><img src="'+librarySprite(t)+'" alt="" onerror="this.style.visibility=\'hidden\'"><span><strong>'+t.name+'</strong><small>'+t.category+' · '+t.skill+' · '+(t.description||'')+'</small></span></button>').join('')+'</div>';
+ box.innerHTML='<div class="library-result-list">'+results.map(t=>'<button class="library-result" type="button" data-tid="'+t.id+'">'+libraryImage(t)+'<span><strong>'+t.name+'</strong><small>'+t.category+' · '+t.skill+' · '+(t.description||'')+'</small></span></button>').join('')+'</div>';
  if(detail)detail.innerHTML='';
 }
 function openLibraryItem(id){
  const t=libraryEntry(id);if(!t)return;
- $('navLibrary')?.click();document.body.classList.add('in-talent');
+ $('navLibrary')?.click();
+ document.body.classList.add('in-talent');
  const detail=$('librarySearchDetail'),links=libraryRelationsFor(id);
- const related=links.length?links.map(r=>{const target=libraryEntry(r.targetId)||libraryClass(r.targetId);if(!target)return '';return '<button class="library-related-item" type="button" data-related-id="'+target.id+'"><img src="'+librarySprite(target)+'" alt="" onerror="this.style.visibility=\'hidden\'"><span class="library-related-copy"><strong>'+target.name+'</strong><small>'+r.type+' · '+r.reason+'</small></span></button>';}).join(''):'<p class="library-classification-note">No verified relationships are currently registered.</p>';
+ const related=links.length?links.map(r=>{
+  const target=libraryEntry(r.targetId)||libraryClass(r.targetId);if(!target)return '';
+  return '<button class="library-related-item" type="button" data-related-id="'+target.id+'">'+libraryImage(target)+'<span class="library-related-copy"><strong>'+target.name+'</strong><small>'+r.type+' · '+r.reason+'</small></span></button>';
+ }).join(''):'<p class="library-classification-note">No verified relationships are currently registered.</p>';
  const source=t.source?'<p class="library-source">Wiki reference: <a href="'+t.source+'" target="_blank" rel="noopener">View source description</a></p>':'';
- detail.innerHTML='<article class="talent-detail-card"><button class="formula-back" id="talentBack">← Library</button><div class="library-entry-heading"><img src="'+librarySprite(t)+'" alt="" onerror="this.style.visibility=\'hidden\'"><div><div class="library-entry-kicker">'+t.category+' · '+t.skill+'</div><h2>'+t.name+'</h2></div></div><p>'+t.description+'</p><p>'+t.practical+'</p><p><strong>Research / mechanic note:</strong> '+(t.evidence||'Description combines the game wiki entry with the registered experimental findings.')+'</p>'+source+'<section class="library-section"><h3>Relevant Stuff</h3><div class="library-related-list">'+related+'</div></section></article>';
- $('talentBack').onclick=()=>{document.body.classList.remove('in-talent');detail.innerHTML='';$('navLibrary')?.click()};
- detail.querySelectorAll('[data-related-id]').forEach(b=>b.addEventListener('click',()=>{const id2=b.dataset.relatedId;if(libraryEntry(id2))openLibraryItem(id2);else openLibraryClassification(id2);}));
+ const latex=LIBRARY_LATEX[id]?'<div class="library-math">'+LIBRARY_LATEX[id]+'</div>':'';
+ detail.innerHTML='<article class="talent-detail-card"><button class="formula-back" id="talentBack">← Library</button><div class="library-entry-heading">'+libraryImage(t)+'<div><div class="library-entry-kicker">'+t.category+' · '+t.skill+'</div><h2>'+t.name+'</h2></div></div><section class="library-section"><h3>General Info</h3><p>'+t.description+'</p><p>'+t.practical+'</p>'+latex+'<p><strong>Research / mechanic note:</strong> '+(t.evidence||'Description combines the game wiki entry with the registered experimental findings.')+'</p>'+source+'</section><section class="library-section"><h3>Relevant Stuff</h3><div class="library-related-list">'+related+'</div></section></article>';
+ typesetLibraryMath(detail);
+ $('talentBack').onclick=()=>{document.body.classList.remove('in-talent');detail.innerHTML='';$('navLibrary')?.click();};
+ detail.querySelectorAll('[data-related-id]').forEach(b=>b.addEventListener('click',()=>{
+  const targetId=b.dataset.relatedId;
+  if(libraryEntry(targetId))openLibraryItem(targetId);
+  else if(libraryClass(targetId))openLibraryClassification(targetId);
+ }));
 }
 function openLibraryClassification(id){
  const c=libraryClass(id);if(!c)return;
- page('library');document.body.classList.add('in-talent');
+ $('navLibrary')?.click();
+ document.body.classList.add('in-talent');
  const detail=$('librarySearchDetail');
  const members=c.members.map(mid=>libraryEntry(mid)).filter(Boolean);
  const links=libraryRelationsFor(id);
- const related=links.length?links.map(r=>{const target=libraryEntry(r.targetId)||libraryClass(r.targetId);if(!target)return '';return '<button class="library-related-item" type="button" data-related-id="'+target.id+'"><img src="'+librarySprite(target)+'" alt="" onerror="this.style.visibility=\'hidden\'"><span class="library-related-copy"><strong>'+target.name+'</strong><small>'+r.type+' · '+r.reason+'</small></span></button>';}).join(''):'<p class="library-classification-note">No verified cross-classification relationships are currently registered.</p>';
- detail.innerHTML='<article class="talent-detail-card"><button class="formula-back" id="talentBack">← Library</button><div class="library-entry-heading"><img src="'+c.sprite+'" alt="" onerror="this.style.visibility=\'hidden\'"><div><div class="library-entry-kicker">Classification</div><h2>'+c.name+'</h2></div></div><p>'+c.description+'</p><section class="library-section"><h3>Entries</h3><div class="library-related-list">'+members.map(m=>'<button class="library-related-item" type="button" data-related-id="'+m.id+'"><img src="'+librarySprite(m)+'" alt="" onerror="this.style.visibility=\'hidden\'"><span class="library-related-copy"><strong>'+m.name+'</strong><small>'+m.category+' · '+m.skill+'</small></span></button>').join('')+'</div></section><section class="library-section"><h3>Relevant Stuff</h3><div class="library-related-list">'+related+'</div></section></article>';
- $('talentBack').onclick=()=>{document.body.classList.remove('in-talent');detail.innerHTML='';page('library')};
- detail.querySelectorAll('[data-related-id]').forEach(b=>b.addEventListener('click',()=>{const id2=b.dataset.relatedId;if(libraryEntry(id2))openLibraryItem(id2);else openLibraryClassification(id2);}));
+ const related=links.length?links.map(r=>{
+  const target=libraryEntry(r.targetId)||libraryClass(r.targetId);if(!target)return '';
+  return '<button class="library-related-item" type="button" data-related-id="'+target.id+'">'+libraryImage(target)+'<span class="library-related-copy"><strong>'+target.name+'</strong><small>'+r.type+' · '+r.reason+'</small></span></button>';
+ }).join(''):'<p class="library-classification-note">No verified cross-classification relationships are currently registered.</p>';
+ detail.innerHTML='<article class="talent-detail-card"><button class="formula-back" id="talentBack">← Library</button><div class="library-entry-heading">'+libraryImage(c)+'<div><div class="library-entry-kicker">Classification</div><h2>'+c.name+'</h2></div></div><p>'+c.description+'</p><section class="library-section"><h3>Entries</h3><div class="library-related-list">'+members.map(m=>'<button class="library-related-item" type="button" data-related-id="'+m.id+'">'+libraryImage(m)+'<span class="library-related-copy"><strong>'+m.name+'</strong><small>'+m.category+' · '+m.skill+'</small></span></button>').join('')+'</div></section><section class="library-section"><h3>Relevant Stuff</h3><div class="library-related-list">'+related+'</div></section></article>';
+ $('talentBack').onclick=()=>{document.body.classList.remove('in-talent');detail.innerHTML='';$('navLibrary')?.click();};
+ detail.querySelectorAll('[data-related-id]').forEach(b=>b.addEventListener('click',()=>{
+  const targetId=b.dataset.relatedId;
+  if(libraryEntry(targetId))openLibraryItem(targetId);
+  else if(libraryClass(targetId))openLibraryClassification(targetId);
+ }));
 }
 function openTalent(id){openLibraryItem(id);}
 
