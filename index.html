@@ -1413,8 +1413,11 @@ function highlightResultInitial(name){
  const first=String(name||'').slice(0,1);
  return '<mark class="library-result-initial">'+first+'</mark>'+String(name||'').slice(1);
 }
+function plainLibraryText(value){
+ return String(value||'').replace(/<[^>]*>/g,'').replace(/&nbsp;/gi,' ').replace(/&amp;/gi,'&').replace(/&quot;/gi,'"').replace(/&#39;|&apos;/gi,"'").replace(/&lt;/gi,'<').replace(/&gt;/gi,'>');
+}
 function highlightLibraryText(value,query){
- const text=String(value||'');
+ const text=plainLibraryText(value);
  if(!query)return escapeHtml(text);
  const needle=String(query).toLowerCase();
  const lower=text.toLowerCase();
@@ -1441,7 +1444,7 @@ function renderRecentLibrarySearches(){
 }
 function showLibrarySearchPreview(item,isClass=false){
  const host=$('librarySearchPreview');if(!host||!item)return;
- const info=isClass?(item.description||'') : libraryGeneralInfo(item);
+ const info=plainLibraryText(isClass?(item.description||'') : libraryGeneralInfo(item));
  const related=isClass?(item.members||[]).map(id=>libraryEntry(id)).filter(Boolean).map(t=>({targetId:t.id,type:'Member',reason:'This entry belongs to the '+item.name+' classification.'})):libraryRelationsFor(item.id).map(r=>({...r,target:libraryEntry(r.targetId)||libraryClass(r.targetId)})).filter(r=>r.target);
  const relatedHtml=related.length?'<ul>'+related.slice(0,8).map(r=>'<li><strong>'+escapeHtml(r.target?.name||libraryClass(r.targetId)?.name||'Related entry')+'</strong> · '+escapeHtml(r.type)+'<br>'+escapeHtml(r.reason||'Related Library entry.')+'</li>').join('')+'</ul>':'<p>No related entries are currently registered.</p>';
  const id=escapeHtml(item.id),kind=isClass?'class':'entry';
