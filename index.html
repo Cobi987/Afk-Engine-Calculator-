@@ -154,6 +154,34 @@ body.in-library #libraryView,body.in-updates #updatesView{display:block}
 .library-empty-hint{text-align:center;padding:20px 12px;color:var(--muted)}
 .library-empty-hint img{width:64px;height:64px;image-rendering:pixelated;margin-bottom:8px}
 
+
+/* Records datasets, compact OCR diagnostics, and mobile equation scrolling */
+.records-save-bar{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:0 0 12px;padding:10px 12px;background:#111c2a;border:1px solid var(--line);border-radius:10px}
+.records-save-bar label{margin:0;color:var(--muted);font-size:13px}
+.records-save-bar select{width:auto;min-width:130px;flex:1;max-width:230px;padding:8px 10px}
+.records-save-bar button{margin:0}
+.record-dataset{margin:14px 0;border:1px solid #40536a;border-radius:12px;background:rgba(13,21,33,.72);overflow:hidden}
+.record-dataset>summary{display:flex;align-items:center;gap:10px;flex-wrap:wrap;cursor:pointer;list-style:none;padding:13px 15px;background:#1b2939}
+.record-dataset>summary::-webkit-details-marker{display:none}
+.record-dataset>summary:before{content:'▸';color:var(--accent);font-size:16px}
+.record-dataset[open]>summary:before{content:'▾'}
+.dataset-summary-name{font-weight:800;color:#f0f5fc}
+.dataset-summary-tag{color:#75d2c7;font-size:13px}
+.dataset-summary-count{margin-left:auto;color:var(--muted);font-size:12px}
+.dataset-controls{display:flex;gap:8px;justify-content:flex-end;padding:10px 14px 0}
+.record-dataset .records-chart-panel{margin:12px 14px}
+.record-dataset .records-empty{padding:20px}
+.record-dataset .records-table-wrap{margin:0 14px}
+.record-dataset .records-pager{padding:10px 14px 14px}
+.records-actions button:disabled{opacity:.45;cursor:not-allowed}
+.ocr-debug{margin-top:10px;padding:8px 10px;background:#0d1723;border:1px solid #344a60;border-radius:6px}
+.ocr-debug summary,.baseline-tip summary{cursor:pointer;color:#9edbd3;font-size:13px;font-weight:800}
+.ocr-debug[open] #ocrDetails{padding:8px 2px 2px;line-height:1.5;overflow-wrap:anywhere}
+.baseline-tip{margin:0 0 8px;padding:8px 10px;background:#101b29;border:1px solid #40556c;border-radius:6px}
+.baseline-tip p{margin:7px 0 2px;color:#cbd7e6;font-size:12px;line-height:1.5}
+.result+.formula{overflow-x:auto;white-space:nowrap;overflow-wrap:normal;max-width:100%;scrollbar-width:thin}
+@media(max-width:600px){.record-dataset>summary{gap:6px;padding:11px}.dataset-summary-count{margin-left:0}.records-save-bar select{min-width:100px}.record-dataset .records-chart-panel{margin:10px 8px;padding:10px}.record-dataset .records-table-wrap{margin:0 8px}}
+
 /* === Records === */
 #recordsView{display:none;padding:12px;max-width:1100px;margin:0 auto}
 body.in-records #homeScreen,body.in-records #libraryView,body.in-records #updatesView{display:none}
@@ -343,7 +371,7 @@ $1https://idleontoolbox.com/data/UISkillIcon460.png$2Choppin' · Log On Logs</bu
 <div><label for="ocrExpSuffix">EXP suffix correction (if OCR missed it)</label><select id="ocrExpSuffix"><option value="">Use OCR result</option><option value="K">K · thousand</option><option value="M">M · million</option><option value="B">B · billion</option><option value="T">T · trillion</option><option value="Q">Q · quadrillion</option><option value="QQ">QQ · quintillion</option><option value="QQQ">QQQ · sextillion</option></select></div>
 <div><label for="ocrResourceSuffix">Resource suffix correction</label><select id="ocrResourceSuffix"><option value="">Use OCR result</option><option value="K">K · thousand</option><option value="M">M · million</option><option value="B">B · billion</option><option value="T">T · trillion</option><option value="Q">Q · quadrillion</option><option value="QQ">QQ · quintillion</option><option value="QQQ">QQQ · sextillion</option></select></div>
 </div>
-<div class="muted" id="ocrDetails"></div>
+<details class="ocr-debug"><summary>Show OCR debug log</summary><div class="muted" id="ocrDetails"></div></details>
 <div class="scanner-actions"><button class="scanner-button" id="applyOcr" type="button">Apply reviewed baseline</button><button class="scanner-button secondary" id="validateOcr" type="button">Compare with prediction</button></div>
 <div class="result" id="ocrResult"></div>
 </div>
@@ -366,7 +394,7 @@ $1https://idleontoolbox.com/data/UISkillIcon460.png$2Choppin' · Log On Logs</bu
 <div class="card">
 <h2>Inputs</h2><p class="sub">Branch A: continuous gathering-hit multiplier.</p>
 <div class="row"><div><label>Displayed Big Pick level</label><input id="bpDisp" min="0" type="number"/></div><div><label>Passive overlevels (effective floor)</label><input id="bpOver" min="0" type="number"/></div></div>
-<div class="row"><div><label>Baseline EXP/hr at BP raw 0</label><input id="bpExp" inputmode="decimal" min="0" step="any" type="text"/></div><div><label>EXP unit</label><select id="bpExpUnit"><option value="1">Raw number / scientific input</option><option value="K">Thousand (K)</option><option value="M">Million (M)</option><option value="B">Billion (B)</option><option value="T">Trillion (T)</option><option value="Q">Quadrillion (Q)</option><option value="QQ">Quintillion (QQ)</option><option value="QQQ">Sextillion (QQQ)</option></select></div></div>
+<div class="row"><div><details class="baseline-tip"><summary>How to Measure Your Baseline (L_inv = 0)</summary><p>Tip: To get an exact baseline, set raw invested points in this talent to 0 (using a Talent Reset Potion if needed) while keeping your gear, prayers, cards, and passive overlevels identical, then read your AFK Info screen.</p></details><label>Baseline EXP/hr at BP raw 0</label><input id="bpExp" inputmode="decimal" min="0" step="any" type="text"/></div><div><label>EXP unit</label><select id="bpExpUnit"><option value="1">Raw number / scientific input</option><option value="K">Thousand (K)</option><option value="M">Million (M)</option><option value="B">Billion (B)</option><option value="T">Trillion (T)</option><option value="Q">Quadrillion (Q)</option><option value="QQ">Quintillion (QQ)</option><option value="QQQ">Sextillion (QQQ)</option></select></div></div>
 <label>Baseline ores/hr at BP raw 0</label><input id="bpOre" min="0" step="any" type="number"/>
 <div class="muted">Enter ordinary numbers or scientific notation (for example 2.81e21) with Raw number selected, or use a suffix unit. Keep the same ore, efficiency, AFK gains, prayers and other conditions as the target prediction.</div>
 </div>
@@ -401,7 +429,7 @@ $1https://idleontoolbox.com/data/UISkillIcon460.png$2Choppin' · Log On Logs</bu
 <div class="grid">
 <div class="card"><h2>Inputs</h2><p class="sub">Branch A: same fitted continuous function as Big Pick.</p>
 <div class="row"><div><label>Displayed Worming Undercover level</label><input id="wuDisp" min="0" type="number"/></div><div><label>Passive overlevels (effective floor)</label><input id="wuOver" min="0" type="number"/></div></div>
-<div class="row"><div><label>Baseline EXP/hr at raw 0</label><input id="wuExp" inputmode="decimal" min="0" step="any" type="text"/></div><div><label>EXP unit</label><select id="wuExpUnit"><option value="1">Raw number / scientific input</option><option value="K">Thousand (K)</option><option value="M">Million (M)</option><option value="B">Billion (B)</option><option value="T">Trillion (T)</option><option value="Q">Quadrillion (Q)</option><option value="QQ">Quintillion (QQ)</option><option value="QQQ">Sextillion (QQQ)</option></select></div></div>
+<div class="row"><div><details class="baseline-tip"><summary>How to Measure Your Baseline (L_inv = 0)</summary><p>Tip: To get an exact baseline, set raw invested points in this talent to 0 (using a Talent Reset Potion if needed) while keeping your gear, prayers, cards, and passive overlevels identical, then read your AFK Info screen.</p></details><label>Baseline EXP/hr at raw 0</label><input id="wuExp" inputmode="decimal" min="0" step="any" type="text"/></div><div><label>EXP unit</label><select id="wuExpUnit"><option value="1">Raw number / scientific input</option><option value="K">Thousand (K)</option><option value="M">Million (M)</option><option value="B">Billion (B)</option><option value="T">Trillion (T)</option><option value="Q">Quadrillion (Q)</option><option value="QQ">Quintillion (QQ)</option><option value="QQQ">Sextillion (QQQ)</option></select></div></div>
 <label>Baseline catches/hr at raw 0</label><input id="wuCatch" min="0" step="any" type="number"/>
 </div>
 <div class="card"><h2>Prediction</h2><p class="sub">EXP and catches scale 1:1 under the proposed model.</p><div class="result" id="wuResult"></div><div class="formula">\(F(L)=1.39773980+1.44684254\left(\frac{L}{L+112.80747804}\right)^{0.95306389}\)<br/>\(F(0)=1\)</div></div>
@@ -492,68 +520,21 @@ $1https://idleontoolbox.com/data/UISkillIcon460.png$2Choppin' · Log On Logs</bu
 <section id="formulaeView" aria-label="Formulae"><div class="formulae-landing" id="formulaeLanding"><button type="button" class="formula-branch-card" data-branch="A"><span class="formula-branch-title">BRANCH A FORMULA</span><span class="formula-branch-subtitle">Big Pick · Worming Undercover</span></button><button type="button" class="formula-branch-card" data-branch="B"><span class="formula-branch-title">BRANCH B FORMULA</span><span class="formula-branch-subtitle">Log On Logs</span></button></div><article class="formula-detail hidden" id="formulaDetail"></article></section>
 <section id="updatesView"><div class="card"><div class="kicker">Release history</div><h2 class="section-title">Update Notes · v0.0.1</h2><p>Initial release.</p></div></section>
 <section id="recordsView">
-<div class="records-header">
-<h2><img alt="Records" decoding="async" loading="lazy" onerror="this.onerror=null;this.src='https://idleontoolbox.com/data/UISkillIcon32.png';this.classList.add('sprite-fallback');" src="https://idleontoolbox.com/data/Quest115.png"/>Records</h2>
-<span class="pill">Persistent AFK history</span>
-</div>
+<div class="records-header"><h2><img alt="Records" decoding="async" loading="lazy" onerror="this.onerror=null;this.src='https://idleontoolbox.com/data/UISkillIcon32.png';this.classList.add('sprite-fallback');" src="https://idleontoolbox.com/data/Quest115.png"/>Records</h2><span class="pill">Persistent AFK history</span></div>
+<div class="records-save-bar"><label for="recDatasetSelect">Save snapshot to</label><select id="recDatasetSelect" aria-label="Dataset to save snapshot into"></select><button id="recSaveManual" type="button">Save current snapshot</button></div>
 <div class="records-actions">
-<button id="recSaveManual" type="button">Save current snapshot</button>
+<button id="recNewDataset" type="button">+ New Dataset (1/3)</button>
+<button id="recExportBackup" type="button">Export Backup</button>
+<button id="recImportBackup" type="button">Import Backup</button>
+<input id="recImportFile" type="file" accept="application/json,.json" hidden/>
 <button id="recSetBaseline" type="button">Set selected as baseline</button>
 <button id="recDeleteSelected" type="button">Delete selected</button>
-<button id="recClearAll" type="button">Clear all records</button>
+<button id="recClearAll" type="button">Clear current dataset</button>
 </div>
-<div class="records-search-row">
-<input id="recSearch" placeholder="Search talent, level, classification, date…" type="search"/>
-<select id="recSort">
-<option value="newest">Newest first</option>
-<option value="oldest">Oldest first</option>
-<option value="resHigh">Highest resource</option>
-<option value="resLow">Lowest resource</option>
-<option value="expHigh">Highest EXP</option>
-<option value="class">By classification</option>
-</select>
-<select id="recFilterClass">
-<option value="">All classifications</option>
-<option value="improvement">Improvement</option>
-<option value="decrease">Decrease</option>
-<option value="mixed">Mixed</option>
-<option value="unchanged">Unchanged</option>
-<option value="baseline">Baseline</option>
-</select>
-</div>
-<section aria-labelledby="recordsChartHeading" class="records-chart-panel">
-<div class="records-chart-head">
-<div><h3 id="recordsChartHeading">Progress history</h3><p class="muted">Plots only measurements present in saved records.</p></div>
-<select aria-label="Chart metric" id="recChartMetric"><option value="resource">Resource/hr</option><option value="exp">EXP/hr</option></select>
-</div>
-<div class="records-chart-filters">
-<select aria-label="Filter chart by talent" id="recChartTalent"><option value="">All talents</option><option value="big-pick">Big Pick</option><option value="worming-undercover">Worming Undercover</option><option value="log-on-logs">Log On Logs</option></select>
-<select aria-label="Filter chart by calculator" id="recChartCalculator"><option value="">All calculators</option><option value="Mining">Mining</option><option value="Fishing">Fishing</option><option value="Choppin'">Choppin'</option></select>
-<label>From <input id="recChartFrom" type="date"/></label>
-<label>To <input id="recChartTo" type="date"/></label>
-</div>
-<div aria-label="Saved resource or experience output over time" class="records-chart" id="recordsChart" role="img"><p class="muted">Save records to build a progress chart.</p></div>
-<div aria-live="polite" class="records-chart-detail" id="recordsChartDetail">Select a chart point to inspect its saved measurement.</div>
-</section>
-<div class="records-empty" id="recordsEmpty">No records yet. Save a snapshot from a calculator or wait for the hourly auto-save.</div>
-<div class="records-table-wrap" id="recordsTableWrap" style="display:none">
-<table class="records-table">
-<thead>
-<tr>
-<th><input id="recSelectAll" title="Select all on page" type="checkbox"/></th>
-<th>Date / Time</th>
-<th>Talent</th>
-<th>Level / Inv</th>
-<th>Resource/hr</th>
-<th>EXP/hr</th>
-<th>vs Baseline</th>
-<th></th>
-</tr>
-</thead>
-<tbody id="recordsTbody"></tbody>
-</table>
-</div>
-<div class="records-pager" id="recordsPager"></div>
+<div class="records-search-row"><input id="recSearch" placeholder="Search talent, level, classification, date…" type="search"/>
+<select id="recSort"><option value="newest">Newest first</option><option value="oldest">Oldest first</option><option value="resHigh">Highest resource</option><option value="resLow">Lowest resource</option><option value="expHigh">Highest EXP</option><option value="class">By classification</option></select>
+<select id="recFilterClass"><option value="">All classifications</option><option value="improvement">Improvement</option><option value="decrease">Decrease</option><option value="mixed">Mixed</option><option value="unchanged">Unchanged</option><option value="baseline">Baseline</option></select></div>
+<div id="recordsDatasetsRoot"></div>
 </section>
 <div class="library-search-only" id="libraryView"><div class="library-search-wrap"><div class="library-search-bar"><img alt="Library" class="library-search-icon" decoding="async" loading="eager" onerror="this.onerror=null;this.src='https://idleontoolbox.com/data/UISkillIcon12.png';" src="https://idleontoolbox.com/data/UISkillIcon12.png"/><div class="library-search-row">
 <input aria-label="Search what's available..." autocomplete="off" id="librarySearchInput" placeholder="Search what's available..." type="search"/>
@@ -649,11 +630,14 @@ function extractOcrRate(text,kind){
  for(const line of lines){
   if(keys.test(line)){
    const matches=line.match(/[-+]?\d[\d,]*(?:\.\d+)?(?:\s*(?:e[-+]?\d+|QQQ|QQ|Q|K|M|B|T|O))?/ig)||[];
-   const nums=matches.map(parseOcrNumber).filter(Number.isFinite);
-   if(nums.length)return {value:formatOcrNumber(nums[nums.length-1]),line};
+   const parsed=matches.map(raw=>{
+    const clean=raw.replace(/,/g,'').trim(),qCorrected=/^(\d+\.\d+)0$/.test(clean),candidate=qCorrected?clean.slice(0,-1)+'Q':clean;
+    return {value:parseOcrNumber(candidate),qCorrected};
+   }).filter(x=>Number.isFinite(x.value));
+   if(parsed.length){const best=parsed[parsed.length-1];return {value:formatOcrNumber(best.value),line,qCorrected:best.qCorrected};}
   }
  }
- return {value:'',line:''};
+ return {value:'',line:'',qCorrected:false};
 }
 function preprocessOcrImages(file){
  return new Promise((resolve,reject)=>{
@@ -703,7 +687,7 @@ async function runScreenshotOcr(){
   const choose=kind=>passes.filter(x=>x[kind].value).sort((a,b)=>b.confidence-a.confidence)[0]||null;
   const exp=choose('exp'),res=choose('res');
   $('ocrExp').value=exp?exp.exp.value:'';$('ocrResource').value=res?res.res.value:'';
-  $('ocrExpSuffix').value='';$('ocrResourceSuffix').value='';
+  $('ocrExpSuffix').value=exp?.exp.qCorrected?'Q':'';$('ocrResourceSuffix').value=res?.res.qCorrected?'Q':'';
   const unique=(kind)=>[...new Set(passes.map(x=>x[kind].value).filter(Boolean))];
   const expOptions=unique('exp'),resOptions=unique('res');
   const disagreements=[];
@@ -1049,273 +1033,239 @@ function renderLibrarySearch(){
   // Result clicks are handled once by the delegated Library listener below.
 }
 
-// ========== RECORDS SYSTEM ==========
+// ========== MULTI-DATASET RECORDS SYSTEM ==========
 const RECORDS_KEY = 'afkEngineRecords_v1';
 const RECORDS_BASELINE_KEY = 'afkEngineBaselineId_v1';
+const RECORDS_DATASETS_KEY = 'afkEngineDatasets_v1';
 const RECORDS_PAGE_SIZE = 40;
+let recordsDatasets = [];
+let activeDatasetId = null;
 let recordsCache = [];
 let recordsBaselineId = null;
-let recordsPage = 0;
+let recordsPages = {};
 
-function loadRecords(){
-  try{
-    recordsCache = JSON.parse(localStorage.getItem(RECORDS_KEY)||'[]');
-    if(!Array.isArray(recordsCache)) recordsCache = [];
-  }catch(e){ recordsCache = []; }
-  try{ recordsBaselineId = localStorage.getItem(RECORDS_BASELINE_KEY) || null; }catch(e){ recordsBaselineId = null; }
+function syncActiveDataset(){
+  const ds=recordsDatasets.find(x=>x.id===activeDatasetId)||recordsDatasets[0]||null;
+  if(ds){activeDatasetId=ds.id;recordsCache=ds.records;recordsBaselineId=ds.baselineId||null;}
+  else{activeDatasetId=null;recordsCache=[];recordsBaselineId=null;}
+  return ds;
 }
 function saveRecordsStore(){
-  try{
-    localStorage.setItem(RECORDS_KEY, JSON.stringify(recordsCache));
-    if(recordsBaselineId) localStorage.setItem(RECORDS_BASELINE_KEY, recordsBaselineId);
-    else localStorage.removeItem(RECORDS_BASELINE_KEY);
-  }catch(e){}
+  const ds=syncActiveDataset();
+  if(ds){ds.records=recordsCache;ds.baselineId=recordsBaselineId;}
+  try{localStorage.setItem(RECORDS_DATASETS_KEY,JSON.stringify(recordsDatasets));}catch(e){console.error('Could not save Records datasets:',e);}
 }
-
+function loadRecords(){
+  try{
+    const saved=localStorage.getItem(RECORDS_DATASETS_KEY);
+    if(saved){
+      const parsed=JSON.parse(saved);
+      if(Array.isArray(parsed))recordsDatasets=parsed.filter(x=>x&&Array.isArray(x.records)).slice(0,3);
+    }else{
+      let legacy=[];try{legacy=JSON.parse(localStorage.getItem(RECORDS_KEY)||'[]');}catch(e){}
+      if(!Array.isArray(legacy))legacy=[];
+      let baseline=null;try{baseline=localStorage.getItem(RECORDS_BASELINE_KEY)||null;}catch(e){}
+      recordsDatasets=[{id:'dataset-1',name:'Dataset 1',records:legacy,baselineId:baseline}];
+      localStorage.setItem(RECORDS_DATASETS_KEY,JSON.stringify(recordsDatasets));
+    }
+  }catch(e){recordsDatasets=[];}
+  recordsDatasets=recordsDatasets.map((ds,i)=>({
+    id:String(ds.id||('dataset-'+(i+1))),
+    name:String(ds.name||('Dataset '+(i+1))),
+    records:Array.isArray(ds.records)?ds.records:[],
+    baselineId:ds.baselineId||null
+  })).slice(0,3);
+  if(!recordsDatasets.length)recordsDatasets=[{id:'dataset-1',name:'Dataset 1',records:[],baselineId:null}];
+  activeDatasetId=recordsDatasets[0].id;
+  syncActiveDataset();
+}
+function setActiveDataset(id){
+  const current=syncActiveDataset();
+  if(current){current.records=recordsCache;current.baselineId=recordsBaselineId;}
+  activeDatasetId=recordsDatasets.some(x=>x.id===id)?id:(recordsDatasets[0]?.id||null);
+  syncActiveDataset();
+  renderRecordsUI();
+}
+function createRecordsDataset(){
+  if(recordsDatasets.length>=3)return;
+  const n=recordsDatasets.length+1;
+  const id='dataset-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,7);
+  recordsDatasets.push({id,name:'Dataset '+n,records:[],baselineId:null});
+  activeDatasetId=id;recordsPages[id]=0;saveRecordsStore();renderRecordsUI();
+}
+function datasetTag(ds){
+  const talents=[...new Set(ds.records.map(r=>[r.talentName,r.calculator].filter(Boolean).join(' · ')).filter(Boolean))];
+  return talents.length===0?'No skill selected':talents.length===1?talents[0]:'Multiple talents / skills';
+}
+function renameRecordsDataset(id){
+  const ds=recordsDatasets.find(x=>x.id===id);if(!ds)return;
+  const next=prompt('Rename dataset:',ds.name);
+  if(next===null)return;
+  const name=next.trim();if(!name){alert('Dataset name cannot be empty.');return;}
+  ds.name=name.slice(0,48);saveRecordsStore();renderRecordsUI();
+}
+function deleteRecordsDataset(id){
+  const ds=recordsDatasets.find(x=>x.id===id);if(!ds)return;
+  if(!confirm('Delete "'+ds.name+'" and all '+ds.records.length+' saved snapshot(s)? This cannot be undone.'))return;
+  recordsDatasets=recordsDatasets.filter(x=>x.id!==id);delete recordsPages[id];
+  activeDatasetId=recordsDatasets[0]?.id||null;
+  saveRecordsStore();renderRecordsUI();
+}
 function formatNumRec(n){
-  if(!Number.isFinite(n)) return '—';
-  if(Math.abs(n) >= 1e15) return n.toExponential(3);
-  if(Math.abs(n) >= 1e6) return n.toLocaleString(undefined,{maximumFractionDigits:2});
+  if(!Number.isFinite(n))return '—';
+  if(Math.abs(n)>=1e15)return n.toExponential(3);
+  if(Math.abs(n)>=1e6)return n.toLocaleString(undefined,{maximumFractionDigits:2});
   return n.toLocaleString(undefined,{maximumFractionDigits:4});
 }
-
+function formatChartTick(n){
+  if(!Number.isFinite(n))return '—';
+  const a=Math.abs(n),units=[['Q',1e15],['T',1e12],['B',1e9],['M',1e6],['K',1e3]];
+  for(const [suffix,scale] of units)if(a>=scale)return (n/scale).toLocaleString(undefined,{maximumFractionDigits:1})+suffix;
+  return n.toLocaleString(undefined,{maximumFractionDigits:1});
+}
 function captureCalculatorSnapshot(){
-  // Prefer the currently visible / last-edited calculator values
-  const snapshots = [];
-  // Big Pick
+  const snapshots=[];
   if(Number.isFinite(num('bpDisp'))){
-    const over = Number.isFinite(num('bpOver'))?Math.floor(num('bpOver')):0;
-    const inv = num('bpDisp') - over;
-    const f = F(inv);
-    const g = aosFactor();
-    const mult = f * g;
-    const exp = Number.isFinite(num('bpExp')) ? num('bpExp')*units[$('bpExpUnit').value]*mult : NaN;
-    const ore = Number.isFinite(num('bpOre')) ? num('bpOre')*mult : NaN;
-    snapshots.push({
-      talentId:'big-pick', talentName:'Big Pick', calculator:'Mining',
-      disp:num('bpDisp'), over, inv,
-      resource:ore, resourceLabel:'ores/hr', exp, aos:Number.isFinite(num('aos'))?num('aos'):0,
-      baseMode: $('baseMode')?$('baseMode').value:'',
-      inputs:{bpDisp:num('bpDisp'),bpOver:num('bpOver'),bpExp:num('bpExp'),bpOre:num('bpOre'),aos:num('aos')}
-    });
+    const over=Number.isFinite(num('bpOver'))?Math.floor(num('bpOver')):0,inv=num('bpDisp')-over,f=F(inv),g=aosFactor(),mult=f*g;
+    const exp=Number.isFinite(num('bpExp'))?num('bpExp')*units[$('bpExpUnit').value]*mult:NaN;
+    const ore=Number.isFinite(num('bpOre'))?num('bpOre')*mult:NaN;
+    snapshots.push({talentId:'big-pick',talentName:'Big Pick',calculator:'Mining',disp:num('bpDisp'),over,inv,resource:ore,resourceLabel:'ores/hr',exp,aos:Number.isFinite(num('aos'))?num('aos'):0,baseMode:$('baseMode')?$('baseMode').value:'',inputs:{bpDisp:num('bpDisp'),bpOver:num('bpOver'),bpExp:num('bpExp'),bpOre:num('bpOre'),aos:num('aos')}});
   }
-  // Worming
   if(Number.isFinite(num('wuDisp'))){
-    const over = Number.isFinite(num('wuOver'))?Math.floor(num('wuOver')):0;
-    const inv = num('wuDisp') - over;
-    const f = F(inv);
-    const g = aosFactor();
-    const mult = f * g;
-    const exp = Number.isFinite(num('wuExp')) ? num('wuExp')*units[$('wuExpUnit').value]*mult : NaN;
-    const catchh = Number.isFinite(num('wuCatch')) ? num('wuCatch')*mult : NaN;
-    snapshots.push({
-      talentId:'worming-undercover', talentName:'Worming Undercover', calculator:'Fishing',
-      disp:num('wuDisp'), over, inv,
-      resource:catchh, resourceLabel:'catches/hr', exp, aos:Number.isFinite(num('aos'))?num('aos'):0,
-      baseMode: $('baseMode')?$('baseMode').value:'',
-      inputs:{wuDisp:num('wuDisp'),wuOver:num('wuOver'),wuExp:num('wuExp'),wuCatch:num('wuCatch'),aos:num('aos')}
-    });
+    const over=Number.isFinite(num('wuOver'))?Math.floor(num('wuOver')):0,inv=num('wuDisp')-over,f=F(inv),g=aosFactor(),mult=f*g;
+    const exp=Number.isFinite(num('wuExp'))?num('wuExp')*units[$('wuExpUnit').value]*mult:NaN;
+    const catchh=Number.isFinite(num('wuCatch'))?num('wuCatch')*mult:NaN;
+    snapshots.push({talentId:'worming-undercover',talentName:'Worming Undercover',calculator:'Fishing',disp:num('wuDisp'),over,inv,resource:catchh,resourceLabel:'catches/hr',exp,aos:Number.isFinite(num('aos'))?num('aos'):0,baseMode:$('baseMode')?$('baseMode').value:'',inputs:{wuDisp:num('wuDisp'),wuOver:num('wuOver'),wuExp:num('wuExp'),wuCatch:num('wuCatch'),aos:num('aos')}});
   }
-  // LoL — never apply AoS
   if(Number.isFinite(num('lolDisp'))){
-    const disp=num('lolDisp'), over=Number.isFinite(num('lolOver'))?Math.floor(num('lolOver')):0, inv=disp-over;
-    const qb=Number.isFinite(num('qbase'))?num('qbase'):NaN;
-    const baseLogs=Number.isFinite(num('lolLogs'))?num('lolLogs'):NaN;
-    const baseExp=Number.isFinite(num('lolExp'))?num('lolExp')*units[$('lolExpUnit').value]:NaN;
-    let t = 14+1.86*disp;
-    if(inv<0) return snapshots;
-    let q = inv===0 ? Math.floor(qb) : Math.floor(qb*(1+t/100));
-    let q0 = Math.floor(qb), d = baseLogs/q0, logs = d*q;
-    snapshots.push({
-      talentId:'log-on-logs', talentName:'Log On Logs', calculator:"Choppin'",
-      disp, over, inv, resource:logs, resourceLabel:'logs/hr', exp:baseExp, aos:0,
-      baseMode:'n/a (LoL ignores AoS)',
-      inputs:{lolDisp:disp,lolOver:over,qbase:qb,lolLogs:baseLogs,lolExp:num('lolExp'),tooltip:t}
-    });
+    const disp=num('lolDisp'),over=Number.isFinite(num('lolOver'))?Math.floor(num('lolOver')):0,inv=disp-over,qb=Number.isFinite(num('qbase'))?num('qbase'):NaN,baseLogs=Number.isFinite(num('lolLogs'))?num('lolLogs'):NaN,baseExp=Number.isFinite(num('lolExp'))?num('lolExp')*units[$('lolExpUnit').value]:NaN;
+    const t=14+1.86*disp;if(inv<0)return snapshots;
+    const q=inv===0?Math.floor(qb):Math.floor(qb*(1+t/100)),q0=Math.floor(qb),d=baseLogs/q0,logs=d*q;
+    snapshots.push({talentId:'log-on-logs',talentName:'Log On Logs',calculator:"Choppin'",disp,over,inv,resource:logs,resourceLabel:'logs/hr',exp:baseExp,aos:0,baseMode:'n/a (LoL ignores AoS)',inputs:{lolDisp:disp,lolOver:over,qbase:qb,lolLogs:baseLogs,lolExp:num('lolExp'),tooltip:t}});
   }
   return snapshots;
 }
-
-function classifyAgainstBaseline(rec, baseline){
-  if(!baseline || baseline.id === rec.id) return {class:'baseline', label:'Baseline', resPct:0, expPct:0, resAbs:0, expAbs:0};
-  if(baseline.talentId !== rec.talentId) return {class:'unchanged', label:'Different talent', resPct:NaN, expPct:NaN, resAbs:NaN, expAbs:NaN};
-  const r0 = baseline.resource, r1 = rec.resource;
-  const e0 = baseline.exp, e1 = rec.exp;
-  const resAbs = (Number.isFinite(r0)&&Number.isFinite(r1)) ? r1-r0 : NaN;
-  const expAbs = (Number.isFinite(e0)&&Number.isFinite(e1)) ? e1-e0 : NaN;
-  const resPct = (Number.isFinite(r0)&&r0!==0&&Number.isFinite(r1)) ? (r1-r0)/r0*100 : NaN;
-  const expPct = (Number.isFinite(e0)&&e0!==0&&Number.isFinite(e1)) ? (e1-e0)/e0*100 : NaN;
-  const resUp = Number.isFinite(resPct) && resPct > 0.05;
-  const resDown = Number.isFinite(resPct) && resPct < -0.05;
-  const expUp = Number.isFinite(expPct) && expPct > 0.05;
-  const expDown = Number.isFinite(expPct) && expPct < -0.05;
-  let cls = 'unchanged', label = 'Unchanged';
-  if((resUp||expUp) && (resDown||expDown)) { cls='mixed'; label='Mixed'; }
-  else if(resUp||expUp) { cls='improvement'; label='Improvement'; }
-  else if(resDown||expDown) { cls='decrease'; label='Decrease'; }
-  return {class:cls, label, resPct, expPct, resAbs, expAbs};
+function classifyAgainstBaseline(rec,baseline){
+  if(!baseline||baseline.id===rec.id)return {class:'baseline',label:'Baseline',resPct:0,expPct:0,resAbs:0,expAbs:0};
+  if(baseline.talentId!==rec.talentId)return {class:'unchanged',label:'Different talent',resPct:NaN,expPct:NaN,resAbs:NaN,expAbs:NaN};
+  const r0=baseline.resource,r1=rec.resource,e0=baseline.exp,e1=rec.exp;
+  const resAbs=Number.isFinite(r0)&&Number.isFinite(r1)?r1-r0:NaN,expAbs=Number.isFinite(e0)&&Number.isFinite(e1)?e1-e0:NaN;
+  const resPct=Number.isFinite(r0)&&r0!==0&&Number.isFinite(r1)?(r1-r0)/r0*100:NaN,expPct=Number.isFinite(e0)&&e0!==0&&Number.isFinite(e1)?(e1-e0)/e0*100:NaN;
+  const resUp=Number.isFinite(resPct)&&resPct>.05,resDown=Number.isFinite(resPct)&&resPct<-.05,expUp=Number.isFinite(expPct)&&expPct>.05,expDown=Number.isFinite(expPct)&&expPct<-.05;
+  let cls='unchanged',label='Unchanged';
+  if((resUp||expUp)&&(resDown||expDown)){cls='mixed';label='Mixed';}
+  else if(resUp||expUp){cls='improvement';label='Improvement';}
+  else if(resDown||expDown){cls='decrease';label='Decrease';}
+  return {class:cls,label,resPct,expPct,resAbs,expAbs};
 }
-
-function recordsAreEqual(a,b){
-  if(!a||!b) return false;
-  return a.talentId===b.talentId && a.disp===b.disp && a.inv===b.inv && a.resource===b.resource && a.exp===b.exp;
-}
-
-function addRecordsFromSnapshots(snaps, source){
-  if(!snaps || !snaps.length) return 0;
-  const now = new Date();
-  let added = 0;
-  for(const s of snaps){
-    if(!Number.isFinite(s.resource) && !Number.isFinite(s.exp)) continue;
-    // Preserve repeated measurements: flat hourly readings are still meaningful history.
-    const rec = {
-      id: 'r_'+now.getTime()+'_'+Math.random().toString(36).slice(2,8),
-      ts: now.getTime(),
-      iso: now.toISOString(),
-      local: now.toLocaleString(),
-      source: source||'manual',
-      ...s
-    };
-    recordsCache.push(rec);
+function addRecordsFromSnapshots(snaps,source){
+  if(!snaps||!snaps.length)return 0;
+  const ds=syncActiveDataset();if(!ds)return 0;
+  const now=new Date();let added=0;
+  for(const snap of snaps){
+    if(!Number.isFinite(snap.resource)&&!Number.isFinite(snap.exp))continue;
+    recordsCache.push({id:'r_'+now.getTime()+'_'+Math.random().toString(36).slice(2,8),ts:now.getTime(),iso:now.toISOString(),local:now.toLocaleString(),source:source||'manual',...snap});
     added++;
   }
-  if(added){ saveRecordsStore(); renderRecordsUI(); }
+  if(added){ds.records=recordsCache;saveRecordsStore();renderRecordsUI();}
   return added;
 }
-
 function manualSaveRecords(){
-  const snaps = captureCalculatorSnapshot();
-  const n = addRecordsFromSnapshots(snaps, 'manual');
-  if(!n) alert('Nothing new to save (no calculator values, or identical to last record).');
-  else alert('Saved '+n+' record(s).');
+  const ds=syncActiveDataset();if(!ds){alert('Create a dataset before saving a snapshot.');return;}
+  const n=addRecordsFromSnapshots(captureCalculatorSnapshot(),'manual');
+  if(!n)alert('Nothing to save yet. Enter valid calculator values first.');
+  else alert('Saved '+n+' snapshot(s) to '+ds.name+'.');
 }
-
-function getBaseline(){
-  if(!recordsBaselineId) return null;
-  return recordsCache.find(r=>r.id===recordsBaselineId)||null;
-}
-
-function filteredSortedRecords(){
-  const q = normalizeQuery(($('recSearch')||{}).value||'');
-  const clsFilter = ($('recFilterClass')||{}).value||'';
-  const sort = ($('recSort')||{}).value||'newest';
-  const baseline = getBaseline();
-  let list = recordsCache.map(r=>{
-    const c = classifyAgainstBaseline(r, baseline);
-    return {...r, _class:c};
-  });
-  if(q){
-    list = list.filter(r=>{
-      const hay = [r.talentName,r.calculator,r.local,r.resourceLabel,String(r.disp),String(r.inv),r._class.label,r._class.class].join(' ').toLowerCase();
-      return hay.includes(q);
-    });
-  }
-  if(clsFilter){
-    list = list.filter(r=>r._class.class===clsFilter || (clsFilter==='baseline' && r.id===recordsBaselineId));
-  }
-  list.sort((a,b)=>{
-    if(sort==='oldest') return a.ts-b.ts;
-    if(sort==='resHigh') return (b.resource||0)-(a.resource||0);
-    if(sort==='resLow') return (a.resource||0)-(b.resource||0);
-    if(sort==='expHigh') return (b.exp||0)-(a.exp||0);
-    if(sort==='class') return a._class.label.localeCompare(b._class.label) || b.ts-a.ts;
-    return b.ts-a.ts;
-  });
+function filteredSortedRecords(ds){
+  const q=normalizeQuery(($('recSearch')||{}).value||''),clsFilter=($('recFilterClass')||{}).value||'',sort=($('recSort')||{}).value||'newest';
+  const baseline=ds.records.find(r=>r.id===ds.baselineId)||null;
+  let list=ds.records.map(r=>({...r,_class:classifyAgainstBaseline(r,baseline)}));
+  if(q)list=list.filter(r=>[r.talentName,r.calculator,r.local,r.resourceLabel,String(r.disp),String(r.inv),r._class.label,r._class.class].join(' ').toLowerCase().includes(q));
+  if(clsFilter)list=list.filter(r=>r._class.class===clsFilter||(clsFilter==='baseline'&&r.id===ds.baselineId));
+  list.sort((a,b)=>sort==='oldest'?a.ts-b.ts:sort==='resHigh'?(b.resource||0)-(a.resource||0):sort==='resLow'?(a.resource||0)-(b.resource||0):sort==='expHigh'?(b.exp||0)-(a.exp||0):sort==='class'?a._class.label.localeCompare(b._class.label)||b.ts-a.ts:b.ts-a.ts);
   return list;
 }
-
-
-function escapeHtml(v){return String(v??'').replace(/[&<>\"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',"'":'&#39;'}[c]));}
-function chartRecordsFiltered(){
-  const talent=$('recChartTalent')?.value||'',calc=$('recChartCalculator')?.value||'';
-  const from=$('recChartFrom')?.value||'',to=$('recChartTo')?.value||'';
-  const metric=$('recChartMetric')?.value||'resource';
-  const fromTs=from?new Date(from+'T00:00:00').getTime():-Infinity;
-  const toTs=to?new Date(to+'T23:59:59.999').getTime():Infinity;
-  return recordsCache.filter(r=>Number.isFinite(r.ts)&&Number.isFinite(r[metric])&&
-    (!talent||r.talentId===talent)&&(!calc||r.calculator===calc)&&r.ts>=fromTs&&r.ts<=toTs)
-    .sort((a,b)=>a.ts-b.ts);
-}
-function renderRecordsChart(){
-  const host=$('recordsChart');if(!host)return;
-  const metric=$('recChartMetric')?.value||'resource';
-  const data=chartRecordsFiltered();
+function renderDatasetChart(ds){
+  const host=$('recordsChart-'+ds.id),detail=$('recordsChartDetail-'+ds.id);if(!host||!detail)return;
+  const metric=$('recChartMetric-'+ds.id)?.value||'resource';
+  const data=ds.records.filter(r=>Number.isFinite(r.ts)&&Number.isFinite(r[metric])).sort((a,b)=>a.ts-b.ts);
   const label=metric==='exp'?'EXP/hr':(data[0]?.resourceLabel||'Resource/hr');
-  if(!data.length){host.innerHTML='<p class="muted">No saved measurements match these chart filters. No values are estimated or filled in.</p>';$('recordsChartDetail').textContent='Select a point when matching historical records are available.';return;}
-  const W=900,H=300,L=82,R=24,T=22,B=54,innerW=W-L-R,innerH=H-T-B;
+  if(!data.length){host.innerHTML='<p class="muted">No saved measurements for this metric yet.</p>';detail.textContent='Select a chart point to inspect its saved measurement.';return;}
+  const W=900,H=300,L=112,R=24,T=22,B=54,innerW=W-L-R,innerH=H-T-B;
   const vals=data.map(r=>r[metric]),min=Math.min(...vals),max=Math.max(...vals),span=max-min||Math.max(Math.abs(max)*.05,1);
   const x=i=>data.length===1?L+innerW/2:L+i*innerW/(data.length-1);
   const y=v=>T+innerH-(v-(min-span*.08))/(span*1.16)*innerH;
-  const ticks=5,grid=Array.from({length:ticks},(_,i)=>{const v=min-span*.08+(span*1.16)*i/(ticks-1);const yy=y(v);return `<line x1="${L}" y1="${yy}" x2="${W-R}" y2="${yy}" stroke="currentColor" opacity=".16"/><text x="${L-10}" y="${yy+4}" text-anchor="end" fill="currentColor" opacity=".75" font-size="12">${escapeHtml(formatNumRec(v))}</text>`}).join('');
-  const pts=data.map((r,i)=>`${x(i)},${y(r[metric])}`).join(' ');
-  const circles=data.map((r,i)=>`<circle class="chart-point" tabindex="0" role="button" aria-label="${escapeHtml(r.talentName+' '+label+' '+formatNumRec(r[metric]))}" data-chart-index="${i}" cx="${x(i)}" cy="${y(r[metric])}" r="6" fill="#8ed5ff"><title>${escapeHtml(r.talentName+' · '+new Date(r.ts).toLocaleString()+' · '+label+': '+formatNumRec(r[metric]))}</title></circle>`).join('');
+  const ticks=5,grid=Array.from({length:ticks},(_,i)=>{const v=min-span*.08+(span*1.16)*i/(ticks-1),yy=y(v);return '<line x1="'+L+'" y1="'+yy+'" x2="'+(W-R)+'" y2="'+yy+'" stroke="currentColor" opacity=".16"/><text x="'+(L-16)+'" y="'+(yy+4)+'" text-anchor="end" fill="currentColor" opacity=".75" font-size="12">'+escapeHtml(formatChartTick(v))+'</text>';}).join('');
+  const pts=data.map((r,i)=>x(i)+','+y(r[metric])).join(' ');
+  const circles=data.map((r,i)=>'<circle class="chart-point" tabindex="0" role="button" aria-label="'+escapeHtml(r.talentName+' '+label+' '+formatNumRec(r[metric]))+'" data-chart-index="'+i+'" cx="'+x(i)+'" cy="'+y(r[metric])+'" r="6" fill="#8ed5ff"><title>'+escapeHtml(r.talentName+' · '+new Date(r.ts).toLocaleString()+' · '+label+': '+formatNumRec(r[metric]))+'</title></circle>').join('');
   const first=new Date(data[0].ts).toLocaleDateString(),last=new Date(data[data.length-1].ts).toLocaleDateString();
-  host.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="group" aria-label="${label} history chart">${grid}<line x1="${L}" y1="${T+innerH}" x2="${W-R}" y2="${T+innerH}" stroke="currentColor" opacity=".5"/><polyline points="${pts}" fill="none" stroke="#8ed5ff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>${circles}<text x="${L}" y="${H-18}" fill="currentColor" opacity=".75" font-size="12">${escapeHtml(first)}</text><text x="${W-R}" y="${H-18}" text-anchor="end" fill="currentColor" opacity=".75" font-size="12">${escapeHtml(last)}</text><text x="18" y="${T+innerH/2}" transform="rotate(-90 18 ${T+innerH/2})" fill="currentColor" font-size="12">${escapeHtml(label)}</text></svg>`;
-  const detail=$('recordsChartDetail');
-  const showPoint=i=>{const r=data[i];if(!r)return;detail.textContent=`${new Date(r.ts).toLocaleString()} · ${r.talentName} · ${r.calculator} · Displayed level ${r.disp} · Invested points ${r.inv} · ${label}: ${formatNumRec(r[metric])}`;};
-  host.querySelectorAll('[data-chart-index]').forEach(el=>{
-    el.addEventListener('click',()=>showPoint(Number(el.dataset.chartIndex)));
-    el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();showPoint(Number(el.dataset.chartIndex));}});
-  });
+  host.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" role="group" aria-label="'+escapeHtml(label)+' history chart">'+grid+'<line x1="'+L+'" y1="'+(T+innerH)+'" x2="'+(W-R)+'" y2="'+(T+innerH)+'" stroke="currentColor" opacity=".5"/><polyline points="'+pts+'" fill="none" stroke="#8ed5ff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/> '+circles+'<text x="'+L+'" y="'+(H-18)+'" fill="currentColor" opacity=".75" font-size="12">'+escapeHtml(first)+'</text><text x="'+(W-R)+'" y="'+(H-18)+'" text-anchor="end" fill="currentColor" opacity=".75" font-size="12">'+escapeHtml(last)+'</text><text x="24" y="'+(T+innerH/2)+'" transform="rotate(-90 24 '+(T+innerH/2)+')" fill="currentColor" font-size="12">'+escapeHtml(label)+'</text></svg>';
+  const showPoint=i=>{const rec=data[i];if(rec)detail.textContent=new Date(rec.ts).toLocaleString()+' · '+rec.talentName+' · '+rec.calculator+' · Displayed level '+rec.disp+' · Invested points '+rec.inv+' · '+label+': '+formatNumRec(rec[metric]);};
+  host.querySelectorAll('[data-chart-index]').forEach(el=>{el.addEventListener('click',()=>showPoint(Number(el.dataset.chartIndex)));el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();showPoint(Number(el.dataset.chartIndex));}});});
   showPoint(data.length-1);
 }
-function renderRecordsUI(){
-  renderRecordsChart();
-  const empty = $('recordsEmpty');
-  const wrap = $('recordsTableWrap');
-  const tbody = $('recordsTbody');
-  const pager = $('recordsPager');
-  if(!tbody) return;
-  const list = filteredSortedRecords();
-  if(!list.length){
-    if(empty) empty.style.display='block';
-    if(wrap) wrap.style.display='none';
-    if(pager) pager.innerHTML='';
-    return;
-  }
-  if(empty) empty.style.display='none';
-  if(wrap) wrap.style.display='block';
-  const pages = Math.max(1, Math.ceil(list.length / RECORDS_PAGE_SIZE));
-  if(recordsPage >= pages) recordsPage = pages-1;
-  const slice = list.slice(recordsPage*RECORDS_PAGE_SIZE, (recordsPage+1)*RECORDS_PAGE_SIZE);
-  tbody.innerHTML = slice.map(r=>{
-    const c = r._class;
-    const isBase = r.id === recordsBaselineId;
-    const cls = isBase ? 'baseline' : c.class;
-    const label = isBase ? 'Baseline' : c.label;
-    const resDiff = Number.isFinite(c.resPct) ? `<div class="rec-diff ${c.resPct>0?'pos':c.resPct<0?'neg':''}">${c.resPct>0?'+':''}${c.resPct.toFixed(2)}%</div>` : '';
-    const expDiff = Number.isFinite(c.expPct) ? `<div class="rec-diff ${c.expPct>0?'pos':c.expPct<0?'neg':''}">${c.expPct>0?'+':''}${c.expPct.toFixed(2)}%</div>` : '';
-    return `<tr data-rid="${r.id}">
-      <td><input type="checkbox" class="rec-check" data-rid="${r.id}"></td>
-      <td>${r.local}<div class="rec-diff">${r.source}</div></td>
-      <td><b>${r.talentName}</b><div class="rec-diff">${r.calculator}</div></td>
-      <td>Disp ${r.disp}<div class="rec-diff">Inv ${Number.isFinite(r.inv)?r.inv.toFixed(0):'—'} · O ${r.over||0}</div></td>
-      <td>${formatNumRec(r.resource)} ${r.resourceLabel||''}${resDiff}</td>
-      <td>${formatNumRec(r.exp)}${expDiff}</td>
-      <td><span class="rec-class ${cls}">${label}</span></td>
-      <td><button type="button" class="rec-btn rec-del-one" data-rid="${r.id}">✕</button></td>
-    </tr>`;
+function renderDatasetTable(ds){
+  const tbody=$('recordsTbody-'+ds.id),empty=$('recordsEmpty-'+ds.id),wrap=$('recordsTableWrap-'+ds.id),pager=$('recordsPager-'+ds.id);if(!tbody)return;
+  const list=filteredSortedRecords(ds),page=recordsPages[ds.id]||0,pages=Math.max(1,Math.ceil(list.length/RECORDS_PAGE_SIZE));
+  recordsPages[ds.id]=Math.min(page,pages-1);
+  if(!list.length){empty.style.display='block';wrap.style.display='none';pager.innerHTML='';return;}
+  empty.style.display='none';wrap.style.display='block';
+  const current=recordsPages[ds.id],slice=list.slice(current*RECORDS_PAGE_SIZE,(current+1)*RECORDS_PAGE_SIZE);
+  tbody.innerHTML=slice.map(r=>{
+    const c=r._class,isBase=r.id===ds.baselineId,cls=isBase?'baseline':c.class,label=isBase?'Baseline':c.label;
+    const rd=Number.isFinite(c.resPct)?'<div class="rec-diff '+(c.resPct>0?'pos':c.resPct<0?'neg':'')+'">'+(c.resPct>0?'+':'')+c.resPct.toFixed(2)+'%</div>':'';
+    const ed=Number.isFinite(c.expPct)?'<div class="rec-diff '+(c.expPct>0?'pos':c.expPct<0?'neg':'')+'">'+(c.expPct>0?'+':'')+c.expPct.toFixed(2)+'%</div>':'';
+    return '<tr><td><input type="checkbox" class="rec-check" data-dsid="'+escapeHtml(ds.id)+'" data-rid="'+escapeHtml(r.id)+'"></td><td>'+escapeHtml(r.local||new Date(r.ts).toLocaleString())+'<div class="rec-diff">'+escapeHtml(r.source||'')+'</div></td><td><b>'+escapeHtml(r.talentName||'Unknown talent')+'</b><div class="rec-diff">'+escapeHtml(r.calculator||'')+'</div></td><td>Disp '+escapeHtml(r.disp)+'<div class="rec-diff">Inv '+(Number.isFinite(r.inv)?r.inv.toFixed(0):'—')+' · O '+(r.over||0)+'</div></td><td>'+formatNumRec(r.resource)+' '+escapeHtml(r.resourceLabel||'')+rd+'</td><td>'+formatNumRec(r.exp)+ed+'</td><td><span class="rec-class '+cls+'">'+label+'</span></td><td><button type="button" class="rec-btn rec-del-one" data-dsid="'+escapeHtml(ds.id)+'" data-rid="'+escapeHtml(r.id)+'">✕</button></td></tr>';
   }).join('');
-  tbody.querySelectorAll('.rec-del-one').forEach(btn=>{
-    btn.onclick = ()=>{
-      if(!confirm('Delete this record?')) return;
-      recordsCache = recordsCache.filter(r=>r.id!==btn.dataset.rid);
-      if(recordsBaselineId===btn.dataset.rid) recordsBaselineId=null;
-      saveRecordsStore(); renderRecordsUI();
-    };
+  tbody.querySelectorAll('.rec-del-one').forEach(btn=>btn.onclick=()=>{
+    if(!confirm('Delete this snapshot?'))return;
+    ds.records=ds.records.filter(r=>r.id!==btn.dataset.rid);
+    if(ds.baselineId===btn.dataset.rid)ds.baselineId=null;
+    if(ds.id===activeDatasetId)syncActiveDataset();
+    saveRecordsStore();renderRecordsUI();
   });
-  if(pager){
-    pager.innerHTML = `<button type="button" class="rec-btn" id="recPrevPage" ${recordsPage<=0?'disabled':''}>Prev</button>
-      <span class="muted">Page ${recordsPage+1} / ${pages} · ${list.length} records</span>
-      <button type="button" class="rec-btn" id="recNextPage" ${recordsPage>=pages-1?'disabled':''}>Next</button>`;
-    const prev=$('recPrevPage'), next=$('recNextPage');
-    if(prev) prev.onclick=()=>{recordsPage--;renderRecordsUI();};
-    if(next) next.onclick=()=>{recordsPage++;renderRecordsUI();};
-  }
+  pager.innerHTML='<button type="button" class="rec-btn" data-page="prev" '+(current<=0?'disabled':'')+'>Prev</button><span class="muted">Page '+(current+1)+' / '+pages+' · '+list.length+' snapshots</span><button type="button" class="rec-btn" data-page="next" '+(current>=pages-1?'disabled':'')+'>Next</button>';
+  pager.querySelector('[data-page="prev"]')?.addEventListener('click',()=>{recordsPages[ds.id]=Math.max(0,current-1);renderDatasetTable(ds);});
+  pager.querySelector('[data-page="next"]')?.addEventListener('click',()=>{recordsPages[ds.id]=Math.min(pages-1,current+1);renderDatasetTable(ds);});
 }
-
-
-
+function renderRecordsUI(){
+  syncActiveDataset();
+  const root=$('recordsDatasetsRoot');if(!root)return;
+  const openIds=new Set([...root.querySelectorAll('details[data-dsid][open]')].map(el=>el.dataset.dsid));
+  const selector=$('recDatasetSelect'),newBtn=$('recNewDataset');
+  if(selector){
+    selector.innerHTML=recordsDatasets.map((ds,i)=>'<option value="'+escapeHtml(ds.id)+'">'+escapeHtml(ds.name||('Dataset '+(i+1)))+'</option>').join('');
+    selector.value=activeDatasetId||'';
+    selector.disabled=!recordsDatasets.length;
+  }
+  if(newBtn){newBtn.textContent='+ New Dataset ('+recordsDatasets.length+'/3)';newBtn.disabled=recordsDatasets.length>=3;}
+  root.innerHTML=recordsDatasets.map((ds,i)=>{
+    const tag=datasetTag(ds),count=ds.records.length;
+    return '<details class="record-dataset" data-dsid="'+escapeHtml(ds.id)+'" '+(openIds.has(ds.id)||i===0?'open':'')+'><summary><span class="dataset-summary-name">'+escapeHtml(ds.name)+'</span><span class="dataset-summary-tag">'+escapeHtml(tag)+'</span><span class="dataset-summary-count">'+count+' snapshots</span></summary><div class="dataset-controls"><button type="button" class="rec-btn" data-ds-action="rename" data-dsid="'+escapeHtml(ds.id)+'">Rename</button><button type="button" class="rec-btn" data-ds-action="delete" data-dsid="'+escapeHtml(ds.id)+'">Delete dataset</button></div><section class="records-chart-panel"><div class="records-chart-head"><div><h3>Progress history</h3><p class="muted">This chart uses only snapshots saved in this dataset.</p></div><select aria-label="Chart metric" id="recChartMetric-'+escapeHtml(ds.id)+'"><option value="resource">Resource/hr</option><option value="exp">EXP/hr</option></select></div><div class="records-chart" id="recordsChart-'+escapeHtml(ds.id)+'" role="img" aria-label="Dataset progress history"><p class="muted">Save snapshots to build a progress chart.</p></div><div class="records-chart-detail" id="recordsChartDetail-'+escapeHtml(ds.id)+'">Select a chart point to inspect its saved measurement.</div></section><div class="records-empty" id="recordsEmpty-'+escapeHtml(ds.id)+'">No snapshots in this dataset yet.</div><div class="records-table-wrap" id="recordsTableWrap-'+escapeHtml(ds.id)+'" style="display:none"><table class="records-table"><thead><tr><th>Select</th><th>Date / Time</th><th>Talent</th><th>Level / Inv</th><th>Resource/hr</th><th>EXP/hr</th><th>vs Baseline</th><th></th></tr></thead><tbody id="recordsTbody-'+escapeHtml(ds.id)+'"></tbody></table></div><div class="records-pager" id="recordsPager-'+escapeHtml(ds.id)+'"></div></details>';
+  }).join('');
+  root.querySelectorAll('[data-ds-action="rename"]').forEach(b=>b.onclick=()=>renameRecordsDataset(b.dataset.dsid));
+  root.querySelectorAll('[data-ds-action="delete"]').forEach(b=>b.onclick=()=>deleteRecordsDataset(b.dataset.dsid));
+  recordsDatasets.forEach(ds=>{
+    $('recChartMetric-'+ds.id)?.addEventListener('change',()=>renderDatasetChart(ds));
+    renderDatasetChart(ds);renderDatasetTable(ds);
+  });
+}
+function exportRecordsBackup(){
+  const backup={format:'afk-engine-records-backup',version:1,exportedAt:new Date().toISOString(),datasets:recordsDatasets};
+  const blob=new Blob([JSON.stringify(backup,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+  a.href=url;a.download='afk-engine-records-backup-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
+}
+async function importRecordsBackup(file){
+  try{
+    const parsed=JSON.parse(await file.text()),incoming=Array.isArray(parsed)?parsed:parsed.datasets;
+    if(!Array.isArray(incoming)||incoming.length>3||incoming.some(ds=>!ds||!Array.isArray(ds.records)))throw new Error('Backup must contain between 0 and 3 valid datasets.');
+    if(!confirm('Replace all current Records datasets with the imported backup? Export your current data first if you want to keep it.'))return;
+    recordsDatasets=incoming.map((ds,i)=>({id:String(ds.id||('imported-'+(i+1)+'-'+Date.now()),name:String(ds.name||('Dataset '+(i+1))).slice(0,48),records:ds.records,baselineId:ds.baselineId||null}));
+    activeDatasetId=recordsDatasets[0]?.id||null;
+    if(!recordsDatasets.length)recordsDatasets=[{id:'dataset-1',name:'Dataset 1',records:[],baselineId:null}];
+    syncActiveDataset();saveRecordsStore();renderRecordsUI();alert('Backup imported successfully.');
+  }catch(err){alert('Could not import backup: '+err.message);}
+}
 // Wire Library search
 (function initLibrarySearch(){
   const input = $('librarySearchInput');
@@ -1327,55 +1277,38 @@ function renderRecordsUI(){
   if(clear) clear.addEventListener('click', ()=>{ if(input){ input.value=''; renderLibrarySearch(); input.focus(); }});
 })();
 
-// Wire Records
+// Wire multi-dataset Records controls
 (function initRecords(){
   loadRecords();
-  const saveBtn = $('recSaveManual');
-  if(saveBtn) saveBtn.addEventListener('click', manualSaveRecords);
-  const setBase = $('recSetBaseline');
-  if(setBase) setBase.addEventListener('click', ()=>{
-    const checked = [...document.querySelectorAll('.rec-check:checked')];
-    if(checked.length!==1){ alert('Select exactly one record to set as baseline.'); return; }
-    recordsBaselineId = checked[0].dataset.rid;
-    saveRecordsStore(); renderRecordsUI();
+  $('recDatasetSelect')?.addEventListener('change',e=>setActiveDataset(e.target.value));
+  $('recSaveManual')?.addEventListener('click',manualSaveRecords);
+  $('recNewDataset')?.addEventListener('click',createRecordsDataset);
+  $('recExportBackup')?.addEventListener('click',exportRecordsBackup);
+  $('recImportBackup')?.addEventListener('click',()=>$('recImportFile')?.click());
+  $('recImportFile')?.addEventListener('change',async e=>{const file=e.target.files?.[0];if(file)await importRecordsBackup(file);e.target.value='';});
+  $('recSetBaseline')?.addEventListener('click',()=>{
+    const checked=[...document.querySelectorAll('.rec-check:checked')];
+    if(checked.length!==1){alert('Select exactly one snapshot to set as its dataset baseline.');return;}
+    const ds=recordsDatasets.find(x=>x.id===checked[0].dataset.dsid);if(!ds)return;
+    ds.baselineId=checked[0].dataset.rid;saveRecordsStore();renderRecordsUI();
   });
-  const delSel = $('recDeleteSelected');
-  if(delSel) delSel.addEventListener('click', ()=>{
-    const ids = [...document.querySelectorAll('.rec-check:checked')].map(c=>c.dataset.rid);
-    if(!ids.length){ alert('No records selected.'); return; }
-    if(!confirm('Delete '+ids.length+' selected record(s)?')) return;
-    recordsCache = recordsCache.filter(r=>!ids.includes(r.id));
-    if(ids.includes(recordsBaselineId)) recordsBaselineId=null;
-    saveRecordsStore(); renderRecordsUI();
+  $('recDeleteSelected')?.addEventListener('click',()=>{
+    const checked=[...document.querySelectorAll('.rec-check:checked')];
+    if(!checked.length){alert('No snapshots selected.');return;}
+    if(!confirm('Delete '+checked.length+' selected snapshot(s)?'))return;
+    for(const ds of recordsDatasets){const ids=checked.filter(c=>c.dataset.dsid===ds.id).map(c=>c.dataset.rid);ds.records=ds.records.filter(r=>!ids.includes(r.id));if(ids.includes(ds.baselineId))ds.baselineId=null;}
+    syncActiveDataset();saveRecordsStore();renderRecordsUI();
   });
-  const clearAll = $('recClearAll');
-  if(clearAll) clearAll.addEventListener('click', ()=>{
-    if(!recordsCache.length) return;
-    if(!confirm('Clear ALL records permanently?')) return;
-    recordsCache = []; recordsBaselineId=null; saveRecordsStore(); renderRecordsUI();
+  $('recClearAll')?.addEventListener('click',()=>{
+    const ds=syncActiveDataset();if(!ds||!ds.records.length)return;
+    if(!confirm('Clear every snapshot in "'+ds.name+'"? Other datasets will remain untouched.'))return;
+    ds.records=[];ds.baselineId=null;syncActiveDataset();saveRecordsStore();renderRecordsUI();
   });
-  const search = $('recSearch');
-  if(search) search.addEventListener('input', ()=>{ recordsPage=0; renderRecordsUI(); });
-  const sort = $('recSort');
-  if(sort) sort.addEventListener('change', ()=>{ recordsPage=0; renderRecordsUI(); });
-  const filt = $('recFilterClass');
-  if(filt) filt.addEventListener('change', ()=>{ recordsPage=0; renderRecordsUI(); });
-  const selAll = $('recSelectAll');
-  if(selAll) selAll.addEventListener('change', ()=>{
-    document.querySelectorAll('.rec-check').forEach(c=>{ c.checked = selAll.checked; });
-  });
-
-  // Independent chart filters redraw from the saved historical records.
-  ['recChartMetric','recChartTalent','recChartCalculator','recChartFrom','recChartTo'].forEach(id=>{
-    const el=$(id);if(el)el.addEventListener('change',renderRecordsChart);
-  });
-  // Hourly auto-save
-  setInterval(()=>{
-    const snaps = captureCalculatorSnapshot();
-    addRecordsFromSnapshots(snaps, 'auto');
-  }, 60*60*1000);
+  $('recSearch')?.addEventListener('input',()=>{recordsPages={};renderRecordsUI();});
+  $('recSort')?.addEventListener('change',()=>{recordsPages={};renderRecordsUI();});
+  $('recFilterClass')?.addEventListener('change',()=>{recordsPages={};renderRecordsUI();});
+  setInterval(()=>{const ds=syncActiveDataset();if(ds)addRecordsFromSnapshots(captureCalculatorSnapshot(),'auto');},60*60*1000);
 })();
-
 
 
 renderAll();
