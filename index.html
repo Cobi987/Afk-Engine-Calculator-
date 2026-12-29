@@ -1324,12 +1324,12 @@ function renderLibrarySearch(){
 }
 function openLibraryItem(id){
  const t=libraryEntry(id);if(!t)return;
- page('library');document.body.classList.add('in-talent');
+ $('navLibrary')?.click();document.body.classList.add('in-talent');
  const detail=$('librarySearchDetail'),links=libraryRelationsFor(id);
  const related=links.length?links.map(r=>{const target=libraryEntry(r.targetId)||libraryClass(r.targetId);if(!target)return '';return '<button class="library-related-item" type="button" data-related-id="'+target.id+'"><img src="'+librarySprite(target)+'" alt="" onerror="this.style.visibility=\'hidden\'"><span class="library-related-copy"><strong>'+target.name+'</strong><small>'+r.type+' · '+r.reason+'</small></span></button>';}).join(''):'<p class="library-classification-note">No verified relationships are currently registered.</p>';
  const source=t.source?'<p class="library-source">Wiki reference: <a href="'+t.source+'" target="_blank" rel="noopener">View source description</a></p>':'';
  detail.innerHTML='<article class="talent-detail-card"><button class="formula-back" id="talentBack">← Library</button><div class="library-entry-heading"><img src="'+librarySprite(t)+'" alt="" onerror="this.style.visibility=\'hidden\'"><div><div class="library-entry-kicker">'+t.category+' · '+t.skill+'</div><h2>'+t.name+'</h2></div></div><p>'+t.description+'</p><p>'+t.practical+'</p><p><strong>Research / mechanic note:</strong> '+(t.evidence||'Description combines the game wiki entry with the registered experimental findings.')+'</p>'+source+'<section class="library-section"><h3>Relevant Stuff</h3><div class="library-related-list">'+related+'</div></section></article>';
- $('talentBack').onclick=()=>{document.body.classList.remove('in-talent');detail.innerHTML='';page('library')};
+ $('talentBack').onclick=()=>{document.body.classList.remove('in-talent');detail.innerHTML='';$('navLibrary')?.click()};
  detail.querySelectorAll('[data-related-id]').forEach(b=>b.addEventListener('click',()=>{const id2=b.dataset.relatedId;if(libraryEntry(id2))openLibraryItem(id2);else openLibraryClassification(id2);}));
 }
 function openLibraryClassification(id){
