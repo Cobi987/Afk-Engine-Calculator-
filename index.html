@@ -1355,24 +1355,6 @@ function renderLibrarySearch(){
  const input=$('librarySearchInput'),box=$('librarySearchResults'),detail=$('librarySearchDetail');
  if(!input||!box)return;
  const q=normalizeQuery(input.value);
- if(!q){box.innerHTML='';if(detail)detail.innerHTML='';return;}
- if(librarySearchMode==='classes'){
-  const matches=LIBRARY_CLASSIFICATIONS.filter(c=>normalizeQuery(c.name+' '+c.description+' '+(c.aliases||[]).join(' ')).includes(q)).sort((a,b)=>a.name.localeCompare(b.name,undefined,{sensitivity:'base'}));
-  box.innerHTML=matches.length?'<div class="library-result-list">'+matches.map(c=>'<button class="library-result" type="button" data-cid="'+c.id+'">'+libraryImage(c)+'<span><strong>'+highlightResultInitial(c.name)+'</strong><small>'+c.description+'</small></span></button>').join('')+'</div>':'<div class="no-results">No classifications matched that search.</div>';
-  if(detail)detail.innerHTML='';
-  return;
- }
- const results=searchTalents(q);
- if(!results.length){box.innerHTML='<div class="no-results">No entries matched that search. Try a name, abbreviation, skill, or mechanic.</div>';if(detail)detail.innerHTML='';return;}
- box.innerHTML='<div class="library-result-list">'+results.map(t=>'<button class="library-result" type="button" data-tid="'+t.id+'">'+libraryImage(t)+'<span><strong>'+highlightResultInitial(t.name)+'</strong><small>'+t.category+' · '+t.skill+' · '+(t.description||'')+'</small></span></button>').join('')+'</div>';
- if(detail)detail.innerHTML='';
-}');
- return text.replace(new RegExp('('+escaped+')','ig'),'<mark>$1</mark>');
-}
-function renderLibrarySearch(){
- const input=$('librarySearchInput'),box=$('librarySearchResults'),detail=$('librarySearchDetail');
- if(!input||!box)return;
- const q=normalizeQuery(input.value);
  const excludeAliases=!!$('libraryExcludeAliases')?.checked;
  if(!q){box.innerHTML='';if(detail)detail.innerHTML='';return;}
  if(librarySearchMode==='classes'){
