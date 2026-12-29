@@ -175,6 +175,26 @@ body.in-library #libraryView,body.in-updates #updatesView{display:block}
 .library-search-row button{padding:10px 14px;border-radius:8px;border:1px solid var(--line);background:var(--panel2);color:var(--text);cursor:pointer;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;font-weight:700;font-size:15px}
 .library-search-row button:hover{border-color:var(--accent);color:var(--accent)}
 #librarySearchResults{margin-top:12px}
+.library-search-clear{padding:7px 10px!important;font-size:13px!important}
+#librarySearchRecent{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:10px}
+.library-recent-label{width:100%;color:var(--muted);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+.library-recent-chip{border:1px solid var(--line);border-radius:20px;background:var(--panel2);color:var(--muted);padding:5px 10px;font:600 12px system-ui;cursor:pointer}
+.library-recent-chip:hover{border-color:var(--accent);color:var(--accent)}
+.library-search-preview{position:fixed;z-index:10000;inset:0;background:rgba(3,8,15,.62);display:flex;align-items:flex-end;justify-content:center;padding:12px}
+.library-search-preview[hidden]{display:none}
+.library-search-preview-card{width:min(620px,100%);max-height:min(72vh,620px);overflow:auto;background:var(--panel);border:1px solid var(--accent);border-radius:16px;padding:14px;box-shadow:0 18px 55px rgba(0,0,0,.48)}
+.library-search-preview-head{display:flex;align-items:center;gap:10px}
+.library-search-preview-head img{width:42px;height:42px;object-fit:contain;image-rendering:pixelated}
+.library-search-preview-head strong{flex:1;font-size:16px}
+.library-search-preview-close{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:8px;padding:6px 10px;font-size:18px}
+.library-search-preview details{margin-top:10px;border-top:1px solid var(--line);padding-top:9px}
+.library-search-preview summary{cursor:pointer;color:var(--accent);font-weight:750}
+.library-search-preview p,.library-search-preview li{color:#cbd6e5;font-size:13px;line-height:1.45}
+.library-search-preview-actions{display:flex;gap:8px;margin-top:12px}
+.library-search-preview-actions button{flex:1;padding:10px;border:1px solid var(--accent);border-radius:9px;background:#20364a;color:var(--text);font-weight:750}
+.library-result.previewing{border-color:var(--accent);background:#26394d}
+@media(min-width:701px){.library-search-preview{align-items:center}.library-search-preview-card{max-height:70vh}}
+@media(prefers-reduced-motion:reduce){.library-search-preview-card{scroll-behavior:auto}}
 .talent-result{display:flex;gap:12px;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--panel2);margin-bottom:8px;cursor:pointer;transition:border-color .15s}
 .talent-result:hover{border-color:var(--accent)}
 .talent-result img{width:48px;height:48px;image-rendering:pixelated;object-fit:contain;flex-shrink:0}
@@ -619,8 +639,8 @@ $1https://idleontoolbox.com/data/UISkillIcon460.png$2Choppin' · Log On Logs</bu
 <div id="recordsDatasetsRoot"></div>
 </section>
 <div class="library-search-only" id="libraryView"><div class="library-search-wrap"><div class="library-search-bar"><img alt="Library" class="library-search-icon" decoding="async" loading="eager" onerror="this.onerror=null;this.src='https://idleontoolbox.com/data/UISkillIcon12.png';" src="https://idleontoolbox.com/data/UISkillIcon12.png"/><div class="library-search-row">
-<input aria-label="Search what's available..." autocomplete="off" id="librarySearchInput" placeholder="Search entries..." type="search"/>
-</div><label class="library-alias-filter"><input id="libraryExcludeAliases" type="checkbox"/> Exclude aliases</label><div class="library-mode-row" role="group" aria-label="Library search mode"><button type="button" class="active" id="libraryEntriesMode">Entries</button><button type="button" id="libraryClassesMode">Classifications</button></div></div></div><div id="librarySearchResults"></div><div id="librarySearchDetail"></div></div><!-- libraryView -->
+<input aria-label="Search what's available..." autocomplete="off" id="librarySearchInput" placeholder="Search entries..." type="search"/><button type="button" class="library-search-clear" id="librarySearchClear" aria-label="Clear search" title="Clear search">Clear</button>
+</div><label class="library-alias-filter"><input id="libraryExcludeAliases" type="checkbox"/> Exclude aliases</label><div class="library-mode-row" role="group" aria-label="Library search mode"><button type="button" class="active" id="libraryEntriesMode">Entries</button><button type="button" id="libraryClassesMode">Classifications</button></div></div><div id="librarySearchRecent" aria-label="Recent searches"></div></div><div id="librarySearchResults"></div><div id="librarySearchDetail"></div><div id="librarySearchPreview" class="library-search-preview" hidden></div></div><!-- libraryView -->
 <script>
 const $=id=>document.getElementById(id);
 const num=id=>{const raw=$(id)?.value?.trim()??'';return raw===''?NaN:Number(raw.replace(/,/g,''));};
@@ -1230,34 +1250,73 @@ function highlightMatch(text, query){
   }catch(e){ return text; }
 }
 
-function scoreTalent(talent, rawQ, includeAliases=true){
-  const q=normalizeQuery(rawQ);
-  if(!q)return -1;
-  const name=normalizeQuery(talent.name);
-  const aliases=includeAliases?(talent.aliases||[]).map(normalizeQuery):[];
-  const desc=normalizeQuery((talent.description||'')+' '+(talent.practical||''));
-  const skill=normalizeQuery(talent.skill||'');
-  const category=normalizeQuery(talent.category||'');
-  const keywords=(talent.keywords||[]).map(normalizeQuery);
-  // A single letter selects names beginning with that letter, keeping results precise.
-  if(q.length===1){
-    if(name.startsWith(q))return 700;
-    if(aliases.some(a=>a.startsWith(q)))return 680;
-    return -1;
-  }
-  if(name.includes(q))return name.startsWith(q)?700:600;
-  if(aliases.some(a=>a.includes(q)))return 580;
-  if(desc.includes(q))return 500;
-  if(skill.includes(q)||category.includes(q))return 480;
-  if(keywords.some(k=>k.includes(q)||q.includes(k)))return 450;
-  return -1;
+const LIBRARY_SEARCH_SYNONYMS=[
+ {term:'experience',alts:['exp']},{term:'class experience',alts:['class exp']},
+ {term:'exp converter',alts:['class exp conversion','skill exp conversion']},
+ {term:'bundle',alts:['pack']},{term:'pack',alts:['bundle']},
+ {term:'chopping',alts:["choppin'",'logs']},{term:'woodcutting',alts:["choppin'",'logs']},
+ {term:'ore',alts:['mining']},{term:'fish',alts:['fishing']},
+ {term:'laboratory',alts:['lab','chip']},{term:'wiki',alts:['reference']}
+];
+function librarySearchVariants(query){
+ const q=normalizeQuery(query),out=[q];
+ LIBRARY_SEARCH_SYNONYMS.forEach(item=>{
+  if(q===item.term||item.term.includes(q)||item.alts.some(a=>a===q||a.includes(q)))out.push(...item.alts,item.term);
+  else if(item.alts.some(a=>q.includes(a))||q.includes(item.term))out.push(item.term,...item.alts);
+ });
+ return [...new Set(out.map(normalizeQuery).filter(Boolean))];
+}
+function libraryEditDistance(a,b,limit=2){
+ if(Math.abs(a.length-b.length)>limit)return limit+1;
+ let prev=Array.from({length:b.length+1},(_,i)=>i);
+ for(let i=1;i<=a.length;i++){
+  const cur=[i];let rowMin=i;
+  for(let j=1;j<=b.length;j++){const v=Math.min(cur[j-1]+1,prev[j]+1,prev[j-1]+(a[i-1]===b[j-1]?0:1));cur[j]=v;rowMin=Math.min(rowMin,v);}
+  if(rowMin>limit)return limit+1;prev=cur;
+ }
+ return prev[b.length];
+}
+function scoreTalent(talent,rawQ,includeAliases=true){
+ const q=normalizeQuery(rawQ);if(!q)return -1;
+ const name=normalizeQuery(talent.name),aliases=includeAliases?(talent.aliases||[]).map(normalizeQuery):[];
+ const description=normalizeQuery((talent.description||'')+' '+(talent.practical||'')+' '+libraryGeneralInfo(talent));
+ const skill=normalizeQuery(talent.skill||''),category=normalizeQuery((talent.category||'')+' '+(talent.class||''));
+ const keywords=(talent.keywords||[]).map(normalizeQuery);
+ const relationText=normalizeQuery(libraryRelationsFor(talent.id).map(r=>r.type+' '+r.reason+' '+((libraryEntry(r.targetId)||libraryClass(r.targetId)||{}).name||'')).join(' '));
+ const wiki=normalizeQuery((LIBRARY_WIKI_REFERENCES[talent.id]||{}).label||'');
+ if(name===q)return 1500;
+ if(name.startsWith(q))return 1250;
+ if(name.includes(q))return 1100;
+ if(aliases.some(a=>a===q))return 1000;
+ if(aliases.some(a=>a.startsWith(q)))return 900;
+ if(aliases.some(a=>a.includes(q)))return 850;
+ if(skill===q||category===q)return 780;
+ if(skill.includes(q)||category.includes(q))return 720;
+ if(keywords.some(k=>k===q))return 700;
+ if(keywords.some(k=>k.includes(q)||q.includes(k)))return 660;
+ if(description.includes(q))return 560;
+ if(relationText.includes(q))return 500;
+ if(wiki.includes(q))return 450;
+ for(const v of librarySearchVariants(q).filter(v=>v!==q)){
+  if(name===v)return 1180;if(name.startsWith(v))return 1080;if(name.includes(v))return 920;
+  if(aliases.some(a=>a.includes(v)))return 760;
+  if(skill.includes(v)||category.includes(v))return 640;
+  if(keywords.some(k=>k.includes(v)||v.includes(k)))return 600;
+  if(description.includes(v)||relationText.includes(v))return 480;
+ }
+ if(q.length>=4){
+  const terms=[name,...aliases,...keywords,skill,category].flatMap(v=>v.split(/[^a-z0-9']+/).filter(Boolean));
+  const distance=Math.min(...terms.map(t=>libraryEditDistance(q,t,1)));
+  if(distance<=1)return 360;
+ }
+ return -1;
 }
 function searchTalents(query,includeAliases=true){
-  const q=normalizeQuery(query);
-  if(!q)return [];
-  return TALENT_DB
-    .filter(t=>scoreTalent(t,q,includeAliases)>=0)
-    .sort((a,b)=>a.name.localeCompare(b.name,undefined,{sensitivity:'base'}));
+ const q=normalizeQuery(query);if(!q)return [];
+ return TALENT_DB.map(t=>({talent:t,score:scoreTalent(t,q,includeAliases)}))
+  .filter(x=>x.score>=0)
+  .sort((a,b)=>b.score-a.score||a.talent.name.localeCompare(b.talent.name,undefined,{sensitivity:'base'}))
+  .map(x=>x.talent);
 }
 
 
@@ -1361,27 +1420,50 @@ function highlightLibraryText(value,query){
  }
  return out+text.slice(cursor);
 }
+const LIBRARY_RECENT_SEARCHES_KEY='afkEngineLibraryRecentSearches';
+function getRecentLibrarySearches(){
+ try{const data=JSON.parse(localStorage.getItem(LIBRARY_RECENT_SEARCHES_KEY)||'[]');return Array.isArray(data)?data.filter(x=>typeof x==='string').slice(0,6):[];}catch(e){return [];}
+}
+function rememberLibrarySearch(query){
+ const q=String(query||'').trim();if(q.length<2)return;
+ try{const next=[q,...getRecentLibrarySearches().filter(x=>normalizeQuery(x)!==normalizeQuery(q))].slice(0,6);localStorage.setItem(LIBRARY_RECENT_SEARCHES_KEY,JSON.stringify(next));}catch(e){}
+ renderRecentLibrarySearches();
+}
+function renderRecentLibrarySearches(){
+ const host=$('librarySearchRecent');if(!host)return;
+ const recent=getRecentLibrarySearches();
+ host.innerHTML=recent.length?'<div class="library-recent-label">Recent searches</div>'+recent.map(q=>'<button type="button" class="library-recent-chip" data-recent-query="'+escapeHtml(q)+'">'+escapeHtml(q)+'</button>').join(''):'';
+}
+function showLibrarySearchPreview(item,isClass=false){
+ const host=$('librarySearchPreview');if(!host||!item)return;
+ const info=isClass?(item.description||'') : libraryGeneralInfo(item);
+ const related=isClass?(item.members||[]).map(id=>libraryEntry(id)).filter(Boolean).map(t=>({targetId:t.id,type:'Member',reason:'This entry belongs to the '+item.name+' classification.'})):libraryRelationsFor(item.id).map(r=>({...r,target:libraryEntry(r.targetId)||libraryClass(r.targetId)})).filter(r=>r.target);
+ const relatedHtml=related.length?'<ul>'+related.slice(0,8).map(r=>'<li><strong>'+escapeHtml(r.target?.name||libraryClass(r.targetId)?.name||'Related entry')+'</strong> · '+escapeHtml(r.type)+'<br>'+escapeHtml(r.reason||'Related Library entry.')+'</li>').join('')+'</ul>':'<p>No related entries are currently registered.</p>';
+ const id=escapeHtml(item.id),kind=isClass?'class':'entry';
+ host.innerHTML='<div class="library-search-preview-card"><div class="library-search-preview-head">'+libraryImage(item)+'<strong>'+escapeHtml(item.name)+'</strong><button type="button" class="library-search-preview-close" data-preview-close aria-label="Close preview">×</button></div><p class="library-classification-note">'+(isClass?'Classification':escapeHtml(item.category||'Library entry')+' · '+escapeHtml(item.skill||''))+'</p><details open><summary>Quick preview</summary><p>'+escapeHtml(info)+'</p></details><details><summary>Relevant Stuff ('+related.length+')</summary>'+relatedHtml+'</details><div class="library-search-preview-actions"><button type="button" data-preview-open="'+id+'" data-preview-kind="'+kind+'">Open in Library</button></div></div>';
+ host.hidden=false;
+}
 function renderLibrarySearch(){
  const input=$('librarySearchInput'),box=$('librarySearchResults'),detail=$('librarySearchDetail');
  if(!input||!box)return;
- const q=normalizeQuery(input.value);
- const excludeAliases=!!$('libraryExcludeAliases')?.checked;
- if(!q){box.innerHTML='';if(detail)detail.innerHTML='';return;}
+ const q=normalizeQuery(input.value),excludeAliases=!!$('libraryExcludeAliases')?.checked;
+ if(!q){box.innerHTML='';if(detail)detail.innerHTML='';renderRecentLibrarySearches();return;}
+ const recent=$('librarySearchRecent');if(recent)recent.innerHTML='';
  if(librarySearchMode==='classes'){
-  const matches=LIBRARY_CLASSIFICATIONS.filter(c=>{
-   const name=normalizeQuery(c.name),desc=normalizeQuery(c.description);
-   const aliases=excludeAliases?[]:(c.aliases||[]).map(normalizeQuery);
-   return q.length===1?name.startsWith(q)||aliases.some(a=>a.startsWith(q)):name.includes(q)||desc.includes(q)||aliases.some(a=>a.includes(q));
-  }).sort((a,b)=>a.name.localeCompare(b.name,undefined,{sensitivity:'base'}));
-  box.innerHTML=matches.length?'<div class="library-result-list">'+matches.map(c=>'<button class="library-result" type="button" data-cid="'+c.id+'">'+libraryImage(c)+'<span><strong>'+highlightLibraryText(c.name,q)+'</strong><small>'+highlightLibraryText(c.description,q)+'</small></span></button>').join('')+'</div>':'<div class="no-results">No classifications matched that search.</div>';
-  if(detail)detail.innerHTML='';
-  return;
+  const matches=LIBRARY_CLASSIFICATIONS.map(c=>{
+   const name=normalizeQuery(c.name),desc=normalizeQuery(c.description),aliases=excludeAliases?[]:(c.aliases||[]).map(normalizeQuery);
+   let score=name===q?1500:name.startsWith(q)?1250:name.includes(q)?1100:aliases.some(a=>a.includes(q))?850:desc.includes(q)?560:-1;
+   if(score<0&&q.length>=4){const words=(name+' '+desc).split(/[^a-z0-9']+/).filter(Boolean);if(words.some(w=>libraryEditDistance(q,w,1)<=1))score=360;}
+   return {item:c,score};
+  }).filter(x=>x.score>=0).sort((a,b)=>b.score-a.score||a.item.name.localeCompare(b.item.name,undefined,{sensitivity:'base'})).map(x=>x.item);
+  box.innerHTML=matches.length?'<div class="library-result-list">'+matches.map(c=>'<button class="library-result" type="button" data-cid="'+c.id+'">'+libraryImage(c)+'<span><strong>'+highlightLibraryText(c.name,q)+'</strong><small>'+highlightLibraryText(c.description,q)+'</small></span></button>').join('')+'</div>':'<div class="no-results">No classifications matched. Try a related skill or keyword.</div>';
+  if(detail)detail.innerHTML='';return;
  }
  const results=searchTalents(q,!excludeAliases);
- if(!results.length){box.innerHTML='<div class="no-results">No entries matched that search. Try a name, description, skill, or mechanic.</div>';if(detail)detail.innerHTML='';return;}
+ if(!results.length){box.innerHTML='<div class="no-results">No entries matched. Try a talent name, skill, effect, synonym, or a slightly different spelling.</div>';if(detail)detail.innerHTML='';return;}
  box.innerHTML='<div class="library-result-list">'+results.map(t=>{
-  const description=t.description||t.practical||'';
-  return '<button class="library-result" type="button" data-tid="'+t.id+'">'+libraryImage(t)+'<span><strong>'+highlightLibraryText(t.name,q)+'</strong><small>'+t.category+' · '+t.skill+' · '+highlightLibraryText(description,q)+'</small></span></button>';
+  const description=libraryGeneralInfo(t);
+  return '<button class="library-result" type="button" data-tid="'+t.id+'" aria-label="'+escapeHtml(t.name+' · '+t.category+' · '+t.skill)+'">'+libraryImage(t)+'<span><strong>'+highlightLibraryText(t.name,q)+'</strong><small>'+escapeHtml(t.category)+' · '+escapeHtml(t.skill)+' · '+highlightLibraryText(description,q)+'</small></span></button>';
  }).join('')+'</div>';
  if(detail)detail.innerHTML='';
 }
@@ -1847,11 +1929,46 @@ async function importRecordsBackup(file){
   const input = $('librarySearchInput');
   const clear = $('librarySearchClear');
   if(input){
-    input.addEventListener('input', renderLibrarySearch);
+    input.addEventListener('input',renderLibrarySearch);
     $('libraryExcludeAliases')?.addEventListener('change',renderLibrarySearch);
-    input.addEventListener('keydown', e=>{ if(e.key==='Escape'){ input.value=''; renderLibrarySearch(); }});
+    input.addEventListener('keydown',e=>{
+      if(e.key==='Escape'){input.value='';renderLibrarySearch();return;}
+      if(e.key==='Enter'){e.preventDefault();rememberLibrarySearch(input.value);const first=$('librarySearchResults')?.querySelector('.library-result');if(first)first.click();return;}
+      if(e.key==='ArrowDown'){e.preventDefault();$('librarySearchResults')?.querySelector('.library-result')?.focus();}
+    });
   }
-  if(clear) clear.addEventListener('click', ()=>{ if(input){ input.value=''; renderLibrarySearch(); input.focus(); }});
+  if(clear)clear.addEventListener('click',()=>{if(input){input.value='';renderLibrarySearch();input.focus();}});
+  $('librarySearchRecent')?.addEventListener('click',e=>{const chip=e.target.closest('[data-recent-query]');if(chip&&input){input.value=chip.dataset.recentQuery||'';renderLibrarySearch();}});
+  $('librarySearchResults')?.addEventListener('keydown',e=>{
+    const buttons=[...$('librarySearchResults').querySelectorAll('.library-result')],i=buttons.indexOf(e.target.closest('.library-result'));
+    if(i<0)return;
+    if(e.key==='ArrowDown'){e.preventDefault();buttons[Math.min(i+1,buttons.length-1)]?.focus();}
+    else if(e.key==='ArrowUp'){e.preventDefault();if(i===0)input?.focus();else buttons[i-1]?.focus();}
+    else if(e.key==='Enter'||e.key===' '){e.preventDefault();e.target.closest('.library-result')?.click();}
+  });
+  const resultsHost=$('librarySearchResults');
+  let longPressTimer=null,longPressTriggered=false,longPressButton=null;
+  resultsHost?.addEventListener('pointerdown',e=>{
+    const button=e.target.closest('.library-result');if(!button||e.pointerType!=='touch')return;
+    longPressTriggered=false;longPressButton=button;clearTimeout(longPressTimer);
+    longPressTimer=setTimeout(()=>{longPressTriggered=true;button.classList.add('previewing');const entry=button.dataset.tid?libraryEntry(button.dataset.tid):libraryClass(button.dataset.cid);if(entry)showLibrarySearchPreview(entry,!!button.dataset.cid);},520);
+  });
+  const cancelLongPress=()=>{clearTimeout(longPressTimer);longPressTimer=null;};
+  resultsHost?.addEventListener('pointerup',cancelLongPress);
+  resultsHost?.addEventListener('pointercancel',cancelLongPress);
+  resultsHost?.addEventListener('pointermove',e=>{if(e.pointerType==='touch')cancelLongPress();});
+  resultsHost?.addEventListener('contextmenu',e=>{if(e.target.closest('.library-result'))e.preventDefault();});
+  resultsHost?.addEventListener('click',e=>{
+    const entry=e.target.closest('[data-tid]'),cls=e.target.closest('[data-cid]');
+    if(longPressTriggered){e.preventDefault();e.stopPropagation();longPressTriggered=false;longPressButton?.classList.remove('previewing');return;}
+    if(entry){rememberLibrarySearch(input?.value||'');openLibraryItem(entry.dataset.tid);}
+    else if(cls){rememberLibrarySearch(input?.value||'');openLibraryClassification(cls.dataset.cid);}
+  });
+  $('librarySearchPreview')?.addEventListener('click',e=>{
+    if(e.target.id==='librarySearchPreview'||e.target.closest('[data-preview-close]')){$('librarySearchPreview').hidden=true;return;}
+    const open=e.target.closest('[data-preview-open]');if(open){const id=open.dataset.previewOpen,kind=open.dataset.previewKind;$('librarySearchPreview').hidden=true;if(kind==='class')openLibraryClassification(id);else openLibraryItem(id);}
+  });
+  renderRecentLibrarySearches();
 })();
 
 // Wire multi-dataset Records controls
