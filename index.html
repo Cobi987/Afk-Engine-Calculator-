@@ -104,7 +104,7 @@ input:focus,select:focus{box-shadow:0 0 0 3px #8ed5ff25,0 0 18px #8ed5ff12}
 .carousel-shell{width:min(100%,950px);position:relative;overflow:hidden;padding:18px 0 28px;touch-action:pan-y;user-select:none}
 .carousel-track{display:flex;align-items:center;gap:clamp(14px,4vw,48px);transition:transform .55s cubic-bezier(.2,.7,.2,1);will-change:transform}
 .talent-slide{position:relative;flex:0 0 clamp(112px,24vw,220px);opacity:.48;transform:scale(.72);transition:transform .55s ease,opacity .55s ease;cursor:pointer}
-.talent-slide img{width:100%;aspect-ratio:1;object-fit:cover;image-rendering:pixelated;border:3px solid #d8dce3;border-radius:12px;box-shadow:0 0 0 2px #0b101a,0 8px 0 #0008;display:block}
+.talent-slide>img{width:100%;aspect-ratio:1;object-fit:contain;padding:8px;background:#111b29;image-rendering:pixelated;border:3px solid #d8dce3;border-radius:12px;box-shadow:0 0 0 2px #0b101a,0 8px 0 #0008;display:block}
 /* Wide bundle artwork: let the frame follow the sprite's natural aspect ratio. */
 .talent-slide[data-entry-id="pot-of-gold-pack"]>img{aspect-ratio:auto;height:auto;object-fit:contain}
 .talent-slide.active{opacity:1;transform:scale(1.13);z-index:2}
@@ -832,6 +832,14 @@ function initRegistryCarousel(){
   'log-on-logs':["Log On Logs · Choppin'","Log On Logs follows Branch B. Its resource prediction uses an integer-floor operation, creating plateaus where the tooltip percentage rises but effective quantity per drop stays unchanged. AoS does not affect Log On Logs."],
   'attacks-on-simmer':["Attacks on Simmer · Star Talent","Attacks on Simmer is not a global modifier. It affects Big Pick and Worming Undercover only, not Log On Logs."]
  };
+ TALENT_DB.forEach(t=>{
+  if(!didContent[t.id]){
+   const classification=LIBRARY_CLASSIFICATIONS.find(c=>c.members.includes(t.id));
+   const source=String(t.practical||t.description||("This entry belongs to the "+(classification?.name||t.category||"Library")+" system."));
+   const brief=source.length>260?source.slice(0,257).trimEnd()+"…":source;
+   didContent[t.id]=[t.name+" · "+(classification?.name||t.category||"Library entry"),brief];
+  }
+ });
  const items=TALENT_DB.map(t=>({key:'entry:'+t.id,entry:t}));
  const chemistrySet=TALENT_DB.find(t=>t.id==='my-1st-chemistry-set');
  if(chemistrySet&&!items.some(item=>item.entry.id==='my-1st-chemistry-set'))items.push({key:'entry:my-1st-chemistry-set',entry:chemistrySet});
@@ -840,7 +848,7 @@ function initRegistryCarousel(){
   const labels=[t.skill,t.category,t.class].map(x=>String(x||'').toLowerCase().replace(/[^a-z0-9]/g,''));
   const classification=LIBRARY_CLASSIFICATIONS.find(c=>c.members.includes(t.id)&&labels.includes(c.name.toLowerCase().replace(/[^a-z0-9]/g,'')))||LIBRARY_CLASSIFICATIONS.find(c=>c.members.includes(t.id));
   const classificationLabel=classification?'<div class="talent-classification"><img alt="'+classification.name+' icon" decoding="async" loading="lazy" src="'+classification.sprite+'"/><span class="class-dot">•</span><span>'+classification.name+'</span></div>':'';
-  const q=didContent[t.id]?'<button aria-label="'+t.name+' information" class="qmark" type="button">?</button>':'';
+  const q='<button aria-label="'+t.name+' information" class="qmark" type="button">?</button>';
   return '<article class="talent-slide" data-carousel-key="'+item.key+'" data-entry-id="'+t.id+'">'+libraryImage(t)+classificationLabel+'<div class="talent-name">'+t.name+'</div>'+q+'</article>';
  }).join('');
  const baseSlides=[...track.querySelectorAll('.talent-slide')],count=baseSlides.length;if(!count)return;
@@ -1313,8 +1321,8 @@ function libraryFallbackSprite(item){
  return "https://idleontoolbox.com/data/UISkillIcon12.png";
 }
 function librarySprite(item){
- const legacy={"big-pick":"https://idleontoolbox.com/data/UISkillIcon100.png","worming-undercover":"https://idleontoolbox.com/data/UISkillIcon115.png","log-on-logs":"https://idleontoolbox.com/data/UISkillIcon460.png","attacks-on-simmer":"https://idleontoolbox.com/data/UISkillIcon624.png"};
- const raw=item?.imageSprite||item?.sprite||legacy[item?.id]||"";
+ const individual={"big-pick":"https://idleontoolbox.com/data/UISkillIcon100.png","worming-undercover":"https://idleontoolbox.com/data/UISkillIcon115.png","log-on-logs":"https://idleontoolbox.com/data/UISkillIcon460.png","attacks-on-simmer":"https://idleontoolbox.com/data/UISkillIcon624.png","vial-mastery":"https://idleon.wiki/images/a/a9/Rift_Bonus_7.png?20261008011851","my-1st-chemistry-set":"https://idleon.wiki/images/f/f2/My_1st_Chemistry_Set_Lab_Bonus.png"};
+ const raw=individual[item?.id]||item?.sprite||item?.imageSprite||"";
  return raw&&/\.(png|jpe?g|gif|webp|svg)(?:[?#].*)?$/i.test(raw)?raw:libraryFallbackSprite(item);
 }
 function libraryImage(item,className=""){
