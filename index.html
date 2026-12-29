@@ -1012,7 +1012,7 @@ const TALENT_DB = [
     "card bonus",
     "forest tree"
   ],
-  "sprite": "https://idleon.wiki/images/0/03/Forest_Fibres_Card.png",
+  "sprite": "https://idleontoolbox.com/data/CardsC7.png",
 },
 {
   "id": "thumb-pow",
@@ -1276,8 +1276,10 @@ function libraryFallbackSprite(item){
  if(key.includes("mining"))return "https://idleontoolbox.com/data/Copper.png";
  if(key.includes("fishing"))return "https://idleontoolbox.com/data/Fish1.png";
  if(key.includes("choppin")||key.includes("chopping"))return "https://idleontoolbox.com/data/OakTree.png";
- if(key.includes("card"))return "https://idleontoolbox.com/data/CardsA0.png";
+ if(key.includes("forest fibre")||key.includes("forest fibres"))return "https://idleontoolbox.com/data/CardsC7.png";
+ if(key.includes("vial bonus")||key.includes("vials"))return "https://idleontoolbox.com/data/aVials1.png";
  if(key.includes("vial"))return "https://idleon.wiki/images/a/a9/Rift_Bonus_7.png";
+ if(key.includes("card"))return "https://idleontoolbox.com/data/CardsA0.png";
  if(key.includes("bundle"))return "https://idleontoolbox.com/data/PremiumGem.png";
  if(key.includes("chip")||key.includes("laboratory"))return "https://idleontoolbox.com/data/ConsoleChip0.png";
  if(key.includes("star talent")||key.includes("class"))return "https://idleontoolbox.com/data/TalentBook1.png";
