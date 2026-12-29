@@ -587,7 +587,7 @@ $1https://idleontoolbox.com/data/UISkillIcon460.png$2Choppin' · Log On Logs</bu
 <div class="footer">AFK Engine Calculator · Phase 7 mathematical models</div>
 </div></section>
 <div aria-modal="true" id="didYouKnowModal" role="dialog"><div class="modal-card"><h2 id="didTitle"></h2><p id="didBody"></p><button id="closeDid">CLOSE</button></div></div>
-<section id="formulaeView" aria-label="Formulae"><div class="formulae-landing" id="formulaeLanding"><button type="button" class="formula-branch-card" data-branch="A"><span class="formula-branch-title">BRANCH A FORMULA</span><span class="formula-branch-subtitle">Big Pick · Worming Undercover</span></button><button type="button" class="formula-branch-card" data-branch="B"><span class="formula-branch-title">BRANCH B FORMULA</span><span class="formula-branch-subtitle">Log On Logs</span></button></div><article class="formula-detail hidden" id="formulaDetail"></article></section>
+<section id="formulaeView" aria-label="Formulae"><div class="formulae-landing" id="formulaeLanding"><button type="button" class="formula-branch-card" data-branch="A"><span class="formula-branch-title">BRANCH A FORMULA</span><span class="formula-branch-subtitle">Big Pick · Worming Undercover</span></button><button type="button" class="formula-branch-card" data-branch="B"><span class="formula-branch-title">BRANCH B FORMULA</span><span class="formula-branch-subtitle">Log On Logs</span></button><button type="button" class="formula-branch-card" data-branch="C"><span class="formula-branch-title">EXP CONVERSION FORMULAE</span><span class="formula-branch-subtitle">Exp Converter · Cards · Vials · Chips</span></button></div><article class="formula-detail hidden" id="formulaDetail"></article></section>
 <section id="updatesView"><div class="card"><div class="kicker">Release history</div><h2 class="section-title">Update Notes · v0.0.1</h2><p>Initial release.</p></div></section>
 <section id="recordsView">
 <div class="records-header"><h2><img alt="Records" decoding="async" loading="lazy" onerror="this.onerror=null;this.src='https://idleontoolbox.com/data/UISkillIcon32.png';this.classList.add('sprite-fallback');" src="https://idleontoolbox.com/data/Quest115.png"/>Records</h2><span class="pill">Persistent AFK history</span></div>
@@ -1901,9 +1901,44 @@ $('ocrMode').dispatchEvent(new Event('change'));
 <h3>Interpretation and boundaries</h3>
 <ul><li>Raw investment controls activation; displayed level controls the tooltip percentage once active.</li><li>At \(L_{inv}=0\), use \(\lfloor Q_{base}\rfloor\) directly.</li><li>Use floor, not round-to-nearest.</li><li>EXP/hr is invariant to Log On Logs in the tested model.</li><li>Attacks on Simmer is excluded from Branch B.</li></ul>
 <p>The model is supported by the listed Forest Tree observations. The tooltip coefficients and quantization rule are empirical conclusions from those tests, not a claim of independently inspected game source code.</p>`;
+ const C=String.raw`<h3>Exp Converter relationship</h3>
+<p>My experiments found that external bonuses affecting the final AFK output cancel out in this conversion relationship. The calculator therefore needs only Mining EXP/hr.</p>
+<div class="mathline">\[\mathrm{Class\ EXP/hr}=\frac{\mathrm{Mining\ EXP/hr}}{100}\]</div>
+<div class="mathline">\[\mathrm{Class\ EXP/day}=\mathrm{Class\ EXP/hr}\times24\]</div>
+<div class="mathline">\[\mathrm{Class\ EXP/week}=\mathrm{Class\ EXP/hr}\times168\]</div>
+<div class="mathline">\[\mathrm{Class\ EXP/month}=\mathrm{Class\ EXP/hr}\times720\]</div>
+<div class="mathline">\[\mathrm{Class\ EXP/year}=\mathrm{Class\ EXP/hr}\times8760\]</div>
+<p>The calculator uses a 30-day month and a 365-day year. IdleOn suffix formatting is applied automatically.</p>
+<h3>Full talent conversion model</h3>
+<div class="mathline">\[\mathrm{Conversion}\%=\mathrm{EXP\_Conv}\%\left(1+\frac{\mathrm{SandyPot}\%+\mathrm{ForestFibre}\%}{100}\right)\left(1+4\frac{\mathrm{ThumbPow}_{displayed}\%}{100}\right)M_{\mathrm{CBD}}\]</div>
+<h3>Convert Better, Darnit!</h3>
+<div class="mathline">\[M_{\mathrm{CBD}}=1+\left(\frac{1.7L_{\mathrm{CBD}}}{150}\right)\left(\frac{\mathrm{Skill\ Level}}{5}\right)\]</div>
+<p>\(L_{\mathrm{CBD}}\) is the raw number of points invested in Convert Better, Darnit! Passive overlevels are excluded. The relationship is continuous.</p>
+<h3>Card conversion bonuses</h3>
+<div class="mathline">\[\mathrm{Sandy\ Pot\ base\ bonus}=+12\%\]</div>
+<div class="mathline">\[\mathrm{Forest\ Fibre\ base\ bonus}=+8\%\]</div>
+<p>The two card bonuses add together in the card-conversion pool. Omega chips can double the bonus of the card in their designated slot:</p>
+<div class="mathline">\[B_{\mathrm{card,BR}}'=2B_{\mathrm{card,BR}}\]</div>
+<div class="mathline">\[B_{\mathrm{card,TL}}'=2B_{\mathrm{card,TL}}\]</div>
+<p>Omega Motherboard doubles the bottom-right card bonus. Omega Nanochip doubles the top-left card bonus.</p>
+<h3>Thumb POW vial</h3>
+<div class="mathline">\[M_{\mathrm{Thumb\ POW}}=1+4\left(\frac{\mathrm{ThumbPow}_{displayed}\%}{100}\right)\]</div>
+<p>My experiments found that the displayed Thumb POW bonus contributes with a 4× factor in the Exp Converter relationship.</p>
+<h3>Vial bonus pool</h3>
+<div class="mathline">\[M_{\mathrm{Vial\ Mastery}}=1.02^{N_{\mathrm{Gold\ Crown\ Vials}}}\]</div>
+<div class="mathline">\[M_{\mathrm{Vial\ Overtune}}=1+0.10L_{\mathrm{Overtune}}\]</div>
+<div class="mathline">\[B_{\mathrm{vial,pool}}=(M_{\mathrm{Vial\ Mastery}}-1)+(M_{\mathrm{Vial\ Overtune}}-1)\]</div>
+<div class="mathline">\[M_{\mathrm{Chemistry\ Set}}=2\]</div>
+<div class="mathline">\[B_{\mathrm{vial,final}}=2B_{\mathrm{vial,pool}}\]</div>
+<p>My experiments found that Vial Mastery and Vial Overtune contribute additively to the vial bonus pool before the My 1st Chemistry Set multiplier is applied. Vial Mastery contributes 1.02× per Gold Crown Vial. Vial Overtune adds 0.10× per upgrade level; its ordinary level-3 multiplier is 1.30×.</p>
+<h3>Upgrade Vault extension</h3>
+<div class="mathline">\[\Delta L_{\mathrm{Upgrade\ Vault,max}}=+10\]</div>
+<p>Pot of Gold Pack adds 10 maximum Upgrade Vault levels, allowing Vial Overtune to be upgraded beyond its ordinary level cap.</p>
+<h3>Branch A and Branch B reference</h3>
+<p>For the gathering models, see the dedicated Branch A and Branch B Formulae pages. They contain the complete piecewise models, output equations, validation definitions, and experimental derivations.</p>`;
  function landing(){ $('formulaeLanding').classList.remove('hidden');$('formulaDetail').classList.add('hidden');$('formulaDetail').innerHTML=''; }
  function typesetMath(el){const run=()=>{if(!window.MathJax?.typesetPromise)return;try{window.MathJax.typesetClear?.([el]);window.MathJax.typesetPromise([el]).catch(err=>console.error('MathJax typesetting failed:',err));}catch(err){console.error('MathJax typesetting failed:',err);}};const mj=window.MathJax;if(mj?.startup?.promise){mj.startup.promise.then(run).catch(err=>console.error('MathJax startup failed:',err));}else if(mj?.typesetPromise){run();}else{window.addEventListener('load',()=>{const ready=window.MathJax;if(ready?.startup?.promise)ready.startup.promise.then(run).catch(err=>console.error('MathJax startup failed:',err));else run();},{once:true});}}
- function formula(branch,mode='noob'){const detail=$('formulaDetail');const content=branch==='A'?(mode==='noob'?A:An):(mode==='noob'?B:Bn);$('formulaeLanding').classList.add('hidden');detail.classList.remove('hidden');detail.innerHTML=`<button class="formula-back" id="formulaBack">← Formulae</button><div class="formula-mode-row"><div><div class="kicker">${branch==='A'?'Big Pick · Worming Undercover':'Log On Logs · Choppin\''}</div><h2>Branch ${branch} Formula</h2></div><div class="formula-mode-toggle"><button data-mode="noob" class="${mode==='noob'?'active':''}">🐣 Noob mode</button><button data-mode="nerd" class="${mode==='nerd'?'active':''}">🤓 Nerd mode</button></div></div>${content}`;$('formulaBack').onclick=landing;detail.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>formula(branch,b.dataset.mode));typesetMath(detail);}
+ function formula(branch,mode='noob'){const detail=$('formulaDetail');const isExp=branch==='C';const content=branch==='A'?(mode==='noob'?A:An):branch==='B'?(mode==='noob'?B:Bn):C;$('formulaeLanding').classList.add('hidden');detail.classList.remove('hidden');const title=branch==='A'?'Branch A Formula':branch==='B'?'Branch B Formula':'EXP Conversion Formulae';const kicker=branch==='A'?'Big Pick · Worming Undercover':branch==='B'?'Log On Logs · Choppin\'':'Exp Converter · Cards · Vials · Chips';detail.innerHTML=`<button class="formula-back" id="formulaBack">← Formulae</button><div class="formula-mode-row"><div><div class="kicker">${kicker}</div><h2>${title}</h2></div>${isExp?'':'<div class="formula-mode-toggle"><button data-mode="noob" class="'+(mode==='noob'?'active':'')+'">🐣 Noob mode</button><button data-mode="nerd" class="'+(mode==='nerd'?'active':'')+'">🤓 Nerd mode</button></div>'}</div>${content}`;$('formulaBack').onclick=landing;detail.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>formula(branch,b.dataset.mode));typesetMath(detail);}
  document.querySelectorAll('.formula-branch-card').forEach(b=>b.onclick=()=>formula(b.dataset.branch));
  const calc={ 'big-pick':['screenshotScanner','global','mining'], 'worming-undercover':['screenshotScanner','global','fishing'], 'log-on-logs':['screenshotScanner','chop','breakpoints'], 'attacks-on-simmer':['global'] };
   function openTalent(id){openLibraryItem(id);}
