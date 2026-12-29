@@ -521,7 +521,7 @@ $1https://idleontoolbox.com/data/UISkillIcon460.png$2Choppin' · Log On Logs</bu
 <section id="updatesView"><div class="card"><div class="kicker">Release history</div><h2 class="section-title">Update Notes · v0.0.1</h2><p>Initial release.</p></div></section>
 <section id="recordsView">
 <div class="records-header"><h2><img alt="Records" decoding="async" loading="lazy" onerror="this.onerror=null;this.src='https://idleontoolbox.com/data/UISkillIcon32.png';this.classList.add('sprite-fallback');" src="https://idleontoolbox.com/data/Quest115.png"/>Records</h2><span class="pill">Persistent AFK history</span></div>
-<div class="records-save-bar"><label for="recDatasetSelect">Save snapshot to</label><select id="recDatasetSelect" aria-label="Dataset to save snapshot into"></select><button id="recSaveManual" type="button">Save current snapshot</button></div>
+<div class="records-save-bar"><label for="recDatasetSelect">Save snapshot to</label><select id="recDatasetSelect" aria-label="Dataset to save snapshot into"></select><button class="rec-btn" id="recSaveManual" type="button">Save current snapshot</button></div>
 <div class="records-actions">
 <button id="recNewDataset" type="button">+ New Dataset (1/3)</button>
 <button id="recExportBackup" type="button">Export Backup</button>
@@ -1088,7 +1088,7 @@ function setActiveDataset(id){
 }
 function createRecordsDataset(){
   if(recordsDatasets.length>=3)return;
-  const n=recordsDatasets.length+1;
+  let n=1;while(recordsDatasets.some(ds=>ds.name==='Dataset '+n))n++;
   const id='dataset-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,7);
   recordsDatasets.push({id,name:'Dataset '+n,records:[],baselineId:null});
   activeDatasetId=id;recordsPages[id]=0;saveRecordsStore();renderRecordsUI();
