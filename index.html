@@ -336,12 +336,12 @@ body.in-library #homeScreen,body.in-records #homeScreen,body.in-updates #homeScr
 .formula-detail{width:min(1050px,100%);margin:0 auto;padding:22px;border:1px solid #40566e;border-radius:14px;background:#151e2b;color:#edf2fa}
 .formula-detail h2{font-size:clamp(22px,3vw,30px);margin:8px 0 16px}.formula-detail h3{font-size:19px;margin:22px 0 9px;color:#a9dcf6}.formula-detail p,.formula-detail li{font-size:16px;line-height:1.6}.formula-detail .mathline{font-size:16px;overflow-x:auto}
 .formula-mode-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.formula-mode-toggle{display:flex;gap:8px}.formula-mode-toggle button,.formula-back{border:1px solid #607a92;border-radius:8px;padding:9px 13px;background:#1d3042;color:#f1f6fc;cursor:pointer}.formula-mode-toggle button.active{background:#31536c;border-color:#9bd9ff}
-body.in-library.in-talent #libraryView .library-search-wrap{display:none}body.in-library.in-talent #librarySearchDetail{display:block;width:min(1050px,100%);margin:24px auto;padding:0 14px}body.in-library.in-talent #librarySearchResults,body.in-library.in-talent .recent-searches{display:none}
+body.in-library.in-talent #libraryView .library-search-wrap{display:none}body.in-library.in-talent #librarySearchDetail{display:block;width:100%;max-width:none;min-width:0;margin:24px auto;padding:0 clamp(8px,2vw,24px);box-sizing:border-box}body.in-library.in-talent #librarySearchResults,body.in-library.in-talent .recent-searches{display:none}
 .talent-detail-card{border:1px solid #40566e;border-radius:14px;background:#151e2b;padding:20px;color:#edf2fa}.talent-detail-card h2{font-size:clamp(23px,3vw,30px);margin:0 0 8px}.talent-detail-meta{color:#9edbd3;font-weight:700;margin-bottom:14px}.talent-detail-card p{font-size:16px;line-height:1.6}.talent-detail-actions{display:flex;gap:10px;flex-wrap:wrap;margin:15px 0}.talent-detail-actions button{border:1px solid #5c819b;border-radius:8px;background:#1c3447;color:#f3f8fd;padding:10px 14px;cursor:pointer}.talent-calculator-host{margin-top:20px}.talent-calculator-host .calc,.talent-calculator-host #global,.talent-calculator-host #screenshotScanner{display:block!important;margin:16px 0}.talent-calculator-host .calc.hidden{display:block!important}.talent-formula-link{font-weight:700;color:#9de2d7;text-decoration:underline;cursor:pointer}
 @media(max-width:700px){.formulae-landing{grid-template-columns:1fr;gap:14px}.formula-branch-card{min-height:135px}.formula-detail{padding:15px}.site-nav{gap:5px;padding:7px 4px;flex-wrap:wrap}.site-nav button{font-size:8px;padding:9px 8px}}
 /* Mobile Library talent calculator: prevent narrow nested columns */
 @media(max-width:700px){
- body.in-library.in-talent #librarySearchDetail{width:100%;max-width:100%;padding:0 10px;margin:16px auto}
+ body.in-library.in-talent #librarySearchDetail{width:100%;max-width:none;min-width:0;padding:0 8px;margin:16px auto}
  body.in-library.in-talent .talent-detail-card{width:100%;max-width:100%;min-width:0;padding:14px}
  body.in-library.in-talent .talent-calculator-host{width:100%;max-width:100%;min-width:0;overflow:visible}
  body.in-library.in-talent .talent-calculator-host .grid,
@@ -357,6 +357,15 @@ body.in-library.in-talent #libraryView .library-search-wrap{display:none}body.in
  .formula-detail .mathline{max-width:100%;overflow-x:auto}
 }
 
+/* Responsive Library detail and MathJax layout: fill the active viewport at any browser zoom. */
+body.in-library.in-talent #libraryView,body.in-library.in-talent #librarySearchDetail{width:100%;max-width:none;min-width:0}
+body.in-library.in-talent .talent-detail-card{display:block;width:100%;max-width:none;min-width:0;overflow-wrap:anywhere}
+body.in-library.in-talent .library-section,body.in-library.in-talent .library-math{width:100%;max-width:100%;min-width:0}
+body.in-library.in-talent .library-math{display:block;box-sizing:border-box;margin:14px 0;padding:10px 8px;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;text-align:center;border:1px solid #344155;border-radius:8px;background:#101923;font-size:clamp(11px,1.4vw,16px)}
+body.in-library.in-talent .library-math mjx-container[display="true"]{display:block;max-width:100%;margin:0 auto;overflow-x:auto;overflow-y:hidden}
+body.in-library.in-talent .library-math mjx-container svg{max-width:100%;height:auto}
+body.in-library.in-talent .talent-detail-card p{max-width:100%;overflow-wrap:anywhere}
+@media(max-width:700px){body.in-library.in-talent .library-math{font-size:12px;padding:9px 6px}body.in-library.in-talent .library-entry-heading{min-width:0}body.in-library.in-talent .library-entry-heading>div{min-width:0}body.in-library.in-talent .library-related-list{grid-template-columns:minmax(0,1fr)}}
 </style></head>
 <body>
 <nav class="site-nav"><button class="active" id="navHome">HOME</button><button id="navLibrary"><img alt="Library" class="nav-icon" decoding="async" loading="eager" onerror="this.onerror=null;this.src='https://idleontoolbox.com/data/UISkillIcon12.png';this.classList.add('sprite-fallback');" src="https://idleontoolbox.com/data/ConTower1.png"/>LIBRARY</button><button id="navRecords"><img alt="Records" class="nav-icon" onerror="this.onerror=null;this.src='https://idleontoolbox.com/data/UISkillIcon32.png';this.classList.add('sprite-fallback');" src="https://idleontoolbox.com/data/Quest115.png"/>RECORDS</button><button id="navFormulae"><img alt="Formulae" class="nav-icon" decoding="async" loading="eager" src="https://idleontoolbox.com/data/Quest14.png"/>FORMULAE</button><button id="navUpdates">UPDATE NOTES</button></nav>
