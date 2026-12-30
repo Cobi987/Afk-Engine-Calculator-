@@ -506,29 +506,7 @@ $1https://idleontoolbox.com/data/UISkillIcon460.png$2Choppin' · Log On Logs</bu
 </div>
 <div class="card"><h2>Prediction</h2><p class="sub">Phase 7 universal Branch A formula.</p><div class="result" id="bpResult"></div><details class="post-baseline-panel"><summary>Post-baseline calculation</summary><p class="muted">Test another displayed Big Pick level using the same baseline inputs and formula.</p><label for="bpPostLevel">Post-baseline displayed level</label><input id="bpPostLevel" min="0" step="1" type="number" placeholder="Enter any level, including 0"/><div class="result" id="bpPostResult"><span class="muted">Enter a level to calculate.</span></div><button class="action" id="bpPostCalculate" type="button">Calculate</button><div class="muted" id="bpPostStatus" aria-live="polite">Press Calculate to add this result to the latest Big Pick snapshot in Records.</div></details></div>
 </div>
-<div class="card guide">
-<div class="card">
-<div class="card">
-<h2>Large-number notation reference</h2>
-<p>For convenient entry, EXP baselines support K, M, B, T, Q, QQ, QQQ, and raw scientific notation. Choose the matching unit, or select Raw number / scientific input to enter values such as 2.81e21 directly.</p>
-<p>The suffix formatter used by a community IdleOn optimizer switches to scientific notation at 10²⁴ (after QQQ). This is a verified threshold in that published formatter, not a confirmed universal threshold for every in-game IdleOn display. The game may format different screens or stats differently.</p>
-<p class="what"><b>What does 2.81e21 mean?</b> It is 2.81 × 10²¹, which falls in the QQQ range in the suffix ladder above. Selecting Scientific notation preserves the exponent form; selecting Full expanded number shows every digit.</p>
-</div>
-<h2>Why do unchanged bonuses cancel?</h2>
-<p>Suppose your baseline AFK output is the product of many factors you may not know individually:</p>
-<div class="formula">\(E_0=X_1\times X_2\times\cdots\times X_{12}\)</div>
-<p>If the talent applies its multiplier F(L) to that same output, then:</p>
-<div class="formula">\(E(L)=E_0\times F(L)\)<br/>\(\frac{E(L)}{E_0}=\frac{E_0\times F(L)}{E_0}=F(L)\)</div>
-<p>Your baseline could be 1,000, 100M, or 10²². Its absolute size does not matter: it cancels in the ratio.</p>
-<p class="what"><b>What does this mean?</b> You do not need to know or calculate every card, alchemy, or account bonus to isolate the talent multiplier. You do need those factors to stay unchanged between the inactive baseline and active-talent reading. If a factor interacts nonlinearly with the talent, changes between readings, or introduces a cap or rounding effect, cancellation may not be exact.</p>
-</div>
-<h2>How to use! · Big Pick baseline and prediction</h2>
-<div class="guide-step"><h3>Step 1 — Lock your setup</h3><p>Keep cards, alchemy, skill EXP multipliers, prayers, equipment, AFK gains, ore, and all other relevant bonuses unchanged between the baseline and target readings.</p><p class="what"><b>What is this?</b> These factors can change the absolute AFK rate. Holding them constant makes the comparison meaningful and helps isolate Big Pick's effect.</p></div>
-<div class="guide-step"><h3>Step 2 — Record the baseline</h3><p>Choose the displayed Big Pick level at which you measured your baseline, then record Skill EXP/hr and Ores/hr from AFK Info. Enter that level and both rates above.</p><p class="what"><b>What is a baseline?</b> It is the AFK output measured at the displayed talent level entered as the baseline, under the exact setup you intend to compare against.</p></div>
-<div class="guide-step"><h3>Step 3 — Enter the target talent level</h3><p>Enter the displayed Big Pick level and the character's effective passive-overlevel floor. The calculator subtracts overlevels to estimate raw invested points.</p><p class="what"><b>What are raw invested points?</b> The model uses directly invested talent points rather than the overlevelled display number alone.</p></div>
-<div class="guide-step"><h3>Step 4 — Check AoS and read the prediction</h3><p>Enter Attacks on Simmer level. Choose whether your baseline was measured with AoS at level 0 or already includes your current AoS level. Then compare predicted EXP/hr and Ores/hr with AFK Info.</p><p class="what"><b>What is the AoS setting?</b> It prevents applying the AoS multiplier twice to Big Pick or Worming Undercover. If the baseline already includes your current AoS, the calculator leaves it alone.</p></div>
-<p class="small-note"><b>Experiment note:</b> A fixed card/alchemy/skill-multiplier setup is important for baseline-to-target tests. If a factor affects both readings equally, it may cancel in a ratio; changing it between readings can invalidate that assumption.</p>
-</div>
+
 </section>
 <section class="calc" id="fishing">
 <h2 class="section-title panel-heading"><img alt="Worming Undercover talent icon" class="talent-icon" decoding="async" loading="lazy" src="https://idleontoolbox.com/data/UISkillIcon115.png"/>Fishing · Worming Undercover</h2>
@@ -540,14 +518,7 @@ $1https://idleontoolbox.com/data/UISkillIcon460.png$2Choppin' · Log On Logs</bu
 </div>
 <div class="card"><h2>Prediction</h2><p class="sub">EXP and catches scale 1:1 under the proposed model.</p><div class="result" id="wuResult"></div><details class="post-baseline-panel"><summary>Post-baseline calculation</summary><p class="muted">Test another displayed Worming Undercover level using the same baseline inputs and formula.</p><label for="wuPostLevel">Post-baseline displayed level</label><input id="wuPostLevel" min="0" step="1" type="number" placeholder="Enter any level, including 0"/><div class="result" id="wuPostResult"><span class="muted">Enter a level to calculate.</span></div><button class="action" id="wuPostCalculate" type="button">Calculate</button><div class="muted" id="wuPostStatus" aria-live="polite">Press Calculate to add this result to the latest Worming Undercover snapshot in Records.</div></details></div>
 </div>
-<div class="card guide">
-<h2>How to use! · Worming Undercover baseline and prediction</h2>
-<div class="guide-step"><h3>Step 1 — Lock your setup</h3><p>Keep cards, alchemy, skill EXP multipliers, fishing power/efficiency, AFK gains, prayers, equipment, and all other relevant bonuses unchanged.</p><p class="what"><b>What is this?</b> Those settings affect the baseline rate. Keep them fixed so the comparison isolates the talent-level change.</p></div>
-<div class="guide-step"><h3>Step 2 — Record the baseline</h3><p>Choose the displayed Worming Undercover level at which you measured your baseline, then record Fishing EXP/hr and catches/hr from AFK Info. Enter that level and both rates above.</p><p class="what"><b>What is a baseline?</b> AFK output measured at the displayed talent level entered as the baseline.</p></div>
-<div class="guide-step"><h3>Step 3 — Enter the target level</h3><p>Enter the displayed Worming Undercover level and the effective passive-overlevel floor. The calculator derives raw invested points automatically.</p><p class="what"><b>Why subtract overlevels?</b> The Branch A model is indexed on directly invested talent points, not the total displayed level.</p></div>
-<div class="guide-step"><h3>Step 4 — Set AoS baseline mode</h3><p>Enter Attacks on Simmer level and specify whether the baseline already includes it. Read the predicted EXP/hr and catches/hr.</p><p class="what"><b>What does AoS do here?</b> It affects Big Pick and Worming Undercover only, not Log On Logs. The baseline mode avoids double-counting it.</p></div>
-<p class="small-note">For clean experiments, change only the talent level between the baseline and target measurements. If other bonuses change, re-measure the baseline.</p>
-</div>
+
 </section>
 <section class="calc" id="chop">
 <h2 class="section-title panel-heading"><img alt="Log On Logs talent icon" class="talent-icon" decoding="async" loading="lazy" src="https://idleontoolbox.com/data/UISkillIcon460.png"/>Choppin' · Log On Logs</h2>
@@ -561,24 +532,25 @@ $1https://idleontoolbox.com/data/UISkillIcon460.png$2Choppin' · Log On Logs</bu
 </div>
 <div class="card"><h2>Prediction</h2><p class="sub">The model treats EXP as invariant to Log On Logs itself.</p><div class="result" id="lolResult"></div><details class="post-baseline-panel"><summary>Post-baseline calculation</summary><p class="muted">Test another displayed Log On Logs level using the same baseline inputs and formula.</p><label for="lolPostLevel">Post-baseline displayed level</label><input id="lolPostLevel" min="0" step="1" type="number" placeholder="Enter any level, including 0"/><div class="result" id="lolPostResult"><span class="muted">Enter a level to calculate.</span></div><button class="action" id="lolPostCalculate" type="button">Calculate</button><div class="muted" id="lolPostStatus" aria-live="polite">Press Calculate to add this result to the latest Log On Logs snapshot in Records.</div></details></div>
 </div>
-<div class="card guide">
-<h2>How to use! · Log On Logs baseline and prediction</h2>
-<div class="guide-step"><h3>Step 1 — Lock your Choppin' setup</h3><p>Keep cards, alchemy, Choppin' Efficiency, skill EXP multipliers, AFK gains, prayers, equipment, and tree/map unchanged.</p><p class="what"><b>What is this?</b> Log On Logs changes the quantity of logs per drop in this model. Other setup changes can alter the underlying base drop rate or EXP.</p></div>
-<div class="guide-step"><h3>Step 2 — Record the inactive baseline</h3><p>Choose the displayed Log On Logs level at which you measured your baseline, then record Logs/hr and EXP/hr from AFK Info. Enter that level and both rates above.</p><p class="what"><b>What is a baseline?</b> AFK output measured at the displayed Log On Logs level entered as the baseline. The model compares target and baseline quantity-per-drop and leaves EXP unchanged by this talent.</p></div>
-<div class="guide-step"><h3>Step 3 — Enter the displayed level</h3><p>Enter the displayed Log On Logs level. The game already accounts for passive overlevels, so no separate overlevel input is needed.</p><p class="what"><b>What is quantization?</b> The reported model floors the unrounded multi-log product to an integer, so some talent levels sit on a plateau and give no extra logs.</p></div>
-<div class="guide-step"><h3>Step 4 — Enter your hidden base quantity</h3><p>Enter the unrounded \(Q_{base}\) derived from Choppin' Efficiency. Use the optional tooltip override only when the in-game tooltip differs from the calculator’s automatic value.</p><p class="what"><b>What is \(Q_{base}\)?</b> The pre-talent multi-log factor. The AFK Info screen displays a rounded integer, which is not precise enough to recover this value by itself.</p></div>
-<p class="small-note">Use the breakpoint finder to locate the next displayed level where the floored QTY PER DROP increases.</p>
-</div>
+
 </section>
 <section class="card formula-reference" id="formulaReference">
 <div class="kicker">Model reference · Phase 7</div>
 <h2 class="section-title">Formula library — actual variables</h2>
 <p class="sub">These are the fitted relationships used by the calculator. \(L_{inv}\) is the number of raw points invested directly in the active talent; \(L_{disp}\) is the displayed level; \(O\) is the effective passive-overlevel floor.</p>
+<h3>Baseline-relative comparison</h3>
+<div class="mathline">\[L_{base}=L_{disp,base}-\lfloor O\rfloor\qquad L_{target}=L_{disp,target}-\lfloor O\rfloor\]</div>
+<div class="mathline">\[\frac{E_{target}}{E_{base}}=\frac{F(L_{target})}{F(L_{base})}\times M_{AoS}\]</div>
+<p class="small-note">The calculator uses the talent level recorded with the measured baseline, rather than assuming the baseline talent level is zero. Unchanged bonuses are already embedded in the measured baseline and cancel in the target-to-baseline ratio. Keep other conditions fixed between readings. For Big Pick and Worming Undercover, select whether AoS is already included in the baseline; Log On Logs does not use AoS.</p>
+<h3>Calculator input notes</h3>
+<p class="small-note">For Big Pick and Worming Undercover, enter the displayed baseline talent level, baseline EXP/hr and resource/hr, target displayed level, and effective passive-overlevel floor. Raw invested points equal displayed level minus the floored passive-overlevel amount. The AoS adjustment is applied only when the baseline was measured at AoS level 0.</p>
+<p class="small-note">For Log On Logs, enter the baseline displayed talent level, baseline Logs/hr and EXP/hr, and the unrounded \(Q_{base}\) from Choppin' Efficiency. The calculator derives the baseline and target effective quantity per drop, then scales the measured baseline drop rate by their ratio. The AFK Info integer alone cannot recover the unrounded \(Q_{base}\). The breakpoint finder identifies the next level where floored quantity increases.</p>
+<p class="small-note">EXP inputs accept K, M, B, T, Q, QQ, QQQ, or raw scientific notation. For example, \(2.81\times10^{21}\) is 2.81 QQQ. The display selector changes result formatting, not the underlying calculation.</p>
 <h3>Branch A — Big Pick and Worming Undercover</h3>
 <div class="mathline">\[F(L_{inv})=\begin{cases}1,&amp;L_{inv}=0\\1.39773980+1.44684254\left(\dfrac{L_{inv}}{L_{inv}+112.80747804}\right)^{0.95306389},&amp;L_{inv}\geq1\end{cases}\]</div>
 <div class="mathline">\[L_{inv}=L_{disp}-\lfloor O\rfloor\]</div>
-<div class="mathline">\[\text{Predicted EXP/hr}=\text{Baseline EXP/hr}\times F(L_{inv})\times M_{AoS}\]</div>
-<div class="mathline">\[\text{Predicted resources/hr}=\text{Baseline resources/hr}\times F(L_{inv})\times M_{AoS}\]</div>
+<div class="mathline">\[\text{Predicted EXP/hr}=\text{Baseline EXP/hr}\times\frac{F(L_{target})}{F(L_{base})}\times M_{AoS}\]</div>
+<div class="mathline">\[\text{Predicted resources/hr}=\text{Baseline resources/hr}\times\frac{F(L_{target})}{F(L_{base})}\times M_{AoS}\]</div>
 <div class="model-history"><h4>How Branch A developed</h4><p>I started with an exponential model to explain the rising multiplier. The early fit left a persistent discrepancy, so I moved to a hyperbolic saturation model. The major breakthrough came when I separated displayed talent level from raw invested points: passive overlevels were not driving Big Pick's scaling. The first invested point also produced a distinct activation jump, so I rebuilt the model as a piecewise function. I then tested the same fitted curve on Worming Undercover and retained the shared constants.</p><p class="small-note"><i>“Why was the displayed level giving me the wrong answer?”</i> Because Branch A follows raw invested points, not the total displayed level.</p></div>
 <h3>Attacks on Simmer — Big Pick + Worming Undercover only</h3>
 <div class="mathline">\[M_{AoS}=1+\dfrac{0.4\,A}{A+100}\]</div>
@@ -586,7 +558,7 @@ $1https://idleontoolbox.com/data/UISkillIcon460.png$2Choppin' · Log On Logs</bu
 <h3>Branch B — Log On Logs</h3>
 <div class="mathline">\[T(L_{disp})=14+1.86L_{disp}\quad (L_{inv}\geq1)\]</div>
 <div class="mathline">\[Q_{eff}=\begin{cases}\lfloor Q_{base}\rfloor,&amp;L_{inv}=0\\\left\lfloor Q_{base}\left(1+\dfrac{T(L_{disp})}{100}\right)\right\rfloor,&amp;L_{inv}\geq1\end{cases}\]</div>
-<div class="mathline">\[D_{base}=\dfrac{\text{Baseline Logs/hr}}{\lfloor Q_{base}\rfloor}\qquad \text{Predicted Logs/hr}=D_{base}\,Q_{eff}\]</div>
+<div class="mathline">\[D_{base}=\dfrac{\text{Baseline Logs/hr}}{Q_{eff}(L_{base})}\qquad \text{Predicted Logs/hr}=D_{base}\,Q_{eff}(L_{target})\]</div>
 <div class="mathline">\[\text{Predicted EXP/hr}=\text{Baseline EXP/hr}\]</div>
 <div class="model-history"><h4>How Branch B developed</h4><p>Log On Logs did not follow the Branch A curve. My observations showed that logs/hr increased in steps while EXP/hr stayed unchanged. I traced the steps to the quantity-per-drop calculation: the talent modifies the base quantity, then the result is floored to an integer. That explains the plateaus, where the tooltip rises but the effective quantity does not.</p><p class="small-note"><i>“Why did another level give me absolutely no extra logs?”</i> The unrounded quantity had increased, but it had not crossed the next integer boundary.</p></div>
 <p class="small-note">AFK Info displays rounded rates, so validation comparisons are made against the displayed values.</p>
@@ -1688,8 +1660,14 @@ function mountTalentTools(id,host){
   id==='log-on-logs'?['screenshotScanner','chop']:[];
  ids.forEach(toolId=>{const node=$(toolId);if(node)host.appendChild(node);});
 }
+function stageTalentTools(){
+ ['global','screenshotScanner','mining','fishing','chop'].forEach(id=>{
+  const node=$(id);if(node&&node.parentNode!==talentToolStage)talentToolStage.appendChild(node);
+ });
+}
 function openLibraryItem(id){
  const t=libraryEntry(id);if(!t)return;
+ stageTalentTools();
  $('navLibrary')?.click();
  document.body.classList.add('in-talent');
  const detail=$('librarySearchDetail'),links=libraryRelationsFor(id);
@@ -1703,7 +1681,7 @@ function openLibraryItem(id){
  const toolHost=$('talentCalculatorHost');
  if(toolHost)mountTalentTools(id,toolHost);
  if(id==='exp-converter')initExpConverterCalculator(detail);
- $('talentBack').onclick=()=>{document.body.classList.remove('in-talent');detail.innerHTML='';$('navLibrary')?.click();};
+ $('talentBack').onclick=()=>{stageTalentTools();document.body.classList.remove('in-talent');detail.innerHTML='';$('navLibrary')?.click();};
  detail.querySelectorAll('[data-related-id]').forEach(b=>b.addEventListener('click',()=>{
   const targetId=b.dataset.relatedId;
   if(libraryEntry(targetId))openLibraryItem(targetId);
@@ -1712,6 +1690,7 @@ function openLibraryItem(id){
 }
 function openLibraryClassification(id){
  const c=libraryClass(id);if(!c)return;
+ stageTalentTools();
  $('navLibrary')?.click();
  document.body.classList.add('in-talent');
  const detail=$('librarySearchDetail');
@@ -1722,7 +1701,7 @@ function openLibraryClassification(id){
   return '<button class="library-related-item" type="button" data-related-id="'+target.id+'">'+libraryImage(target)+'<span class="library-related-copy"><strong>'+target.name+'</strong><small>'+r.type+' · '+r.reason+'</small></span></button>';
  }).join(''):'<p class="library-classification-note">No verified cross-classification relationships are currently registered.</p>';
  detail.innerHTML='<article class="talent-detail-card"><button class="formula-back" id="talentBack">← Library</button><div class="library-entry-heading">'+libraryImage(c)+'<div><div class="library-entry-kicker">Classification</div><h2>'+c.name+'</h2></div></div><p>'+c.description+'</p>'+libraryClassWikiReference(c)+'<section class="library-section"><h3>Entries</h3><div class="library-related-list">'+members.map(m=>'<button class="library-related-item" type="button" data-related-id="'+m.id+'">'+libraryImage(m)+'<span class="library-related-copy"><strong>'+m.name+'</strong><small>'+m.category+' · '+m.skill+'</small></span></button>').join('')+'</div></section>'+(links.length?'<section class="library-section"><h3>Relevant Stuff</h3><div class="library-related-list">'+related+'</div></section>':'')+'</article>';
- $('talentBack').onclick=()=>{document.body.classList.remove('in-talent');detail.innerHTML='';$('navLibrary')?.click();};
+ $('talentBack').onclick=()=>{stageTalentTools();document.body.classList.remove('in-talent');detail.innerHTML='';$('navLibrary')?.click();};
  detail.querySelectorAll('[data-related-id]').forEach(b=>b.addEventListener('click',()=>{
   const targetId=b.dataset.relatedId;
   if(libraryEntry(targetId))openLibraryItem(targetId);
@@ -1945,7 +1924,7 @@ function renderDatasetChart(ds){
     const firstTs=data[0].ts,lastTs=data[data.length-1].ts,timeSpan=lastTs-firstTs;
     const x=ts=>timeSpan===0?L:L+(ts-firstTs)/timeSpan*innerW,y=v=>T+innerH-(v-low)/(high-low||1)*innerH;
     const grid=Array.from({length:5},(_,i)=>{const v=low+(high-low)*i/4,yy=y(v);return '<line x1="'+L+'" y1="'+yy+'" x2="'+(W-R)+'" y2="'+yy+'" stroke="currentColor" opacity=".18"/><text x="'+(L-9)+'" y="'+(yy+4)+'" text-anchor="end" fill="currentColor" opacity=".82" font-size="11">'+escapeHtml(formatChartTick(v))+'</text>';}).join('');
-    const path=data.map((r,i)=>(i?'L':'M')+x(r.ts).toFixed(2)+' '+y(r[metric]).toFixed(2)).join(' ');
+    const path=['M'+L+' '+(T+innerH),...data.map(r=>'L'+x(r.ts).toFixed(2)+' '+y(r[metric]).toFixed(2))].join(' ');
     const hitTargets=data.map((r,i)=>'<circle tabindex="0" role="button" aria-label="'+escapeHtml(r.talentName+' '+label+' '+formatNumRec(r[metric]))+'" data-chart-index="'+i+'" cx="'+x(r.ts)+'" cy="'+y(r[metric])+'" r="9" fill="transparent" stroke="transparent"><title>'+escapeHtml(r.talentName+' · '+new Date(r.ts).toLocaleString()+' · '+label+': '+formatNumRec(r[metric]))+'</title></circle>').join('');
     const tickCount=Math.min(W<480?3:5,data.length);
     const dateTicks=Array.from({length:tickCount},(_,i)=>{const target=firstTs+timeSpan*i/Math.max(1,tickCount-1);return data.reduce((best,r)=>Math.abs(r.ts-target)<Math.abs(best.ts-target)?r:best,data[0]);}).filter((r,i,arr)=>i===0||r.ts!==arr[i-1].ts);
