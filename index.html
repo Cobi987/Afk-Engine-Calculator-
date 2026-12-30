@@ -4475,7 +4475,7 @@ function linkifyLibraryReferences(html,sourceId){
  TALENT_DB.forEach(item=>{
   if(item.id===sourceId)return;
   add(item.id,item.name);
-  (item.aliases||[]).forEach(alias=>add(item.id,alias));
+  (item.aliases||[]).forEach(alias=>{const value=String(alias).trim();if(value.length>=5&&(value.includes(" ")||value.length>=7))add(item.id,value);});
  });
  LIBRARY_CLASSIFICATIONS.forEach(item=>{
   if(item.id===sourceId)return;
