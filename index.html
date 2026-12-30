@@ -4499,14 +4499,14 @@ function linkifyLibraryReferences(html,sourceId){
   if(seen.has(key))return false;
   seen.add(key);return true;
  });
- const escapePattern=value=>value.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
+ const escapePattern=value=>String(value).replaceAll("\\","\\\\").replaceAll(".","\\.").replaceAll("+","\\+").replaceAll("*","\\*").replaceAll("?","\\?").replaceAll("^","\\^").replaceAll("$","\\$").replaceAll("{","\\{").replaceAll("}","\\}").replaceAll("(","\\(").replaceAll(")","\\)").replaceAll("|","\\|").replaceAll("[","\\[").replaceAll("]","\\]");
  const pattern=new RegExp("(^|[^A-Za-z0-9])("+unique.map(ref=>escapePattern(ref.match)).join("|")+")(?![A-Za-z0-9])","gi");
  const lookup=new Map(unique.map(ref=>[ref.match.toLowerCase(),ref]));
  const parts=String(html).split(/(<[^>]*>)/g);let insideAnchor=false;
  return parts.map(part=>{
   if(part.startsWith("<")){
-   if(/^<a(?:\\s|>)/i.test(part))insideAnchor=true;
-   if(/^<\\/a/i.test(part))insideAnchor=false;
+   if(/^<a(?:\s|>)/i.test(part))insideAnchor=true;
+   if(/^<\/a/i.test(part))insideAnchor=false;
    return part;
   }
   if(insideAnchor||!part)return part;
