@@ -226,6 +226,11 @@ body.in-library #libraryView,body.in-updates #updatesView{display:block}
 .dataset-summary-name{font-weight:800;color:#f0f5fc}
 .dataset-summary-tag{color:#75d2c7;font-size:13px}
 .dataset-summary-count{margin-left:auto;color:var(--muted);font-size:12px}
+.records-identity{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0}
+.records-identity img{width:25px;height:25px;object-fit:contain;image-rendering:pixelated;vertical-align:middle;flex:0 0 25px}
+.records-identity .records-skill-sprite{width:21px;height:21px;flex-basis:21px}
+.dataset-summary-tag .records-identity img{width:20px;height:20px;flex-basis:20px}
+.records-identity-separator{color:var(--muted);font-weight:700}
 .dataset-controls{display:flex;gap:8px;justify-content:flex-end;padding:10px 14px 0}
 .record-dataset .records-chart-panel{margin:12px 14px}
 .record-dataset .records-empty{padding:20px}
@@ -1847,9 +1852,15 @@ function createRecordsDataset(){
   recordsDatasets.push({id,name:'Dataset '+n,records:[],baselineId:null});
   activeDatasetId=id;recordsPages[id]=0;saveRecordsStore();renderRecordsUI();
 }
+function recordsIdentityMarkup(talentId,talentName,calculator){
+  const entry=libraryEntry(talentId)||{id:talentId||'',name:talentName||'Unknown talent'};
+  const classId=calculator==='Mining'?'class-mining':calculator==='Fishing'?'class-fishing':calculator==="Choppin'"?'class-choppin':calculator==='Class EXP'?'class-star-talent':'';
+  const skill=classId?libraryClass(classId):null;
+  return '<span class="records-identity">'+libraryImage(entry,'records-talent-sprite')+'<span>'+escapeHtml(talentName||entry.name||'Unknown talent')+'</span>'+(skill?'<span class="records-identity-separator">•</span>'+libraryImage(skill,'records-skill-sprite')+'<span>'+escapeHtml(skill.name)+'</span>':'')+'</span>';
+}
 function datasetTag(ds){
-  const talents=[...new Set(ds.records.map(r=>[r.talentName,r.calculator].filter(Boolean).join(' · ')).filter(Boolean))];
-  return talents.length===0?'No skill selected':talents.length===1?talents[0]:'Multiple talents / skills';
+  const keys=[...new Map(ds.records.map(r=>[(r.talentId||r.talentName||'unknown')+'|'+(r.calculator||''),r])).values()];
+  return keys.length===0?'No skill selected':keys.length===1?recordsIdentityMarkup(keys[0].talentId,keys[0].talentName,keys[0].calculator):keys.map(r=>recordsIdentityMarkup(r.talentId,r.talentName,r.calculator)).join(' ');
 }
 function renameRecordsDataset(id){
   const ds=recordsDatasets.find(x=>x.id===id);if(!ds)return;
@@ -2049,7 +2060,7 @@ function renderDatasetTable(ds){
     const ed=Number.isFinite(c.expPct)?'<div class="rec-diff '+(c.expPct>0?'pos':c.expPct<0?'neg':'')+'">'+(c.expPct>0?'+':'')+c.expPct.toFixed(2)+'%</div>':'';
     const ced=Number.isFinite(c.classExpPct)?'<div class="rec-diff '+(c.classExpPct>0?'pos':c.classExpPct<0?'neg':'')+'">'+(c.classExpPct>0?'+':'')+c.classExpPct.toFixed(2)+'%</div>':'';
     const history=getPostBaselineHistory(r);const post=history.length?'<div class="rec-diff">'+history.map((p,i)=>'Post-baseline #'+(i+1)+' · Lv '+escapeHtml(p.level)+(Number.isFinite(p.resource)?' · '+formatNumRec(p.resource)+' '+escapeHtml(p.resourceLabel||'resource/hr'):'')+(Number.isFinite(p.logs)?' · '+formatNumRec(p.logs)+' logs/hr':'')+(Number.isFinite(p.exp)?' · '+formatNumRec(p.exp)+' EXP/hr':'')).join('<br>')+'</div>':'';
-    return '<tr><td><input type="checkbox" class="rec-check" data-dsid="'+escapeHtml(ds.id)+'" data-rid="'+escapeHtml(r.id)+'"></td><td>'+escapeHtml(r.local||new Date(r.ts).toLocaleString())+'<div class="rec-diff">'+escapeHtml(r.source||'')+'</div></td><td><b>'+escapeHtml(r.talentName||'Unknown talent')+'</b><div class="rec-diff">'+escapeHtml(r.calculator||'')+'</div></td><td>Disp '+escapeHtml(r.disp)+'<div class="rec-diff">Inv '+(Number.isFinite(r.inv)?r.inv.toFixed(0):'—')+' · O '+(r.over||0)+'</div>'+post+'</td><td>'+formatNumRec(r.resource)+' '+escapeHtml(r.resourceLabel||'')+rd+'</td><td>'+formatNumRec(r.exp)+ed+'</td><td>'+formatNumRec(r.classExp)+ced+'</td><td><span class="rec-class '+cls+'">'+label+'</span></td><td><button type="button" class="rec-btn rec-del-one" data-dsid="'+escapeHtml(ds.id)+'" data-rid="'+escapeHtml(r.id)+'">✕</button></td></tr>';
+    return '<tr><td><input type="checkbox" class="rec-check" data-dsid="'+escapeHtml(ds.id)+'" data-rid="'+escapeHtml(r.id)+'"></td><td>'+escapeHtml(r.local||new Date(r.ts).toLocaleString())+'<div class="rec-diff">'+escapeHtml(r.source||'')+'</div></td><td>'+recordsIdentityMarkup(r.talentId,r.talentName,r.calculator)+'</td><td>Disp '+escapeHtml(r.disp)+'<div class="rec-diff">Inv '+(Number.isFinite(r.inv)?r.inv.toFixed(0):'—')+' · O '+(r.over||0)+'</div>'+post+'</td><td>'+formatNumRec(r.resource)+' '+escapeHtml(r.resourceLabel||'')+rd+'</td><td>'+formatNumRec(r.exp)+ed+'</td><td>'+formatNumRec(r.classExp)+ced+'</td><td><span class="rec-class '+cls+'">'+label+'</span></td><td><button type="button" class="rec-btn rec-del-one" data-dsid="'+escapeHtml(ds.id)+'" data-rid="'+escapeHtml(r.id)+'">✕</button></td></tr>';
   }).join('');
   tbody.querySelectorAll('.rec-del-one').forEach(btn=>btn.onclick=()=>{
     if(!confirm('Delete this snapshot?'))return;
@@ -2076,7 +2087,7 @@ function renderRecordsUI(){
   if(newBtn){newBtn.textContent='+ New Dataset ('+recordsDatasets.length+'/3)';newBtn.disabled=recordsDatasets.length>=3;}
   root.innerHTML=recordsDatasets.map((ds,i)=>{
     const tag=datasetTag(ds),count=ds.records.length;
-    return '<details class="record-dataset" data-dsid="'+escapeHtml(ds.id)+'" '+(openIds.has(ds.id)||i===0?'open':'')+'><summary><span class="dataset-summary-name">'+escapeHtml(ds.name)+'</span><span class="dataset-summary-tag">'+escapeHtml(tag)+'</span><span class="dataset-summary-count">'+count+' snapshots</span><button type="button" class="rec-btn dataset-header-action" data-ds-action="rename" data-dsid="'+escapeHtml(ds.id)+'">Rename</button><button type="button" class="rec-btn dataset-header-action" data-ds-action="delete" data-dsid="'+escapeHtml(ds.id)+'">Delete</button></summary><section class="records-chart-panel"><div class="records-chart-head"><div><h3>Progress history</h3><p class="muted">This chart uses only snapshots saved in this dataset.</p></div><select aria-label="Chart metric" id="recChartMetric-'+escapeHtml(ds.id)+'"><option value="resource">Resource/hr</option><option value="exp">EXP/hr</option><option value="classExp">Class EXP/hr</option></select></div><div class="records-chart" id="recordsChart-'+escapeHtml(ds.id)+'" role="img" aria-label="Dataset progress history"><p class="muted">Save snapshots to build a progress chart.</p></div><div class="records-chart-detail" id="recordsChartDetail-'+escapeHtml(ds.id)+'">Select a chart point to inspect its saved measurement.</div></section><div class="records-empty" id="recordsEmpty-'+escapeHtml(ds.id)+'">No snapshots in this dataset yet.</div><div class="records-table-wrap" id="recordsTableWrap-'+escapeHtml(ds.id)+'" style="display:none"><table class="records-table"><thead><tr><th>Select</th><th>Date / Time</th><th>Talent</th><th>Level / Inv</th><th>Resource/hr</th><th>EXP/hr</th><th>Class EXP/hr</th><th>vs Baseline</th><th></th></tr></thead><tbody id="recordsTbody-'+escapeHtml(ds.id)+'"></tbody></table></div><div class="records-pager" id="recordsPager-'+escapeHtml(ds.id)+'"></div></details>';
+    return '<details class="record-dataset" data-dsid="'+escapeHtml(ds.id)+'" '+(openIds.has(ds.id)||i===0?'open':'')+'><summary><span class="dataset-summary-name">'+escapeHtml(ds.name)+'</span><span class="dataset-summary-tag">'+tag+'</span><span class="dataset-summary-count">'+count+' snapshots</span><button type="button" class="rec-btn dataset-header-action" data-ds-action="rename" data-dsid="'+escapeHtml(ds.id)+'">Rename</button><button type="button" class="rec-btn dataset-header-action" data-ds-action="delete" data-dsid="'+escapeHtml(ds.id)+'">Delete</button></summary><section class="records-chart-panel"><div class="records-chart-head"><div><h3>Progress history</h3><p class="muted">This chart uses only snapshots saved in this dataset.</p></div><select aria-label="Chart metric" id="recChartMetric-'+escapeHtml(ds.id)+'"><option value="resource">Resource/hr</option><option value="exp">EXP/hr</option><option value="classExp">Class EXP/hr</option></select></div><div class="records-chart" id="recordsChart-'+escapeHtml(ds.id)+'" role="img" aria-label="Dataset progress history"><p class="muted">Save snapshots to build a progress chart.</p></div><div class="records-chart-detail" id="recordsChartDetail-'+escapeHtml(ds.id)+'">Select a chart point to inspect its saved measurement.</div></section><div class="records-empty" id="recordsEmpty-'+escapeHtml(ds.id)+'">No snapshots in this dataset yet.</div><div class="records-table-wrap" id="recordsTableWrap-'+escapeHtml(ds.id)+'" style="display:none"><table class="records-table"><thead><tr><th>Select</th><th>Date / Time</th><th>Talent</th><th>Level / Inv</th><th>Resource/hr</th><th>EXP/hr</th><th>Class EXP/hr</th><th>vs Baseline</th><th></th></tr></thead><tbody id="recordsTbody-'+escapeHtml(ds.id)+'"></tbody></table></div><div class="records-pager" id="recordsPager-'+escapeHtml(ds.id)+'"></div></details>';
   }).join('');
   root.querySelectorAll('[data-ds-action="rename"]').forEach(b=>b.onclick=e=>{e.preventDefault();e.stopPropagation();renameRecordsDataset(b.dataset.dsid);});
   root.querySelectorAll('[data-ds-action="delete"]').forEach(b=>b.onclick=e=>{e.preventDefault();e.stopPropagation();deleteRecordsDataset(b.dataset.dsid);});
