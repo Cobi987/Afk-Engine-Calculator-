@@ -1128,37 +1128,45 @@ function initRegistryCarousel(){
  const clone=s=>{const c=s.cloneNode(true);c.classList.remove('active');c.dataset.carouselClone='true';return c;};
  track.innerHTML='';baseSlides.forEach(s=>track.appendChild(clone(s)));baseSlides.forEach(s=>track.appendChild(s));baseSlides.forEach(s=>track.appendChild(clone(s)));
  const slides=[...track.querySelectorAll('.talent-slide')];
- // Derive each slide's aura from its sprite artwork. If cross-origin pixel
- // sampling is unavailable, use a known talent colour or a neutral fallback.
- const auraFallback={
-  'big-pick':'#b65aff',
-  'worming-undercover':'#e18a4a',
-  'log-on-logs':'#a9783a',
-  'attacks-on-simmer':'#368bca'
- };
+ // Match each aura to the sprite's dominant saturated colour.
+ // Blue is the consistent fallback when the image host blocks canvas sampling.
+ const auraFallback='#368bca';
  const auraBySource=new Map();
  function setSlideAura(slide,color){
   const rgb=color.match(/\d+/g)?.slice(0,3).map(Number);
   if(!rgb||rgb.length!==3)return;
   const [r,g,b]=rgb;
-  slide.style.setProperty('--sprite-aura',`rgba(${r},${g},${b},.88)`);
-  slide.style.setProperty('--sprite-aura-soft',`rgba(${r},${g},${b},.38)`);
+  slide.style.setProperty('--sprite-aura',\`rgba(\${r},\${g},\${b},.88)\`);
+  slide.style.setProperty('--sprite-aura-soft',\`rgba(\${r},\${g},\${b},.38)\`);
  }
  function dominantSpriteColor(image){
-  const canvas=document.createElement('canvas');canvas.width=32;canvas.height=32;
+  const canvas=document.createElement('canvas');canvas.width=48;canvas.height=48;
   const ctx=canvas.getContext('2d',{willReadFrequently:true});
-  ctx.drawImage(image,0,0,32,32);
-  const pixels=ctx.getImageData(0,0,32,32).data,bins=new Map();
+  ctx.drawImage(image,0,0,48,48);
+  const pixels=ctx.getImageData(0,0,48,48).data,bins=new Map();
   for(let i=0;i<pixels.length;i+=4){
-   const [r,g,b,a]=pixels.slice(i,i+4);if(a<100)continue;
-   const max=Math.max(r,g,b),min=Math.min(r,g,b),sat=max?((max-min)/max):0;
+   const r=pixels[i],g=pixels[i+1],b=pixels[i+2],a=pixels[i+3];
+   if(a<100)continue;
+   const max=Math.max(r,g,b),min=Math.min(r,g,b),delta=max-min;
+   const sat=max?delta/max:0;
    if(sat<.2||max<38||min>238)continue;
-   const key=[r>>4,g>>4,b>>4].join(',');
-   bins.set(key,(bins.get(key)||0)+1);
+   let hue=0;
+   if(delta){
+    if(max===r)hue=60*(((g-b)/delta)%6);
+    else if(max===g)hue=60*((b-r)/delta+2);
+    else hue=60*((r-g)/delta+4);
+   }
+   if(hue<0)hue+=360;
+   const key=Math.floor(hue/15);
+   const bin=bins.get(key)||{score:0,r:0,g:0,b:0};
+   const weight=.65+sat*.7;
+   bin.score+=weight;bin.r+=r*weight;bin.g+=g*weight;bin.b+=b*weight;
+   bins.set(key,bin);
   }
-  let best='',count=0;for(const [key,n] of bins){if(n>count){best=key;count=n;}}
+  let best=null;
+  for(const bin of bins.values())if(!best||bin.score>best.score)best=bin;
   if(!best)return null;
-  return '#'+best.split(',').map(v=>Number(v)*16+8).map(v=>v.toString(16).padStart(2,'0')).join('');
+  return '#'+[best.r,best.g,best.b].map(v=>Math.round(v/best.score).toString(16).padStart(2,'0')).join('');
  }
  const slidesBySource=new Map();
  slides.forEach(slide=>{
@@ -1166,8 +1174,7 @@ function initRegistryCarousel(){
   const source=img.currentSrc||img.src;if(!source)return;
   if(!slidesBySource.has(source))slidesBySource.set(source,[]);
   slidesBySource.get(source).push(slide);
-  const fallback=auraFallback[slide.dataset.entryId]||'#75c8ff';
-  setSlideAura(slide,fallback);
+  setSlideAura(slide,auraFallback);
  });
  slidesBySource.forEach((matchingSlides,source)=>{
   if(auraBySource.has(source)){
@@ -1176,10 +1183,10 @@ function initRegistryCarousel(){
   const probe=new Image();probe.crossOrigin='anonymous';
   probe.onload=()=>{
    let color=null;try{color=dominantSpriteColor(probe);}catch(error){/* Canvas access can be blocked by image-host CORS. */}
-   color=color||auraFallback[matchingSlides[0]?.dataset.entryId]||'#75c8ff';
+   color=color||auraFallback;
    auraBySource.set(source,color);matchingSlides.forEach(slide=>setSlideAura(slide,color));
   };
-  probe.onerror=()=>{const color=auraFallback[matchingSlides[0]?.dataset.entryId]||'#75c8ff';auraBySource.set(source,color);matchingSlides.forEach(slide=>setSlideAura(slide,color));};
+  probe.onerror=()=>{auraBySource.set(source,auraFallback);matchingSlides.forEach(slide=>setSlideAura(slide,auraFallback));};
   probe.src=source;
  });
  const savedCarousel=(()=>{try{return JSON.parse(localStorage.getItem('afkEngineRefreshState_v1')||'null')?.activeCarousel||'';}catch(e){return '';}})();const savedCarouselIndex=baseSlides.findIndex(slide=>slide.dataset.entryId===savedCarousel);let index=count+(savedCarouselIndex>=0?savedCarouselIndex:0),paused=false,timer=null,dragging=false,dragStart=0,dragOffset=0;
