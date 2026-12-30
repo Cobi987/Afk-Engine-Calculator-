@@ -4475,6 +4475,11 @@ function linkifyLibraryReferences(html,sourceId){
  if(sourceId!=="class-cards")targets.push({id:"class-cards",name:"card pool",label:"Card Pool"});
  if(sourceId!=="class-statues")targets.push({id:"class-statues",name:"statue system",label:"Statue System"});
  if(sourceId!=="ref-anvil-1"){targets.push({id:"ref-anvil-1",name:"Anvil",label:"Anvil"});targets.push({id:"ref-anvil-1",name:"Anvil 1",label:"Anvil 1"});}
+ if(sourceId!=="class-vials"){targets.push({id:"class-vials",name:"Alchemy Vials",label:"Alchemy Vials"});targets.push({id:"class-vials",name:"Vial",label:"Vial"});}
+ if(sourceId!=="class-vial-bonus")targets.push({id:"class-vial-bonus",name:"Vial Bonuses",label:"Vial Bonuses"});
+ if(sourceId!=="class-recipe")targets.push({id:"class-recipe",name:"Recipes",label:"Recipes"});
+ if(sourceId!=="class-star-talent")targets.push({id:"class-star-talent",name:"Star Talent",label:"Star Talent"});
+ if(sourceId!=="class-cards")targets.push({id:"class-cards",name:"Card",label:"Card"});
  targets.sort((a,b)=>b.name.length-a.name.length);
  const parts=String(html).split(/(<[^>]*>)/g);let insideAnchor=false;
  return parts.map(part=>{
