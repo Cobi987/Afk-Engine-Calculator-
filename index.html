@@ -349,17 +349,17 @@ body.in-library #homeScreen,body.in-library #homeScreen .carousel-shell,body.in-
 #libraryView.library-search-only{min-height:calc(100vh - 54px);display:none;padding:0 16px 40px;}
 body.in-library #libraryView.library-search-only{display:block;}
 .library-search-wrap{width:min(760px,100%);margin:0 auto;padding-top:clamp(28px,5vh,48px);}
-.library-search-bar{display:flex;align-items:center;gap:12px;width:100%;padding:10px 16px;border:1px solid var(--line,rgba(255,255,255,.16));border-radius:16px;background:rgba(12,19,31,.92);box-shadow:0 10px 32px rgba(0,0,0,.24);}
+.library-search-bar{display:flex;flex-wrap:wrap;align-items:center;gap:12px;width:100%;padding:10px 16px;border:1px solid var(--line,rgba(255,255,255,.16));border-radius:16px;background:rgba(12,19,31,.92);box-shadow:0 10px 32px rgba(0,0,0,.24);}
 .library-search-icon{width:30px;height:30px;object-fit:contain;flex:0 0 30px;}
 .library-search-bar .library-search-panel{display:contents;}
-.library-search-bar .library-search-row{display:flex;flex:1;min-width:0;margin:0;}
-.library-search-bar #librarySearchInput{width:100%;min-width:0;border:0!important;outline:0!important;background:transparent!important;box-shadow:none!important;padding:8px 0!important;font-size:16px;}
+.library-search-bar .library-search-row{display:flex;flex:1 1 240px;min-width:180px;margin:0;position:relative;z-index:2;}
+.library-search-bar #librarySearchInput{flex:1 1 240px;width:100%;min-width:180px;position:relative;z-index:2;border:0!important;outline:0!important;background:transparent!important;box-shadow:none!important;padding:8px 0!important;font-size:16px;}
 #librarySearchResults:empty,#librarySearchDetail:empty{display:none;}
 #librarySearchResults,#librarySearchDetail{margin-top:16px;}
 #calculatorWorkspace{width:100%;max-width:1100px;margin:0 auto;padding:22px 12px 40px;overflow:visible;}
 #homeScreen{overflow:visible;}
 #homeScreen .home-title{flex:0 0 auto;}
-@media(max-width:900px){.library-search-wrap{padding-top:clamp(28px,5vh,48px)}.library-search-bar{padding:8px 12px}.library-search-icon{width:26px;height:26px;flex-basis:26px}}
+@media(max-width:900px){.library-search-wrap{padding-top:clamp(28px,5vh,48px)}.library-search-bar{flex-wrap:wrap;padding:8px 12px}.library-search-icon{width:26px;height:26px;flex-basis:26px}.library-search-bar .library-search-row{flex:1 1 calc(100% - 48px);width:calc(100% - 48px);min-width:0}.library-search-bar #librarySearchInput{flex:1 1 180px;min-width:0;width:100%}.library-mode-row{width:100%;justify-content:flex-end}}
 
 /* Requested AFK Engine presentation */
 .site-nav .nav-icon{width:22px;height:22px;vertical-align:middle;margin-right:6px;image-rendering:pixelated}
