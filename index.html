@@ -4148,8 +4148,12 @@ function activateMobSprite(sprite){
  const name=sprite.alt||sprite.closest('.talent-slide')?.querySelector('.talent-name')?.textContent||'Monster';
  sprite.setAttribute('aria-label',name+' defeated');
  const deathUrl='https://idleontoolbox.com/monsters/'+folder+'/death.gif';
- mobGifDurationMs(deathUrl).catch(()=>1500).then(duration=>{
-  sprite.src=deathUrl;
+ const imageReady=new Promise(resolve=>{
+  sprite.addEventListener('load',resolve,{once:true});
+  sprite.addEventListener('error',resolve,{once:true});
+ });
+ sprite.src=deathUrl;
+ Promise.all([mobGifDurationMs(deathUrl).catch(()=>1500),imageReady]).then(([duration])=>{
   setTimeout(()=>{
    sprite.style.opacity='0';
    setTimeout(()=>{
