@@ -2179,7 +2179,8 @@ $('ocrMode').dispatchEvent(new Event('change'));
    scrollX:window.scrollX||0,scrollY:window.scrollY||0,
    results:[...document.querySelectorAll('.result,[id$="Result"],[id$="Status"],#ocrDetails,#ocrStatus')].filter(el=>el.id).map(el=>[el.id,el.innerHTML]),
    openDatasets:[...document.querySelectorAll('details.record-dataset[open]')].map(el=>el.dataset.dsid),
-   chartMetrics:[...document.querySelectorAll('[id^="recChartMetric-"]')].map(el=>[el.id,el.value])
+   chartMetrics:[...document.querySelectorAll('[id^="recChartMetric-"]')].map(el=>[el.id,el.value]),
+   latestCalculatedSnapshot:latestCalculatedSnapshot?{...latestCalculatedSnapshot}:null
   };
   return state;
  }
@@ -2204,6 +2205,8 @@ $('ocrMode').dispatchEvent(new Event('change'));
  }
  function restoreState(){
   const state=safeParse(localStorage.getItem(KEY));if(!state||typeof state!=='object')return;
+  const savedSnapshot=state.latestCalculatedSnapshot;
+  latestCalculatedSnapshot=savedSnapshot&&typeof savedSnapshot==='object'&&typeof savedSnapshot.talentId==='string'&&[savedSnapshot.resource,savedSnapshot.exp,savedSnapshot.classExp].some(Number.isFinite)?{...savedSnapshot}:null;
   restoring=true;
   try{
    if(state.librarySearchMode)setLibrarySearchMode(state.librarySearchMode);
