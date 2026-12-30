@@ -603,6 +603,27 @@ input:focus,select:focus,textarea:focus{
 .library-search-preview-head img,.library-search-panel h2 img,.library-empty-hint img{
   image-rendering:pixelated;
 }
+/* Fine-detail refinement: smaller pixel cuts, hairline frames, and lighter depth. */
+:root{--pixel-corner:3px}
+button,input,select,textarea,.exp-custom-e-button{
+  border-width:1px!important;
+  clip-path:polygon(0 var(--pixel-corner),var(--pixel-corner) var(--pixel-corner),var(--pixel-corner) 0,calc(100% - var(--pixel-corner)) 0,calc(100% - var(--pixel-corner)) var(--pixel-corner),100% var(--pixel-corner),100% calc(100% - var(--pixel-corner)),calc(100% - var(--pixel-corner)) calc(100% - var(--pixel-corner)),calc(100% - var(--pixel-corner)) 100%,var(--pixel-corner) 100%,var(--pixel-corner) calc(100% - var(--pixel-corner)),0 calc(100% - var(--pixel-corner)))!important;
+}
+button{box-shadow:inset 0 1px 0 rgba(255,225,138,.22),inset 0 -1px 0 rgba(0,0,0,.2),0 2px 0 var(--pixel-shadow)!important}
+input,select,textarea{border-width:1px!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.035),inset 0 -1px 0 rgba(0,0,0,.2)!important}
+input:focus,select:focus,textarea:focus{outline:1px solid color-mix(in srgb,var(--accent,var(--pixel-blue)) 48%,transparent)!important;outline-offset:1px}
+.exp-custom-e-button,.exp-converter-suffix-buttons button,.exp-exponent-options button,.exp-exponent-popup-head button{border-width:1px!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 1px 0 var(--pixel-shadow)!important}
+.exp-exponent-popup,.library-search-preview-card,#didYouKnowModal .modal-card{border-width:1px!important;box-shadow:0 2px 0 var(--pixel-shadow),inset 0 1px 0 rgba(255,255,255,.035),0 10px 28px #0008!important}
+.card,.hero,.result,.formula,.notice,.exp-converter-calculator,.library-search-panel,.library-related-item,.library-result,.record-dataset,.records-save-bar,.records-chart-panel,.records-table-wrap,.guide-step,.baseline-tip,.ocr-debug,.scanner-card,.talent-slide,.modal-card,.formula-branch-card,.formula-detail,.talent-detail-card,.baseline-target-side,.post-baseline-panel,.baseline-variance-warning,.library-research-guide,.library-guide-card,.library-guide-results,.library-guide-search,.records-snapshot-summary,.records-chart-detail,.library-search-bar{
+  border-radius:0!important;border-width:1px!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.035),0 2px 0 rgba(0,0,0,.28)!important;
+}
+.pill,.badge,.tag,.dataset-summary-tag,.rec-class,.baseline-flag,.guide-tag{border-radius:0!important;border-width:1px!important;box-shadow:0 1px 0 rgba(0,0,0,.28)!important}
+.site-nav button,.library-mode-row button,.library-search-row button,.records-actions button,.rec-btn,.formula-mode-toggle button,.formula-back,.talent-detail-actions button,.carousel-controls button,.exp-converter-suffix-buttons button,.exp-exponent-options button{border-radius:0!important;border-width:1px!important}
+.site-nav button.active,.exp-converter-suffix-buttons button.active,.exp-exponent-options button.active,.formula-mode-toggle button.active{box-shadow:inset 0 -1px 0 rgba(0,0,0,.2),0 1px 0 var(--pixel-shadow)!important}
+button:focus-visible{outline:1px solid var(--pixel-gold-light)!important;outline-offset:2px}
+.section-title,.card h2,.formula-detail h2,.talent-detail-card h2{text-shadow:1px 1px 0 rgba(0,0,0,.45)}
+.metric,.records-table-wrap th,.records-table-wrap td{border-color:rgba(82,108,131,.48)}
 button:focus-visible{outline:3px solid var(--pixel-gold-light)!important;outline-offset:3px}
 @media(prefers-reduced-motion:reduce){
   button,input,select,textarea{transition:none!important}
