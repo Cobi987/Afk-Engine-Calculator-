@@ -4493,7 +4493,9 @@ function libraryGeneralInfo(entry){
  const linked=linkifyLibraryReferences(info,entry.id);
  const drop=MOB_BASE_DROPS[entry.id];
  if(!drop)return linked;
- return linked+' Main base drop: <img src="https://idleontoolbox.com/data/'+drop.sprite+'.png" alt="" aria-hidden="true" style="width:28px;height:28px;object-fit:contain;vertical-align:middle;image-rendering:pixelated;margin:0 4px;">'+escapeHtml(drop.name)+'.';
+ const dropEntry=TALENT_DB.find(item=>item.name.toLowerCase()===String(drop.name).toLowerCase());
+ const dropReference=dropEntry?libraryReferenceMarkup(dropEntry):'<img src="https://idleontoolbox.com/data/'+drop.sprite+'.png" alt="" aria-hidden="true" style="width:28px;height:28px;object-fit:contain;vertical-align:middle;image-rendering:pixelated;margin:0 4px;">'+escapeHtml(drop.name);
+ return linked+' Main base drop: '+dropReference+'.';
 }
 const LIBRARY_WIKI_REFERENCES={
  'big-pick':{url:"https://idleontoolbox.com/wiki/talent/big-pick",label:"Big Pick"},
