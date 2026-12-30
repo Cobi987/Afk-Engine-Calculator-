@@ -4463,7 +4463,7 @@ function linkifyLibraryReferences(html,sourceId){
  const targets=[];
  TALENT_DB.forEach(item=>{if(item.id!==sourceId&&item.name)targets.push({id:item.id,name:item.name});});
  LIBRARY_CLASSIFICATIONS.forEach(item=>{if(item.id!==sourceId&&item.name)targets.push({id:item.id,name:item.name});});
- targets.push({id:"forest-fibre-card",name:"Forest Tree Card"});
+ if(sourceId!=="forest-fibre-card")targets.push({id:"forest-fibre-card",name:"Forest Tree Card"});
  targets.sort((a,b)=>b.name.length-a.name.length);
  const parts=String(html).split(/(<[^>]*>)/g);let insideAnchor=false;
  return parts.map(part=>{
@@ -4473,12 +4473,11 @@ function linkifyLibraryReferences(html,sourceId){
    return part;
   }
   if(insideAnchor||!part)return part;
-  let out=part;
-  targets.forEach(ref=>{
-   const target=libraryReferenceTarget(ref.id);if(!target)return;
-   const escaped=ref.name;
-   const pattern=new RegExp("(^|[^A-Za-z0-9])("+escaped+")(?![A-Za-z0-9])","gi");
-   out=out.replace(pattern,(match,prefix)=>prefix+libraryReferenceMarkup(target));
+  const lookup=new Map(targets.map(ref=>[ref.name.toLowerCase(),libraryReferenceTarget(ref.id)]));
+  const pattern=new RegExp("(^|[^A-Za-z0-9])("+targets.map(ref=>ref.name).join("|")+")(?![A-Za-z0-9])","gi");
+  const out=part.replace(pattern,(match,prefix,name)=>{
+   const target=lookup.get(name.toLowerCase());
+   return prefix+(target?libraryReferenceMarkup(target):name);
   });
   return out;
  }).join("");
