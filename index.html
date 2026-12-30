@@ -173,7 +173,10 @@ body.in-library #libraryView,body.in-updates #updatesView{display:block}
 #librarySearchResults{margin-top:12px}
 .library-search-clear{padding:7px 10px!important;font-size:13px!important}
 #librarySearchRecent{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:10px}
-.library-recent-label{width:100%;color:var(--muted);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+.library-recent-head{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.library-recent-label{color:var(--muted);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+.library-recent-clear{border:0;background:transparent;color:var(--muted);font:700 11px system-ui;cursor:pointer;text-decoration:underline;text-underline-offset:2px;padding:3px 0}
+.library-recent-clear:hover{color:var(--accent)}
 .library-recent-chip{border:1px solid var(--line);border-radius:20px;background:var(--panel2);color:var(--muted);padding:5px 10px;font:600 12px system-ui;cursor:pointer}
 .library-recent-chip:hover{border-color:var(--accent);color:var(--accent)}
 .library-search-preview{position:fixed;z-index:10000;inset:0;background:rgba(3,8,15,.62);display:flex;align-items:flex-end;justify-content:center;padding:12px}
@@ -1700,7 +1703,7 @@ function rememberLibrarySearch(query){
 function renderRecentLibrarySearches(){
  const host=$('librarySearchRecent');if(!host)return;
  const recent=getRecentLibrarySearches();
- host.innerHTML=recent.length?'<div class="library-recent-label">Recent searches</div>'+recent.map(q=>'<button type="button" class="library-recent-chip" data-recent-query="'+escapeHtml(q)+'">'+escapeHtml(q)+'</button>').join(''):'';
+ host.innerHTML=recent.length?'<div class="library-recent-head"><div class="library-recent-label">Recent searches</div><button type="button" class="library-recent-clear" data-clear-recent-searches>Clear recent search history</button></div>'+recent.map(q=>'<button type="button" class="library-recent-chip" data-recent-query="'+escapeHtml(q)+'">'+escapeHtml(q)+'</button>').join(''):'';
 }
 function showLibrarySearchPreview(item,isClass=false){
  const host=$('librarySearchPreview');if(!host||!item)return;
@@ -2348,7 +2351,7 @@ async function importRecordsBackup(file){
     });
   }
   if(clear)clear.addEventListener('click',()=>{if(input){input.value='';renderLibrarySearch();input.focus();}});
-  $('librarySearchRecent')?.addEventListener('click',e=>{const chip=e.target.closest('[data-recent-query]');if(chip&&input){input.value=chip.dataset.recentQuery||'';renderLibrarySearch();}});
+  $('librarySearchRecent')?.addEventListener('click',e=>{const clearRecent=e.target.closest('[data-clear-recent-searches]');if(clearRecent){if(!confirm('Are you sure you want to clear your recent search history?'))return;try{localStorage.removeItem(LIBRARY_RECENT_SEARCHES_KEY);}catch(err){}renderRecentLibrarySearches();return;}const chip=e.target.closest('[data-recent-query]');if(chip&&input){input.value=chip.dataset.recentQuery||'';renderLibrarySearch();}});
   $('librarySearchResults')?.addEventListener('keydown',e=>{
     const buttons=[...$('librarySearchResults').querySelectorAll('.library-result')],i=buttons.indexOf(e.target.closest('.library-result'));
     if(i<0)return;
