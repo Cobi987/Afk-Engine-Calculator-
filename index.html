@@ -1675,7 +1675,7 @@ function openLibraryItem(id){
  stageTalentTools();
  $('navLibrary')?.click();
  document.body.classList.add('in-talent');
- const detail=$('librarySearchDetail'),links=libraryRelationsFor(id);
+ const detail=$('librarySearchDetail'),links=libraryRelationsFor(id);detail.dataset.currentLibraryId=id;detail.dataset.currentLibraryType='entry';
  const related=links.length?links.map(r=>{
   const target=libraryEntry(r.targetId)||libraryClass(r.targetId);if(!target)return '';
   return '<button class="library-related-item" type="button" data-related-id="'+target.id+'">'+libraryImage(target)+'<span class="library-related-copy"><strong>'+target.name+'</strong><small>'+r.type+' · '+r.reason+'</small></span></button>';
@@ -1702,7 +1702,7 @@ function openLibraryClassification(id){
  stageTalentTools();
  $('navLibrary')?.click();
  document.body.classList.add('in-talent');
- const detail=$('librarySearchDetail');
+ const detail=$('librarySearchDetail');detail.dataset.currentLibraryId=id;detail.dataset.currentLibraryType='classification';
  const members=c.members.map(mid=>libraryEntry(mid)).filter(Boolean);
  const links=libraryRelationsFor(id);
  const related=links.length?links.map(r=>{
@@ -2093,6 +2093,118 @@ async function importRecordsBackup(file){
 })();
 
 
+
+/* === Site-wide refresh survival ===
+   Persists user-editable state locally on this device. Records retain their
+   existing dedicated storage format; this layer preserves the surrounding UI.
+*/
+(function initRefreshSurvival(){
+ const KEY='afkEngineRefreshState_v1';
+ let saveTimer=null,restoring=false;
+ const safeParse=raw=>{try{return raw?JSON.parse(raw):null;}catch(e){return null;}};
+ const controlKey=(el,index)=>el.id?'id:'+el.id:el.name?'name:'+el.name+':'+index:'index:'+index;
+ function collectState(){
+  const controls=[...document.querySelectorAll('input,select,textarea')];
+  const values={};
+  controls.forEach((el,i)=>{
+   if(el.type==='file'||el.type==='password')return;
+   const key=controlKey(el,i);
+   values[key]={tag:el.tagName,type:el.type||'',value:el.value,checked:('checked'in el)?el.checked:undefined,
+    selected:el.tagName==='SELECT'&&el.multiple?[...el.options].map(o=>o.selected):undefined};
+  });
+  const details=[...document.querySelectorAll('details[id]')].map(el=>[el.id,el.open]);
+  const hidden=[...document.querySelectorAll('[id].hidden')].map(el=>el.id);
+  const page=document.body.classList.contains('in-records')?'records':
+   document.body.classList.contains('in-updates')?'updates':
+   document.body.classList.contains('in-formulae')?'formulae':
+   document.body.classList.contains('in-library')?'library':'home';
+  const libraryDetail=$('librarySearchDetail'),formulaDetail=$('formulaDetail');
+  const activeTab=document.querySelector('.tab.active')?.dataset.tab||'all';
+  const activeCarousel=document.querySelector('#carouselTrack .talent-slide.active:not([data-carousel-clone])')?.dataset.entryId||'';
+  const state={
+   page,activeNav:document.querySelector('.site-nav button.active')?.id||'navHome',
+   libraryId:libraryDetail?.dataset.currentLibraryId||'',
+   libraryType:libraryDetail?.dataset.currentLibraryType||'',
+   formulaBranch:formulaDetail?.dataset.currentFormulaBranch||'',
+   formulaMode:formulaDetail?.dataset.currentFormulaMode||'noob',
+   librarySearchMode:document.querySelector('#libraryEntriesMode.active')?'entries':'classes',
+   activeTab,activeCarousel,values,details,hidden,
+   scrollX:window.scrollX||0,scrollY:window.scrollY||0,
+   openDatasets:[...document.querySelectorAll('details.record-dataset[open]')].map(el=>el.dataset.dsid),
+   chartMetrics:[...document.querySelectorAll('[id^="recChartMetric-"]')].map(el=>[el.id,el.value])
+  };
+  return state;
+ }
+ function saveState(){
+  if(restoring)return;
+  try{localStorage.setItem(KEY,JSON.stringify(collectState()));}catch(e){console.warn('Refresh state could not be saved:',e);}
+ }
+ function scheduleSave(){
+  if(restoring)return;
+  clearTimeout(saveTimer);saveTimer=setTimeout(saveState,120);
+ }
+ function applyControlValues(state){
+  const saved=state?.values||{},controls=[...document.querySelectorAll('input,select,textarea')];
+  controls.forEach((el,i)=>{
+   if(el.type==='file'||el.type==='password')return;
+   const item=saved[controlKey(el,i)];if(!item)return;
+   if(el.tagName==='SELECT'&&el.multiple&&Array.isArray(item.selected)){
+    [...el.options].forEach((o,j)=>o.selected=!!item.selected[j]);
+   }else if(el.type==='checkbox'||el.type==='radio')el.checked=!!item.checked;
+   else if(item.value!==undefined)el.value=item.value;
+  });
+ }
+ function restoreState(){
+  const state=safeParse(localStorage.getItem(KEY));if(!state||typeof state!=='object')return;
+  restoring=true;
+  try{
+   if(state.page==='library'){
+    $('navLibrary')?.click();
+    if(state.libraryId){
+     if(state.libraryType==='classification')openLibraryClassification(state.libraryId);
+     else openLibraryItem(state.libraryId);
+    }
+   }else if(state.page==='records')$('navRecords')?.click();
+   else if(state.page==='updates')$('navUpdates')?.click();
+   else if(state.page==='formulae'){
+    $('navFormulae')?.click();
+    if(state.formulaBranch)formula(state.formulaBranch,state.formulaMode||'noob');
+   }else $('navHome')?.click();
+   if(state.librarySearchMode)setLibrarySearchMode(state.librarySearchMode);
+   if(state.activeTab){
+    const tab=document.querySelector('.tab[data-tab="'+CSS.escape(state.activeTab)+'"]');if(tab)tab.click();
+   }
+   applyControlValues(state);
+   (state.details||[]).forEach(([id,open])=>{const el=$(id);if(el?.tagName==='DETAILS')el.open=!!open;});
+   (state.hidden||[]).forEach(id=>$(id)?.classList.add('hidden'));
+   (state.chartMetrics||[]).forEach(([id,value])=>{const el=$(id);if(el)el.value=value;});
+   if(typeof renderAll==='function')renderAll();
+   if(typeof renderRecordsUI==='function'&&state.page==='records'){
+    renderRecordsUI();
+    (state.openDatasets||[]).forEach(id=>{const el=document.querySelector('details.record-dataset[data-dsid="'+CSS.escape(id)+'"]');if(el)el.open=true;});
+    (state.chartMetrics||[]).forEach(([id,value])=>{const el=$(id);if(el){el.value=value;el.dispatchEvent(new Event('change',{bubbles:true}));}});
+   }
+   if(state.activeCarousel){
+    const slide=document.querySelector('#carouselTrack .talent-slide[data-entry-id="'+CSS.escape(state.activeCarousel)+'"]:not([data-carousel-clone])');
+    if(slide)slide.click();
+   }
+   setTimeout(()=>window.scrollTo(state.scrollX||0,state.scrollY||0),80);
+  }catch(e){console.warn('Some refresh state could not be restored:',e);}
+  finally{restoring=false;}
+ }
+ document.addEventListener('input',scheduleSave,true);
+ document.addEventListener('change',scheduleSave,true);
+ document.addEventListener('click',e=>{
+  if(e.target.closest('button,a,[role="button"],.talent-slide,summary'))scheduleSave();
+ },true);
+ document.addEventListener('toggle',scheduleSave,true);
+ window.addEventListener('scroll',scheduleSave,{passive:true});
+ window.addEventListener('beforeunload',saveState);
+ window.addEventListener('pagehide',saveState);
+ restoreState();
+ scheduleSave();
+})();
+
 renderAll();
 $('ocrMode').dispatchEvent(new Event('change'));
 </script>
@@ -2258,7 +2370,7 @@ $('ocrMode').dispatchEvent(new Event('change'));
 <p>For example, if the displayed value is 3,026, every 100 Skill EXP produces 3,026 Class EXP. The calculator applies the same conversion to the hourly Skill EXP input and projects the result across each time period.</p>`;
  function landing(){ $('formulaeLanding').classList.remove('hidden');$('formulaDetail').classList.add('hidden');$('formulaDetail').innerHTML=''; }
  function typesetMath(el){const run=()=>{if(!window.MathJax?.typesetPromise)return;try{window.MathJax.typesetClear?.([el]);window.MathJax.typesetPromise([el]).catch(err=>console.error('MathJax typesetting failed:',err));}catch(err){console.error('MathJax typesetting failed:',err);}};const mj=window.MathJax;if(mj?.startup?.promise){mj.startup.promise.then(run).catch(err=>console.error('MathJax startup failed:',err));}else if(mj?.typesetPromise){run();}else{window.addEventListener('load',()=>{const ready=window.MathJax;if(ready?.startup?.promise)ready.startup.promise.then(run).catch(err=>console.error('MathJax startup failed:',err));else run();},{once:true});}}
- function formula(branch,mode='noob'){const detail=$('formulaDetail');const isExp=branch==='C';const content=branch==='A'?(mode==='noob'?A:An):branch==='B'?(mode==='noob'?B:Bn):C;$('formulaeLanding').classList.add('hidden');detail.classList.remove('hidden');const title=branch==='A'?'Branch A Formula':branch==='B'?'Branch B Formula':'EXP Conversion Formulae';const kicker=branch==='A'?'Big Pick · Worming Undercover':branch==='B'?'Log On Logs · Choppin\'':'Exp Converter · Cards · Vials · Chips';detail.innerHTML=`<button class="formula-back" id="formulaBack">← Formulae</button><div class="formula-mode-row"><div><div class="kicker">${kicker}</div><h2>${title}</h2></div>${isExp?'':'<div class="formula-mode-toggle"><button data-mode="noob" class="'+(mode==='noob'?'active':'')+'">🐣 Noob mode</button><button data-mode="nerd" class="'+(mode==='nerd'?'active':'')+'">🤓 Nerd mode</button></div>'}</div>${content}`;$('formulaBack').onclick=landing;detail.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>formula(branch,b.dataset.mode));typesetMath(detail);}
+ function formula(branch,mode='noob'){const detail=$('formulaDetail');const isExp=branch==='C';const content=branch==='A'?(mode==='noob'?A:An):branch==='B'?(mode==='noob'?B:Bn):C;$('formulaeLanding').classList.add('hidden');detail.classList.remove('hidden');const title=branch==='A'?'Branch A Formula':branch==='B'?'Branch B Formula':'EXP Conversion Formulae';const kicker=branch==='A'?'Big Pick · Worming Undercover':branch==='B'?'Log On Logs · Choppin\'':'Exp Converter · Cards · Vials · Chips';detail.dataset.currentFormulaBranch=branch;detail.dataset.currentFormulaMode=mode;detail.innerHTML=`<button class="formula-back" id="formulaBack">← Formulae</button><div class="formula-mode-row"><div><div class="kicker">${kicker}</div><h2>${title}</h2></div>${isExp?'':'<div class="formula-mode-toggle"><button data-mode="noob" class="'+(mode==='noob'?'active':'')+'">🐣 Noob mode</button><button data-mode="nerd" class="'+(mode==='nerd'?'active':'')+'">🤓 Nerd mode</button></div>'}</div>${content}`;$('formulaBack').onclick=landing;detail.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>formula(branch,b.dataset.mode));typesetMath(detail);}
  document.querySelectorAll('.formula-branch-card').forEach(b=>b.onclick=()=>formula(b.dataset.branch));
  const calc={ 'big-pick':['screenshotScanner','global','mining'], 'worming-undercover':['screenshotScanner','global','fishing'], 'log-on-logs':['screenshotScanner','chop','breakpoints'], 'attacks-on-simmer':['global'] };
   function openTalent(id){openLibraryItem(id);}
