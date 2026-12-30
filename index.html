@@ -629,6 +629,10 @@ button:disabled{cursor:not-allowed!important}
   border-radius:0!important;
   box-shadow:none!important;
 }
+.talent-slide>img.mob-interactive-sprite{cursor:pointer;transition:opacity .42s ease,filter .24s ease;touch-action:manipulation}
+.talent-slide>img.mob-interactive-sprite:active{transform:scale(.96)}
+.talent-slide>img.mob-interactive-sprite[data-mob-dead="true"]{cursor:default}
+.talent-slide>img.mob-interactive-sprite:focus-visible{outline:2px solid #ffe18a;outline-offset:5px}
 .talent-slide>img{
   -webkit-filter:
     drop-shadow(0 0 5px var(--sprite-aura,rgba(117,200,255,.8)))
@@ -1154,7 +1158,8 @@ function initRegistryCarousel(){
   const classification=LIBRARY_CLASSIFICATIONS.find(c=>c.members.includes(t.id)&&labels.includes(c.name.toLowerCase().replace(/[^a-z0-9]/g,'')))||LIBRARY_CLASSIFICATIONS.find(c=>c.members.includes(t.id));
   const classificationLabel=classification?'<div class="talent-classification"><img alt="'+classification.name+' icon" decoding="async" loading="lazy" src="'+classification.sprite+'"/><span class="class-dot">•</span><span>'+classification.name+'</span></div>':'';
   const q='<button aria-label="'+t.name+' information" class="qmark" type="button">?</button>';
-  return '<article class="talent-slide" data-carousel-key="'+item.key+'" data-entry-id="'+t.id+'">'+libraryImage(t)+classificationLabel+'<div class="talent-name">'+t.name+'</div>'+q+'</article>';
+  const sprite=libraryImage(t,t.mobFolder?'mob-interactive-sprite':'');
+  return '<article class="talent-slide" data-carousel-key="'+item.key+'" data-entry-id="'+t.id+'"'+(t.mobFolder?' data-mob-folder="'+t.mobFolder+'"':'')+'>'+sprite+classificationLabel+'<div class="talent-name">'+t.name+'</div>'+q+'</article>';
  }).join('');
  const baseSlides=[...track.querySelectorAll('.talent-slide')],count=baseSlides.length;if(!count)return;
  const clone=s=>{const c=s.cloneNode(true);c.classList.remove('active');c.dataset.carouselClone='true';return c;};
@@ -1178,6 +1183,27 @@ function initRegistryCarousel(){
  function start(){clearInterval(timer);timer=setInterval(()=>{if(!paused&&!dragging)step(1);},3600);}
  $('carouselPrev').onclick=()=>{paused=true;step(-1);};$('carouselNext').onclick=()=>{paused=true;step(1);};$('carouselToggle').onclick=()=>{paused=!paused;paint(false);};
  track.addEventListener('click',e=>{
+  const mobSprite=e.target.closest('.mob-interactive-sprite');
+  if(mobSprite){
+   const mobSlide=mobSprite.closest('.talent-slide'),folder=mobSlide?.dataset.mobFolder;
+   if(folder){
+    e.preventDefault();e.stopPropagation();
+    if(mobSprite.dataset.mobDead==='true')return;
+    mobSprite.dataset.mobDead='true';
+    mobSprite.setAttribute('aria-label',(mobSlide.querySelector('.talent-name')?.textContent||'Monster')+' defeated');
+    mobSprite.src='https://idleontoolbox.com/monsters/'+folder+'/death.gif';
+    setTimeout(()=>{
+     mobSprite.style.opacity='0';
+     mobSprite.src='https://idleontoolbox.com/monsters/'+folder+'/static.png';
+     requestAnimationFrame(()=>requestAnimationFrame(()=>{
+      mobSprite.style.opacity='1';
+      mobSprite.dataset.mobDead='false';
+      mobSprite.setAttribute('aria-label',(mobSlide.querySelector('.talent-name')?.textContent||'Monster')+' sprite. Tap to defeat.');
+     }));
+    },5000);
+    return;
+   }
+  }
   const slide=e.target.closest('.talent-slide');if(!slide)return;const baseIndex=baseSlides.findIndex(x=>x.dataset.carouselKey===slide.dataset.carouselKey);if(baseIndex<0)return;
   paused=true;index=count+baseIndex;paint(true);const entryId=slide.dataset.entryId,classId=slide.dataset.classId;
   if(e.target.closest('.qmark')&&didContent[entryId]){const [title,body]=didContent[entryId];$('didTitle').textContent=title;$('didBody').innerHTML=body;$('didYouKnowModal').style.setProperty('--glow',({'big-pick':'#8b25df','worming-undercover':'#d97942','log-on-logs':'#a9783a','attacks-on-simmer':'#368bc8'})[entryId]||'#368bc8');$('didYouKnowModal').classList.add('open');return;}
@@ -1566,7 +1592,478 @@ const TALENT_DB = [
   practical: 'Grants 72 hours of AFK Gains instantly when used.',
   keywords: ['time candy', 'afk gains', '72 hr', 'consumable'],
   sprite: 'https://idleontoolbox.com/data/Timecandy6.png'
-}
+},
+  {
+    "id": "statue-power",
+    "name": "Power Statue",
+    "aliases": [
+      "Power Statue",
+      "Power"
+    ],
+    "class": "Statue",
+    "category": "Statue",
+    "skill": "Blunder Hills",
+    "description": "Power Statue is a statue collectible associated with monster drops in Blunder Hills.",
+    "practical": "Blunder Hills statue-drop research entry. Recorded mob sources: Carrotman, Slime, Baby Boa, Crystal Carrot.",
+    "keywords": [
+      "statue",
+      "blunder hills",
+      "monster drop",
+      "carrotman",
+      "slime",
+      "baby boa",
+      "crystal carrot"
+    ],
+    "sprite": "https://idleontoolbox.com/data/EquipmentStatues1.png",
+    "source": "https://idleontoolbox.com/wiki/item/power-statue"
+  },
+  {
+    "id": "statue-speed",
+    "name": "Speed Statue",
+    "aliases": [
+      "Speed Statue",
+      "Speed"
+    ],
+    "class": "Statue",
+    "category": "Statue",
+    "skill": "Blunder Hills",
+    "description": "Speed Statue is a statue collectible associated with monster drops in Blunder Hills.",
+    "practical": "Blunder Hills statue-drop research entry. Recorded mob sources: Crystal Carrot, Wood Mushroom.",
+    "keywords": [
+      "statue",
+      "blunder hills",
+      "monster drop",
+      "crystal carrot",
+      "wood mushroom"
+    ],
+    "sprite": "https://idleontoolbox.com/data/EquipmentStatues2.png",
+    "source": "https://idleontoolbox.com/wiki/item/speed-statue"
+  },
+  {
+    "id": "statue-mining",
+    "name": "Mining Statue",
+    "aliases": [
+      "Mining Statue",
+      "Mining"
+    ],
+    "class": "Statue",
+    "category": "Statue",
+    "skill": "Blunder Hills",
+    "description": "Mining Statue is a statue collectible associated with monster drops in Blunder Hills.",
+    "practical": "Blunder Hills statue-drop research entry. Recorded mob sources: Crystal Carrot, Wood Mushroom.",
+    "keywords": [
+      "statue",
+      "blunder hills",
+      "monster drop",
+      "crystal carrot",
+      "wood mushroom"
+    ],
+    "sprite": "https://idleontoolbox.com/data/EquipmentStatues3.png",
+    "source": "https://idleontoolbox.com/wiki/item/mining-statue"
+  },
+  {
+    "id": "statue-feasty",
+    "name": "Feasty Statue",
+    "aliases": [
+      "Feasty Statue",
+      "Feasty"
+    ],
+    "class": "Statue",
+    "category": "Statue",
+    "skill": "Blunder Hills",
+    "description": "Feasty Statue is a statue collectible associated with monster drops in Blunder Hills.",
+    "practical": "Blunder Hills statue-drop research entry. Recorded mob sources: Crystal Carrot, Wood Mushroom, Poop, Rat.",
+    "keywords": [
+      "statue",
+      "blunder hills",
+      "monster drop",
+      "crystal carrot",
+      "wood mushroom",
+      "poop",
+      "rat"
+    ],
+    "sprite": "https://idleontoolbox.com/data/EquipmentStatues4.png",
+    "source": "https://idleontoolbox.com/wiki/item/feasty-statue"
+  },
+  {
+    "id": "statue-health",
+    "name": "Health Statue",
+    "aliases": [
+      "Health Statue",
+      "Health"
+    ],
+    "class": "Statue",
+    "category": "Statue",
+    "skill": "Blunder Hills",
+    "description": "Health Statue is a statue collectible associated with monster drops in Blunder Hills.",
+    "practical": "Blunder Hills statue-drop research entry. Recorded mob sources: Crystal Carrot, Gigafrog, Poop, Rat, Wode Board, Glublin.",
+    "keywords": [
+      "statue",
+      "blunder hills",
+      "monster drop",
+      "crystal carrot",
+      "gigafrog",
+      "poop",
+      "rat",
+      "wode board",
+      "glublin"
+    ],
+    "sprite": "https://idleontoolbox.com/data/EquipmentStatues5.png",
+    "source": "https://idleontoolbox.com/wiki/item/health-statue"
+  },
+  {
+    "id": "statue-lumberbob",
+    "name": "Lumberbob Statue",
+    "aliases": [
+      "Lumberbob Statue",
+      "Lumberbob"
+    ],
+    "class": "Statue",
+    "category": "Statue",
+    "skill": "Blunder Hills",
+    "description": "Lumberbob Statue is a statue collectible associated with monster drops in Blunder Hills.",
+    "practical": "Blunder Hills statue-drop research entry. Recorded mob sources: Crystal Carrot, Wood Mushroom.",
+    "keywords": [
+      "statue",
+      "blunder hills",
+      "monster drop",
+      "crystal carrot",
+      "wood mushroom"
+    ],
+    "sprite": "https://idleontoolbox.com/data/EquipmentStatues7.png",
+    "source": "https://idleontoolbox.com/wiki/item/lumberbob-statue"
+  },
+  {
+    "id": "statue-beholder",
+    "name": "Beholder Statue",
+    "aliases": [
+      "Beholder Statue",
+      "Beholder"
+    ],
+    "class": "Statue",
+    "category": "Statue",
+    "skill": "Blunder Hills",
+    "description": "Beholder Statue is a statue collectible associated with monster drops in Blunder Hills.",
+    "practical": "Blunder Hills statue-drop research entry. Recorded mob sources: Crystal Carrot, Wood Mushroom.",
+    "keywords": [
+      "statue",
+      "blunder hills",
+      "monster drop",
+      "crystal carrot",
+      "wood mushroom"
+    ],
+    "sprite": "https://idleontoolbox.com/data/EquipmentStatues14.png",
+    "source": "https://idleontoolbox.com/wiki/item/beholder-statue"
+  },
+  {
+    "id": "statue-bullseye",
+    "name": "Bullseye Statue",
+    "aliases": [
+      "Bullseye Statue",
+      "Bullseye"
+    ],
+    "class": "Statue",
+    "category": "Statue",
+    "skill": "Blunder Hills",
+    "description": "Bullseye Statue is a statue collectible associated with monster drops in Blunder Hills.",
+    "practical": "Blunder Hills statue-drop research entry. Recorded mob sources: Crystal Carrot, Wood Mushroom.",
+    "keywords": [
+      "statue",
+      "blunder hills",
+      "monster drop",
+      "crystal carrot",
+      "wood mushroom"
+    ],
+    "sprite": "https://idleontoolbox.com/data/EquipmentStatues15.png",
+    "source": "https://idleontoolbox.com/wiki/item/bullseye-statue"
+  },
+  {
+    "id": "mob-crystal-carrot",
+    "name": "Crystal Carrot",
+    "aliases": [
+      "Crystal Carrot",
+      "CrystalCarrot",
+      "Blunder Hills Crystal Carrot"
+    ],
+    "class": "Monster",
+    "category": "Monster",
+    "skill": "Blunder Hills",
+    "description": "Crystal Carrot is a Blunder Hills monster associated with All eight statue types.",
+    "practical": "Statue-drop research entry. Associated statue drops: All eight statue types. Tap its carousel sprite to play the death animation, then respawn after five seconds with a fade-in.",
+    "keywords": [
+      "monster",
+      "mob",
+      "blunder hills",
+      "statue drop",
+      "all eight statue types"
+    ],
+    "sprite": "https://idleontoolbox.com/monsters/Crystal0/static.png",
+    "mobFolder": "Crystal0",
+    "animations": {
+      "idle": "https://idleontoolbox.com/monsters/Crystal0/idle.gif",
+      "walk": "https://idleontoolbox.com/monsters/Crystal0/walk.gif",
+      "death": "https://idleontoolbox.com/monsters/Crystal0/death.gif"
+    }
+  },
+  {
+    "id": "mob-wood-mushroom",
+    "name": "Wood Mushroom",
+    "aliases": [
+      "Wood Mushroom",
+      "WoodMushroom",
+      "Blunder Hills Wood Mushroom"
+    ],
+    "class": "Monster",
+    "category": "Monster",
+    "skill": "Blunder Hills",
+    "description": "Wood Mushroom is a Blunder Hills monster associated with Speed, Feasty, Beholder, Mining, Lumberbob, and Bullseye Statues.",
+    "practical": "Statue-drop research entry. Associated statue drops: Speed, Feasty, Beholder, Mining, Lumberbob, and Bullseye Statues. Tap its carousel sprite to play the death animation, then respawn after five seconds with a fade-in.",
+    "keywords": [
+      "monster",
+      "mob",
+      "blunder hills",
+      "statue drop",
+      "speed",
+      "feasty",
+      "beholder",
+      "mining",
+      "lumberbob",
+      "bullseye"
+    ],
+    "sprite": "https://idleontoolbox.com/monsters/mushW/static.png",
+    "mobFolder": "mushW",
+    "animations": {
+      "idle": "https://idleontoolbox.com/monsters/mushW/idle.gif",
+      "walk": "https://idleontoolbox.com/monsters/mushW/walk.gif",
+      "death": "https://idleontoolbox.com/monsters/mushW/death.gif"
+    }
+  },
+  {
+    "id": "mob-carrotman",
+    "name": "Carrotman",
+    "aliases": [
+      "Carrotman",
+      "Carrotman",
+      "Blunder Hills Carrotman"
+    ],
+    "class": "Monster",
+    "category": "Monster",
+    "skill": "Blunder Hills",
+    "description": "Carrotman is a Blunder Hills monster associated with Power Statue.",
+    "practical": "Statue-drop research entry. Associated statue drops: Power Statue. Tap its carousel sprite to play the death animation, then respawn after five seconds with a fade-in.",
+    "keywords": [
+      "monster",
+      "mob",
+      "blunder hills",
+      "statue drop",
+      "power"
+    ],
+    "sprite": "https://idleontoolbox.com/monsters/carrotO/static.png",
+    "mobFolder": "carrotO",
+    "animations": {
+      "idle": "https://idleontoolbox.com/monsters/carrotO/idle.gif",
+      "walk": "https://idleontoolbox.com/monsters/carrotO/walk.gif",
+      "death": "https://idleontoolbox.com/monsters/carrotO/death.gif"
+    }
+  },
+  {
+    "id": "mob-slime",
+    "name": "Slime",
+    "aliases": [
+      "Slime",
+      "Slime",
+      "Blunder Hills Slime"
+    ],
+    "class": "Monster",
+    "category": "Monster",
+    "skill": "Blunder Hills",
+    "description": "Slime is a Blunder Hills monster associated with Power Statue.",
+    "practical": "Statue-drop research entry. Associated statue drops: Power Statue. Tap its carousel sprite to play the death animation, then respawn after five seconds with a fade-in.",
+    "keywords": [
+      "monster",
+      "mob",
+      "blunder hills",
+      "statue drop",
+      "power"
+    ],
+    "sprite": "https://idleontoolbox.com/monsters/slimeG/static.png",
+    "mobFolder": "slimeG",
+    "animations": {
+      "idle": "https://idleontoolbox.com/monsters/slimeG/idle.gif",
+      "walk": "https://idleontoolbox.com/monsters/slimeG/walk.gif",
+      "death": "https://idleontoolbox.com/monsters/slimeG/death.gif"
+    }
+  },
+  {
+    "id": "mob-baby-boa",
+    "name": "Baby Boa",
+    "aliases": [
+      "Baby Boa",
+      "BabyBoa",
+      "Blunder Hills Baby Boa"
+    ],
+    "class": "Monster",
+    "category": "Monster",
+    "skill": "Blunder Hills",
+    "description": "Baby Boa is a Blunder Hills monster associated with Power Statue.",
+    "practical": "Statue-drop research entry. Associated statue drops: Power Statue. Tap its carousel sprite to play the death animation, then respawn after five seconds with a fade-in.",
+    "keywords": [
+      "monster",
+      "mob",
+      "blunder hills",
+      "statue drop",
+      "power"
+    ],
+    "sprite": "https://idleontoolbox.com/monsters/snakeG/static.png",
+    "mobFolder": "snakeG",
+    "animations": {
+      "idle": "https://idleontoolbox.com/monsters/snakeG/idle.gif",
+      "walk": "https://idleontoolbox.com/monsters/snakeG/walk.gif",
+      "death": "https://idleontoolbox.com/monsters/snakeG/death.gif"
+    }
+  },
+  {
+    "id": "mob-gigafrog",
+    "name": "Gigafrog",
+    "aliases": [
+      "Gigafrog",
+      "Gigafrog",
+      "Blunder Hills Gigafrog"
+    ],
+    "class": "Monster",
+    "category": "Monster",
+    "skill": "Blunder Hills",
+    "description": "Gigafrog is a Blunder Hills monster associated with Health Statue.",
+    "practical": "Statue-drop research entry. Associated statue drops: Health Statue. Tap its carousel sprite to play the death animation, then respawn after five seconds with a fade-in.",
+    "keywords": [
+      "monster",
+      "mob",
+      "blunder hills",
+      "statue drop",
+      "health"
+    ],
+    "sprite": "https://idleontoolbox.com/monsters/frogBIG/static.png",
+    "mobFolder": "frogBIG",
+    "animations": {
+      "idle": "https://idleontoolbox.com/monsters/frogBIG/idle.gif",
+      "walk": "https://idleontoolbox.com/monsters/frogBIG/walk.gif",
+      "death": "https://idleontoolbox.com/monsters/frogBIG/death.gif"
+    }
+  },
+  {
+    "id": "mob-poop",
+    "name": "Poop",
+    "aliases": [
+      "Poop",
+      "Poop",
+      "Blunder Hills Poop"
+    ],
+    "class": "Monster",
+    "category": "Monster",
+    "skill": "Blunder Hills",
+    "description": "Poop is a Blunder Hills monster associated with Health and Feasty Statues.",
+    "practical": "Statue-drop research entry. Associated statue drops: Health and Feasty Statues. Tap its carousel sprite to play the death animation, then respawn after five seconds with a fade-in.",
+    "keywords": [
+      "monster",
+      "mob",
+      "blunder hills",
+      "statue drop",
+      "health",
+      "feasty"
+    ],
+    "sprite": "https://idleontoolbox.com/monsters/poopSmall/static.png",
+    "mobFolder": "poopSmall",
+    "animations": {
+      "idle": "https://idleontoolbox.com/monsters/poopSmall/idle.gif",
+      "walk": "https://idleontoolbox.com/monsters/poopSmall/walk.gif",
+      "death": "https://idleontoolbox.com/monsters/poopSmall/death.gif"
+    }
+  },
+  {
+    "id": "mob-rat",
+    "name": "Rat",
+    "aliases": [
+      "Rat",
+      "Rat",
+      "Blunder Hills Rat"
+    ],
+    "class": "Monster",
+    "category": "Monster",
+    "skill": "Blunder Hills",
+    "description": "Rat is a Blunder Hills monster associated with Health and Feasty Statues.",
+    "practical": "Statue-drop research entry. Associated statue drops: Health and Feasty Statues. Tap its carousel sprite to play the death animation, then respawn after five seconds with a fade-in.",
+    "keywords": [
+      "monster",
+      "mob",
+      "blunder hills",
+      "statue drop",
+      "health",
+      "feasty"
+    ],
+    "sprite": "https://idleontoolbox.com/monsters/ratB/static.png",
+    "mobFolder": "ratB",
+    "animations": {
+      "idle": "https://idleontoolbox.com/monsters/ratB/idle.gif",
+      "walk": "https://idleontoolbox.com/monsters/ratB/walk.gif",
+      "death": "https://idleontoolbox.com/monsters/ratB/death.gif"
+    }
+  },
+  {
+    "id": "mob-wode-board",
+    "name": "Wode Board",
+    "aliases": [
+      "Wode Board",
+      "WodeBoard",
+      "Blunder Hills Wode Board"
+    ],
+    "class": "Monster",
+    "category": "Monster",
+    "skill": "Blunder Hills",
+    "description": "Wode Board is a Blunder Hills monster associated with Health Statue.",
+    "practical": "Statue-drop research entry. Associated statue drops: Health Statue. Tap its carousel sprite to play the death animation, then respawn after five seconds with a fade-in.",
+    "keywords": [
+      "monster",
+      "mob",
+      "blunder hills",
+      "statue drop",
+      "health"
+    ],
+    "sprite": "https://idleontoolbox.com/monsters/plank/static.png",
+    "mobFolder": "plank",
+    "animations": {
+      "idle": "https://idleontoolbox.com/monsters/plank/idle.gif",
+      "walk": "https://idleontoolbox.com/monsters/plank/walk.gif",
+      "death": "https://idleontoolbox.com/monsters/plank/death.gif"
+    }
+  },
+  {
+    "id": "mob-glublin",
+    "name": "Glublin",
+    "aliases": [
+      "Glublin",
+      "Glublin",
+      "Blunder Hills Glublin"
+    ],
+    "class": "Monster",
+    "category": "Monster",
+    "skill": "Blunder Hills",
+    "description": "Glublin is a Blunder Hills monster associated with Health Statue.",
+    "practical": "Statue-drop research entry. Associated statue drops: Health Statue. Tap its carousel sprite to play the death animation, then respawn after five seconds with a fade-in.",
+    "keywords": [
+      "monster",
+      "mob",
+      "blunder hills",
+      "statue drop",
+      "health"
+    ],
+    "sprite": "https://idleontoolbox.com/monsters/goblinG/static.png",
+    "mobFolder": "goblinG",
+    "animations": {
+      "idle": "https://idleontoolbox.com/monsters/goblinG/idle.gif",
+      "walk": "https://idleontoolbox.com/monsters/goblinG/walk.gif",
+      "death": "https://idleontoolbox.com/monsters/goblinG/death.gif"
+    }
+  }
 ];
 
 // Alias priority map for exact short matches
@@ -1831,7 +2328,25 @@ const LIBRARY_GENERAL_INFO={
  'time-candy-4-hour':"A consumable that instantly grants 4 hours of AFK Gains. <a href=\"https://idleontoolbox.com/data/Timecandy3.png\" target=\"_blank\" rel=\"noopener\" style=\"text-decoration:underline;\">Open sprite image</a>.",
  'time-candy-12-hour':"A consumable that instantly grants 12 hours of AFK Gains. <a href=\"https://idleontoolbox.com/data/Timecandy4.png\" target=\"_blank\" rel=\"noopener\" style=\"text-decoration:underline;\">Open sprite image</a>.",
  'time-candy-24-hour':"A consumable that instantly grants 24 hours of AFK Gains. <a href=\"https://idleontoolbox.com/data/Timecandy5.png\" target=\"_blank\" rel=\"noopener\" style=\"text-decoration:underline;\">Open sprite image</a>.",
- 'time-candy-72-hour':"A consumable that instantly grants 72 hours of AFK Gains. <a href=\"https://idleontoolbox.com/data/Timecandy6.png\" target=\"_blank\" rel=\"noopener\" style=\"text-decoration:underline;\">Open sprite image</a>."
+ 'time-candy-72-hour':"A consumable that instantly grants 72 hours of AFK Gains. <a href=\"https://idleontoolbox.com/data/Timecandy6.png\" target=\"_blank\" rel=\"noopener\" style=\"text-decoration:underline;\">Open sprite image</a>.",
+ 'statue-power':"Power Statue is included in the Blunder Hills statue-drop collection. Recorded monster sources: Carrotman, Slime, Baby Boa, Crystal Carrot. <a href=\"https://idleontoolbox.com/data/EquipmentStatues1.png\" target=\"_blank\" rel=\"noopener\" style=\"text-decoration:underline;\">Open sprite image</a>.",
+ 'statue-speed':"Speed Statue is included in the Blunder Hills statue-drop collection. Recorded monster sources: Crystal Carrot, Wood Mushroom. <a href=\"https://idleontoolbox.com/data/EquipmentStatues2.png\" target=\"_blank\" rel=\"noopener\" style=\"text-decoration:underline;\">Open sprite image</a>.",
+ 'statue-mining':"Mining Statue is included in the Blunder Hills statue-drop collection. Recorded monster sources: Crystal Carrot, Wood Mushroom. <a href=\"https://idleontoolbox.com/data/EquipmentStatues3.png\" target=\"_blank\" rel=\"noopener\" style=\"text-decoration:underline;\">Open sprite image</a>.",
+ 'statue-feasty':"Feasty Statue is included in the Blunder Hills statue-drop collection. Recorded monster sources: Crystal Carrot, Wood Mushroom, Poop, Rat. <a href=\"https://idleontoolbox.com/data/EquipmentStatues4.png\" target=\"_blank\" rel=\"noopener\" style=\"text-decoration:underline;\">Open sprite image</a>.",
+ 'statue-health':"Health Statue is included in the Blunder Hills statue-drop collection. Recorded monster sources: Crystal Carrot, Gigafrog, Poop, Rat, Wode Board, Glublin. <a href=\"https://idleontoolbox.com/data/EquipmentStatues5.png\" target=\"_blank\" rel=\"noopener\" style=\"text-decoration:underline;\">Open sprite image</a>.",
+ 'statue-lumberbob':"Lumberbob Statue is included in the Blunder Hills statue-drop collection. Recorded monster sources: Crystal Carrot, Wood Mushroom. <a href=\"https://idleontoolbox.com/data/EquipmentStatues7.png\" target=\"_blank\" rel=\"noopener\" style=\"text-decoration:underline;\">Open sprite image</a>.",
+ 'statue-beholder':"Beholder Statue is included in the Blunder Hills statue-drop collection. Recorded monster sources: Crystal Carrot, Wood Mushroom. <a href=\"https://idleontoolbox.com/data/EquipmentStatues14.png\" target=\"_blank\" rel=\"noopener\" style=\"text-decoration:underline;\">Open sprite image</a>.",
+ 'statue-bullseye':"Bullseye Statue is included in the Blunder Hills statue-drop collection. Recorded monster sources: Crystal Carrot, Wood Mushroom. <a href=\"https://idleontoolbox.com/data/EquipmentStatues15.png\" target=\"_blank\" rel=\"noopener\" style=\"text-decoration:underline;\">Open sprite image</a>.",
+ 'mob-crystal-carrot':"Crystal Carrot is a Blunder Hills monster associated with All eight statue types. Sprite assets: <a href=\"https://idleontoolbox.com/monsters/Crystal0/static.png\" target=\"_blank\" rel=\"noopener\">Static</a> · <a href=\"https://idleontoolbox.com/monsters/Crystal0/idle.gif\" target=\"_blank\" rel=\"noopener\">Idle</a> · <a href=\"https://idleontoolbox.com/monsters/Crystal0/walk.gif\" target=\"_blank\" rel=\"noopener\">Walking</a> · <a href=\"https://idleontoolbox.com/monsters/Crystal0/death.gif\" target=\"_blank\" rel=\"noopener\">Death</a>. Tap its carousel sprite to play the death animation and respawn after five seconds.",
+ 'mob-wood-mushroom':"Wood Mushroom is a Blunder Hills monster associated with Speed, Feasty, Beholder, Mining, Lumberbob, and Bullseye Statues. Sprite assets: <a href=\"https://idleontoolbox.com/monsters/mushW/static.png\" target=\"_blank\" rel=\"noopener\">Static</a> · <a href=\"https://idleontoolbox.com/monsters/mushW/idle.gif\" target=\"_blank\" rel=\"noopener\">Idle</a> · <a href=\"https://idleontoolbox.com/monsters/mushW/walk.gif\" target=\"_blank\" rel=\"noopener\">Walking</a> · <a href=\"https://idleontoolbox.com/monsters/mushW/death.gif\" target=\"_blank\" rel=\"noopener\">Death</a>. Tap its carousel sprite to play the death animation and respawn after five seconds.",
+ 'mob-carrotman':"Carrotman is a Blunder Hills monster associated with Power Statue. Sprite assets: <a href=\"https://idleontoolbox.com/monsters/carrotO/static.png\" target=\"_blank\" rel=\"noopener\">Static</a> · <a href=\"https://idleontoolbox.com/monsters/carrotO/idle.gif\" target=\"_blank\" rel=\"noopener\">Idle</a> · <a href=\"https://idleontoolbox.com/monsters/carrotO/walk.gif\" target=\"_blank\" rel=\"noopener\">Walking</a> · <a href=\"https://idleontoolbox.com/monsters/carrotO/death.gif\" target=\"_blank\" rel=\"noopener\">Death</a>. Tap its carousel sprite to play the death animation and respawn after five seconds.",
+ 'mob-slime':"Slime is a Blunder Hills monster associated with Power Statue. Sprite assets: <a href=\"https://idleontoolbox.com/monsters/slimeG/static.png\" target=\"_blank\" rel=\"noopener\">Static</a> · <a href=\"https://idleontoolbox.com/monsters/slimeG/idle.gif\" target=\"_blank\" rel=\"noopener\">Idle</a> · <a href=\"https://idleontoolbox.com/monsters/slimeG/walk.gif\" target=\"_blank\" rel=\"noopener\">Walking</a> · <a href=\"https://idleontoolbox.com/monsters/slimeG/death.gif\" target=\"_blank\" rel=\"noopener\">Death</a>. Tap its carousel sprite to play the death animation and respawn after five seconds.",
+ 'mob-baby-boa':"Baby Boa is a Blunder Hills monster associated with Power Statue. Sprite assets: <a href=\"https://idleontoolbox.com/monsters/snakeG/static.png\" target=\"_blank\" rel=\"noopener\">Static</a> · <a href=\"https://idleontoolbox.com/monsters/snakeG/idle.gif\" target=\"_blank\" rel=\"noopener\">Idle</a> · <a href=\"https://idleontoolbox.com/monsters/snakeG/walk.gif\" target=\"_blank\" rel=\"noopener\">Walking</a> · <a href=\"https://idleontoolbox.com/monsters/snakeG/death.gif\" target=\"_blank\" rel=\"noopener\">Death</a>. Tap its carousel sprite to play the death animation and respawn after five seconds.",
+ 'mob-gigafrog':"Gigafrog is a Blunder Hills monster associated with Health Statue. Sprite assets: <a href=\"https://idleontoolbox.com/monsters/frogBIG/static.png\" target=\"_blank\" rel=\"noopener\">Static</a> · <a href=\"https://idleontoolbox.com/monsters/frogBIG/idle.gif\" target=\"_blank\" rel=\"noopener\">Idle</a> · <a href=\"https://idleontoolbox.com/monsters/frogBIG/walk.gif\" target=\"_blank\" rel=\"noopener\">Walking</a> · <a href=\"https://idleontoolbox.com/monsters/frogBIG/death.gif\" target=\"_blank\" rel=\"noopener\">Death</a>. Tap its carousel sprite to play the death animation and respawn after five seconds.",
+ 'mob-poop':"Poop is a Blunder Hills monster associated with Health and Feasty Statues. Sprite assets: <a href=\"https://idleontoolbox.com/monsters/poopSmall/static.png\" target=\"_blank\" rel=\"noopener\">Static</a> · <a href=\"https://idleontoolbox.com/monsters/poopSmall/idle.gif\" target=\"_blank\" rel=\"noopener\">Idle</a> · <a href=\"https://idleontoolbox.com/monsters/poopSmall/walk.gif\" target=\"_blank\" rel=\"noopener\">Walking</a> · <a href=\"https://idleontoolbox.com/monsters/poopSmall/death.gif\" target=\"_blank\" rel=\"noopener\">Death</a>. Tap its carousel sprite to play the death animation and respawn after five seconds.",
+ 'mob-rat':"Rat is a Blunder Hills monster associated with Health and Feasty Statues. Sprite assets: <a href=\"https://idleontoolbox.com/monsters/ratB/static.png\" target=\"_blank\" rel=\"noopener\">Static</a> · <a href=\"https://idleontoolbox.com/monsters/ratB/idle.gif\" target=\"_blank\" rel=\"noopener\">Idle</a> · <a href=\"https://idleontoolbox.com/monsters/ratB/walk.gif\" target=\"_blank\" rel=\"noopener\">Walking</a> · <a href=\"https://idleontoolbox.com/monsters/ratB/death.gif\" target=\"_blank\" rel=\"noopener\">Death</a>. Tap its carousel sprite to play the death animation and respawn after five seconds.",
+ 'mob-wode-board':"Wode Board is a Blunder Hills monster associated with Health Statue. Sprite assets: <a href=\"https://idleontoolbox.com/monsters/plank/static.png\" target=\"_blank\" rel=\"noopener\">Static</a> · <a href=\"https://idleontoolbox.com/monsters/plank/idle.gif\" target=\"_blank\" rel=\"noopener\">Idle</a> · <a href=\"https://idleontoolbox.com/monsters/plank/walk.gif\" target=\"_blank\" rel=\"noopener\">Walking</a> · <a href=\"https://idleontoolbox.com/monsters/plank/death.gif\" target=\"_blank\" rel=\"noopener\">Death</a>. Tap its carousel sprite to play the death animation and respawn after five seconds.",
+ 'mob-glublin':"Glublin is a Blunder Hills monster associated with Health Statue. Sprite assets: <a href=\"https://idleontoolbox.com/monsters/goblinG/static.png\" target=\"_blank\" rel=\"noopener\">Static</a> · <a href=\"https://idleontoolbox.com/monsters/goblinG/idle.gif\" target=\"_blank\" rel=\"noopener\">Idle</a> · <a href=\"https://idleontoolbox.com/monsters/goblinG/walk.gif\" target=\"_blank\" rel=\"noopener\">Walking</a> · <a href=\"https://idleontoolbox.com/monsters/goblinG/death.gif\" target=\"_blank\" rel=\"noopener\">Death</a>. Tap its carousel sprite to play the death animation and respawn after five seconds."
 };
 function libraryGeneralInfo(entry){return LIBRARY_GENERAL_INFO[entry.id]||entry.description||"No brief experimental finding has been recorded for this entry yet.";}
 const LIBRARY_WIKI_REFERENCES={
@@ -1849,7 +2364,15 @@ const LIBRARY_WIKI_REFERENCES={
  'vial-overtune':{url:"https://idleontoolbox.com/wiki/vault",label:"Upgrade Vault"},
  'pot-of-gold-pack':{url:"https://idleontoolbox.com/wiki/bundle/pot-of-gold-pack",label:"Pot Of Gold Pack"},
  'omega-motherboard':{url:"https://idleontoolbox.com/wiki/laboratory/chips",label:"Laboratory Chips"},
- 'omega-nanochip':{url:"https://idleontoolbox.com/wiki/laboratory/chips",label:"Laboratory Chips"}
+ 'omega-nanochip':{url:"https://idleontoolbox.com/wiki/laboratory/chips",label:"Laboratory Chips"},
+ 'statue-power':{url:"https://idleontoolbox.com/wiki/item/power-statue",label:"Power Statue"},
+ 'statue-speed':{url:"https://idleontoolbox.com/wiki/item/speed-statue",label:"Speed Statue"},
+ 'statue-mining':{url:"https://idleontoolbox.com/wiki/item/mining-statue",label:"Mining Statue"},
+ 'statue-feasty':{url:"https://idleontoolbox.com/wiki/item/feasty-statue",label:"Feasty Statue"},
+ 'statue-health':{url:"https://idleontoolbox.com/wiki/item/health-statue",label:"Health Statue"},
+ 'statue-lumberbob':{url:"https://idleontoolbox.com/wiki/item/lumberbob-statue",label:"Lumberbob Statue"},
+ 'statue-beholder':{url:"https://idleontoolbox.com/wiki/item/beholder-statue",label:"Beholder Statue"},
+ 'statue-bullseye':{url:"https://idleontoolbox.com/wiki/item/bullseye-statue",label:"Bullseye Statue"}
 };
 const LIBRARY_CLASS_WIKI_REFERENCES={
  'class-star-talent':{url:"https://idleontoolbox.com/wiki/talent",label:"Star Talents"},
