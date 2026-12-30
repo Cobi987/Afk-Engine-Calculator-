@@ -555,6 +555,33 @@ input:focus,select:focus,textarea:focus{outline:1px solid color-mix(in srgb,var(
 }
 </style>
 
+
+<!-- Universal Calculate-button styling: reuse the exact primary action visual treatment. -->
+<style>
+button{
+  font-family:"Ode to Idle Gaming",Arial,Helvetica,sans-serif!important;
+  color:#382619!important;
+  background:linear-gradient(180deg,#ffc943 0%,#ffc943 77%,#e99b26 77%,#e99b26 100%)!important;
+  border:4px solid #382619!important;
+  border-radius:0!important;
+  clip-path:polygon(0 8px,8px 8px,8px 0,calc(100% - 8px) 0,calc(100% - 8px) 8px,100% 8px,100% calc(100% - 8px),calc(100% - 8px) calc(100% - 8px),calc(100% - 8px) 100%,8px 100%,8px calc(100% - 8px),0 calc(100% - 8px))!important;
+  box-shadow:inset 0 3px 0 #ffe18a,inset 0 -5px 0 #b97824!important;
+  filter:drop-shadow(0 4px 0 #17100b)!important;
+  transition:transform .12s ease,filter .12s ease!important;
+}
+button:hover{
+  background:linear-gradient(180deg,#ffda70 0%,#ffda70 77%,#f0aa37 77%,#f0aa37 100%)!important;
+  transform:translateY(-2px)!important;
+  filter:brightness(1.04) drop-shadow(0 5px 0 #17100b)!important;
+}
+button:active{
+  transform:translateY(2px)!important;
+  filter:drop-shadow(0 1px 0 #17100b)!important;
+}
+button:focus-visible{outline:3px solid #ffe18a!important;outline-offset:4px!important}
+button:disabled{cursor:not-allowed!important}
+@media(prefers-reduced-motion:reduce){button{transition:none!important}}
+</style>
 </head>
 <body>
 <nav class="site-nav"><button class="active" id="navHome">HOME</button><button id="navLibrary"><img alt="Library" class="nav-icon" decoding="async" loading="eager" onerror="this.onerror=null;this.src='https://idleontoolbox.com/data/UISkillIcon12.png';this.classList.add('sprite-fallback');" src="https://idleontoolbox.com/data/ConTower1.png"/>LIBRARY</button><button id="navRecords"><img alt="Records" class="nav-icon" onerror="this.onerror=null;this.src='https://idleontoolbox.com/data/UISkillIcon32.png';this.classList.add('sprite-fallback');" src="https://idleontoolbox.com/data/Quest115.png"/>RECORDS</button><button id="navFormulae"><img alt="Formulae" class="nav-icon" decoding="async" loading="eager" src="https://idleontoolbox.com/data/Quest14.png"/>FORMULAE</button><button id="navUpdates">UPDATE NOTES</button></nav>
