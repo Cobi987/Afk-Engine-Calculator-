@@ -1139,6 +1139,10 @@ function initRegistryCarousel(){
  // Blue is the consistent fallback when the image host blocks canvas sampling.
  const auraFallback='#75c8ff';
  const auraBySource=new Map();
+ function auraColorForSlide(slide,detectedColor){
+  return slide.dataset.entryId==='big-pick'?'#b65aff':detectedColor;
+ }
+ function applySlideAura(slide,color){setSlideAura(slide,auraColorForSlide(slide,color));}
  function setSlideAura(slide,color){
   const rgb=color.match(/\d+/g)?.slice(0,3).map(Number);
   if(!rgb||rgb.length!==3)return;
@@ -1181,17 +1185,17 @@ function initRegistryCarousel(){
   const source=img.currentSrc||img.src;if(!source)return;
   if(!slidesBySource.has(source))slidesBySource.set(source,[]);
   slidesBySource.get(source).push(slide);
-  setSlideAura(slide,auraFallback);
+  applySlideAura(slide,auraFallback);
  });
  slidesBySource.forEach((matchingSlides,source)=>{
   if(auraBySource.has(source)){
-   matchingSlides.forEach(slide=>setSlideAura(slide,auraBySource.get(source)));return;
+   matchingSlides.forEach(slide=>applySlideAura(slide,auraBySource.get(source)));return;
   }
   const probe=new Image();probe.crossOrigin='anonymous';
   probe.onload=()=>{
    let color=null;try{color=dominantSpriteColor(probe);}catch(error){/* Canvas access can be blocked by image-host CORS. */}
    color=color||auraFallback;
-   auraBySource.set(source,color);matchingSlides.forEach(slide=>setSlideAura(slide,color));
+   auraBySource.set(source,color);matchingSlides.forEach(slide=>applySlideAura(slide,color));
   };
   probe.onerror=()=>{auraBySource.set(source,auraFallback);matchingSlides.forEach(slide=>setSlideAura(slide,auraFallback));};
   probe.src=source;
