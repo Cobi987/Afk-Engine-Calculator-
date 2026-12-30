@@ -471,51 +471,6 @@ body.in-library.in-talent .talent-detail-card p{max-width:100%;overflow-wrap:any
 .exp-converter-calculator .metric{gap:10px;align-items:center}
 .exp-converter-calculator .metric strong{overflow-wrap:anywhere}
 </style>
-<!-- Site-wide Idleon pixel-button system -->
-<style>
-/* Shared pixel frame for every native button; individual background and text colours remain untouched. */
-button{
-  font-family:"Ode to Idle Gaming",Arial,Helvetica,sans-serif!important;
-  border:4px solid #382619!important;
-  border-radius:0!important;
-  clip-path:polygon(
-    0 7px,7px 7px,7px 0,
-    calc(100% - 7px) 0,calc(100% - 7px) 7px,
-    100% 7px,100% calc(100% - 7px),
-    calc(100% - 7px) calc(100% - 7px),
-    calc(100% - 7px) 100%,7px 100%,
-    7px calc(100% - 7px),0 calc(100% - 7px)
-  );
-  box-shadow:
-    inset 0 2px 0 rgba(255,225,138,.48),
-    inset 0 -3px 0 rgba(0,0,0,.22),
-    0 3px 0 #17100b;
-}
-button:focus-visible{
-  outline:3px solid #ffe18a!important;
-  outline-offset:3px;
-}
-button:disabled{cursor:not-allowed}
-@media(prefers-reduced-motion:reduce){button{transition:none!important}}
-
-/* Explicit carousel coverage: preserve its teal/amber state colours. */
-.carousel-controls #carouselPrev,
-.carousel-controls #carouselToggle,
-.carousel-controls #carouselNext{
-  font-family:"Ode to Idle Gaming",Arial,Helvetica,sans-serif!important;
-  border:4px solid #382619!important;
-  border-radius:0!important;
-  clip-path:polygon(
-    0 7px,7px 7px,7px 0,
-    calc(100% - 7px) 0,calc(100% - 7px) 7px,
-    100% 7px,100% calc(100% - 7px),
-    calc(100% - 7px) calc(100% - 7px),
-    calc(100% - 7px) 100%,7px 100%,
-    7px calc(100% - 7px),0 calc(100% - 7px)
-  )!important;
-  box-shadow:inset 0 2px 0 rgba(255,225,138,.48),inset 0 -3px 0 rgba(0,0,0,.22),0 3px 0 #17100b!important;
-}
-</style>
 <!-- Complete Idleon pixel-interface design system -->
 <style>
 /* Shared visual language: dark walnut frames, crisp pixel corners, and semantic colour accents. */
@@ -534,15 +489,6 @@ button:disabled{cursor:not-allowed}
   --pixel-green:#65c98a;
   --pixel-corner:7px;
 }
-/* Every interactive control shares the same stepped silhouette and dark pixel frame. */
-button,input,select,textarea,.exp-custom-e-button{
-  border-radius:0!important;
-  clip-path:polygon(0 var(--pixel-corner),var(--pixel-corner) var(--pixel-corner),var(--pixel-corner) 0,calc(100% - var(--pixel-corner)) 0,calc(100% - var(--pixel-corner)) var(--pixel-corner),100% var(--pixel-corner),100% calc(100% - var(--pixel-corner)),calc(100% - var(--pixel-corner)) calc(100% - var(--pixel-corner)),calc(100% - var(--pixel-corner)) 100%,var(--pixel-corner) 100%,var(--pixel-corner) calc(100% - var(--pixel-corner)),0 calc(100% - var(--pixel-corner)))!important;
-}
-button{
-  box-shadow:inset 0 2px 0 rgba(255,225,138,.28),inset 0 -3px 0 rgba(0,0,0,.24),0 3px 0 var(--pixel-shadow)!important;
-}
-button:active{transform:translateY(2px)}
 input,select,textarea{
   border:2px solid var(--pixel-line)!important;
   background-color:#101c29!important;
@@ -552,21 +498,6 @@ input:focus,select:focus,textarea:focus{
   border-color:var(--accent,var(--pixel-blue))!important;
   outline:2px solid color-mix(in srgb,var(--accent,var(--pixel-blue)) 38%,transparent)!important;
   outline-offset:2px;
-}
-/* Small exponent control: keep its teal identity, now with the shared pixel frame. */
-.exp-custom-e-button{
-  border:2px solid var(--pixel-teal)!important;
-  background:#10232d!important;
-  color:#8ce7dc!important;
-  box-shadow:inset 0 2px 0 rgba(255,255,255,.16),inset 0 -3px 0 rgba(0,0,0,.3),0 2px 0 var(--pixel-shadow)!important;
-}
-/* Exp Converter sub-controls and popup use the same geometry, with active teal selection retained. */
-.exp-converter-suffix-buttons button,.exp-exponent-options button,.exp-exponent-popup-head button{
-  border:2px solid #40566e!important;
-  box-shadow:inset 0 2px 0 rgba(255,255,255,.08),inset 0 -3px 0 rgba(0,0,0,.25),0 2px 0 var(--pixel-shadow)!important;
-}
-.exp-converter-suffix-buttons button.active,.exp-exponent-options button.active{
-  border-color:var(--pixel-teal)!important;
 }
 .exp-exponent-popup,.library-search-preview-card,#didYouKnowModal .modal-card{
   border:2px solid var(--pixel-line)!important;
@@ -609,92 +540,21 @@ button,input,select,textarea,.exp-custom-e-button{
   border-width:1px!important;
   clip-path:polygon(0 var(--pixel-corner),var(--pixel-corner) var(--pixel-corner),var(--pixel-corner) 0,calc(100% - var(--pixel-corner)) 0,calc(100% - var(--pixel-corner)) var(--pixel-corner),100% var(--pixel-corner),100% calc(100% - var(--pixel-corner)),calc(100% - var(--pixel-corner)) calc(100% - var(--pixel-corner)),calc(100% - var(--pixel-corner)) 100%,var(--pixel-corner) 100%,var(--pixel-corner) calc(100% - var(--pixel-corner)),0 calc(100% - var(--pixel-corner)))!important;
 }
-button{box-shadow:inset 0 1px 0 rgba(255,225,138,.22),inset 0 -1px 0 rgba(0,0,0,.2),0 2px 0 var(--pixel-shadow)!important}
 input,select,textarea{border-width:1px!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.035),inset 0 -1px 0 rgba(0,0,0,.2)!important}
 input:focus,select:focus,textarea:focus{outline:1px solid color-mix(in srgb,var(--accent,var(--pixel-blue)) 48%,transparent)!important;outline-offset:1px}
-.exp-custom-e-button,.exp-converter-suffix-buttons button,.exp-exponent-options button,.exp-exponent-popup-head button{border-width:1px!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 1px 0 var(--pixel-shadow)!important}
 .exp-exponent-popup,.library-search-preview-card,#didYouKnowModal .modal-card{border-width:1px!important;box-shadow:0 2px 0 var(--pixel-shadow),inset 0 1px 0 rgba(255,255,255,.035),0 10px 28px #0008!important}
 .card,.hero,.result,.formula,.notice,.exp-converter-calculator,.library-search-panel,.library-related-item,.library-result,.record-dataset,.records-save-bar,.records-chart-panel,.records-table-wrap,.guide-step,.baseline-tip,.ocr-debug,.scanner-card,.talent-slide,.modal-card,.formula-branch-card,.formula-detail,.talent-detail-card,.baseline-target-side,.post-baseline-panel,.baseline-variance-warning,.library-research-guide,.library-guide-card,.library-guide-results,.library-guide-search,.records-snapshot-summary,.records-chart-detail,.library-search-bar{
   border-radius:0!important;border-width:1px!important;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.035),0 2px 0 rgba(0,0,0,.28)!important;
 }
 .pill,.badge,.tag,.dataset-summary-tag,.rec-class,.baseline-flag,.guide-tag{border-radius:0!important;border-width:1px!important;box-shadow:0 1px 0 rgba(0,0,0,.28)!important}
-.site-nav button,.library-mode-row button,.library-search-row button,.records-actions button,.rec-btn,.formula-mode-toggle button,.formula-back,.talent-detail-actions button,.carousel-controls button,.exp-converter-suffix-buttons button,.exp-exponent-options button{border-radius:0!important;border-width:1px!important}
-.site-nav button.active,.exp-converter-suffix-buttons button.active,.exp-exponent-options button.active,.formula-mode-toggle button.active{box-shadow:inset 0 -1px 0 rgba(0,0,0,.2),0 1px 0 var(--pixel-shadow)!important}
-button:focus-visible{outline:1px solid var(--pixel-gold-light)!important;outline-offset:2px}
 .section-title,.card h2,.formula-detail h2,.talent-detail-card h2{text-shadow:1px 1px 0 rgba(0,0,0,.45)}
 .metric,.records-table-wrap th,.records-table-wrap td{border-color:rgba(82,108,131,.48)}
-button:focus-visible{outline:3px solid var(--pixel-gold-light)!important;outline-offset:3px}
 @media(prefers-reduced-motion:reduce){
   button,input,select,textarea{transition:none!important}
 }
 </style>
 
-<!-- Pixel button press animation: a compact, sprite-like sink into the frame. -->
-<style>
-button:not(:disabled){
-  transition:transform 110ms steps(2,end),box-shadow 110ms steps(2,end),filter 110ms steps(2,end)!important;
-  transform-origin:center;
-}
-button:not(:disabled):active{
-  transform:translateY(2px) scale(.985)!important;
-  box-shadow:inset 0 2px 3px rgba(0,0,0,.38),inset 0 -1px 0 rgba(255,255,255,.08),0 0 0 var(--pixel-shadow)!important;
-  filter:brightness(.92) saturate(.96);
-}
-.exp-custom-e-button:not(:disabled){
-  transition:transform 110ms steps(2,end),box-shadow 110ms steps(2,end),filter 110ms steps(2,end)!important;
-}
-.exp-custom-e-button:not(:disabled):active{
-  transform:translateY(calc(-50% + 2px)) scale(.96)!important;
-  box-shadow:inset 0 2px 3px rgba(0,0,0,.38),0 0 0 var(--pixel-shadow)!important;
-  filter:brightness(.92);
-}
-button:disabled{filter:none}
-@media(prefers-reduced-motion:reduce){
-  button:not(:disabled),.exp-custom-e-button:not(:disabled){transition:none!important}
-}
-</style>
-
-<!-- Fine pixel-button rim and restrained sprite shading refinement. -->
-<style>
-button{
-  border:1px solid #382619!important;
-  border-radius:0!important;
-  clip-path:polygon(0 2px,2px 2px,2px 0,calc(100% - 2px) 0,calc(100% - 2px) 2px,100% 2px,100% calc(100% - 2px),calc(100% - 2px) calc(100% - 2px),calc(100% - 2px) 100%,2px 100%,2px calc(100% - 2px),0 calc(100% - 2px))!important;
-  box-shadow:inset 0 1px 0 rgba(255,225,138,.22),inset 0 -1px 0 rgba(0,0,0,.2),0 1px 0 #17100b!important;
-  transition:transform 110ms steps(2,end),box-shadow 110ms steps(2,end),filter 110ms steps(2,end)!important;
-}
-button:not(:disabled):hover{
-  filter:brightness(1.035);
-}
-button:not(:disabled):active{
-  transform:translateY(1px) scale(.99)!important;
-  box-shadow:inset 0 2px 2px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.04),0 0 0 transparent!important;
-  filter:brightness(.93) saturate(.97);
-}
-.site-nav button.active{
-  box-shadow:inset 0 1px 0 rgba(255,225,138,.16),inset 0 -1px 0 rgba(0,0,0,.2),0 1px 0 #17100b!important;
-}
-.carousel-controls button{
-  box-shadow:inset 0 1px 0 rgba(255,225,138,.2),inset 0 -1px 0 rgba(0,0,0,.22),0 1px 0 #17100b!important;
-}
-.carousel-controls button:active{
-  box-shadow:inset 0 2px 2px rgba(0,0,0,.34),0 0 0 transparent!important;
-}
-.exp-custom-e-button:not(:disabled){
-  border-width:1px!important;
-  clip-path:polygon(0 2px,2px 2px,2px 0,calc(100% - 2px) 0,calc(100% - 2px) 2px,100% 2px,100% calc(100% - 2px),calc(100% - 2px) calc(100% - 2px),calc(100% - 2px) 100%,2px 100%,2px calc(100% - 2px),0 calc(100% - 2px))!important;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 0 -1px 0 rgba(0,0,0,.22),0 1px 0 #17100b!important;
-}
-.exp-custom-e-button:not(:disabled):active{
-  transform:translateY(calc(-50% + 1px)) scale(.98)!important;
-  box-shadow:inset 0 2px 2px rgba(0,0,0,.34),0 0 0 transparent!important;
-}
-button:disabled{box-shadow:none!important;filter:none!important}
-@media(prefers-reduced-motion:reduce){
-  button,.exp-custom-e-button{transition:none!important}
-}
-</style>
 </head>
 <body>
 <nav class="site-nav"><button class="active" id="navHome">HOME</button><button id="navLibrary"><img alt="Library" class="nav-icon" decoding="async" loading="eager" onerror="this.onerror=null;this.src='https://idleontoolbox.com/data/UISkillIcon12.png';this.classList.add('sprite-fallback');" src="https://idleontoolbox.com/data/ConTower1.png"/>LIBRARY</button><button id="navRecords"><img alt="Records" class="nav-icon" onerror="this.onerror=null;this.src='https://idleontoolbox.com/data/UISkillIcon32.png';this.classList.add('sprite-fallback');" src="https://idleontoolbox.com/data/Quest115.png"/>RECORDS</button><button id="navFormulae"><img alt="Formulae" class="nav-icon" decoding="async" loading="eager" src="https://idleontoolbox.com/data/Quest14.png"/>FORMULAE</button><button id="navUpdates">UPDATE NOTES</button></nav>
