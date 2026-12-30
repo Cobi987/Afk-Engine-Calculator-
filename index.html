@@ -1879,22 +1879,16 @@ function captureCalculatorSnapshot(){
     }
   }
   if(Number.isFinite(num('bpDisp'))){
-    const over=Number.isFinite(num('bpOver'))?Math.floor(num('bpOver')):0,inv=num('bpDisp')-over,f=F(inv),g=aosFactor(),mult=f*g;
-    const exp=Number.isFinite(num('bpExp'))?num('bpExp')*units[$('bpExpUnit').value]*mult:NaN;
-    const ore=Number.isFinite(num('bpOre'))?num('bpOre')*mult:NaN;
-    snapshots.push({talentId:'big-pick',talentName:'Big Pick',calculator:'Mining',disp:num('bpDisp'),over,inv,resource:ore,resourceLabel:'ores/hr',exp,aos:Number.isFinite(num('aos'))?num('aos'):0,baseMode:$('baseMode')?$('baseMode').value:'',inputs:{bpDisp:num('bpDisp'),bpOver:num('bpOver'),bpExp:num('bpExp'),bpOre:num('bpOre'),aos:num('aos')}});
+    const over=Math.floor(num('bpOver')),baseDisp=num('bpBaseLevel'),v=branchAValues('bp',num('bpDisp'));
+    if(v)snapshots.push({talentId:'big-pick',talentName:'Big Pick',calculator:'Mining',disp:num('bpDisp'),over,inv:v.raw,baselineDisp:baseDisp,baselineInv:v.baseRaw,resource:v.resource,resourceLabel:'ores/hr',exp:v.exp,aos:Number.isFinite(num('aos'))?num('aos'):0,baseMode:$('baseMode')?$('baseMode').value:'',inputs:{bpDisp:num('bpDisp'),bpBaseLevel:baseDisp,bpOver:num('bpOver'),bpExp:num('bpExp'),bpOre:num('bpOre'),aos:num('aos')}});
   }
   if(Number.isFinite(num('wuDisp'))){
-    const over=Number.isFinite(num('wuOver'))?Math.floor(num('wuOver')):0,inv=num('wuDisp')-over,f=F(inv),g=aosFactor(),mult=f*g;
-    const exp=Number.isFinite(num('wuExp'))?num('wuExp')*units[$('wuExpUnit').value]*mult:NaN;
-    const catchh=Number.isFinite(num('wuCatch'))?num('wuCatch')*mult:NaN;
-    snapshots.push({talentId:'worming-undercover',talentName:'Worming Undercover',calculator:'Fishing',disp:num('wuDisp'),over,inv,resource:catchh,resourceLabel:'catches/hr',exp,aos:Number.isFinite(num('aos'))?num('aos'):0,baseMode:$('baseMode')?$('baseMode').value:'',inputs:{wuDisp:num('wuDisp'),wuOver:num('wuOver'),wuExp:num('wuExp'),wuCatch:num('wuCatch'),aos:num('aos')}});
+    const over=Math.floor(num('wuOver')),baseDisp=num('wuBaseLevel'),v=branchAValues('wu',num('wuDisp'));
+    if(v)snapshots.push({talentId:'worming-undercover',talentName:'Worming Undercover',calculator:'Fishing',disp:num('wuDisp'),over,inv:v.raw,baselineDisp:baseDisp,baselineInv:v.baseRaw,resource:v.resource,resourceLabel:'catches/hr',exp:v.exp,aos:Number.isFinite(num('aos'))?num('aos'):0,baseMode:$('baseMode')?$('baseMode').value:'',inputs:{wuDisp:num('wuDisp'),wuBaseLevel:baseDisp,wuOver:num('wuOver'),wuExp:num('wuExp'),wuCatch:num('wuCatch'),aos:num('aos')}});
   }
   if(Number.isFinite(num('lolDisp'))){
-    const disp=num('lolDisp'),inv=disp,qb=Number.isFinite(num('qbase'))?num('qbase'):NaN,baseLogs=Number.isFinite(num('lolLogs'))?num('lolLogs'):NaN,baseExp=Number.isFinite(num('lolExp'))?num('lolExp')*units[$('lolExpUnit').value]:NaN;
-    const t=14+1.86*disp;if(inv<0)return snapshots;
-    const q=inv===0?Math.floor(qb):Math.floor(qb*(1+t/100)),q0=Math.floor(qb),d=baseLogs/q0,logs=d*q;
-    snapshots.push({talentId:'log-on-logs',talentName:'Log On Logs',calculator:"Choppin'",disp,over,inv,resource:logs,resourceLabel:'logs/hr',exp:baseExp,aos:0,baseMode:'n/a (LoL ignores AoS)',inputs:{lolDisp:disp,qbase:qb,lolLogs:baseLogs,lolExp:num('lolExp'),tooltip:t}});
+    const disp=num('lolDisp'),inv=disp,qb=Number.isFinite(num('qbase'))?num('qbase'):NaN,baseDisp=num('lolBaseLevel'),v=logValues(disp);
+    if(v)snapshots.push({talentId:'log-on-logs',talentName:'Log On Logs',calculator:"Choppin'",disp,over:0,inv,baselineDisp:baseDisp,resource:v.logs,resourceLabel:'logs/hr',exp:v.exp,aos:0,baseMode:'n/a (LoL ignores AoS)',inputs:{lolDisp:disp,lolBaseLevel:baseDisp,qbase:qb,lolLogs:num('lolLogs'),lolExp:num('lolExp'),tooltip:v.t}});
   }
   return snapshots;
 }
