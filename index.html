@@ -644,6 +644,8 @@ const units={1:1,K:1e3,M:1e6,B:1e9,T:1e12,Q:1e15,QQ:1e18,QQQ:1e21};
 function F(L){if(L<=0)return 1;return 1.39773980+1.44684254*Math.pow(L/(L+112.80747804),0.95306389)}
 function aos(){let l=Math.max(0,Number.isFinite(num('aos'))?num('aos'):0);return 1+(0.4*l)/(l+100)}
 function aosFactor(){return $('baseMode').value==='zero'?aos():1}
+function baselineAosAbsoluteFactor(){return $('baseMode').value==='zero'?1:aos()}
+function combineMultipliers(...factors){return factors.reduce((product,factor)=>product*factor,1)}
 function metric(label,value,detail=''){return `<div class="metric"><span>${label}</span><strong>${value}</strong></div>${detail?`<div class="muted">${detail}</div>`:''}`}
 function renderGlobal(){$('aosMult').textContent=aos().toFixed(6)+'×';}
 const initialBaselineSnapshots={};
@@ -692,8 +694,10 @@ function renderBaselineTarget(key){
   if(![level,baseLevel,over,expInput,resourceInput].every(Number.isFinite)){host.innerHTML='<span class="muted">Enter the baseline and target levels, passive overlevels, and measured baseline rates to compare them.</span>';return;}
   const v=branchAValues(prefix,level);if(!v){host.innerHTML='<span class="bad">Check the baseline and target levels against the passive-overlevel floor.</span>';return;}
   const unit=units[$(prefix+'ExpUnit').value],resourceLabel=key==='bp'?'Ores/hr':'Catches/hr';
-  const baselineRows=[['Raw invested points',fmt(v.baseRaw,0)],['EXP/hr',fmt(expInput*unit,4)],[resourceLabel,fmt(resourceInput,2)]];
-  const targetRows=[['Raw invested points',fmt(v.raw,0)],['EXP/hr',fmt(v.exp,4)],[resourceLabel,fmt(v.resource,2)]];
+  const baselineTalentBonus=v.baseF,baselineAos=baselineAosAbsoluteFactor(),baselineCombined=combineMultipliers(baselineTalentBonus,baselineAos);
+  const targetTalentBonus=v.f,targetAos=aos(),targetCombined=combineMultipliers(targetTalentBonus,targetAos);
+  const baselineRows=[['Raw invested points',fmt(v.baseRaw,0)],['Absolute talent bonus',baselineTalentBonus.toFixed(8)+'×'],['AoS factor',baselineAos.toFixed(6)+'×'],['Combined multiplier',baselineCombined.toFixed(8)+'×'],['EXP/hr',fmt(expInput*unit,4)],[resourceLabel,fmt(resourceInput,2)]];
+  const targetRows=[['Raw invested points',fmt(v.raw,0)],['Absolute talent bonus',targetTalentBonus.toFixed(8)+'×'],['AoS factor',targetAos.toFixed(6)+'×'],['Combined multiplier',targetCombined.toFixed(8)+'×'],['EXP/hr',fmt(v.exp,4)],[resourceLabel,fmt(v.resource,2)]];
   host.innerHTML=comparisonSide('BASELINE',baselineRows)+'<div class="baseline-target-arrow" aria-hidden="true">➜</div>'+comparisonSide('TARGET',targetRows);
  }else{
   const baseLevel=num('lolBaseLevel'),level=num('lolDisp'),qb=num('qbase'),baseLogs=num('lolLogs'),baseExp=num('lolExp')*units[$('lolExpUnit').value],v=logValues(level);
@@ -713,7 +717,7 @@ function renderPostBranchA(key,prefix,resultId,levelId){
  const values=branchAValues(prefix,level);
  if(!values){host.innerHTML='<span class="bad">Displayed level is below the entered passive-overlevel floor. Check the inputs.</span>';return;}
  const label=prefix==='bp'?'ores':'catches';
- host.innerHTML=metric('Target raw invested points',fmt(values.raw,0))+metric('Baseline raw invested points',fmt(values.baseRaw,0))+metric('Talent multiplier ratio',(values.f/values.baseF).toFixed(8)+'×')+metric('Applied AoS adjustment',values.g.toFixed(6)+'×')+metric('Combined relative multiplier',values.mult.toFixed(8)+'×')+metric('Predicted EXP/hr',fmt(values.exp,4))+metric('Predicted '+label+'/hr',fmt(values.resource,2))+(level===num(prefix+'BaseLevel')&&differsFromInitial(key,[values.exp,values.resource])?baselineWarning(key):'');
+ host.innerHTML=metric('Target raw invested points',fmt(values.raw,0))+metric('Baseline raw invested points',fmt(values.baseRaw,0))+metric('Absolute talent bonus',values.f.toFixed(8)+'×')+metric('AoS factor',aos().toFixed(6)+'×')+metric('Combined multiplier',combineMultipliers(values.f,aos()).toFixed(8)+'×')+metric('Predicted EXP/hr',fmt(values.exp,4))+metric('Predicted '+label+'/hr',fmt(values.resource,2))+(level===num(prefix+'BaseLevel')&&differsFromInitial(key,[values.exp,values.resource])?baselineWarning(key):'');
 }
 function renderPostLoL(){
  const input=$('lolPostLevel'),host=$('lolPostResult');if(!input||!host)return;
@@ -728,7 +732,7 @@ function renderBP(){
  if(!['bpBaseLevel','bpDisp','bpExp','bpOre'].every(id=>Number.isFinite(num(id)))||!Number.isFinite(num('bpOver'))){$('bpResult').innerHTML='<span class="muted">Enter your baseline level, target level, passive overlevels, and baseline EXP/hr and ores/hr to calculate.</span>';return;}
  const v=branchAValues('bp',level),baseV=branchAValues('bp',baseLevel);
  if(!v){$('bpResult').innerHTML='<span class="bad">Target displayed level is below the entered passive-overlevel floor. Check the inputs.</span>';return;}
- $('bpResult').innerHTML=metric('Baseline raw invested points',fmt(baseV.baseRaw,0))+metric('Baseline talent bonus',baseV.baseRaw===0?'None (neutral 1.00000000×)':baseV.baseF.toFixed(8)+'×')+metric('Applied AoS factor',v.g.toFixed(6)+'×')+metric('Combined multiplier',v.mult.toFixed(8)+'×')+metric('Predicted EXP/hr',fmt(v.exp,4))+metric('Predicted ores/hr',fmt(v.resource,2));
+ $('bpResult').innerHTML=metric('Baseline raw invested points',fmt(baseV.baseRaw,0))+metric('Baseline talent bonus',baseV.baseRaw===0?'None (neutral 1.00000000×)':baseV.baseF.toFixed(8)+'×')+metric('Applied AoS factor',aos().toFixed(6)+'×')+metric('Combined multiplier',combineMultipliers(v.f,aos()).toFixed(8)+'×')+metric('Predicted EXP/hr',fmt(v.exp,4))+metric('Predicted ores/hr',fmt(v.resource,2));
  if(baseV&&$('bpBaseLevel').value.trim()!=='')rememberInitialBaseline('bp',baseLevel,[baseV.exp,baseV.resource]);
  
 }
@@ -738,7 +742,7 @@ function renderWU(){
  if(!['wuBaseLevel','wuDisp','wuExp','wuCatch'].every(id=>Number.isFinite(num(id)))||!Number.isFinite(num('wuOver'))){$('wuResult').innerHTML='<span class="muted">Enter your baseline level, target level, passive overlevels, and baseline EXP/hr and catches/hr to calculate.</span>';return;}
  const v=branchAValues('wu',level),baseV=branchAValues('wu',baseLevel);
  if(!v){$('wuResult').innerHTML='<span class="bad">Target displayed level is below the entered passive-overlevel floor. Check the inputs.</span>';return;}
- $('wuResult').innerHTML=metric('Baseline raw invested points',fmt(baseV.baseRaw,0))+metric('Baseline talent bonus',baseV.baseRaw===0?'None (neutral 1.00000000×)':baseV.baseF.toFixed(8)+'×')+metric('Applied AoS factor',v.g.toFixed(6)+'×')+metric('Combined multiplier',v.mult.toFixed(8)+'×')+metric('Predicted EXP/hr',fmt(v.exp,4))+metric('Predicted catches/hr',fmt(v.resource,2));
+ $('wuResult').innerHTML=metric('Baseline raw invested points',fmt(baseV.baseRaw,0))+metric('Baseline talent bonus',baseV.baseRaw===0?'None (neutral 1.00000000×)':baseV.baseF.toFixed(8)+'×')+metric('Applied AoS factor',aos().toFixed(6)+'×')+metric('Combined multiplier',combineMultipliers(v.f,aos()).toFixed(8)+'×')+metric('Predicted EXP/hr',fmt(v.exp,4))+metric('Predicted catches/hr',fmt(v.resource,2));
  if(baseV&&$('wuBaseLevel').value.trim()!=='')rememberInitialBaseline('wu',baseLevel,[baseV.exp,baseV.resource]);
  
 }
@@ -1844,7 +1848,7 @@ function capturePostBaselineA(prefix){
   const level=Number(input.value);if(!Number.isInteger(level)||level<0)return null;
   if(![prefix+'BaseLevel',prefix+'Exp',prefix+(prefix==='bp'?'Ore':'Catch')].every(id=>Number.isFinite(num(id)))||!Number.isFinite(num(prefix+'Over')))return null;
   const v=branchAValues(prefix,level);if(!v)return null;
-  return {level,baselineLevel:num(prefix+'BaseLevel'),raw:v.raw,baselineRaw:v.baseRaw,multiplier:v.mult,exp:v.exp,resource:v.resource,resourceLabel:prefix==='bp'?'ores/hr':'catches/hr'};
+  return {level,baselineLevel:num(prefix+'BaseLevel'),raw:v.raw,baselineRaw:v.baseRaw,multiplier:combineMultipliers(v.f,aos()),exp:v.exp,resource:v.resource,resourceLabel:prefix==='bp'?'ores/hr':'catches/hr'};
 }
 function capturePostBaselineLoL(){
   const input=$('lolPostLevel');if(!input||input.value.trim()==='')return null;
