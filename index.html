@@ -728,7 +728,7 @@ function renderBP(){
  if(!['bpBaseLevel','bpDisp','bpExp','bpOre'].every(id=>Number.isFinite(num(id)))||!Number.isFinite(num('bpOver'))){$('bpResult').innerHTML='<span class="muted">Enter your baseline level, target level, passive overlevels, and baseline EXP/hr and ores/hr to calculate.</span>';return;}
  const v=branchAValues('bp',level),baseV=branchAValues('bp',baseLevel);
  if(!v){$('bpResult').innerHTML='<span class="bad">Target displayed level is below the entered passive-overlevel floor. Check the inputs.</span>';return;}
- $('bpResult').innerHTML=metric('Baseline raw invested points',fmt(baseV.baseRaw,0))+metric('Baseline talent bonus',baseV.baseRaw===0?'None (neutral 1.00000000×)':baseV.baseF.toFixed(8)+'×')+metric('Target talent multiplier',v.f.toFixed(8)+'×')+metric('Relative talent multiplier', (v.f/baseV.baseF).toFixed(8)+'×')+metric('Applied AoS factor',v.g.toFixed(6)+'×')+metric('Combined multiplier',v.mult.toFixed(8)+'×')+metric('Predicted EXP/hr',fmt(v.exp,4))+metric('Predicted ores/hr',fmt(v.resource,2));
+ $('bpResult').innerHTML=metric('Baseline raw invested points',fmt(baseV.baseRaw,0))+metric('Baseline talent bonus',baseV.baseRaw===0?'None (neutral 1.00000000×)':baseV.baseF.toFixed(8)+'×')+metric('Applied AoS factor',v.g.toFixed(6)+'×')+metric('Combined multiplier',v.mult.toFixed(8)+'×')+metric('Predicted EXP/hr',fmt(v.exp,4))+metric('Predicted ores/hr',fmt(v.resource,2));
  if(baseV&&$('bpBaseLevel').value.trim()!=='')rememberInitialBaseline('bp',baseLevel,[baseV.exp,baseV.resource]);
  
 }
@@ -738,7 +738,7 @@ function renderWU(){
  if(!['wuBaseLevel','wuDisp','wuExp','wuCatch'].every(id=>Number.isFinite(num(id)))||!Number.isFinite(num('wuOver'))){$('wuResult').innerHTML='<span class="muted">Enter your baseline level, target level, passive overlevels, and baseline EXP/hr and catches/hr to calculate.</span>';return;}
  const v=branchAValues('wu',level),baseV=branchAValues('wu',baseLevel);
  if(!v){$('wuResult').innerHTML='<span class="bad">Target displayed level is below the entered passive-overlevel floor. Check the inputs.</span>';return;}
- $('wuResult').innerHTML=metric('Baseline raw invested points',fmt(baseV.baseRaw,0))+metric('Baseline talent bonus',baseV.baseRaw===0?'None (neutral 1.00000000×)':baseV.baseF.toFixed(8)+'×')+metric('Target talent multiplier',v.f.toFixed(8)+'×')+metric('Relative talent multiplier',(v.f/baseV.baseF).toFixed(8)+'×')+metric('Applied AoS factor',v.g.toFixed(6)+'×')+metric('Combined multiplier',v.mult.toFixed(8)+'×')+metric('Predicted EXP/hr',fmt(v.exp,4))+metric('Predicted catches/hr',fmt(v.resource,2));
+ $('wuResult').innerHTML=metric('Baseline raw invested points',fmt(baseV.baseRaw,0))+metric('Baseline talent bonus',baseV.baseRaw===0?'None (neutral 1.00000000×)':baseV.baseF.toFixed(8)+'×')+metric('Applied AoS factor',v.g.toFixed(6)+'×')+metric('Combined multiplier',v.mult.toFixed(8)+'×')+metric('Predicted EXP/hr',fmt(v.exp,4))+metric('Predicted catches/hr',fmt(v.resource,2));
  if(baseV&&$('wuBaseLevel').value.trim()!=='')rememberInitialBaseline('wu',baseLevel,[baseV.exp,baseV.resource]);
  
 }
