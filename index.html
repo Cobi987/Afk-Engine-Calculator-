@@ -4440,7 +4440,7 @@ function mobDropTableHtml(entry){
  '</div></div>';
 }
 function libraryReferenceColor(item){
- const fixed={"big-pick":"#8b25df","worming-undercover":"#d97942","log-on-logs":"#a9783a","attacks-on-simmer":"#368bca","exp-converter":"#ffd45e","convert-better-darnit":"#ffd45e","sandy-pot-card":"#e7b96c","forest-fibre-card":"#79c77a","vial-mastery":"#65cfc5","vial-overtune":"#65cfc5","thumb-pow":"#65cfc5","my-1st-chemistry-set":"#65cfc5","omega-motherboard":"#75c8ff","omega-nanochip":"#75c8ff"};
+ const fixed={"big-pick":"#8b25df","worming-undercover":"#d97942","log-on-logs":"#a9783a","attacks-on-simmer":"#368bca","exp-converter":"#ffd45e","convert-better-darnit":"#ffd45e","sandy-pot-card":"#e7b96c","forest-fibre-card":"#79c77a","vial-mastery":"#65cfc5","vial-overtune":"#65cfc5","thumb-pow":"#65cfc5","my-1st-chemistry-set":"#65cfc5","omega-motherboard":"#75c8ff","omega-nanochip":"#75c8ff","ref-anvil-1":"#b99a70"};
  if(fixed[item?.id])return fixed[item.id];
  const category=String(item?.category||item?.name||"").toLowerCase();
  if(category.includes("card"))return "#79c77a";
@@ -4457,7 +4457,9 @@ function libraryReferenceMarkup(target,labelOverride){
  const label=labelOverride||(target.id==="forest-fibre-card"?"Forest Tree Card":target.name);
  const color=libraryReferenceColor(target),image=librarySprite(target);
  const action=isClass?"openLibraryClassification":"openTalentPage";
- return '<img src="'+escapeHtml(image)+'" alt="" aria-hidden="true" loading="lazy" decoding="async" style="width:20px;height:20px;object-fit:contain;vertical-align:-5px;image-rendering:pixelated;margin:0 3px 0 2px;pointer-events:none;"><a href="#library" onclick="'+action+'(\''+target.id+'\');return false;" style="color:'+color+';text-decoration:underline;text-underline-offset:2px;white-space:nowrap;">'+escapeHtml(label)+'</a>';
+ const href=target.url||"#library";
+ const click=target.url?' target="_blank" rel="noopener noreferrer"':' onclick="'+action+"('"+target.id+"');return false;"';
+ return '<img src="'+escapeHtml(image)+'" alt="" aria-hidden="true" loading="lazy" decoding="async" style="width:20px;height:20px;object-fit:contain;vertical-align:-5px;image-rendering:pixelated;margin:0 3px 0 2px;pointer-events:none;"><a href="'+href+'"'+click+' style="color:'+color+';text-decoration:underline;text-underline-offset:2px;white-space:nowrap;">'+escapeHtml(label)+'</a>';
 }
 function linkifyLibraryReferences(html,sourceId){
  const targets=[];
