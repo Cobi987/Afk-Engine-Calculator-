@@ -4458,7 +4458,7 @@ function libraryReferenceMarkup(target,labelOverride){
  const color=libraryReferenceColor(target),image=librarySprite(target);
  const action=isClass?"openLibraryClassification":"openTalentPage";
  const href=target.url||"#library";
- const click=target.url?' target="_blank" rel="noopener noreferrer"':' onclick="'+action+"('"+target.id+"');return false;"';
+ const click=target.url?' target="_blank" rel="noopener noreferrer"':' onclick="'+action+'('+String.fromCharCode(39)+target.id+String.fromCharCode(39)+');return false;"';
  return '<img src="'+escapeHtml(image)+'" alt="" aria-hidden="true" loading="lazy" decoding="async" style="width:20px;height:20px;object-fit:contain;vertical-align:-5px;image-rendering:pixelated;margin:0 3px 0 2px;pointer-events:none;"><a href="'+href+'"'+click+' style="color:'+color+';text-decoration:underline;text-underline-offset:2px;white-space:nowrap;">'+escapeHtml(label)+'</a>';
 }
 function linkifyLibraryReferences(html,sourceId){
