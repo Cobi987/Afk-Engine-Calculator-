@@ -629,7 +629,7 @@ button:disabled{cursor:not-allowed!important}
   border-radius:0!important;
   box-shadow:none!important;
 }
-.talent-slide>img.mob-interactive-sprite{cursor:pointer;transition:opacity .42s ease,filter .24s ease;touch-action:manipulation}
+.mob-interactive-sprite{cursor:pointer;transition:opacity .42s ease,filter .24s ease;touch-action:manipulation}
 .talent-slide>img.mob-interactive-sprite:active{transform:scale(.96)}
 .talent-slide>img.mob-interactive-sprite[data-mob-dead="true"]{cursor:default}
 .talent-slide>img.mob-interactive-sprite:focus-visible{outline:2px solid #ffe18a;outline-offset:5px}
@@ -2222,7 +2222,7 @@ function librarySprite(item){
 }
 function libraryImage(item,className=""){
  const src=librarySprite(item),fallback=libraryFallbackSprite(item),name=item?.name||"",isMob=!!item?.mobFolder;
- const classes=[className,isMob?'mob-interactive-sprite':''].filter(Boolean).join(' ');
+ const classes=[...new Set([className,isMob?'mob-interactive-sprite':''].filter(Boolean))].join(' ');
  return '<img'+(classes?' class="'+classes+'"':'')+(isMob?' role="button" tabindex="0" data-mob-folder="'+item.mobFolder+'" data-static-src="'+src+'" aria-label="'+escapeHtml(name+' sprite. Tap to defeat.')+'"':'')+' src="'+src+'" data-fallback="'+fallback+'" alt="'+name.replace(/"/g,'&quot;')+'" onerror="if(this.dataset.fallback&&this.src!==this.dataset.fallback){this.src=this.dataset.fallback}else{this.style.visibility=\\'hidden\\'}">';
 }
 const mobGifDurations=new Map();
