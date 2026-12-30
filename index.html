@@ -500,8 +500,8 @@ $1https://idleontoolbox.com/data/UISkillIcon460.png$2Choppin' · Log On Logs</bu
 <div class="card">
 <h2>Inputs</h2><p class="sub">Branch A: continuous gathering-hit multiplier.</p>
 <div class="row"><div><label>Displayed Big Pick level <span class="baseline-flag" id="bpBaselineFlag" hidden>BASELINE</span></label><input id="bpDisp" min="0" step="1" type="number"/></div><div class="overlevel-field"><label for="bpOver">Passive overlevels (effective floor)</label><input id="bpOver" min="0" type="number"/><details class="overlevel-help"><summary aria-label="How to find passive overlevels" title="How to find passive overlevels">?</summary><div class="overlevel-help-pop">Passive overlevels are talent levels granted by bonuses, not points you invest directly. To find them quickly, reset Big Pick, then invest exactly 1 point. If it is already level 0, just invest 1 point. Read its displayed level and subtract 1. The result is your passive overlevels.</div></details></div></div>
-<div class="row"><div><details class="baseline-tip"><summary>How to Measure Your Baseline (L_inv = 0)</summary><p>Tip: To get an exact baseline, set raw invested points in this talent to 0 (using a Talent Reset Potion if needed) while keeping your gear, prayers, cards, and passive overlevels identical, then read your AFK Info screen.</p></details><label>Baseline EXP/hr at BP raw 0</label><input id="bpExp" inputmode="decimal" min="0" step="any" type="text"/></div><div><label>EXP unit</label><select id="bpExpUnit"><option value="1">Raw number / scientific input</option><option value="K">Thousand (K)</option><option value="M">Million (M)</option><option value="B">Billion (B)</option><option value="T">Trillion (T)</option><option value="Q">Quadrillion (Q)</option><option value="QQ">Quintillion (QQ)</option><option value="QQQ">Sextillion (QQQ)</option></select></div></div>
-<label>Baseline ores/hr at BP raw 0</label><input id="bpOre" min="0" step="any" type="number"/>
+<div class="row"><div><label for="bpBaseLevel">Baseline displayed Big Pick level</label><input id="bpBaseLevel" min="0" step="1" type="number" placeholder="Enter measured baseline level"/><label>Baseline EXP/hr</label><input id="bpExp" inputmode="decimal" min="0" step="any" type="text"/></div><div><label>EXP unit</label><select id="bpExpUnit"><option value="1">Raw number / scientific input</option><option value="K">Thousand (K)</option><option value="M">Million (M)</option><option value="B">Billion (B)</option><option value="T">Trillion (T)</option><option value="Q">Quadrillion (Q)</option><option value="QQ">Quintillion (QQ)</option><option value="QQQ">Sextillion (QQQ)</option></select></div></div>
+<label>Baseline ores/hr</label><input id="bpOre" min="0" step="any" type="number"/>
 <div class="muted">Enter ordinary numbers or scientific notation (for example 2.81e21) with Raw number selected, or use a suffix unit. Keep the same ore, efficiency, AFK gains, prayers and other conditions as the target prediction.</div>
 </div>
 <div class="card"><h2>Prediction</h2><p class="sub">Phase 7 universal Branch A formula.</p><div class="result" id="bpResult"></div><details class="post-baseline-panel"><summary>Post-baseline calculation</summary><p class="muted">Test another displayed Big Pick level using the same baseline inputs and formula.</p><label for="bpPostLevel">Post-baseline displayed level</label><input id="bpPostLevel" min="0" step="1" type="number" placeholder="Enter any level, including 0"/><div class="result" id="bpPostResult"><span class="muted">Enter a level to calculate.</span></div><button class="action" id="bpPostCalculate" type="button">Calculate</button><div class="muted" id="bpPostStatus" aria-live="polite">Press Calculate to add this result to the latest Big Pick snapshot in Records.</div></details></div>
@@ -524,7 +524,7 @@ $1https://idleontoolbox.com/data/UISkillIcon460.png$2Choppin' · Log On Logs</bu
 </div>
 <h2>How to use! · Big Pick baseline and prediction</h2>
 <div class="guide-step"><h3>Step 1 — Lock your setup</h3><p>Keep cards, alchemy, skill EXP multipliers, prayers, equipment, AFK gains, ore, and all other relevant bonuses unchanged between the baseline and target readings.</p><p class="what"><b>What is this?</b> These factors can change the absolute AFK rate. Holding them constant makes the comparison meaningful and helps isolate Big Pick's effect.</p></div>
-<div class="guide-step"><h3>Step 2 — Record the baseline</h3><p>Set Big Pick to 0 raw invested points (or unequip it if the game treats that as inactive), then record Skill EXP/hr and Ores/hr from AFK Info. Enter those two rates above.</p><p class="what"><b>What is a baseline?</b> It is the AFK output with the talent inactive, under the exact setup you intend to compare against.</p></div>
+<div class="guide-step"><h3>Step 2 — Record the baseline</h3><p>Choose the displayed Big Pick level at which you measured your baseline, then record Skill EXP/hr and Ores/hr from AFK Info. Enter that level and both rates above.</p><p class="what"><b>What is a baseline?</b> It is the AFK output with the talent inactive, under the exact setup you intend to compare against.</p></div>
 <div class="guide-step"><h3>Step 3 — Enter the target talent level</h3><p>Enter the displayed Big Pick level and the character's effective passive-overlevel floor. The calculator subtracts overlevels to estimate raw invested points.</p><p class="what"><b>What are raw invested points?</b> The model uses directly invested talent points rather than the overlevelled display number alone.</p></div>
 <div class="guide-step"><h3>Step 4 — Check AoS and read the prediction</h3><p>Enter Attacks on Simmer level. Choose whether your baseline was measured with AoS at level 0 or already includes your current AoS level. Then compare predicted EXP/hr and Ores/hr with AFK Info.</p><p class="what"><b>What is the AoS setting?</b> It prevents applying the AoS multiplier twice to Big Pick or Worming Undercover. If the baseline already includes your current AoS, the calculator leaves it alone.</p></div>
 <p class="small-note"><b>Experiment note:</b> A fixed card/alchemy/skill-multiplier setup is important for baseline-to-target tests. If a factor affects both readings equally, it may cancel in a ratio; changing it between readings can invalidate that assumption.</p>
@@ -535,15 +535,15 @@ $1https://idleontoolbox.com/data/UISkillIcon460.png$2Choppin' · Log On Logs</bu
 <div class="grid">
 <div class="card"><h2>Inputs</h2><p class="sub">Branch A: same fitted continuous function as Big Pick.</p>
 <div class="row"><div><label>Displayed Worming Undercover level <span class="baseline-flag" id="wuBaselineFlag" hidden>BASELINE</span></label><input id="wuDisp" min="0" step="1" type="number"/></div><div class="overlevel-field"><label for="wuOver">Passive overlevels (effective floor)</label><input id="wuOver" min="0" type="number"/><details class="overlevel-help"><summary aria-label="How to find passive overlevels" title="How to find passive overlevels">?</summary><div class="overlevel-help-pop">Passive overlevels are talent levels granted by bonuses, not points you invest directly. To find them quickly, reset Worming Undercover, then invest exactly 1 point. If it is already level 0, just invest 1 point. Read its displayed level and subtract 1. The result is your passive overlevels.</div></details></div></div>
-<div class="row"><div><details class="baseline-tip"><summary>How to Measure Your Baseline (L_inv = 0)</summary><p>Tip: To get an exact baseline, set raw invested points in this talent to 0 (using a Talent Reset Potion if needed) while keeping your gear, prayers, cards, and passive overlevels identical, then read your AFK Info screen.</p></details><label>Baseline EXP/hr at raw 0</label><input id="wuExp" inputmode="decimal" min="0" step="any" type="text"/></div><div><label>EXP unit</label><select id="wuExpUnit"><option value="1">Raw number / scientific input</option><option value="K">Thousand (K)</option><option value="M">Million (M)</option><option value="B">Billion (B)</option><option value="T">Trillion (T)</option><option value="Q">Quadrillion (Q)</option><option value="QQ">Quintillion (QQ)</option><option value="QQQ">Sextillion (QQQ)</option></select></div></div>
-<label>Baseline catches/hr at raw 0</label><input id="wuCatch" min="0" step="any" type="number"/>
+<div class="row"><div><label for="wuBaseLevel">Baseline displayed Worming Undercover level</label><input id="wuBaseLevel" min="0" step="1" type="number" placeholder="Enter measured baseline level"/><label>Baseline EXP/hr</label><input id="wuExp" inputmode="decimal" min="0" step="any" type="text"/></div><div><label>EXP unit</label><select id="wuExpUnit"><option value="1">Raw number / scientific input</option><option value="K">Thousand (K)</option><option value="M">Million (M)</option><option value="B">Billion (B)</option><option value="T">Trillion (T)</option><option value="Q">Quadrillion (Q)</option><option value="QQ">Quintillion (QQ)</option><option value="QQQ">Sextillion (QQQ)</option></select></div></div>
+<label>Baseline catches/hr</label><input id="wuCatch" min="0" step="any" type="number"/>
 </div>
 <div class="card"><h2>Prediction</h2><p class="sub">EXP and catches scale 1:1 under the proposed model.</p><div class="result" id="wuResult"></div><details class="post-baseline-panel"><summary>Post-baseline calculation</summary><p class="muted">Test another displayed Worming Undercover level using the same baseline inputs and formula.</p><label for="wuPostLevel">Post-baseline displayed level</label><input id="wuPostLevel" min="0" step="1" type="number" placeholder="Enter any level, including 0"/><div class="result" id="wuPostResult"><span class="muted">Enter a level to calculate.</span></div><button class="action" id="wuPostCalculate" type="button">Calculate</button><div class="muted" id="wuPostStatus" aria-live="polite">Press Calculate to add this result to the latest Worming Undercover snapshot in Records.</div></details></div>
 </div>
 <div class="card guide">
 <h2>How to use! · Worming Undercover baseline and prediction</h2>
 <div class="guide-step"><h3>Step 1 — Lock your setup</h3><p>Keep cards, alchemy, skill EXP multipliers, fishing power/efficiency, AFK gains, prayers, equipment, and all other relevant bonuses unchanged.</p><p class="what"><b>What is this?</b> Those settings affect the baseline rate. Keep them fixed so the comparison isolates the talent-level change.</p></div>
-<div class="guide-step"><h3>Step 2 — Record the baseline</h3><p>Set Worming Undercover to 0 raw invested points (or ensure it is inactive), then record Fishing EXP/hr and catches/hr. Enter both baseline values above.</p><p class="what"><b>What is a baseline?</b> The AFK output before the talent's active-gathering effect is applied.</p></div>
+<div class="guide-step"><h3>Step 2 — Record the baseline</h3><p>Choose the displayed Worming Undercover level at which you measured your baseline, then record Fishing EXP/hr and catches/hr from AFK Info. Enter that level and both rates above.</p><p class="what"><b>What is a baseline?</b> AFK output measured at the displayed talent level entered as the baseline.</p></div>
 <div class="guide-step"><h3>Step 3 — Enter the target level</h3><p>Enter the displayed Worming Undercover level and the effective passive-overlevel floor. The calculator derives raw invested points automatically.</p><p class="what"><b>Why subtract overlevels?</b> The Branch A model is indexed on directly invested talent points, not the total displayed level.</p></div>
 <div class="guide-step"><h3>Step 4 — Set AoS baseline mode</h3><p>Enter Attacks on Simmer level and specify whether the baseline already includes it. Read the predicted EXP/hr and catches/hr.</p><p class="what"><b>What does AoS do here?</b> It affects Big Pick and Worming Undercover only, not Log On Logs. The baseline mode avoids double-counting it.</p></div>
 <p class="small-note">For clean experiments, change only the talent level between the baseline and target measurements. If other bonuses change, re-measure the baseline.</p>
@@ -554,8 +554,8 @@ $1https://idleontoolbox.com/data/UISkillIcon460.png$2Choppin' · Log On Logs</bu
 <div class="grid">
 <div class="card"><h2>Inputs</h2><p class="sub">Branch B: post-efficiency quantity multiplier with integer floor quantization.</p>
 <div><label>Displayed Log On Logs level <span class="baseline-flag" id="lolBaselineFlag" hidden>BASELINE</span></label><input id="lolDisp" min="0" step="1" type="number"/></div>
-<div class="row"><div><label>Unrounded Q_base from efficiency</label><input id="qbase" min="0.000001" step="any" type="number"/></div><div><label>Baseline logs/hr (talent inactive)</label><input id="lolLogs" min="0" step="any" type="number"/></div></div>
-<div class="row"><div><label>Baseline EXP/hr (talent inactive)</label><input id="lolExp" inputmode="decimal" min="0" step="any" type="text"/></div><div><label>EXP unit</label><select id="lolExpUnit"><option value="1">Raw number / scientific input</option><option value="K">Thousand (K)</option><option value="M">Million (M)</option><option value="B">Billion (B)</option><option value="T">Trillion (T)</option><option value="Q">Quadrillion (Q)</option><option value="QQ">Quintillion (QQ)</option><option value="QQQ">Sextillion (QQQ)</option></select></div></div>
+<div class="row"><div><label>Unrounded Q_base from efficiency</label><input id="qbase" min="0.000001" step="any" type="number"/></div><div><label for="lolBaseLevel">Baseline displayed Log On Logs level</label><input id="lolBaseLevel" min="0" step="1" type="number" placeholder="Enter measured baseline level"/></div><div><label>Baseline logs/hr</label><input id="lolLogs" min="0" step="any" type="number"/></div></div>
+<div class="row"><div><label>Baseline EXP/hr</label><input id="lolExp" inputmode="decimal" min="0" step="any" type="text"/></div><div><label>EXP unit</label><select id="lolExpUnit"><option value="1">Raw number / scientific input</option><option value="K">Thousand (K)</option><option value="M">Million (M)</option><option value="B">Billion (B)</option><option value="T">Trillion (T)</option><option value="Q">Quadrillion (Q)</option><option value="QQ">Quintillion (QQ)</option><option value="QQQ">Sextillion (QQQ)</option></select></div></div>
 <div><label>Tooltip bonus override (optional; leave blank for automatic)</label><input id="lolTooltip" placeholder="Enter tooltip bonus if needed" step="any" type="number"/></div>
 <div class="muted">The calculator derives the tooltip bonus automatically when this field is left blank.</div>
 </div>
@@ -564,7 +564,7 @@ $1https://idleontoolbox.com/data/UISkillIcon460.png$2Choppin' · Log On Logs</bu
 <div class="card guide">
 <h2>How to use! · Log On Logs baseline and prediction</h2>
 <div class="guide-step"><h3>Step 1 — Lock your Choppin' setup</h3><p>Keep cards, alchemy, Choppin' Efficiency, skill EXP multipliers, AFK gains, prayers, equipment, and tree/map unchanged.</p><p class="what"><b>What is this?</b> Log On Logs changes the quantity of logs per drop in this model. Other setup changes can alter the underlying base drop rate or EXP.</p></div>
-<div class="guide-step"><h3>Step 2 — Record the inactive baseline</h3><p>Set Log On Logs to 0 raw invested points, then record Logs/hr and EXP/hr. Enter both values above.</p><p class="what"><b>What is a baseline?</b> The output before Log On Logs is activated. The model predicts logs from the baseline drop rate and leaves EXP unchanged by this talent.</p></div>
+<div class="guide-step"><h3>Step 2 — Record the inactive baseline</h3><p>Choose the displayed Log On Logs level at which you measured your baseline, then record Logs/hr and EXP/hr from AFK Info. Enter that level and both rates above.</p><p class="what"><b>What is a baseline?</b> AFK output measured at the displayed Log On Logs level entered as the baseline. The model compares target and baseline quantity-per-drop and leaves EXP unchanged by this talent.</p></div>
 <div class="guide-step"><h3>Step 3 — Enter the displayed level</h3><p>Enter the displayed Log On Logs level. The game already accounts for passive overlevels, so no separate overlevel input is needed.</p><p class="what"><b>What is quantization?</b> The reported model floors the unrounded multi-log product to an integer, so some talent levels sit on a plateau and give no extra logs.</p></div>
 <div class="guide-step"><h3>Step 4 — Enter your hidden base quantity</h3><p>Enter the unrounded \(Q_{base}\) derived from Choppin' Efficiency. Use the optional tooltip override only when the in-game tooltip differs from the calculator’s automatic value.</p><p class="what"><b>What is \(Q_{base}\)?</b> The pre-talent multi-log factor. The AFK Info screen displays a rounded integer, which is not precise enough to recover this value by itself.</p></div>
 <p class="small-note">Use the breakpoint finder to locate the next displayed level where the floored QTY PER DROP increases.</p>
@@ -687,40 +687,43 @@ function baselineWarning(key){
  return '<div class="baseline-variance-warning"><b>(!) Your baseline results differ from your first input, which was '+elapsedSince(first.timestamp)+' ago.</b> Kindly check for any variance in your set up, or check for daily timers that affect your gains.</div>';
 }
 function branchAValues(prefix,level){
- const over=Math.floor(num(prefix+'Over')),raw=level===0?0:level-over;
- if(raw<0)return null;
- const f=F(raw),g=aosFactor(),mult=f*g;
+ const overValue=num(prefix+'Over'),baseLevel=num(prefix+'BaseLevel');
+ if(!Number.isInteger(level)||!Number.isFinite(overValue)||!Number.isInteger(baseLevel)||baseLevel<0)return null;
+ const over=Math.floor(overValue),raw=level-over,baseRaw=baseLevel-over;
+ if(raw<0||baseRaw<0)return null;
+ const f=F(raw),baseF=F(baseRaw),g=aosFactor(),mult=(f/baseF)*g;
  const exp=num(prefix+'Exp')*units[$(prefix+'ExpUnit').value]*mult;
  const resource=num(prefix+(prefix==='bp'?'Ore':'Catch'))*mult;
- return {raw,f,g,mult,exp,resource};
+ return {raw,baseRaw,f,baseF,g,mult,exp,resource};
 }
+function logQuantity(level,qb){const active=level>0,t=active?14+1.86*level:0;return {t,q:active?Math.floor(qb*(1+t/100)):Math.floor(qb)};}
 function logValues(level){
- const qb=num('qbase'),baseLogs=num('lolLogs'),baseExp=num('lolExp')*units[$('lolExpUnit').value];
- const active=level>0,t=active?14+1.86*level:0,q=active?Math.floor(qb*(1+t/100)):Math.floor(qb);
- const q0=Math.floor(qb),d=baseLogs/q0,logs=d*q;
- return {t,qb,q,d,logs,exp:baseExp};
+ const qb=num('qbase'),baseLevel=num('lolBaseLevel'),baseLogs=num('lolLogs'),baseExp=num('lolExp')*units[$('lolExpUnit').value];
+ if(!Number.isInteger(baseLevel)||baseLevel<0||!Number.isFinite(qb)||qb<=0)return null;
+ const target=logQuantity(level,qb),baseline=logQuantity(baseLevel,qb);if(baseline.q<=0)return null;
+ const d=baseLogs/baseline.q,logs=d*target.q;return {t:target.t,qb,q:target.q,baseQ:baseline.q,d,logs,exp:baseExp};
 }
-function updateBaselineFlag(flagId,inputId){const field=$(inputId),raw=field?.value?.trim()??'';const explicitlyEntered=raw!==''&&Number.isFinite(Number(raw))&&Number(raw)===0;$(flagId).hidden=!explicitlyEntered;}
+function updateBaselineFlag(flagId,inputId,baseInputId){const field=$(inputId),base=$(baseInputId),raw=field?.value?.trim()??'',baseRaw=base?.value?.trim()??'';$(flagId).hidden=!(raw!==''&&baseRaw!==''&&Number.isFinite(Number(raw))&&Number.isFinite(Number(baseRaw))&&Number(raw)===Number(baseRaw));}
 function renderPostBranchA(key,prefix,resultId,levelId){
  const input=$(levelId),host=$(resultId);if(!input||!host)return;
  if(input.value.trim()===''){host.innerHTML='<span class="muted">Enter a level to calculate.</span>';return;}
  const level=num(levelId);if(!Number.isFinite(level)||level<0||!Number.isInteger(level)){host.innerHTML='<span class="bad">Enter a valid whole-number level of 0 or higher.</span>';return;}
- if(![prefix+'Exp',prefix+(prefix==='bp'?'Ore':'Catch')].every(id=>Number.isFinite(num(id)))||(level>0&&!Number.isFinite(num(prefix+'Over')))){host.innerHTML='<span class="muted">Enter the baseline rates'+(level>0?' and passive overlevels':'')+' to calculate.</span>';return;}
+ if(![prefix+'BaseLevel',prefix+'Exp',prefix+(prefix==='bp'?'Ore':'Catch')].every(id=>Number.isFinite(num(id)))||!Number.isFinite(num(prefix+'Over'))){host.innerHTML='<span class="muted">Enter the baseline rates'+(level>0?' and passive overlevels':'')+' to calculate.</span>';return;}
  const values=branchAValues(prefix,level);
  if(!values){host.innerHTML='<span class="bad">Displayed level is below the entered passive-overlevel floor. Check the inputs.</span>';return;}
  const label=prefix==='bp'?'ores':'catches';
- host.innerHTML=metric('Raw invested points',fmt(values.raw,0))+metric('Talent multiplier F(L)',values.f.toFixed(8)+'×')+metric('Applied AoS factor',values.g.toFixed(6)+'×')+metric('Combined multiplier',values.mult.toFixed(8)+'×')+metric('Predicted EXP/hr',fmt(values.exp,4))+metric('Predicted '+label+'/hr',fmt(values.resource,2))+(level===0&&differsFromInitial(key,[values.exp,values.resource])?baselineWarning(key):'');
+ host.innerHTML=metric('Target raw invested points',fmt(values.raw,0))+metric('Baseline raw invested points',fmt(values.baseRaw,0))+metric('Talent multiplier ratio',(values.f/values.baseF).toFixed(8)+'×')+metric('Applied AoS adjustment',values.g.toFixed(6)+'×')+metric('Combined relative multiplier',values.mult.toFixed(8)+'×')+metric('Predicted EXP/hr',fmt(values.exp,4))+metric('Predicted '+label+'/hr',fmt(values.resource,2))+(level===num(prefix+'BaseLevel')&&differsFromInitial(key,[values.exp,values.resource])?baselineWarning(key):'');
 }
 function renderPostLoL(){
  const input=$('lolPostLevel'),host=$('lolPostResult');if(!input||!host)return;
  if(input.value.trim()===''){host.innerHTML='<span class="muted">Enter a level to calculate.</span>';return;}
  const level=num('lolPostLevel');if(!Number.isFinite(level)||level<0||!Number.isInteger(level)){host.innerHTML='<span class="bad">Enter a valid whole-number level of 0 or higher.</span>';return;}
- const v=logValues(level);
- host.innerHTML=metric('Tooltip bonus T',v.t.toFixed(2)+'%')+metric('Unrounded product',(level===0?v.qb:v.qb*(1+v.t/100)).toFixed(6))+metric('Effective QTY PER DROP',fmt(v.q,0))+metric('Base drops/hr',fmt(v.d,3))+metric('Predicted Logs/hr',fmt(v.logs,2))+metric('Predicted EXP/hr',fmt(v.exp,4))+(level===0&&differsFromInitial('lol',[v.logs,v.exp])?baselineWarning('lol'):'');
+ const v=logValues(level);if(!v){host.innerHTML='<span class="bad">Check the baseline level and Q_base. Baseline quantity per drop must be at least 1.</span>';return;}
+ host.innerHTML=metric('Baseline effective quantity',fmt(v.baseQ,0))+metric('Target effective quantity',fmt(v.q,0))+metric('Quantity ratio',(v.q/v.baseQ).toFixed(6)+'×')+metric('Predicted Logs/hr',fmt(v.logs,2))+metric('Predicted EXP/hr',fmt(v.exp,4))+(level===num('lolBaseLevel')&&differsFromInitial('lol',[v.logs,v.exp])?baselineWarning('lol'):'');
 }
 function renderBP(){
- const level=num('bpDisp');updateBaselineFlag('bpBaselineFlag','bpDisp');
- if(!['bpDisp','bpExp','bpOre'].every(id=>Number.isFinite(num(id)))||(level>0&&!Number.isFinite(num('bpOver')))){$('bpResult').innerHTML='<span class="muted">Enter your displayed level, passive overlevels, and baseline EXP/hr and ores/hr to calculate.</span>';return;}
+ const level=num('bpDisp');updateBaselineFlag('bpBaselineFlag','bpDisp','bpBaseLevel');
+ if(!['bpDisp','bpBaseLevel','bpExp','bpOre'].every(id=>Number.isFinite(num(id)))||!Number.isFinite(num('bpOver'))){$('bpResult').innerHTML='<span class="muted">Enter your displayed level, passive overlevels, and baseline EXP/hr and ores/hr to calculate.</span>';return;}
  const v=branchAValues('bp',level);
  if(!v){$('bpResult').innerHTML='<span class="bad">Displayed level is below the entered passive-overlevel floor. Check the inputs.</span>';return;}
  $('bpResult').innerHTML=metric('Raw invested points',fmt(v.raw,0))+metric('Talent multiplier F(L)',v.f.toFixed(8)+'×')+metric('Applied AoS factor',v.g.toFixed(6)+'×')+metric('Combined multiplier',v.mult.toFixed(8)+'×')+metric('Predicted EXP/hr',fmt(v.exp,4))+metric('Predicted ores/hr',fmt(v.resource,2));
@@ -728,8 +731,8 @@ function renderBP(){
  
 }
 function renderWU(){
- const level=num('wuDisp');updateBaselineFlag('wuBaselineFlag','wuDisp');
- if(!['wuDisp','wuExp','wuCatch'].every(id=>Number.isFinite(num(id)))||(level>0&&!Number.isFinite(num('wuOver')))){$('wuResult').innerHTML='<span class="muted">Enter your displayed level, passive overlevels, and baseline EXP/hr and catches/hr to calculate.</span>';return;}
+ const level=num('wuDisp');updateBaselineFlag('wuBaselineFlag','wuDisp','wuBaseLevel');
+ if(!['wuDisp','wuBaseLevel','wuExp','wuCatch'].every(id=>Number.isFinite(num(id)))||!Number.isFinite(num('wuOver'))){$('wuResult').innerHTML='<span class="muted">Enter your displayed level, passive overlevels, and baseline EXP/hr and catches/hr to calculate.</span>';return;}
  const v=branchAValues('wu',level);
  if(!v){$('wuResult').innerHTML='<span class="bad">Displayed level is below the entered passive-overlevel floor. Check the inputs.</span>';return;}
  $('wuResult').innerHTML=metric('Raw invested points',fmt(v.raw,0))+metric('Talent multiplier F(L)',v.f.toFixed(8)+'×')+metric('Applied AoS factor',v.g.toFixed(6)+'×')+metric('Combined multiplier',v.mult.toFixed(8)+'×')+metric('Predicted EXP/hr',fmt(v.exp,4))+metric('Predicted catches/hr',fmt(v.resource,2));
@@ -737,10 +740,10 @@ function renderWU(){
  
 }
 function renderLoL(){
- const level=num('lolDisp');updateBaselineFlag('lolBaselineFlag','lolDisp');
- if(!['lolDisp','qbase','lolLogs','lolExp'].every(id=>Number.isFinite(num(id)))){$('lolResult').innerHTML='<span class="muted">Enter the displayed level, Q_base, baseline logs/hr, and baseline EXP/hr to calculate.</span>';return;}
- const v=logValues(level);
- $('lolResult').innerHTML=metric('Tooltip bonus T',v.t.toFixed(2)+'%')+metric('Unrounded product',(level===0?v.qb:v.qb*(1+v.t/100)).toFixed(6))+metric('Effective QTY PER DROP',fmt(v.q,0))+metric('Base drops/hr',fmt(v.d,3))+metric('Predicted Logs/hr',fmt(v.logs,2))+metric('Predicted EXP/hr',fmt(v.exp,4));
+ const level=num('lolDisp');updateBaselineFlag('lolBaselineFlag','lolDisp','lolBaseLevel');
+ if(!['lolDisp','lolBaseLevel','qbase','lolLogs','lolExp'].every(id=>Number.isFinite(num(id)))){$('lolResult').innerHTML='<span class="muted">Enter the displayed level, Q_base, baseline logs/hr, and baseline EXP/hr to calculate.</span>';return;}
+ const v=logValues(level);if(!v){$('lolResult').innerHTML='<span class="bad">Check the baseline level and Q_base. Baseline quantity per drop must be at least 1.</span>';return;}
+ $('lolResult').innerHTML=metric('Baseline effective quantity',fmt(v.baseQ,0))+metric('Target effective quantity',fmt(v.q,0))+metric('Quantity ratio',(v.q/v.baseQ).toFixed(6)+'×')+metric('Predicted Logs/hr',fmt(v.logs,2))+metric('Predicted EXP/hr',fmt(v.exp,4));
  if($('lolDisp').value.trim()!=='')rememberInitialBaseline('lol',level,[v.logs,v.exp]);
  
 }
@@ -1822,16 +1825,16 @@ function formatChartTick(n){
 function capturePostBaselineA(prefix){
   const input=$(prefix+'PostLevel');if(!input||input.value.trim()==='')return null;
   const level=Number(input.value);if(!Number.isInteger(level)||level<0)return null;
-  if(![prefix+'Exp',prefix+(prefix==='bp'?'Ore':'Catch')].every(id=>Number.isFinite(num(id)))||(level>0&&!Number.isFinite(num(prefix+'Over'))))return null;
+  if(![prefix+'BaseLevel',prefix+'Exp',prefix+(prefix==='bp'?'Ore':'Catch')].every(id=>Number.isFinite(num(id)))||!Number.isFinite(num(prefix+'Over')))return null;
   const v=branchAValues(prefix,level);if(!v)return null;
-  return {level,raw:v.raw,multiplier:v.mult,exp:v.exp,resource:v.resource,resourceLabel:prefix==='bp'?'ores/hr':'catches/hr'};
+  return {level,baselineLevel:num(prefix+'BaseLevel'),raw:v.raw,baselineRaw:v.baseRaw,multiplier:v.mult,exp:v.exp,resource:v.resource,resourceLabel:prefix==='bp'?'ores/hr':'catches/hr'};
 }
 function capturePostBaselineLoL(){
   const input=$('lolPostLevel');if(!input||input.value.trim()==='')return null;
   const level=Number(input.value);if(!Number.isInteger(level)||level<0)return null;
-  if(!['qbase','lolLogs','lolExp'].every(id=>Number.isFinite(num(id)))||num('qbase')<=0)return null;
-  const v=logValues(level);if(!Number.isFinite(v.logs)||!Number.isFinite(v.exp))return null;
-  return {level,raw:level,logs:v.logs,exp:v.exp,quantity:v.q,tooltip:v.t,resourceLabel:'logs/hr'};
+  if(!['lolBaseLevel','qbase','lolLogs','lolExp'].every(id=>Number.isFinite(num(id)))||num('qbase')<=0)return null;
+  const v=logValues(level);if(!v||!Number.isFinite(v.logs)||!Number.isFinite(v.exp))return null;
+  return {level,baselineLevel:num('lolBaseLevel'),raw:level,logs:v.logs,exp:v.exp,quantity:v.q,baselineQuantity:v.baseQ,tooltip:v.t,resourceLabel:'logs/hr'};
 }
 function getPostBaselineHistory(record){
   if(Array.isArray(record?.postBaselineHistory))return record.postBaselineHistory;
