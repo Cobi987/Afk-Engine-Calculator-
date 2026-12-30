@@ -2186,7 +2186,7 @@ const LIBRARY_CLASSIFICATIONS = [
 {id:"class-bundles",name:"Bundles",sprite:"https://idleontoolbox.com/data/PremiumGem.png",description:"Premium bundles containing grouped account or progression rewards.",members:["pot-of-gold-pack"]},
 {id:"class-chip",name:"Chip",sprite:"https://idleontoolbox.com/data/ConsoleChip0.png",description:"Laboratory chips that provide effects while equipped in the Lab.",members:["omega-motherboard","omega-nanochip"]},
 {id:"class-mobs",name:"Mobs",sprite:"https://idleontoolbox.com/monsters/mushG/static.png",description:"Monsters encountered throughout Idleon. The Green Mushroom represents the first mob.",members:["mob-crystal-carrot","mob-wood-mushroom","mob-carrotman","mob-slime","mob-baby-boa","mob-gigafrog","mob-poop","mob-rat","mob-wode-board","mob-glublin"]},
-{id:"class-statues",name:"Statues",sprite:"https://idleontoolbox.com/data/EquipmentStatues1.png",description:"Statues collected from monster drops and used to provide account bonuses.",members:["statue-power","statue-speed","statue-mining","statue-feasty","statue-health","statue-lumberbob","statue-beholder","statue-bullseye"]}
+{id:"class-statues",name:"Statues",sprite:"https://idleontoolbox.com/data/EquipmentStatues1.png",description:"Statues collected from monster drops and used to provide account bonuses.",members:["statue-power","statue-speed","statue-mining","statue-feasty","statue-health","statue-lumberbob","statue-beholder","statue-bullseye"]},
 {id:"class-rare-drops",name:"Rare Drops",sprite:"https://idleon.wiki/images/9/98/Rare_Drops.png",description:"Items found in the Rare Drop tables of the ten Blunder Hills mobs.",members:["mob-crystal-carrot","mob-wood-mushroom","mob-carrotman","mob-slime","mob-baby-boa","mob-gigafrog","mob-poop","mob-rat","mob-wode-board","mob-glublin"]},
 {id:"class-mega-rare-drops",name:"Mega Rare Drops",sprite:"https://idleon.wiki/images/4/42/Mega_Rare_Drops.png",description:"Items found in the Mega-Rare drop tables of the ten Blunder Hills mobs.",members:["mob-crystal-carrot","mob-wood-mushroom","mob-carrotman","mob-slime","mob-baby-boa","mob-gigafrog","mob-poop","mob-rat","mob-wode-board","mob-glublin"]}
 ];
@@ -2478,7 +2478,7 @@ function mobDropTableHtml(entry){
   const count=groups.reduce((sum,g)=>sum+g.rows.length,0);
   return '<details class="mob-drop-table mob-drop-category-table mob-drop-'+kind+'"><summary><img src="'+sprite+'" alt="'+name+'" loading="lazy" decoding="async"><span>'+name+'</span><small>'+count+' items</small></summary>'+renderTable(groups)+'</details>';
  };
- const rareGroups=data.groups.filter(g=>/^Rare Drop(?:\\s|$)/.test(g.label));
+ const rareGroups=data.groups.filter(g=>g.label.startsWith('Rare Drop'));
  const megaGroups=data.groups.filter(g=>/^Mega-Rare/.test(g.label));
  return '<div class="mob-drop-shortcuts"><p class="mob-drop-hint">Click these for rarer drops info</p><div class="mob-drop-shortcut-grid">'+
   category('Rare Drops','https://idleon.wiki/images/9/98/Rare_Drops.png',rareGroups,'rare')+
