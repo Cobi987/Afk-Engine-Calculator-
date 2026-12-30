@@ -1951,8 +1951,8 @@ function captureCalculatorSnapshot(){
     const baseDisp=num('wuBaseLevel'),over=Math.floor(num('wuOver')),v=branchAValues('wu',baseDisp);
     if(v)snapshots.push({talentId:'worming-undercover',talentName:'Worming Undercover',calculator:'Fishing',disp:baseDisp,over,inv:v.raw,baselineDisp:baseDisp,baselineInv:v.baseRaw,resource:v.resource,resourceLabel:'catches/hr',exp:v.exp,aos:Number.isFinite(num('aos'))?num('aos'):0 ,inputs:{wuBaseLevel:baseDisp,wuOver:num('wuOver'),wuExp:num('wuExp'),wuCatch:num('wuCatch'),aos:num('aos')}});
   }
-  if(Number.isFinite(num('lolDisp'))){
-    const disp=num('lolDisp'),inv=disp,qb=Number.isFinite(num('qbase'))?num('qbase'):NaN,baseDisp=num('lolBaseLevel'),v=logValues(disp);
+  if(Number.isFinite(num('lolBaseLevel'))){
+    const disp=num('lolBaseLevel'),inv=disp,qb=Number.isFinite(num('qbase'))?num('qbase'):NaN,baseDisp=disp,v=logValues(disp);
     if(v)snapshots.push({talentId:'log-on-logs',talentName:'Log On Logs',calculator:"Choppin'",disp,over:0,inv,baselineDisp:baseDisp,resource:v.logs,resourceLabel:'logs/hr',exp:v.exp,aos:0,inputs:{lolDisp:disp,lolBaseLevel:baseDisp,qbase:qb,lolLogs:num('lolLogs'),lolExp:num('lolExp'),tooltip:v.t}});
   }
   return snapshots;
