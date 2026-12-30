@@ -571,10 +571,7 @@ body.in-library.in-talent .talent-detail-card p{max-width:100%;overflow-wrap:any
 <h2>Compare predicted and observed outputs</h2><p class="sub">Enter any model prediction and the AFK Info display. Error is calculated against the observed value.</p>
 <div class="row"><div><label>Predicted value</label><input id="vPred" placeholder="e.g. 5915.755" step="any" type="number"/></div><div><label>Observed AFK display</label><input id="vObs" placeholder="e.g. 5915" step="any" type="number"/></div></div>
 <div class="result" id="vResult"><span class="muted">Enter both values to calculate error.</span></div>
-<h3 class="section-title" style="font-size:17px">Saved blind-test log</h3>
-<div class="muted">Your two recent Mining tests are preloaded as display-level comparisons.</div>
-<div style="overflow:auto;margin-top:8px"><table><thead><tr><th>Test</th><th>Metric</th><th>Predicted</th><th>Observed</th><th>Error</th></tr></thead><tbody id="history"></tbody></table></div>
-<button class="action secondary" id="clearHistory">Clear test log</button>
+
 </div>
 </section>
 <section class="card" id="breakpoints" style="margin-top:18px">
@@ -766,13 +763,6 @@ function renderValidation(){
  if(!$('vPred').value||!$('vObs').value||!Number.isFinite(p)||!Number.isFinite(o)||o===0){$('vResult').innerHTML='<span class="muted">Enter a predicted value and a nonzero observed value.</span>';return}
  let e=(p-o)/o*100;
  $('vResult').innerHTML=metric('Absolute percentage error',Math.abs(e).toFixed(5)+'%')+metric('Signed error',e.toFixed(5)+'%')+metric('Difference',fmt(p-o,6));
-}
-const history=[
- ['BP 82','Ores/hr',5915.755,5915],['BP 82','EXP/hr (Q)',7.178341,7.180],
- ['BP 97','Ores/hr',6216.652,6216],['BP 97','EXP/hr (Q)',7.543458,7.540]
-];
-function renderHistory(){
- $('history').innerHTML=history.map(r=>{let e=(r[2]-r[3])/r[3]*100;return `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2].toLocaleString('en-US')}</td><td>${r[3].toLocaleString('en-US')}</td><td>${Math.abs(e).toFixed(5)}%</td></tr>`}).join('');
 }
 
 // Optional Screenshot Scanner. It never writes to calculator inputs without an explicit click.
@@ -994,7 +984,7 @@ function initRegistryCarousel(){
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initRegistryCarousel,{once:true});else initRegistryCarousel();
 
 
-function renderAll(){renderGlobal();renderBP();renderWU();renderLoL();renderBreak();renderValidation();renderHistory()}
+function renderAll(){renderGlobal();renderBP();renderWU();renderLoL();renderBreak();renderValidation()}
 let latestCalculatedSnapshot=null;
 function saveMainCalculatorSnapshot(talentId,buttonId,statusId){
  const button=$(buttonId),status=$(statusId);
@@ -1013,7 +1003,6 @@ saveMainCalculatorSnapshot('big-pick','bpCalculate','bpCalculateStatus');
 saveMainCalculatorSnapshot('worming-undercover','wuCalculate','wuCalculateStatus');
 saveMainCalculatorSnapshot('log-on-logs','lolCalculate','lolCalculateStatus');
 document.querySelectorAll('input,select').forEach(el=>{el.addEventListener('input',renderAll);el.addEventListener('change',renderAll);});
-$('clearHistory').addEventListener('click',()=>{history.length=0;renderHistory()});
 
 // ========== AUTHORITATIVE TALENT DATABASE ==========
 const TALENT_DB = [
