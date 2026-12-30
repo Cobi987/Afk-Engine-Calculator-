@@ -2223,7 +2223,7 @@ function librarySprite(item){
 function libraryImage(item,className=""){
  const src=librarySprite(item),fallback=libraryFallbackSprite(item),name=item?.name||"",isMob=!!item?.mobFolder;
  const classes=[...new Set([className,isMob?'mob-interactive-sprite':''].filter(Boolean))].join(' ');
- return '<img'+(classes?' class="'+classes+'"':'')+(isMob?' role="button" tabindex="0" data-mob-folder="'+item.mobFolder+'" data-static-src="'+src+'" aria-label="'+name.replace(/"/g,'&quot;')+' sprite. Tap to defeat.'+'"':'')+' src="'+src+'" data-fallback="'+fallback+'" alt="'+name.replace(/"/g,'&quot;')+'" onerror="if(this.dataset.fallback&&this.src!==this.dataset.fallback){this.src=this.dataset.fallback}else{this.style.visibility=\\'hidden\\'}">';
+ return '<img'+(classes?' class="'+classes+'"':'')+(isMob?' role="button" tabindex="0" data-mob-folder="'+item.mobFolder+'" data-static-src="'+src+'" aria-label="'+name.replace(/"/g,'&quot;')+' sprite. Tap to defeat.'+'"':'')+' src="'+src+'" data-fallback="'+fallback+'" alt="'+name.replace(/"/g,'&quot;')+'" onerror="if(this.dataset.fallback&&this.src!==this.dataset.fallback){this.src=this.dataset.fallback}else{this.style.visibility=\\\'hidden\\\'}">';
 }
 const mobGifDurations=new Map();
 async function mobGifDurationMs(url){
