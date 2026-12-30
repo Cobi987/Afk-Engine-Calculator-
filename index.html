@@ -264,6 +264,8 @@ body.in-records #navRecords{opacity:1;border-color:var(--accent);color:var(--acc
 .rec-class{display:inline-block;padding:2px 8px;border-radius:6px;font-size:12px;font-weight:700}
 .rec-class.improvement{background:rgba(140,224,177,.2);color:var(--good)}
 .rec-class.decrease{background:rgba(255,155,155,.2);color:var(--bad)}
+.rec-class.surplus{background:rgba(140,224,177,.2);color:var(--good)}
+.rec-class.deficit{background:rgba(255,155,155,.2);color:var(--bad)}
 .rec-class.mixed{background:rgba(255,210,125,.2);color:var(--warn)}
 .rec-class.unchanged{background:rgba(170,182,200,.15);color:var(--muted)}
 .rec-class.baseline{background:rgba(142,213,255,.2);color:var(--accent)}
@@ -1993,7 +1995,7 @@ function filteredSortedRecords(ds){
   const q=normalizeQuery(($('recSearch')||{}).value||''),clsFilter=($('recFilterClass')||{}).value||'',sort=($('recSort')||{}).value||'newest';
   let list=ds.records.map(r=>({...r,_class:classifyAgainstBaseline(r,recordsBaselineFor(ds,r.talentId))}));
   if(q)list=list.filter(r=>[r.talentName,r.calculator,r.local,r.resourceLabel,String(r.disp),String(r.inv),r._class.label,r._class.class].join(' ').toLowerCase().includes(q));
-  if(clsFilter)list=list.filter(r=>r._class.class===clsFilter||(clsFilter==='baseline'&&r.id===ds.baselineId));
+  if(clsFilter)list=list.filter(r=>r._class.class===clsFilter);
   list.sort((a,b)=>sort==='oldest'?a.ts-b.ts:sort==='resHigh'?(b.resource||0)-(a.resource||0):sort==='resLow'?(a.resource||0)-(b.resource||0):sort==='expHigh'?(b.exp||0)-(a.exp||0):sort==='class'?a._class.label.localeCompare(b._class.label)||b.ts-a.ts:b.ts-a.ts);
   return list;
 }
@@ -2046,12 +2048,13 @@ function renderDatasetChart(ds){
   plotted.forEach(group=>group.forEach(p=>pointMap.set(p.rec.id,{x:x(p.rec.ts),y:y(p.delta),delta:p.delta})));
   const grid=Array.from({length:5},(_,i)=>{const v=low+(high-low)*i/4,yy=y(v),neutral=Math.abs(v)<Math.abs(high-low)*.000001;return '<line x1="'+L+'" y1="'+yy.toFixed(2)+'" x2="'+(W-R)+'" y2="'+yy.toFixed(2)+'" stroke="'+(neutral?'currentColor':'#aeb4c0')+'" opacity="'+(neutral?'.7':'.25')+'" stroke-width="'+(neutral?'1.5':'1')+'"/><text x="'+(L-9)+'" y="'+(yy+4).toFixed(2)+'" text-anchor="end" fill="currentColor" opacity=".88" font-size="11">'+escapeHtml(formatChartTick(v))+'</text>';}).join('');
   const lineSegments=plotted.map(group=>group.slice(1).map((p,i)=>{const prev=group[i],a=pointMap.get(prev.rec.id),b=pointMap.get(p.rec.id),change=p.rec[metric]-prev.rec[metric],color=change>0?'#36b56a':change<0?'#e05252':'#9aa0aa';return '<line x1="'+a.x.toFixed(2)+'" y1="'+a.y.toFixed(2)+'" x2="'+b.x.toFixed(2)+'" y2="'+b.y.toFixed(2)+'" stroke="'+color+'" stroke-width="3.2" stroke-linecap="round"><title>'+escapeHtml(p.rec.talentName+' · '+(change>0?'Increasing':change<0?'Decreasing':'Neutral'))+'</title></line>';}).join('')).join('');
+  const pointDots=data.map(r=>{const p=pointMap.get(r.id);return '<circle cx="'+p.x.toFixed(2)+'" cy="'+p.y.toFixed(2)+'" r="3.5" fill="#9aa0aa" stroke="currentColor" stroke-width=".8"/>';}).join('');
   const hitTargets=data.map((r,i)=>{const p=pointMap.get(r.id);return '<circle tabindex="0" role="button" aria-label="'+escapeHtml(r.talentName+' '+label+' '+formatNumRec(r[metric])+'; change from its first snapshot '+formatNumRec(p.delta))+'" data-chart-index="'+i+'" cx="'+p.x.toFixed(2)+'" cy="'+p.y.toFixed(2)+'" r="10" fill="transparent" stroke="transparent"><title>'+escapeHtml(r.talentName+' · '+new Date(r.ts).toLocaleString()+' · '+label+': '+formatNumRec(r[metric])+' · Change from its first snapshot: '+(p.delta>0?'+':'')+formatNumRec(p.delta))+'</title></circle>';}).join('');
   const tickCount=Math.min(W<480?3:5,data.length);
   const dateTicks=Array.from({length:tickCount},(_,i)=>{const target=firstTs+timeSpan*i/Math.max(1,tickCount-1);return data.reduce((best,r)=>Math.abs(r.ts-target)<Math.abs(best.ts-target)?r:best,data[0]);}).filter((r,i,arr)=>i===0||r.ts!==arr[i-1].ts);
   const dates=dateTicks.map((r,i)=>{const xx=x(r.ts),anchor=i===0?'start':i===dateTicks.length-1?'end':'middle';return '<line x1="'+xx.toFixed(2)+'" y1="'+(T+innerH)+'" x2="'+xx.toFixed(2)+'" y2="'+(T+innerH+5)+'" stroke="#aeb4c0" opacity=".55"/><text x="'+xx.toFixed(2)+'" y="'+(H-15)+'" text-anchor="'+anchor+'" fill="currentColor" opacity=".86" font-size="'+(W<420?9:10)+'">'+escapeHtml(new Date(r.ts).toLocaleDateString(undefined,{month:'short',day:'numeric'}))+'</text>';}).join('');
   const last=data[data.length-1],lastPoint=pointMap.get(last.id);
-  host.innerHTML='<div class="records-chart-legend" aria-label="Chart legend"><span class="records-chart-legend-item"><span class="records-chart-legend-line" style="background:#36b56a"></span>Increasing</span><span class="records-chart-legend-item"><span class="records-chart-legend-line" style="background:#e05252"></span>Decreasing</span><span class="records-chart-legend-item"><span class="records-chart-legend-line" style="background:#9aa0aa"></span>No change</span><span class="records-chart-legend-item">Change from each calculator\'s first snapshot ('+escapeHtml(label)+')</span></div><svg viewBox="0 0 '+W+' '+H+'" role="group" aria-label="'+escapeHtml(label)+' change from each calculator baseline chart" preserveAspectRatio="none">'+grid+lineSegments+hitTargets+dates+'</svg>';
+  host.innerHTML='<div class="records-chart-legend" aria-label="Chart legend"><span class="records-chart-legend-item"><span class="records-chart-legend-line" style="background:#36b56a"></span>Increasing</span><span class="records-chart-legend-item"><span class="records-chart-legend-line" style="background:#e05252"></span>Decreasing</span><span class="records-chart-legend-item"><span class="records-chart-legend-line" style="background:#9aa0aa"></span>No change</span><span class="records-chart-legend-item">Change from each calculator\'s first snapshot ('+escapeHtml(label)+')</span></div><svg viewBox="0 0 '+W+' '+H+'" role="group" aria-label="'+escapeHtml(label)+' change from each calculator baseline chart" preserveAspectRatio="none">'+grid+lineSegments+pointDots+hitTargets+dates+'</svg>';
   const showPoint=i=>{const rec=data[i];if(!rec)return;const plottedPoint=pointMap.get(rec.id),delta=plottedPoint.delta;let summary=escapeHtml(new Date(rec.ts).toLocaleString())+' · '+recordsIdentityMarkup(rec.talentId,rec.talentName,rec.calculator)+' · Disp '+escapeHtml(rec.disp)+' · Olvl '+escapeHtml(rec.over??0)+' · '+escapeHtml(label)+': '+formatNumRec(rec[metric])+' · Change from this calculator\'s first snapshot: '+(delta>0?'+':'')+formatNumRec(delta);const history=getPostBaselineHistory(rec);if(history.length)summary+=' · Post-baseline history: '+history.map((p,j)=>'#'+(j+1)+' Lv '+p.level+(metric==='resource'&&Number.isFinite(p.resource)?' '+(p.resourceLabel||'resource/hr')+' '+formatNumRec(p.resource):metric==='exp'&&Number.isFinite(p.exp)?' EXP/hr '+formatNumRec(p.exp):'')).join('; ');detail.innerHTML=summary;};
   host.querySelectorAll('[data-chart-index]').forEach(el=>{el.addEventListener('click',()=>showPoint(Number(el.dataset.chartIndex)));el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();showPoint(Number(el.dataset.chartIndex));}});});
   showPoint(data.length-1);
@@ -2064,7 +2067,7 @@ function renderDatasetTable(ds){
   empty.style.display='none';wrap.style.display='block';
   const current=recordsPages[ds.id],slice=list.slice(current*RECORDS_PAGE_SIZE,(current+1)*RECORDS_PAGE_SIZE);
   tbody.innerHTML=slice.map(r=>{
-    const c=r._class,isBase=r.id===ds.baselineId,cls=isBase?'baseline':c.class,label=isBase?'Baseline':c.label;
+    const c=r._class,isBase=c.class==='baseline',cls=c.class,label=c.label;
     const rd=Number.isFinite(c.resPct)?'<div class="rec-diff '+(c.resPct>0?'pos':c.resPct<0?'neg':'')+'">'+(c.resPct>0?'+':'')+c.resPct.toFixed(2)+'%</div>':'';
     const ed=Number.isFinite(c.expPct)?'<div class="rec-diff '+(c.expPct>0?'pos':c.expPct<0?'neg':'')+'">'+(c.expPct>0?'+':'')+c.expPct.toFixed(2)+'%</div>':'';
     const ced=Number.isFinite(c.classExpPct)?'<div class="rec-diff '+(c.classExpPct>0?'pos':c.classExpPct<0?'neg':'')+'">'+(c.classExpPct>0?'+':'')+c.classExpPct.toFixed(2)+'%</div>':'';
