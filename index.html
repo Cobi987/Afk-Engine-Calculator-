@@ -11,7 +11,7 @@
 *{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,rgba(8,18,31,.70),rgba(8,15,27,.88)),url('https://idleon.wiki/images/2/26/Background.png') center center/cover fixed;color:var(--text);font:700 16px/1.5 system-ui,-apple-system,'Segoe UI',sans-serif}
 .wrap{position:relative}
 .hero{background:linear-gradient(135deg,rgba(19,43,64,.94),rgba(17,27,43,.94));border:2px solid #8fb8d0;box-shadow:0 0 0 4px #101b2b,0 18px 50px #0009}
-.kicker,.hero h1,.card h2,.section-title,.tab,.pill{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;font-weight:700}
+.kicker,.hero h1,.card h2,.section-title,.pill{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;font-weight:700}
 .kicker{font-size:9px;line-height:1.8}
 .hero h1{font-size:clamp(16px,2.6vw,25px);line-height:1.7}
 .hero p{font-size:22px}
@@ -20,8 +20,8 @@
 .section-title{font-size:13px;line-height:1.8}
 label{font-size:19px}
 input,select{font:700 16px system-ui,-apple-system,'Segoe UI',sans-serif;border-radius:3px}
-.tab{font-size:8px;line-height:1.8;border-radius:3px}
-.tab.active{background:#345b78;border-color:#a3d7f3;box-shadow:0 3px 0 #14283b}
+
+
 .pill{font-size:7px;line-height:1.8;border-radius:3px}
 .sub,.muted,.footer{font-size:17px}
 .result,.formula,.notice{border-radius:4px}
@@ -29,7 +29,7 @@ input,select{font:700 16px system-ui,-apple-system,'Segoe UI',sans-serif;border-
 button.action{font:700 14px system-ui,-apple-system,'Segoe UI',sans-serif;line-height:2;border-radius:3px}
 .talent-heading{display:flex;align-items:center;gap:12px;margin-bottom:7px}
 .talent-icon{width:58px;height:58px;object-fit:contain;image-rendering:pixelated;border:2px solid #718da2;border-radius:5px;background:#0d1724;box-shadow:0 3px 0 #07101b}
-.talent-tab-icon{width:25px;height:25px;object-fit:contain;image-rendering:pixelated;vertical-align:middle;margin-right:7px;filter:drop-shadow(0 2px 1px #000)}
+
 .panel-heading{display:flex;align-items:center;gap:10px}
 .panel-heading .talent-icon{width:46px;height:46px}
 @media(max-width:760px){.hero h1{font-size:15px}.talent-icon{width:48px;height:48px}}
@@ -37,7 +37,7 @@ button.action{font:700 14px system-ui,-apple-system,'Segoe UI',sans-serif;line-h
 .wrap{max-width:1100px;margin:auto;padding:28px 18px 60px}.hero{padding:24px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(135deg,#202d40,#171e2a);box-shadow:0 18px 50px #0005}
 .kicker{color:var(--accent);font-weight:750;letter-spacing:.12em;text-transform:uppercase;font-size:12px}.hero h1{font-size:clamp(27px,5vw,43px);line-height:1.08;margin:8px 0}.hero p{color:var(--muted);max-width:760px;margin:10px 0 0}
 .pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:17px}.pill{border:1px solid var(--line);padding:5px 10px;border-radius:99px;color:var(--muted);font-size:12px}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}.tab{border:1px solid var(--line);background:#171e29;color:var(--muted);padding:10px 14px;border-radius:12px;cursor:pointer;font-weight:700}.tab.active{background:#29435b;color:#fff;border-color:#5a91b7}
+
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.card{background:linear-gradient(180deg,var(--panel),#151b25);border:1px solid var(--line);border-radius:18px;padding:18px;min-width:0}.card h2{font-size:19px;margin:0 0 4px}.sub{color:var(--muted);font-size:13px;margin:0 0 15px}
 label{display:block;color:#cbd5e4;font-size:13px;font-weight:650;margin:12px 0 5px}input,select{width:100%;background:#0f1520;color:var(--text);border:1px solid #40506a;border-radius:10px;padding:11px 12px;font:inherit;outline:none}input:focus,select:focus{border-color:var(--accent);box-shadow:0 0 0 3px #8ed5ff20}
 .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.result{background:#101923;border:1px solid #35485e;border-radius:14px;padding:14px;margin-top:15px}.result .big{font-size:27px;font-weight:800;letter-spacing:-.03em}.muted{color:var(--muted);font-size:13px;opacity:1}.metric{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid #283548}.metric:last-child{border:0}.metric strong{font-variant-numeric:tabular-nums;text-align:right}
@@ -79,10 +79,10 @@ button.action{background:#8ed5ff;color:#0b1722;border:0;border-radius:10px;paddi
 
 /* v0.3.2 interaction polish */
 html{scroll-behavior:smooth}
-button,.tab,.pill,.card,.result,input,select,.guide-step,.talent-icon{transition:background-color .22s ease,border-color .22s ease,color .22s ease,box-shadow .24s ease,transform .24s ease,opacity .22s ease}
-button.action,.scanner-button,.tab{transform:translateY(0);}
-button.action:hover,.scanner-button:hover,.tab:hover{transform:translateY(-2px);filter:brightness(1.08);}
-button.action:active,.scanner-button:active,.tab:active{transform:translateY(1px) scale(.99);}
+button,.pill,.card,.result,input,select,.guide-step,.talent-icon{transition:background-color .22s ease,border-color .22s ease,color .22s ease,box-shadow .24s ease,transform .24s ease,opacity .22s ease}
+button.action,.scanner-button{transform:translateY(0);}
+button.action:hover,.scanner-button:hover{transform:translateY(-2px);filter:brightness(1.08);}
+button.action:active,.scanner-button:active{transform:translateY(1px) scale(.99);}
 .card{transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
 .card:hover{border-color:#58728e}
 input:focus,select:focus{box-shadow:0 0 0 3px #8ed5ff25,0 0 18px #8ed5ff12}
@@ -449,13 +449,7 @@ body.in-library.in-talent .talent-detail-card p{max-width:100%;overflow-wrap:any
 <p>Estimate Mining, Fishing and Choppin' AFK outputs with experimentally fitted skilling-talent models. Includes formula reference, guided setup, AoS scaling and validation tools.</p>
 <div class="pills"><span class="pill">Big Pick</span><span class="pill">Worming Undercover</span><span class="pill">Log On Logs</span><span class="pill">AoS</span><span class="pill">Validation mode</span></div>
 </header>
-<div class="tabs">
-<button class="tab active" data-tab="all">All calculators</button>
-<button class="tab" data-tab="mining"><img class="talent-tab-icon" src="https://idleontoolbox.com/data/UISkillIcon100.png" alt=""/>Mining · Big Pick</button>
-<button class="tab" data-tab="fishing"><img class="talent-tab-icon" src="https://idleontoolbox.com/data/UISkillIcon115.png" alt=""/>Fishing · Worming Undercover</button>
-<button class="tab" data-tab="chop"><img class="talent-tab-icon" src="https://idleontoolbox.com/data/UISkillIcon460.png" alt=""/>Choppin' · Log On Logs</button>
-<button class="tab" data-tab="validate">Validation lab</button>
-</div>
+
 <section class="card scanner-card" id="screenshotScanner">
 <div class="scanner-head"><div><div class="kicker">OPTIONAL TOOL</div><h2>Screenshot Scanner</h2><p class="sub">Read AFK Info screenshots with browser-based OCR, or enter your baseline manually beside the scanner.</p></div><span class="pill">EXPERIMENTAL</span></div>
 <div class="row">
@@ -1022,15 +1016,6 @@ saveMainCalculatorSnapshot('big-pick','bpCalculate','bpCalculateStatus');
 saveMainCalculatorSnapshot('worming-undercover','wuCalculate','wuCalculateStatus');
 saveMainCalculatorSnapshot('log-on-logs','lolCalculate','lolCalculateStatus');
 document.querySelectorAll('input,select').forEach(el=>{el.addEventListener('input',renderAll);el.addEventListener('change',renderAll);});
-document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{
- const tabScrollX=window.scrollX||0,tabScrollY=window.scrollY||0;
- document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));
- let target=b.dataset.tab;
- document.querySelectorAll('.calc').forEach(s=>s.classList.toggle('hidden',target!=='all'&&s.id!==target));
- $('global').classList.toggle('hidden',target!=='all');
- $('breakpoints').classList.toggle('hidden',target!=='all'&&target!=='chop');
- requestAnimationFrame(()=>window.scrollTo(tabScrollX,tabScrollY));
-}));
 $('clearHistory').addEventListener('click',()=>{history.length=0;renderHistory()});
 
 // ========== AUTHORITATIVE TALENT DATABASE ==========
@@ -2225,7 +2210,6 @@ $('ocrMode').dispatchEvent(new Event('change'));
    document.body.classList.contains('in-formulae')?'formulae':
    document.body.classList.contains('in-library')?'library':'home';
   const libraryDetail=$('librarySearchDetail'),formulaDetail=$('formulaDetail');
-  const activeTab=document.querySelector('.tab.active')?.dataset.tab||'all';
   const activeCarousel=document.querySelector('#carouselTrack .talent-slide.active')?.dataset.entryId||'';
   const state={
    page,activeNav:document.querySelector('.site-nav button.active')?.id||'navHome',
@@ -2234,7 +2218,7 @@ $('ocrMode').dispatchEvent(new Event('change'));
    formulaBranch:formulaDetail?.dataset.currentFormulaBranch||'',
    formulaMode:formulaDetail?.dataset.currentFormulaMode||'noob',
    librarySearchMode:document.querySelector('#libraryEntriesMode.active')?'entries':'classes',
-   activeTab,activeCarousel,values,details,hidden,
+   activeCarousel,values,details,hidden,
    scrollX:window.scrollX||0,scrollY:window.scrollY||0,
    results:[...document.querySelectorAll('.result,[id$="Result"],[id$="Status"],#ocrDetails,#ocrStatus')].filter(el=>el.id).map(el=>[el.id,el.innerHTML]),
    openDatasets:[...document.querySelectorAll('details.record-dataset[open]')].map(el=>el.dataset.dsid),
@@ -2278,9 +2262,6 @@ $('ocrMode').dispatchEvent(new Event('change'));
     $('navFormulae')?.click();
     if(state.formulaBranch)formula(state.formulaBranch,state.formulaMode||'noob');
    }else $('navHome')?.click();
-   if(state.activeTab){
-    const tab=document.querySelector('.tab[data-tab="'+CSS.escape(state.activeTab)+'"]');if(tab)tab.click();
-   }
    applyControlValues(state);
    (state.details||[]).forEach(([id,open])=>{const el=$(id);if(el?.tagName==='DETAILS')el.open=!!open;});
    (state.hidden||[]).forEach(id=>$(id)?.classList.add('hidden'));
@@ -2325,12 +2306,6 @@ $('ocrMode').dispatchEvent(new Event('change'));
   function go(selector){
     const el=document.querySelector(selector);
     if(!el)return;
-    const tab=el.closest('.calc-panel');
-    if(tab && tab.id){
-      const key=tab.id;
-      const btn=document.querySelector('[data-tab="'+key+'"]');
-      if(btn)btn.click();
-    }
     el.scrollIntoView({behavior:'smooth',block:'start'});
   }
   document.querySelectorAll('.library-quick-links [data-jump]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.jump)));
