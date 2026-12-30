@@ -5356,10 +5356,11 @@ const Bn=String.raw`<h3>Variable definitions</h3>
 <ul><li>Raw investment controls activation; displayed level controls the tooltip percentage once active.</li><li>At \(L_{inv}=0\), use \(\lfloor Q_{base}\rfloor\) directly.</li><li>Use floor, not round-to-nearest.</li><li>EXP/hr is invariant to Log On Logs in the tested model.</li><li>Attacks on Simmer is excluded from Branch B.</li></ul>
 <p>The model is supported by the listed Forest Tree observations. The tooltip coefficients and quantization rule are empirical conclusions from those tests, not a claim of independently inspected game source code.</p>`;
  const D=String.raw`<h3>Coin conversion</h3>
-<p>Each coin tier is worth 100 of the previous tier.</p>
-<div class="mathline">\\[100\\text{ Copper Coins}=1\\text{ Silver Coin}\\]</div>
-<div class="mathline">\\[100\\text{ Silver Coins}=1\\text{ Gold Coin}\\]</div>
-<div class="mathline">\\[10^4\\text{ Copper Coins}=1\\text{ Gold Coin}\\]</div>
+<p>The basic formula goes like this, or rather, the conversion.</p>
+<p>Each coin tier is worth 100 of the previous tier. That means 100 Copper Coins make 1 Silver Coin, and 100 Silver Coins make 1 Gold Coin. So, 10,000 Copper Coins equal 1 Gold Coin.</p>
+<div class="mathline">\[100\text{ Copper Coins}=1\text{ Silver Coin}\]</div>
+<div class="mathline">\[100\text{ Silver Coins}=1\text{ Gold Coin}\]</div>
+<div class="mathline">\[10^4\text{ Copper Coins}=1\text{ Gold Coin}\]</div>
 <p>The same ×100 conversion continues for each higher coin tier.</p>`;
  const C=String.raw`<h3>What is EXP conversion?</h3>
 <p>Exp Converter changes <b>Skill EXP</b> into <b>Class EXP</b>. The game shows you how much Class EXP you receive for every 100 Skill EXP.</p>
