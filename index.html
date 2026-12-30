@@ -471,6 +471,33 @@ body.in-library.in-talent .talent-detail-card p{max-width:100%;overflow-wrap:any
 .exp-converter-calculator .metric{gap:10px;align-items:center}
 .exp-converter-calculator .metric strong{overflow-wrap:anywhere}
 </style>
+<!-- Site-wide Idleon pixel-button system -->
+<style>
+/* Shared pixel frame for every native button; individual background and text colours remain untouched. */
+button{
+  font-family:"Ode to Idle Gaming",Arial,Helvetica,sans-serif!important;
+  border:4px solid #382619!important;
+  border-radius:0!important;
+  clip-path:polygon(
+    0 7px,7px 7px,7px 0,
+    calc(100% - 7px) 0,calc(100% - 7px) 7px,
+    100% 7px,100% calc(100% - 7px),
+    calc(100% - 7px) calc(100% - 7px),
+    calc(100% - 7px) 100%,7px 100%,
+    7px calc(100% - 7px),0 calc(100% - 7px)
+  );
+  box-shadow:
+    inset 0 2px 0 rgba(255,225,138,.48),
+    inset 0 -3px 0 rgba(0,0,0,.22),
+    0 3px 0 #17100b;
+}
+button:focus-visible{
+  outline:3px solid #ffe18a!important;
+  outline-offset:3px;
+}
+button:disabled{cursor:not-allowed}
+@media(prefers-reduced-motion:reduce){button{transition:none!important}}
+</style>
 </head>
 <body>
 <nav class="site-nav"><button class="active" id="navHome">HOME</button><button id="navLibrary"><img alt="Library" class="nav-icon" decoding="async" loading="eager" onerror="this.onerror=null;this.src='https://idleontoolbox.com/data/UISkillIcon12.png';this.classList.add('sprite-fallback');" src="https://idleontoolbox.com/data/ConTower1.png"/>LIBRARY</button><button id="navRecords"><img alt="Records" class="nav-icon" onerror="this.onerror=null;this.src='https://idleontoolbox.com/data/UISkillIcon32.png';this.classList.add('sprite-fallback');" src="https://idleontoolbox.com/data/Quest115.png"/>RECORDS</button><button id="navFormulae"><img alt="Formulae" class="nav-icon" decoding="async" loading="eager" src="https://idleontoolbox.com/data/Quest14.png"/>FORMULAE</button><button id="navUpdates">UPDATE NOTES</button></nav>
