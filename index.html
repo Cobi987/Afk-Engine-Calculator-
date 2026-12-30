@@ -556,6 +556,22 @@ input:focus,select:focus,textarea:focus{outline:1px solid color-mix(in srgb,var(
 </style>
 
 
+<style id="no-tap-highlight">
+/* Prevent the browser's touch-selection flash on interactive controls and game sprites. */
+button,
+button *,
+.talent-slide,
+.talent-slide *,
+.nav-icon,
+.talent-classification img,
+img[role="button"],
+.sprite,
+.sprite img{
+  -webkit-tap-highlight-color:transparent!important;
+  tap-highlight-color:transparent!important;
+  -webkit-touch-callout:none;
+}
+</style>
 <!-- Universal Calculate-button styling: refined ultra-fine pixel outline. -->
 <style>
 button{
