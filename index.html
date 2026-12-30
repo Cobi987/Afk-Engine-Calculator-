@@ -1136,8 +1136,8 @@ function initRegistryCarousel(){
   const rgb=color.match(/\d+/g)?.slice(0,3).map(Number);
   if(!rgb||rgb.length!==3)return;
   const [r,g,b]=rgb;
-  slide.style.setProperty('--sprite-aura',\`rgba(\${r},\${g},\${b},.88)\`);
-  slide.style.setProperty('--sprite-aura-soft',\`rgba(\${r},\${g},\${b},.38)\`);
+  slide.style.setProperty('--sprite-aura',`rgba(${r},${g},${b},.88)`);
+  slide.style.setProperty('--sprite-aura-soft',`rgba(${r},${g},${b},.38)`);
  }
  function dominantSpriteColor(image){
   const canvas=document.createElement('canvas');canvas.width=48;canvas.height=48;
