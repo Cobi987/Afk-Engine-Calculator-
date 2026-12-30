@@ -4249,9 +4249,14 @@ function renderRecentLibrarySearches(){
 }
 function showLibrarySearchPreview(item,isClass=false){
  const host=$('librarySearchPreview');if(!host||!item)return;
- const info=plainLibraryText(isClass?(item.description||'') : libraryGeneralInfo(item));
+ const info=isClass?linkifyLibraryReferences(item.description||'',item.id):libraryGeneralInfo(item);
  const related=isClass?(item.members||[]).map(id=>libraryEntry(id)).filter(Boolean).map(t=>({targetId:t.id,type:'Member',reason:'This entry belongs to the '+item.name+' classification.'})):libraryRelationsFor(item.id).map(r=>({...r,target:libraryEntry(r.targetId)||libraryClass(r.targetId)})).filter(r=>r.target);
- const relatedHtml=related.length?'<ul>'+related.slice(0,8).map(r=>'<li><strong>'+escapeHtml(r.target?.name||libraryClass(r.targetId)?.name||'Related entry')+'</strong> · '+escapeHtml(r.type)+'<br>'+escapeHtml(r.reason||'Related Library entry.')+'</li>').join('')+'</ul>':'<p>No related entries are currently registered.</p>';
+ const relatedHtml=related.length?'<ul>'+related.slice(0,8).map(r=>{
+  const target=r.target||libraryReferenceTarget(r.targetId);
+  const reference=target?libraryReferenceMarkup(target):escapeHtml(r.targetId||'Related entry');
+  const reason=linkifyLibraryReferences(escapeHtml(r.reason||'Related Library entry.'),item.id);
+  return '<li>'+reference+' · '+escapeHtml(r.type||'Related')+'<br>'+reason+'</li>';
+ }).join('')+'</ul>':'<p>No related entries are currently registered.</p>';
  const id=escapeHtml(item.id),kind=isClass?'class':'entry';
  host.innerHTML='<div class="library-search-preview-card"><details class="library-search-preview-fold" open><summary class="library-search-preview-head">'+libraryImage(item)+'<strong>'+escapeHtml(item.name)+'</strong><span class="library-preview-collapse-hint">Tap to collapse</span><button type="button" class="library-search-preview-close" data-preview-close aria-label="Close preview">×</button></summary><div class="library-search-preview-body"><p class="library-classification-note">'+(isClass?'Classification':escapeHtml(item.category||'Library entry')+' · '+escapeHtml(item.skill||''))+'</p><details open><summary>Quick preview</summary><p>'+escapeHtml(info)+'</p></details><details><summary>Relevant Stuff ('+related.length+')</summary>'+relatedHtml+'</details><div class="library-search-preview-actions"><button type="button" data-preview-open="'+id+'" data-preview-kind="'+kind+'">Open in Library</button></div></div></details></div>';
  host.hidden=false;
