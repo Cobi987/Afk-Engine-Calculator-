@@ -1819,6 +1819,20 @@ function formatChartTick(n){
   for(const [suffix,scale] of units)if(a>=scale)return (n/scale).toLocaleString(undefined,{maximumFractionDigits:1})+suffix;
   return n.toLocaleString(undefined,{maximumFractionDigits:1});
 }
+function capturePostBaselineA(prefix){
+  const input=$(prefix+'PostLevel');if(!input||input.value.trim()==='')return null;
+  const level=Number(input.value);if(!Number.isInteger(level)||level<0)return null;
+  if(![prefix+'Exp',prefix+(prefix==='bp'?'Ore':'Catch')].every(id=>Number.isFinite(num(id)))||(level>0&&!Number.isFinite(num(prefix+'Over'))))return null;
+  const v=branchAValues(prefix,level);if(!v)return null;
+  return {level,raw:v.raw,multiplier:v.mult,exp:v.exp,resource:v.resource,resourceLabel:prefix==='bp'?'ores/hr':'catches/hr'};
+}
+function capturePostBaselineLoL(){
+  const input=$('lolPostLevel');if(!input||input.value.trim()==='')return null;
+  const level=Number(input.value);if(!Number.isInteger(level)||level<0)return null;
+  if(!['qbase','lolLogs','lolExp'].every(id=>Number.isFinite(num(id)))||num('qbase')<=0)return null;
+  const v=logValues(level);if(!Number.isFinite(v.logs)||!Number.isFinite(v.exp))return null;
+  return {level,raw:level,logs:v.logs,exp:v.exp,quantity:v.q,tooltip:v.t,resourceLabel:'logs/hr'};
+}
 function captureCalculatorSnapshot(){
   const snapshots=[];
   const converterSkill=$('expConverterSkillExp'),converterRate=$('expConverterRate');
@@ -1847,19 +1861,19 @@ function captureCalculatorSnapshot(){
     const over=Number.isFinite(num('bpOver'))?Math.floor(num('bpOver')):0,inv=num('bpDisp')-over,f=F(inv),g=aosFactor(),mult=f*g;
     const exp=Number.isFinite(num('bpExp'))?num('bpExp')*units[$('bpExpUnit').value]*mult:NaN;
     const ore=Number.isFinite(num('bpOre'))?num('bpOre')*mult:NaN;
-    snapshots.push({talentId:'big-pick',talentName:'Big Pick',calculator:'Mining',disp:num('bpDisp'),over,inv,resource:ore,resourceLabel:'ores/hr',exp,aos:Number.isFinite(num('aos'))?num('aos'):0,baseMode:$('baseMode')?$('baseMode').value:'',inputs:{bpDisp:num('bpDisp'),bpOver:num('bpOver'),bpExp:num('bpExp'),bpOre:num('bpOre'),aos:num('aos')}});
+    snapshots.push({talentId:'big-pick',talentName:'Big Pick',calculator:'Mining',disp:num('bpDisp'),over,inv,resource:ore,resourceLabel:'ores/hr',exp,aos:Number.isFinite(num('aos'))?num('aos'):0,baseMode:$('baseMode')?$('baseMode').value:'',inputs:{bpDisp:num('bpDisp'),bpOver:num('bpOver'),bpExp:num('bpExp'),bpOre:num('bpOre'),aos:num('aos')},postBaseline:capturePostBaselineA('bp')});
   }
   if(Number.isFinite(num('wuDisp'))){
     const over=Number.isFinite(num('wuOver'))?Math.floor(num('wuOver')):0,inv=num('wuDisp')-over,f=F(inv),g=aosFactor(),mult=f*g;
     const exp=Number.isFinite(num('wuExp'))?num('wuExp')*units[$('wuExpUnit').value]*mult:NaN;
     const catchh=Number.isFinite(num('wuCatch'))?num('wuCatch')*mult:NaN;
-    snapshots.push({talentId:'worming-undercover',talentName:'Worming Undercover',calculator:'Fishing',disp:num('wuDisp'),over,inv,resource:catchh,resourceLabel:'catches/hr',exp,aos:Number.isFinite(num('aos'))?num('aos'):0,baseMode:$('baseMode')?$('baseMode').value:'',inputs:{wuDisp:num('wuDisp'),wuOver:num('wuOver'),wuExp:num('wuExp'),wuCatch:num('wuCatch'),aos:num('aos')}});
+    snapshots.push({talentId:'worming-undercover',talentName:'Worming Undercover',calculator:'Fishing',disp:num('wuDisp'),over,inv,resource:catchh,resourceLabel:'catches/hr',exp,aos:Number.isFinite(num('aos'))?num('aos'):0,baseMode:$('baseMode')?$('baseMode').value:'',inputs:{wuDisp:num('wuDisp'),wuOver:num('wuOver'),wuExp:num('wuExp'),wuCatch:num('wuCatch'),aos:num('aos')},postBaseline:capturePostBaselineA('wu')});
   }
   if(Number.isFinite(num('lolDisp'))){
     const disp=num('lolDisp'),inv=disp,qb=Number.isFinite(num('qbase'))?num('qbase'):NaN,baseLogs=Number.isFinite(num('lolLogs'))?num('lolLogs'):NaN,baseExp=Number.isFinite(num('lolExp'))?num('lolExp')*units[$('lolExpUnit').value]:NaN;
     const t=14+1.86*disp;if(inv<0)return snapshots;
     const q=inv===0?Math.floor(qb):Math.floor(qb*(1+t/100)),q0=Math.floor(qb),d=baseLogs/q0,logs=d*q;
-    snapshots.push({talentId:'log-on-logs',talentName:'Log On Logs',calculator:"Choppin'",disp,over,inv,resource:logs,resourceLabel:'logs/hr',exp:baseExp,aos:0,baseMode:'n/a (LoL ignores AoS)',inputs:{lolDisp:disp,qbase:qb,lolLogs:baseLogs,lolExp:num('lolExp'),tooltip:t}});
+    snapshots.push({talentId:'log-on-logs',talentName:'Log On Logs',calculator:"Choppin'",disp,over,inv,resource:logs,resourceLabel:'logs/hr',exp:baseExp,aos:0,baseMode:'n/a (LoL ignores AoS)',inputs:{lolDisp:disp,qbase:qb,lolLogs:baseLogs,lolExp:num('lolExp'),tooltip:t},postBaseline:capturePostBaselineLoL()});
   }
   return snapshots;
 }
@@ -1904,27 +1918,28 @@ function filteredSortedRecords(ds){
   return list;
 }
 function renderDatasetChart(ds){
-   const host=$('recordsChart-'+ds.id),detail=$('recordsChartDetail-'+ds.id);if(!host||!detail)return;
-   const metric=$('recChartMetric-'+ds.id)?.value||'resource';
-   const data=ds.records.filter(r=>Number.isFinite(r.ts)&&Number.isFinite(r[metric])).sort((a,b)=>a.ts-b.ts);
-   const label=metric==='exp'?'EXP/hr':metric==='classExp'?'Class EXP/hr':(data[0]?.resourceLabel||'Resource/hr');
-   if(!data.length){host.innerHTML='<p class="muted">No saved measurements for this metric yet.</p>';detail.textContent='Select a chart point to inspect its saved measurement.';return;}
-   const measuredWidth=Math.floor(host.getBoundingClientRect().width);
-   const W=Math.max(320,measuredWidth||900),H=280,R=14,T=22,B=48;
-   const vals=data.map(r=>r[metric]),min=Math.min(...vals),max=Math.max(...vals);
-   const yLabelChars=Math.max(formatChartTick(min).length,formatChartTick(max).length);
-   const L=Math.max(104,Math.min(168,Math.round(yLabelChars*7+42))),innerW=Math.max(1,W-L-R),innerH=H-T-B;
-   const span=max-min||Math.max(Math.abs(max)*.05,1),low=min-span*.08,high=max+span*.08;
-   const x=i=>data.length===1?L+innerW/2:L+i*innerW/(data.length-1),y=v=>T+innerH-(v-low)/(high-low||1)*innerH;
-   const ticks=5,grid=Array.from({length:ticks},(_,i)=>{const v=low+(high-low)*i/(ticks-1),yy=y(v);return '<line x1="'+L+'" y1="'+yy+'" x2="'+(W-R)+'" y2="'+yy+'" stroke="currentColor" opacity=".18"/><text x="'+(L-8)+'" y="'+(yy+4)+'" text-anchor="end" fill="currentColor" opacity=".82" font-size="11">'+escapeHtml(formatChartTick(v))+'</text>';}).join('');
-   const pts=data.map((r,i)=>x(i)+','+y(r[metric])).join(' ');
-   const circles=data.map((r,i)=>'<circle class="chart-point" tabindex="0" role="button" aria-label="'+escapeHtml(r.talentName+' '+label+' '+formatNumRec(r[metric]))+'" data-chart-index="'+i+'" cx="'+x(i)+'" cy="'+y(r[metric])+'" r="5.5" fill="#8ed5ff"><title>'+escapeHtml(r.talentName+' · '+new Date(r.ts).toLocaleString()+' · '+label+': '+formatNumRec(r[metric]))+'</title></circle>').join('');
-   const first=new Date(data[0].ts).toLocaleDateString(),last=new Date(data[data.length-1].ts).toLocaleDateString(),axisFont=W<420?10:11;
-   host.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" role="group" aria-label="'+escapeHtml(label)+' history chart" preserveAspectRatio="none"><line x1="'+L+'" y1="'+(T+innerH)+'" x2="'+(W-R)+'" y2="'+(T+innerH)+'" stroke="currentColor" opacity=".55"/>'+grid+'<polyline points="'+pts+'" fill="none" stroke="#8ed5ff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/> '+circles+'<text x="'+L+'" y="'+(H-15)+'" fill="currentColor" opacity=".8" font-size="'+axisFont+'">'+escapeHtml(first)+'</text><text x="'+(W-R)+'" y="'+(H-15)+'" text-anchor="end" fill="currentColor" opacity=".8" font-size="'+axisFont+'">'+escapeHtml(last)+'</text><text x="15" y="'+(T+innerH/2)+'" transform="rotate(-90 15 '+(T+innerH/2)+')" text-anchor="middle" fill="currentColor" font-size="11">'+escapeHtml(label)+'</text></svg>';
-   const showPoint=i=>{const rec=data[i];if(rec)detail.textContent=new Date(rec.ts).toLocaleString()+' · '+rec.talentName+' · '+rec.calculator+' · Displayed level '+rec.disp+' · Invested points '+rec.inv+' · '+label+': '+formatNumRec(rec[metric]);};
-   host.querySelectorAll('[data-chart-index]').forEach(el=>{el.addEventListener('click',()=>showPoint(Number(el.dataset.chartIndex)));el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();showPoint(Number(el.dataset.chartIndex));}});});
-   showPoint(data.length-1);
- }
+    const host=$('recordsChart-'+ds.id),detail=$('recordsChartDetail-'+ds.id);if(!host||!detail)return;
+    const metric=$('recChartMetric-'+ds.id)?.value||'resource';
+    const data=ds.records.filter(r=>Number.isFinite(r.ts)&&Number.isFinite(r[metric])).sort((a,b)=>a.ts-b.ts);
+    const label=metric==='exp'?'EXP/hr':metric==='classExp'?'Class EXP/hr':(data[0]?.resourceLabel||'Resource/hr');
+    if(!data.length){host.innerHTML='<p class="muted">No saved measurements for this metric yet.</p>';detail.textContent='Save a snapshot to inspect its measurement.';return;}
+    const measuredWidth=Math.floor(host.getBoundingClientRect().width),W=Math.max(320,measuredWidth||900),H=280,R=18,T=18,B=54;
+    const vals=data.map(r=>r[metric]),min=Math.min(...vals),max=Math.max(...vals);
+    const yChars=Math.max(...[min,max].map(v=>formatChartTick(v).length)),L=Math.max(88,Math.min(158,Math.round(yChars*7+28)));
+    const innerW=Math.max(1,W-L-R),innerH=H-T-B,span=max-min||Math.max(Math.abs(max)*.05,1),low=min-span*.08,high=max+span*.08;
+    const firstTs=data[0].ts,lastTs=data[data.length-1].ts,timeSpan=lastTs-firstTs;
+    const x=ts=>timeSpan===0?L:L+(ts-firstTs)/timeSpan*innerW,y=v=>T+innerH-(v-low)/(high-low||1)*innerH;
+    const grid=Array.from({length:5},(_,i)=>{const v=low+(high-low)*i/4,yy=y(v);return '<line x1="'+L+'" y1="'+yy+'" x2="'+(W-R)+'" y2="'+yy+'" stroke="currentColor" opacity=".18"/><text x="'+(L-9)+'" y="'+(yy+4)+'" text-anchor="end" fill="currentColor" opacity=".82" font-size="11">'+escapeHtml(formatChartTick(v))+'</text>';}).join('');
+    const path=data.map((r,i)=>(i?'L':'M')+x(r.ts).toFixed(2)+' '+y(r[metric]).toFixed(2)).join(' ');
+    const hitTargets=data.map((r,i)=>'<circle tabindex="0" role="button" aria-label="'+escapeHtml(r.talentName+' '+label+' '+formatNumRec(r[metric]))+'" data-chart-index="'+i+'" cx="'+x(r.ts)+'" cy="'+y(r[metric])+'" r="9" fill="transparent" stroke="transparent"><title>'+escapeHtml(r.talentName+' · '+new Date(r.ts).toLocaleString()+' · '+label+': '+formatNumRec(r[metric]))+'</title></circle>').join('');
+    const tickCount=Math.min(W<480?3:5,data.length);
+    const dateTicks=Array.from({length:tickCount},(_,i)=>data[Math.round(i*(data.length-1)/Math.max(1,tickCount-1))]).filter((r,i,arr)=>i===0||r.ts!==arr[i-1].ts);
+    const dates=dateTicks.map((r,i)=>{const xx=x(r.ts),anchor=i===0?'start':i===dateTicks.length-1?'end':'middle';return '<line x1="'+xx+'" y1="'+(T+innerH)+'" x2="'+xx+'" y2="'+(T+innerH+4)+'" stroke="currentColor" opacity=".55"/><text x="'+xx+'" y="'+(H-17)+'" text-anchor="'+anchor+'" fill="currentColor" opacity=".82" font-size="'+(W<420?9:10)+'">'+escapeHtml(new Date(r.ts).toLocaleDateString())+'</text>';}).join('');
+    host.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" role="group" aria-label="'+escapeHtml(label)+' line chart" preserveAspectRatio="none"><line x1="'+L+'" y1="'+T+'" x2="'+L+'" y2="'+(T+innerH)+'" stroke="currentColor" opacity=".62"/><line x1="'+L+'" y1="'+(T+innerH)+'" x2="'+(W-R)+'" y2="'+(T+innerH)+'" stroke="currentColor" opacity=".62"/>'+grid+'<path d="'+path+'" fill="none" stroke="#8ed5ff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/> '+hitTargets+dates+'<text x="16" y="'+(T+innerH/2)+'" transform="rotate(-90 16 '+(T+innerH/2)+')" text-anchor="middle" fill="currentColor" font-size="11">'+escapeHtml(label)+'</text></svg>';
+    const showPoint=i=>{const rec=data[i];if(!rec)return;let s=new Date(rec.ts).toLocaleString()+' · '+rec.talentName+' · '+rec.calculator+' · Displayed level '+rec.disp+' · Invested points '+rec.inv+' · '+label+': '+formatNumRec(rec[metric]);const p=rec.postBaseline;if(p){const v=metric==='resource'?p.resource:metric==='exp'?p.exp:NaN;if(Number.isFinite(v))s+=' · Post-baseline level '+p.level+' '+(metric==='resource'?(p.resourceLabel||'resource/hr'):'EXP/hr')+': '+formatNumRec(v);else s+=' · Post-baseline level '+p.level;}detail.textContent=s;};
+    host.querySelectorAll('[data-chart-index]').forEach(el=>{el.addEventListener('click',()=>showPoint(Number(el.dataset.chartIndex)));el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();showPoint(Number(el.dataset.chartIndex));}});});
+    showPoint(data.length-1);
+  }
 function renderDatasetTable(ds){
   const tbody=$('recordsTbody-'+ds.id),empty=$('recordsEmpty-'+ds.id),wrap=$('recordsTableWrap-'+ds.id),pager=$('recordsPager-'+ds.id);if(!tbody)return;
   const list=filteredSortedRecords(ds),page=recordsPages[ds.id]||0,pages=Math.max(1,Math.ceil(list.length/RECORDS_PAGE_SIZE));
