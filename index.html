@@ -1158,7 +1158,7 @@ function initRegistryCarousel(){
   const classification=LIBRARY_CLASSIFICATIONS.find(c=>c.members.includes(t.id)&&labels.includes(c.name.toLowerCase().replace(/[^a-z0-9]/g,'')))||LIBRARY_CLASSIFICATIONS.find(c=>c.members.includes(t.id));
   const classificationLabel=classification?'<div class="talent-classification"><img alt="'+classification.name+' icon" decoding="async" loading="lazy" src="'+classification.sprite+'"/><span class="class-dot">•</span><span>'+classification.name+'</span></div>':'';
   const q='<button aria-label="'+t.name+' information" class="qmark" type="button">?</button>';
-  const sprite=libraryImage(t,t.mobFolder?'mob-interactive-sprite':'');
+  const sprite=libraryImage(t,t.mobFolder?'mob-interactive-sprite':'').replace('class="mob-interactive-sprite"','class="mob-interactive-sprite" role="button" tabindex="0" aria-label="'+t.name+' sprite. Tap to defeat."');
   return '<article class="talent-slide" data-carousel-key="'+item.key+'" data-entry-id="'+t.id+'"'+(t.mobFolder?' data-mob-folder="'+t.mobFolder+'"':'')+'>'+sprite+classificationLabel+'<div class="talent-name">'+t.name+'</div>'+q+'</article>';
  }).join('');
  const baseSlides=[...track.querySelectorAll('.talent-slide')],count=baseSlides.length;if(!count)return;
@@ -1182,6 +1182,10 @@ function initRegistryCarousel(){
  function step(delta){index+=delta;paint(true);let done=false;const finish=()=>{if(done)return;done=true;track.removeEventListener('transitionend',finish);normalize();};track.addEventListener('transitionend',finish,{once:true});setTimeout(finish,900);}
  function start(){clearInterval(timer);timer=setInterval(()=>{if(!paused&&!dragging)step(1);},3600);}
  $('carouselPrev').onclick=()=>{paused=true;step(-1);};$('carouselNext').onclick=()=>{paused=true;step(1);};$('carouselToggle').onclick=()=>{paused=!paused;paint(false);};
+ track.addEventListener('keydown',e=>{
+  const mobSprite=e.target.closest('.mob-interactive-sprite');
+  if(mobSprite&&(e.key==='Enter'||e.key===' ')){e.preventDefault();mobSprite.click();}
+ });
  track.addEventListener('click',e=>{
   const mobSprite=e.target.closest('.mob-interactive-sprite');
   if(mobSprite){
@@ -2179,7 +2183,31 @@ const LIBRARY_RELATIONS = [
 {a:"thumb-pow",b:"my-1st-chemistry-set",type:"Multiplier",aReason:"My 1st Chemistry Set doubles all Alchemy Vial bonuses, including Thumb POW.",bReason:"Thumb POW is an Alchemy Vial bonus doubled by My 1st Chemistry Set."},
 {a:"vial-overtune",b:"pot-of-gold-pack",type:"Level-cap extension",aReason:"The bundle's additional Upgrade Vault levels can extend the available level cap for Vial Overtune.",bReason:"Vial Overtune is an Upgrade Vault upgrade whose available level cap can be extended by this bundle."},
 {a:"class-cards",b:"omega-motherboard",type:"Enhancement",aReason:"Omega Motherboard doubles the bonus of the card in the bottom-right slot.",bReason:"Cards in the bottom-right slot can have their bonus doubled by Omega Motherboard."},
-{a:"class-cards",b:"omega-nanochip",type:"Enhancement",aReason:"Omega Nanochip doubles the bonus of the card in the top-left slot.",bReason:"Cards in the top-left slot can have their bonus doubled by Omega Nanochip."}
+{a:"class-cards",b:"omega-nanochip",type:"Enhancement",aReason:"Omega Nanochip doubles the bonus of the card in the top-left slot.",bReason:"Cards in the top-left slot can have their bonus doubled by Omega Nanochip."},
+ {"a":"statue-power","b":"mob-crystal-carrot","type":"Monster drop","aReason":"CrystalCarrot is recorded as a source of Power Statue.","bReason":"Power Statue is one of the recorded statue drops associated with CrystalCarrot."},
+ {"a":"statue-power","b":"mob-carrotman","type":"Monster drop","aReason":"Carrotman is recorded as a source of Power Statue.","bReason":"Power Statue is one of the recorded statue drops associated with Carrotman."},
+ {"a":"statue-power","b":"mob-slime","type":"Monster drop","aReason":"Slime is recorded as a source of Power Statue.","bReason":"Power Statue is one of the recorded statue drops associated with Slime."},
+ {"a":"statue-power","b":"mob-baby-boa","type":"Monster drop","aReason":"BabyBoa is recorded as a source of Power Statue.","bReason":"Power Statue is one of the recorded statue drops associated with BabyBoa."},
+ {"a":"statue-speed","b":"mob-crystal-carrot","type":"Monster drop","aReason":"CrystalCarrot is recorded as a source of Speed Statue.","bReason":"Speed Statue is one of the recorded statue drops associated with CrystalCarrot."},
+ {"a":"statue-speed","b":"mob-wood-mushroom","type":"Monster drop","aReason":"WoodMushroom is recorded as a source of Speed Statue.","bReason":"Speed Statue is one of the recorded statue drops associated with WoodMushroom."},
+ {"a":"statue-mining","b":"mob-crystal-carrot","type":"Monster drop","aReason":"CrystalCarrot is recorded as a source of Mining Statue.","bReason":"Mining Statue is one of the recorded statue drops associated with CrystalCarrot."},
+ {"a":"statue-mining","b":"mob-wood-mushroom","type":"Monster drop","aReason":"WoodMushroom is recorded as a source of Mining Statue.","bReason":"Mining Statue is one of the recorded statue drops associated with WoodMushroom."},
+ {"a":"statue-feasty","b":"mob-crystal-carrot","type":"Monster drop","aReason":"CrystalCarrot is recorded as a source of Feasty Statue.","bReason":"Feasty Statue is one of the recorded statue drops associated with CrystalCarrot."},
+ {"a":"statue-feasty","b":"mob-wood-mushroom","type":"Monster drop","aReason":"WoodMushroom is recorded as a source of Feasty Statue.","bReason":"Feasty Statue is one of the recorded statue drops associated with WoodMushroom."},
+ {"a":"statue-feasty","b":"mob-poop","type":"Monster drop","aReason":"Poop is recorded as a source of Feasty Statue.","bReason":"Feasty Statue is one of the recorded statue drops associated with Poop."},
+ {"a":"statue-feasty","b":"mob-rat","type":"Monster drop","aReason":"Rat is recorded as a source of Feasty Statue.","bReason":"Feasty Statue is one of the recorded statue drops associated with Rat."},
+ {"a":"statue-health","b":"mob-crystal-carrot","type":"Monster drop","aReason":"CrystalCarrot is recorded as a source of Health Statue.","bReason":"Health Statue is one of the recorded statue drops associated with CrystalCarrot."},
+ {"a":"statue-health","b":"mob-gigafrog","type":"Monster drop","aReason":"Gigafrog is recorded as a source of Health Statue.","bReason":"Health Statue is one of the recorded statue drops associated with Gigafrog."},
+ {"a":"statue-health","b":"mob-poop","type":"Monster drop","aReason":"Poop is recorded as a source of Health Statue.","bReason":"Health Statue is one of the recorded statue drops associated with Poop."},
+ {"a":"statue-health","b":"mob-rat","type":"Monster drop","aReason":"Rat is recorded as a source of Health Statue.","bReason":"Health Statue is one of the recorded statue drops associated with Rat."},
+ {"a":"statue-health","b":"mob-wode-board","type":"Monster drop","aReason":"WodeBoard is recorded as a source of Health Statue.","bReason":"Health Statue is one of the recorded statue drops associated with WodeBoard."},
+ {"a":"statue-health","b":"mob-glublin","type":"Monster drop","aReason":"Glublin is recorded as a source of Health Statue.","bReason":"Health Statue is one of the recorded statue drops associated with Glublin."},
+ {"a":"statue-lumberbob","b":"mob-crystal-carrot","type":"Monster drop","aReason":"CrystalCarrot is recorded as a source of Lumberbob Statue.","bReason":"Lumberbob Statue is one of the recorded statue drops associated with CrystalCarrot."},
+ {"a":"statue-lumberbob","b":"mob-wood-mushroom","type":"Monster drop","aReason":"WoodMushroom is recorded as a source of Lumberbob Statue.","bReason":"Lumberbob Statue is one of the recorded statue drops associated with WoodMushroom."},
+ {"a":"statue-beholder","b":"mob-crystal-carrot","type":"Monster drop","aReason":"CrystalCarrot is recorded as a source of Beholder Statue.","bReason":"Beholder Statue is one of the recorded statue drops associated with CrystalCarrot."},
+ {"a":"statue-beholder","b":"mob-wood-mushroom","type":"Monster drop","aReason":"WoodMushroom is recorded as a source of Beholder Statue.","bReason":"Beholder Statue is one of the recorded statue drops associated with WoodMushroom."},
+ {"a":"statue-bullseye","b":"mob-crystal-carrot","type":"Monster drop","aReason":"CrystalCarrot is recorded as a source of Bullseye Statue.","bReason":"Bullseye Statue is one of the recorded statue drops associated with CrystalCarrot."},
+ {"a":"statue-bullseye","b":"mob-wood-mushroom","type":"Monster drop","aReason":"WoodMushroom is recorded as a source of Bullseye Statue.","bReason":"Bullseye Statue is one of the recorded statue drops associated with WoodMushroom."}
 ];
 const LIBRARY_CLASS_MEMBERSHIP = LIBRARY_CLASSIFICATIONS.flatMap(c=>c.members.map(id=>({a:id,b:c.id,type:"Classification",aReason:"This entry belongs to the "+c.name+" classification.",bReason:"This is an entry in the "+c.name+" classification."})));
 function libraryEntry(id){return TALENT_DB.find(x=>x.id===id)||null;}
