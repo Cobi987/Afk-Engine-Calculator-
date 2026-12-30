@@ -49,8 +49,6 @@ button.action{background:#8ed5ff;color:#0b1722;border:0;border-radius:10px;paddi
 .validation table{width:100%;border-collapse:collapse;font-size:13px}.validation th,.validation td{text-align:right;padding:9px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}.validation th:first-child,.validation td:first-child{text-align:left}.validation input{min-width:90px;padding:7px}
 @media(max-width:760px){.grid{grid-template-columns:1fr}.row{grid-template-columns:1fr}.wrap{padding:16px 12px 40px}.hero{padding:19px}}
 
-.formula-reference{margin-top:18px}
-.formula-reference .mathline{overflow-x:auto;padding:13px 10px;margin:10px 0;background:#0b1623;border:1px solid #526c83;border-radius:4px;text-align:center}
 .guide{margin-top:14px}
 .guide h2{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;font-weight:700;font-size:11px;line-height:1.9}
 .guide h3{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;font-weight:700;font-size:9px;line-height:1.9;color:#a9dcf6}
@@ -58,8 +56,6 @@ button.action{background:#8ed5ff;color:#0b1722;border:0;border-radius:10px;paddi
 .guide-step p{margin:6px 0}
 .guide .what{color:#b9c8d7;font-size:18px}
 .small-note{font-size:17px;color:#c5d4e3}
-#formulaReference .kicker{color:#a9dcf6}
-@media(max-width:760px){.formula-reference .mathline{font-size:14px}}
 
 .scanner-card{border:1px dashed #6386a2;background:linear-gradient(145deg,#172535,#191f2b)}
 .scanner-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.scanner-head .pill{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;white-space:nowrap;padding:5px 10px;line-height:1.2}
@@ -535,35 +531,6 @@ body.in-library.in-talent .talent-detail-card p{max-width:100%;overflow-wrap:any
 </div>
 <div class="card baseline-target-wide"><h2>Baseline → Target</h2><p class="sub">Measured baseline results compared with the predicted target results.</p><div class="baseline-target-grid" id="lolComparison"></div></div>
 
-</section>
-<section class="card formula-reference" id="formulaReference">
-<div class="kicker">Model reference · Phase 7</div>
-<h2 class="section-title">Formula library — actual variables</h2>
-<p class="sub">These are the fitted relationships used by the calculator. \(L_{inv}\) is the number of raw points invested directly in the active talent; \(L_{disp}\) is the displayed level; \(O\) is the effective passive-overlevel floor.</p>
-<h3>Baseline-relative comparison</h3>
-<div class="mathline">\[L_{base}=L_{disp,base}-\lfloor O\rfloor\qquad L_{target}=L_{disp,target}-\lfloor O\rfloor\]</div>
-<div class="mathline">\[\frac{E_{target}}{E_{base}}=\frac{F(L_{target})}{F(L_{base})}\times M_{AoS}\]</div>
-<p class="small-note">The calculator uses the talent level recorded with the measured baseline, rather than assuming the baseline talent level is zero. Unchanged bonuses are already embedded in the measured baseline and cancel in the target-to-baseline ratio. Keep other conditions fixed between readings. For Big Pick and Worming Undercover, the AoS multiplier is always applied to predictions. Log On Logs does not use AoS.</p>
-<h3>Calculator input notes</h3>
-<p class="small-note">For Big Pick and Worming Undercover, enter the displayed baseline talent level, baseline EXP/hr and resource/hr, target displayed level, and effective passive-overlevel floor. Raw invested points equal displayed level minus the floored passive-overlevel amount. The AoS adjustment is always applied to Big Pick and Worming Undercover predictions.</p>
-<p class="small-note">For Log On Logs, enter the baseline displayed talent level, baseline Logs/hr and EXP/hr, and the unrounded \(Q_{base}\) from Choppin' Efficiency. The calculator derives the baseline and target effective quantity per drop, then scales the measured baseline drop rate by their ratio. The AFK Info integer alone cannot recover the unrounded \(Q_{base}\). The breakpoint finder identifies the next level where floored quantity increases.</p>
-<p class="small-note">EXP inputs accept K, M, B, T, Q, QQ, QQQ, or raw scientific notation. For example, \(2.81\times10^{21}\) is 2.81 QQQ. The display selector changes result formatting, not the underlying calculation.</p>
-<h3>Branch A — Big Pick and Worming Undercover</h3>
-<div class="mathline">\[F(L_{inv})=\begin{cases}1,&amp;L_{inv}=0\\1.39773980+1.44684254\left(\dfrac{L_{inv}}{L_{inv}+112.80747804}\right)^{0.95306389},&amp;L_{inv}\geq1\end{cases}\]</div>
-<div class="mathline">\[L_{inv}=L_{disp}-\lfloor O\rfloor\]</div>
-<div class="mathline">\[\text{Predicted EXP/hr}=\text{Baseline EXP/hr}\times\frac{F(L_{target})}{F(L_{base})}\times M_{AoS}\]</div>
-<div class="mathline">\[\text{Predicted resources/hr}=\text{Baseline resources/hr}\times\frac{F(L_{target})}{F(L_{base})}\times M_{AoS}\]</div>
-<div class="model-history"><h4>How Branch A developed</h4><p>I started with an exponential model to explain the rising multiplier. The early fit left a persistent discrepancy, so I moved to a hyperbolic saturation model. The major breakthrough came when I separated displayed talent level from raw invested points: passive overlevels were not driving Big Pick's scaling. The first invested point also produced a distinct activation jump, so I rebuilt the model as a piecewise function. I then tested the same fitted curve on Worming Undercover and retained the shared constants.</p><p class="small-note"><i>“Why was the displayed level giving me the wrong answer?”</i> Because Branch A follows raw invested points, not the total displayed level.</p></div>
-<h3>Attacks on Simmer — Big Pick + Worming Undercover only</h3>
-<div class="mathline">\[M_{AoS}=1+\dfrac{0.4\,A}{A+100}\]</div>
-<p class="small-note">Attacks on Simmer always affects Big Pick and Worming Undercover predictions. It does not affect Log On Logs. Its effect on Catching has not been confirmed.</p>
-<h3>Branch B — Log On Logs</h3>
-<div class="mathline">\[T(L_{disp})=14+1.86L_{disp}\quad (L_{inv}\geq1)\]</div>
-<div class="mathline">\[Q_{eff}=\begin{cases}\lfloor Q_{base}\rfloor,&amp;L_{inv}=0\\\left\lfloor Q_{base}\left(1+\dfrac{T(L_{disp})}{100}\right)\right\rfloor,&amp;L_{inv}\geq1\end{cases}\]</div>
-<div class="mathline">\[D_{base}=\dfrac{\text{Baseline Logs/hr}}{Q_{eff}(L_{base})}\qquad \text{Predicted Logs/hr}=D_{base}\,Q_{eff}(L_{target})\]</div>
-<div class="mathline">\[\text{Predicted EXP/hr}=\text{Baseline EXP/hr}\]</div>
-<div class="model-history"><h4>How Branch B developed</h4><p>Log On Logs did not follow the Branch A curve. My observations showed that logs/hr increased in steps while EXP/hr stayed unchanged. I traced the steps to the quantity-per-drop calculation: the talent modifies the base quantity, then the result is floored to an integer. That explains the plateaus, where the tooltip rises but the effective quantity does not.</p><p class="small-note"><i>“Why did another level give me absolutely no extra logs?”</i> The unrounded quantity had increased, but it had not crossed the next integer boundary.</p></div>
-<p class="small-note">AFK Info displays rounded rates, so validation comparisons are made against the displayed values.</p>
 </section>
 <section class="calc" id="validate">
 <h2 class="section-title">Validation lab</h2>
@@ -2290,8 +2257,6 @@ $('ocrMode').dispatchEvent(new Event('change'));
     {name:'Big Pick · Mining calculator',terms:'big pick mining efficiency',selector:'#mining'},
     {name:'Worming Undercover · Fishing calculator',terms:'worming undercover fishing instant catch',selector:'#fishing'},
     {name:'Log On Logs · Choppin calculator',terms:'log on logs choppin logs quantity',selector:'#chop'},
-    {name:'Branch A · Formula reference',terms:'branch a continuous multiplier fitted formula',selector:'#formulaReference'},
-    {name:'Branch B · Formula reference',terms:'branch b quantized quantity floor breakpoint',selector:'#formulaReference'},
     {name:'Validation lab',terms:'validation observed prediction error',selector:'#validate'}
   ];
   function go(selector){
