@@ -1130,7 +1130,7 @@ function initRegistryCarousel(){
  const slides=[...track.querySelectorAll('.talent-slide')];
  // Match each aura to the sprite's dominant saturated colour.
  // Blue is the consistent fallback when the image host blocks canvas sampling.
- const auraFallback='#368bca';
+ const auraFallback='#75c8ff';
  const auraBySource=new Map();
  function setSlideAura(slide,color){
   const rgb=color.match(/\d+/g)?.slice(0,3).map(Number);
