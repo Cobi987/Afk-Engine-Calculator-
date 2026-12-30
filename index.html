@@ -2478,9 +2478,12 @@ function mobDropTableHtml(entry){
   const count=groups.reduce((sum,g)=>sum+g.rows.length,0);
   return '<details class="mob-drop-table mob-drop-category-table mob-drop-'+kind+'"><summary><img src="'+sprite+'" alt="'+name+'" loading="lazy" decoding="async"><span>'+name+'</span><small>'+count+' items</small></summary>'+renderTable(groups)+'</details>';
  };
+ const baseGroups=data.groups.filter(g=>g.label==='Base Drops');
  const rareGroups=data.groups.filter(g=>g.label.startsWith('Rare Drop'));
- const megaGroups=data.groups.filter(g=>/^Mega-Rare/.test(g.label));
- return '<div class="mob-drop-shortcuts"><p class="mob-drop-hint">Click these for rarer drops info</p><div class="mob-drop-shortcut-grid">'+
+ const megaGroups=data.groups.filter(g=>g.label.startsWith('Mega-Rare'));
+ const baseCount=baseGroups.reduce((sum,g)=>sum+g.rows.length,0);
+ const baseTable=baseGroups.length?'<details class="mob-drop-table mob-drop-base-table"><summary><strong>Base Drops</strong><span>'+baseCount+' items · expand</span></summary>'+renderTable(baseGroups)+'</details>':'';
+ return '<div class="mob-drop-shortcuts">'+baseTable+'<p class="mob-drop-hint">Click these for rarer drops info</p><div class="mob-drop-shortcut-grid">'+
   category('Rare Drops','https://idleon.wiki/images/9/98/Rare_Drops.png',rareGroups,'rare')+
   category('Mega Rare Drops','https://idleon.wiki/images/4/42/Mega_Rare_Drops.png',megaGroups,'mega')+
  '</div></div>';
