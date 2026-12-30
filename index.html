@@ -1955,14 +1955,15 @@ function classifyAgainstBaseline(rec,baseline){
 }
 function recordsLevelAnnotation(ds,rec){
   const baseline=recordsBaselineFor(ds,rec.talentId);
-  if(!baseline||baseline.id===rec.id)return '';
+  if(!baseline||baseline.id===rec.id)return null;
   const previous=recordsPreviousFor(ds,rec);
-  if(previous&&Number(previous.disp)===Number(rec.disp)&&Number(previous.over||0)===Number(rec.over||0))return 'Neutral';
+  if(previous&&Number(previous.disp)===Number(rec.disp)&&Number(previous.over||0)===Number(rec.over||0))return {label:'Neutral',class:'unchanged',delta:0};
   if(Number.isFinite(rec.disp)&&Number.isFinite(baseline.disp)){
-    if(rec.disp>baseline.disp)return 'Level surplus';
-    if(rec.disp<baseline.disp)return 'Level deficit';
+    const delta=rec.disp-baseline.disp;
+    if(delta>0)return {label:'Level surplus',class:'surplus',delta};
+    if(delta<0)return {label:'Level deficit',class:'deficit',delta};
   }
-  return '';
+  return null;
 }
 function addRecordsFromSnapshots(snaps,source){
   if(!snaps||!snaps.length)return 0;
@@ -2073,7 +2074,8 @@ function renderDatasetTable(ds){
     const ced=Number.isFinite(c.classExpPct)?'<div class="rec-diff '+(c.classExpPct>0?'pos':c.classExpPct<0?'neg':'')+'">'+(c.classExpPct>0?'+':'')+c.classExpPct.toFixed(2)+'%</div>':'';
     const history=getPostBaselineHistory(r);const post=history.length?'<div class="rec-diff">'+history.map((p,i)=>'Post-baseline #'+(i+1)+' · Lv '+escapeHtml(p.level)+(Number.isFinite(p.resource)?' · '+formatNumRec(p.resource)+' '+escapeHtml(p.resourceLabel||'resource/hr'):'')+(Number.isFinite(p.logs)?' · '+formatNumRec(p.logs)+' logs/hr':'')+(Number.isFinite(p.exp)?' · '+formatNumRec(p.exp)+' EXP/hr':'')).join('<br>')+'</div>':'';
     const levelNote=recordsLevelAnnotation(ds,r),levelText='Disp = '+(Number.isFinite(r.disp)?formatNumRec(r.disp):'—')+' • Olvl = '+(Number.isFinite(r.over)?formatNumRec(r.over):'0');
-     return '<tr><td><input type="checkbox" class="rec-check" data-dsid="'+escapeHtml(ds.id)+'" data-rid="'+escapeHtml(r.id)+'"></td><td>'+escapeHtml(r.local||new Date(r.ts).toLocaleString())+'<div class="rec-diff">'+escapeHtml(r.source||'')+'</div></td><td>'+recordsIdentityMarkup(r.talentId,r.talentName,r.calculator)+'</td><td>'+escapeHtml(levelText)+(levelNote?' <span class="rec-diff">('+escapeHtml(levelNote)+')</span>':'')+'<div class="rec-diff">Inv '+(Number.isFinite(r.inv)?r.inv.toFixed(0):'—')+'</div>'+post+'</td><td>'+formatNumRec(r.resource)+' '+escapeHtml(r.resourceLabel||'')+rd+'</td><td>'+formatNumRec(r.exp)+ed+'</td><td>'+formatNumRec(r.classExp)+ced+'</td><td><span class="rec-class '+cls+'">'+label+'</span></td><td><button type="button" class="rec-btn rec-del-one" data-dsid="'+escapeHtml(ds.id)+'" data-rid="'+escapeHtml(r.id)+'">✕</button></td></tr>';
+      const levelNoteText=levelNote?' <span class="rec-class '+levelNote.class+'">('+levelNote.label+(levelNote.delta>0?' +'+formatNumRec(levelNote.delta)+' levels':levelNote.delta<0?' '+formatNumRec(levelNote.delta)+' levels':'')+')</span>':'';
+     return '<tr><td><input type="checkbox" class="rec-check" data-dsid="'+escapeHtml(ds.id)+'" data-rid="'+escapeHtml(r.id)+'"></td><td>'+escapeHtml(r.local||new Date(r.ts).toLocaleString())+'<div class="rec-diff">'+escapeHtml(r.source||'')+'</div></td><td>'+recordsIdentityMarkup(r.talentId,r.talentName,r.calculator)+'</td><td>'+escapeHtml(levelText)+levelNoteText+'<div class="rec-diff">Inv '+(Number.isFinite(r.inv)?r.inv.toFixed(0):'—')+'</div>'+post+'</td><td>'+formatNumRec(r.resource)+' '+escapeHtml(r.resourceLabel||'')+rd+'</td><td>'+formatNumRec(r.exp)+ed+'</td><td>'+formatNumRec(r.classExp)+ced+'</td><td><span class="rec-class '+cls+'">'+label+'</span></td><td><button type="button" class="rec-btn rec-del-one" data-dsid="'+escapeHtml(ds.id)+'" data-rid="'+escapeHtml(r.id)+'">✕</button></td></tr>';
   }).join('');
   tbody.querySelectorAll('.rec-del-one').forEach(btn=>btn.onclick=()=>{
     if(!confirm('Delete this snapshot?'))return;
