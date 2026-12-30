@@ -516,6 +516,99 @@ button:disabled{cursor:not-allowed}
   box-shadow:inset 0 2px 0 rgba(255,225,138,.48),inset 0 -3px 0 rgba(0,0,0,.22),0 3px 0 #17100b!important;
 }
 </style>
+<!-- Complete Idleon pixel-interface design system -->
+<style>
+/* Shared visual language: dark walnut frames, crisp pixel corners, and semantic colour accents. */
+:root{
+  --pixel-ink:#382619;
+  --pixel-shadow:#17100b;
+  --pixel-gold:#ffc943;
+  --pixel-gold-light:#ffe18a;
+  --pixel-panel:#192838;
+  --pixel-panel-raised:#22364a;
+  --pixel-line:#526c83;
+  --pixel-teal:#5ed4c3;
+  --pixel-blue:#75bce8;
+  --pixel-purple:#bd91ed;
+  --pixel-red:#e87979;
+  --pixel-green:#65c98a;
+  --pixel-corner:7px;
+}
+/* Every interactive control shares the same stepped silhouette and dark pixel frame. */
+button,input,select,textarea,.exp-custom-e-button{
+  border-radius:0!important;
+  clip-path:polygon(0 var(--pixel-corner),var(--pixel-corner) var(--pixel-corner),var(--pixel-corner) 0,calc(100% - var(--pixel-corner)) 0,calc(100% - var(--pixel-corner)) var(--pixel-corner),100% var(--pixel-corner),100% calc(100% - var(--pixel-corner)),calc(100% - var(--pixel-corner)) calc(100% - var(--pixel-corner)),calc(100% - var(--pixel-corner)) 100%,var(--pixel-corner) 100%,var(--pixel-corner) calc(100% - var(--pixel-corner)),0 calc(100% - var(--pixel-corner)))!important;
+}
+button{
+  box-shadow:inset 0 2px 0 rgba(255,225,138,.28),inset 0 -3px 0 rgba(0,0,0,.24),0 3px 0 var(--pixel-shadow)!important;
+}
+button:active{transform:translateY(2px)}
+input,select,textarea{
+  border:2px solid var(--pixel-line)!important;
+  background-color:#101c29!important;
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.045),inset 0 -3px 0 rgba(0,0,0,.25)!important;
+}
+input:focus,select:focus,textarea:focus{
+  border-color:var(--accent,var(--pixel-blue))!important;
+  outline:2px solid color-mix(in srgb,var(--accent,var(--pixel-blue)) 38%,transparent)!important;
+  outline-offset:2px;
+}
+/* Small exponent control: keep its teal identity, now with the shared pixel frame. */
+.exp-custom-e-button{
+  border:2px solid var(--pixel-teal)!important;
+  background:#10232d!important;
+  color:#8ce7dc!important;
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.16),inset 0 -3px 0 rgba(0,0,0,.3),0 2px 0 var(--pixel-shadow)!important;
+}
+/* Exp Converter sub-controls and popup use the same geometry, with active teal selection retained. */
+.exp-converter-suffix-buttons button,.exp-exponent-options button,.exp-exponent-popup-head button{
+  border:2px solid #40566e!important;
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.08),inset 0 -3px 0 rgba(0,0,0,.25),0 2px 0 var(--pixel-shadow)!important;
+}
+.exp-converter-suffix-buttons button.active,.exp-exponent-options button.active{
+  border-color:var(--pixel-teal)!important;
+}
+.exp-exponent-popup,.library-search-preview-card,#didYouKnowModal .modal-card{
+  border:2px solid var(--pixel-line)!important;
+  border-radius:0!important;
+  box-shadow:0 5px 0 var(--pixel-shadow),inset 0 2px 0 rgba(255,255,255,.045),0 16px 48px #0009!important;
+}
+/* Panels, cards, result blocks, and data containers share squared pixel framing. */
+.card,.hero,.result,.formula,.notice,.exp-converter-calculator,
+.library-search-panel,.library-related-item,.library-result,.record-dataset,
+.records-save-bar,.records-chart-panel,.records-table-wrap,.guide-step,
+.baseline-tip,.ocr-debug,.scanner-card,.talent-slide,.modal-card{
+  border-radius:0!important;
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.035),0 4px 0 rgba(0,0,0,.32)!important;
+}
+.card,.hero,.result,.formula,.notice,.exp-converter-calculator,
+.library-search-panel,.library-related-item,.library-result,.record-dataset,
+.records-save-bar,.records-chart-panel,.records-table-wrap,.guide-step,
+.baseline-tip,.ocr-debug,.scanner-card{
+  border-width:2px;
+  border-style:solid;
+  border-color:var(--pixel-line);
+}
+/* Semantic accents remain distinct, but all use the same pixel-edge language. */
+.ok,.status-surplus{color:var(--pixel-green)}
+.bad,.status-deficit{color:var(--pixel-red)}
+.library-source,.library-kicker{color:var(--pixel-teal)}
+.pill,.badge,.tag,.dataset-summary-tag{
+  border-radius:0!important;
+  border:1px solid var(--pixel-line);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 2px 0 var(--pixel-shadow);
+}
+/* Pixelated artwork remains crisp. */
+img{image-rendering:auto}
+.talent-icon,.library-entry-heading img,.library-related-item img,.library-result img,
+.library-search-preview-head img,.library-search-panel h2 img,.library-empty-hint img{
+  image-rendering:pixelated;
+}
+button:focus-visible{outline:3px solid var(--pixel-gold-light)!important;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){
+  button,input,select,textarea{transition:none!important}
+}
+</style>
 </head>
 <body>
 <nav class="site-nav"><button class="active" id="navHome">HOME</button><button id="navLibrary"><img alt="Library" class="nav-icon" decoding="async" loading="eager" onerror="this.onerror=null;this.src='https://idleontoolbox.com/data/UISkillIcon12.png';this.classList.add('sprite-fallback');" src="https://idleontoolbox.com/data/ConTower1.png"/>LIBRARY</button><button id="navRecords"><img alt="Records" class="nav-icon" onerror="this.onerror=null;this.src='https://idleontoolbox.com/data/UISkillIcon32.png';this.classList.add('sprite-fallback');" src="https://idleontoolbox.com/data/Quest115.png"/>RECORDS</button><button id="navFormulae"><img alt="Formulae" class="nav-icon" decoding="async" loading="eager" src="https://idleontoolbox.com/data/Quest14.png"/>FORMULAE</button><button id="navUpdates">UPDATE NOTES</button></nav>
