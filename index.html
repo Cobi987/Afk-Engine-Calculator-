@@ -109,8 +109,8 @@ input:focus,select:focus{box-shadow:0 0 0 3px #8ed5ff25,0 0 18px #8ed5ff12}
 .home-title{font:700 clamp(24px,4vw,36px) system-ui,-apple-system,'Segoe UI',sans-serif;color:#e4e9f4;margin:0;text-shadow:0 3px #30394a}
 .home-tagline{font:700 clamp(16px,2.6vw,21px) system-ui,-apple-system,'Segoe UI',sans-serif;color:#c5d0e4;margin:0 0 70px}
 .carousel-shell{width:min(100%,950px);position:relative;overflow:hidden;padding:18px 0 28px;touch-action:pan-y;user-select:none}
-.carousel-track{display:flex;align-items:center;gap:clamp(14px,4vw,48px);transition:transform .55s cubic-bezier(.2,.7,.2,1);will-change:transform}
-.talent-slide{position:relative;flex:0 0 clamp(112px,24vw,220px);opacity:.48;transform:scale(.72);transition:transform .55s ease,opacity .55s ease;cursor:pointer}
+.carousel-track{display:flex;align-items:center;gap:clamp(14px,4vw,48px);transition:transform .72s cubic-bezier(.22,.75,.18,1);will-change:transform;transform:translateZ(0);backface-visibility:hidden}
+.talent-slide{position:relative;flex:0 0 clamp(112px,24vw,220px);opacity:.48;transform:scale(.72);transition:transform .68s cubic-bezier(.22,.75,.18,1),opacity .68s ease;cursor:pointer;backface-visibility:hidden}
 .talent-slide>img{width:100%;aspect-ratio:1;object-fit:contain;padding:8px;background:#111b29;image-rendering:pixelated;border:3px solid #d8dce3;border-radius:12px;box-shadow:0 0 0 2px #0b101a,0 8px 0 #0008;display:block}
 /* Wide bundle artwork: let the frame follow the sprite's natural aspect ratio. */
 .talent-slide[data-entry-id="pot-of-gold-pack"]>img{aspect-ratio:auto;height:auto;object-fit:contain}
@@ -123,7 +123,7 @@ input:focus,select:focus{box-shadow:0 0 0 3px #8ed5ff25,0 0 18px #8ed5ff12}
 .talent-slide .talent-name{font:700 14px system-ui,-apple-system,'Segoe UI',sans-serif;color:#cbd5e4;margin-top:22px;line-height:1.8}
 .talent-slide .talent-skill{font:700 13px system-ui,-apple-system,'Segoe UI',sans-serif;color:#60c9bf;margin-top:8px}
 .carousel-controls{display:flex;align-items:center;gap:14px;margin-top:30px}
-.carousel-controls button{background:#101a27;color:#dbe4f0;border:1px solid #3b5364;border-radius:4px;padding:10px 18px;font:700 14px system-ui,-apple-system,'Segoe UI',sans-serif;cursor:pointer}
+.carousel-controls button{background:#101a27;color:#dbe4f0;border:1px solid #3b5364;border-radius:4px;padding:10px 18px;font:700 14px system-ui,-apple-system,'Segoe UI',sans-serif;cursor:pointer;min-height:42px;touch-action:manipulation}.carousel-controls #carouselToggle{min-width:112px;border-color:#58a9a4;background:#142b34;color:#9ce9df}.carousel-controls #carouselToggle[aria-pressed="true"]{border-color:#c49b55;background:#302719;color:#ffe0a2}.carousel-controls button:focus-visible{outline:2px solid #8ed5ff;outline-offset:3px}
 .carousel-controls .play-state{font:700 14px system-ui,-apple-system,'Segoe UI',sans-serif;color:#8794a7;min-width:92px}
 #libraryView,#updatesView{display:none}
 #libraryView .hero{display:none}
@@ -438,7 +438,7 @@ body.in-library.in-talent .talent-detail-card p{max-width:100%;overflow-wrap:any
 <article class="talent-slide" data-talent="logs"><img alt="Log On Logs" decoding="async" loading="eager" onerror="this.onerror=null;this.src='https://idleontoolbox.com/data/UISkillIcon12.png';this.classList.add('sprite-fallback');" src="https://idleontoolbox.com/data/UISkillIcon460.png"/><div class="talent-classification"><img alt="Choppin' icon" decoding="async" loading="eager" src="https://idleontoolbox.com/data/OakTree.png"/><span class="class-dot">•</span><span>Choppin'</span></div><button aria-label="Log On Logs information" class="qmark">?</button><div class="talent-name">Log On Logs</div><div class="talent-skill">MAGE · BRANCH B</div></article>
 <article class="talent-slide" data-talent="aos"><img alt="Attacks on Simmer" decoding="async" loading="eager" src="https://idleontoolbox.com/data/UISkillIcon624.png"/><div class="talent-classification"><img alt="Star Talent icon" decoding="async" loading="eager" src="https://idleontoolbox.com/data/TalentBook1.png"/><span class="class-dot">•</span><span>Star Talent</span></div><button aria-label="Attacks on Simmer information" class="qmark">?</button><div class="talent-name">Attacks on Simmer</div><div class="talent-skill">TALENT MODIFIER</div></article>
 </div></div>
-<div class="carousel-controls"><button id="carouselPrev">‹</button><span class="play-state" id="carouselState">AUTO SCROLL</span><button id="carouselNext">›</button></div>
+<div class="carousel-controls"><button aria-label="Previous item" id="carouselPrev" type="button">‹</button><button aria-label="Pause carousel" aria-pressed="false" id="carouselToggle" type="button">Ⅱ Pause</button><span aria-live="polite" class="play-state" id="carouselState">AUTO SCROLL</span><button aria-label="Next item" id="carouselNext" type="button">›</button></div>
 <p class="home-library-instruction">Go to the library to search for anything, then calculate!</p>
 <div class="wrap calculator-workspace" id="calculatorWorkspace">
 <div class="library-search-panel library-search-minimal" id="librarySearchPanel">
@@ -979,13 +979,13 @@ function initRegistryCarousel(){
  const savedCarousel=(()=>{try{return JSON.parse(localStorage.getItem('afkEngineRefreshState_v1')||'null')?.activeCarousel||'';}catch(e){return '';}})();const savedCarouselIndex=baseSlides.findIndex(slide=>slide.dataset.entryId===savedCarousel);let index=count+(savedCarouselIndex>=0?savedCarouselIndex:0),paused=false,timer=null,dragging=false,dragStart=0,dragOffset=0;
  function paint(animate=true){
   slides.forEach((s,i)=>s.classList.toggle('active',i===index));const active=slides[index];if(!active)return;
-  track.style.transition=animate?'':'none';track.style.transform='translateX('+(shell.clientWidth/2-(active.offsetLeft+active.offsetWidth/2))+'px)';
-  if(!animate)requestAnimationFrame(()=>track.style.transition='');$('carouselState').textContent=paused?'PAUSED':'AUTO SCROLL';
+  track.style.transition=animate?'':'none';track.style.transform='translate3d('+(shell.clientWidth/2-(active.offsetLeft+active.offsetWidth/2))+'px,0,0)';
+  if(!animate)requestAnimationFrame(()=>track.style.transition='');$('carouselState').textContent=paused?'PAUSED':'AUTO SCROLL';const toggle=$('carouselToggle');if(toggle){toggle.textContent=paused?'▶ Resume':'Ⅱ Pause';toggle.setAttribute('aria-label',paused?'Resume carousel':'Pause carousel');toggle.setAttribute('aria-pressed',String(paused));}
  }
  function normalize(){if(index>=count*2){index-=count;paint(false);}else if(index<count){index+=count;paint(false);}}
- function step(delta){index+=delta;paint(true);let done=false;const finish=()=>{if(done)return;done=true;track.removeEventListener('transitionend',finish);normalize();};track.addEventListener('transitionend',finish,{once:true});setTimeout(finish,700);}
+ function step(delta){index+=delta;paint(true);let done=false;const finish=()=>{if(done)return;done=true;track.removeEventListener('transitionend',finish);normalize();};track.addEventListener('transitionend',finish,{once:true});setTimeout(finish,900);}
  function start(){clearInterval(timer);timer=setInterval(()=>{if(!paused&&!dragging)step(1);},3600);}
- $('carouselPrev').onclick=()=>{paused=true;step(-1);};$('carouselNext').onclick=()=>{paused=true;step(1);};
+ $('carouselPrev').onclick=()=>{paused=true;step(-1);};$('carouselNext').onclick=()=>{paused=true;step(1);};$('carouselToggle').onclick=()=>{paused=!paused;paint(false);};
  track.addEventListener('click',e=>{
   const slide=e.target.closest('.talent-slide');if(!slide)return;const baseIndex=baseSlides.findIndex(x=>x.dataset.carouselKey===slide.dataset.carouselKey);if(baseIndex<0)return;
   paused=true;index=count+baseIndex;paint(true);const entryId=slide.dataset.entryId,classId=slide.dataset.classId;
@@ -993,7 +993,7 @@ function initRegistryCarousel(){
   if(classId)openLibraryClassification(classId);else if(entryId)openLibraryItem(entryId);
  });
  shell.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;dragging=true;dragStart=e.clientX;dragOffset=0;shell.setPointerCapture?.(e.pointerId);track.style.transition='none';});
- shell.addEventListener('pointermove',e=>{if(!dragging)return;dragOffset=e.clientX-dragStart;const active=slides[index];if(active)track.style.transform='translateX('+(shell.clientWidth/2-(active.offsetLeft+active.offsetWidth/2)+dragOffset)+'px)';});
+ shell.addEventListener('pointermove',e=>{if(!dragging)return;dragOffset=e.clientX-dragStart;const active=slides[index];if(active)track.style.transform='translate3d('+(shell.clientWidth/2-(active.offsetLeft+active.offsetWidth/2)+dragOffset)+'px,0,0)';});
  function finishDrag(){if(!dragging)return;dragging=false;track.style.transition='';if(Math.abs(dragOffset)>35){paused=true;step(dragOffset<0?1:-1);}else paint(false);dragOffset=0;}
  shell.addEventListener('pointerup',finishDrag);shell.addEventListener('pointercancel',finishDrag);
  let touchX=0;shell.addEventListener('touchstart',e=>{touchX=e.touches[0].clientX;},{passive:true});shell.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-touchX;if(Math.abs(dx)>35){paused=true;step(dx<0?1:-1);}},{passive:true});
