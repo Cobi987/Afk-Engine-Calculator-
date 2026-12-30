@@ -508,7 +508,7 @@ input:focus,select:focus,textarea:focus{
 .card,.hero,.result,.formula,.notice,.exp-converter-calculator,
 .library-search-panel,.library-related-item,.library-result,.record-dataset,
 .records-save-bar,.records-chart-panel,.records-table-wrap,.guide-step,
-.baseline-tip,.ocr-debug,.scanner-card,.talent-slide,.modal-card{
+.baseline-tip,.ocr-debug,.scanner-card,.modal-card{
   border-radius:0!important;
   box-shadow:inset 0 2px 0 rgba(255,255,255,.035),0 4px 0 rgba(0,0,0,.32)!important;
 }
@@ -543,7 +543,7 @@ button,input,select,textarea,.exp-custom-e-button{
 input,select,textarea{border-width:1px!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.035),inset 0 -1px 0 rgba(0,0,0,.2)!important}
 input:focus,select:focus,textarea:focus{outline:1px solid color-mix(in srgb,var(--accent,var(--pixel-blue)) 48%,transparent)!important;outline-offset:1px}
 .exp-exponent-popup,.library-search-preview-card,#didYouKnowModal .modal-card{border-width:1px!important;box-shadow:0 2px 0 var(--pixel-shadow),inset 0 1px 0 rgba(255,255,255,.035),0 10px 28px #0008!important}
-.card,.hero,.result,.formula,.notice,.exp-converter-calculator,.library-search-panel,.library-related-item,.library-result,.record-dataset,.records-save-bar,.records-chart-panel,.records-table-wrap,.guide-step,.baseline-tip,.ocr-debug,.scanner-card,.talent-slide,.modal-card,.formula-branch-card,.formula-detail,.talent-detail-card,.baseline-target-side,.post-baseline-panel,.baseline-variance-warning,.library-research-guide,.library-guide-card,.library-guide-results,.library-guide-search,.records-snapshot-summary,.records-chart-detail,.library-search-bar{
+.card,.hero,.result,.formula,.notice,.exp-converter-calculator,.library-search-panel,.library-related-item,.library-result,.record-dataset,.records-save-bar,.records-chart-panel,.records-table-wrap,.guide-step,.baseline-tip,.ocr-debug,.scanner-card,.modal-card,.formula-branch-card,.formula-detail,.talent-detail-card,.baseline-target-side,.post-baseline-panel,.baseline-variance-warning,.library-research-guide,.library-guide-card,.library-guide-results,.library-guide-search,.records-snapshot-summary,.records-chart-detail,.library-search-bar{
   border-radius:0!important;border-width:1px!important;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.035),0 2px 0 rgba(0,0,0,.28)!important;
 }
@@ -585,6 +585,14 @@ button:disabled{cursor:not-allowed!important}
 
 <style id="carousel-image-aura">
 /* Carousel slides should not inherit the global card's dark bottom edge. */
+#carouselTrack .talent-slide,
+#carouselTrack .talent-slide::before,
+#carouselTrack .talent-slide::after{
+  border:0!important;
+  box-shadow:none!important;
+  outline:0!important;
+}
+
 .carousel-track .talent-slide{
   border:0!important;
   box-shadow:none!important;
