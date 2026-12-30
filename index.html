@@ -1001,11 +1001,13 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 function renderAll(){renderGlobal();renderBP();renderWU();renderLoL();renderBreak();renderValidation();renderHistory()}
 document.querySelectorAll('input,select').forEach(el=>{el.addEventListener('input',renderAll);el.addEventListener('change',renderAll);});
 document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{
+ const tabScrollX=window.scrollX||0,tabScrollY=window.scrollY||0;
  document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));
  let target=b.dataset.tab;
  document.querySelectorAll('.calc').forEach(s=>s.classList.toggle('hidden',target!=='all'&&s.id!==target));
  $('global').classList.toggle('hidden',target!=='all');
  $('breakpoints').classList.toggle('hidden',target!=='all'&&target!=='chop');
+ requestAnimationFrame(()=>window.scrollTo(tabScrollX,tabScrollY));
 }));
 $('clearHistory').addEventListener('click',()=>{history.length=0;renderHistory()});
 
@@ -2311,7 +2313,9 @@ $('ocrMode').dispatchEvent(new Event('change'));
 (function(){
  const $=id=>document.getElementById(id);
  const navIds={home:'navHome',library:'navLibrary',records:'navRecords',updates:'navUpdates',formulae:'navFormulae'};
- function page(p){document.body.classList.remove('in-library','in-records','in-updates','in-formulae','in-talent');if(p==='library')document.body.classList.add('in-library');if(p==='records')document.body.classList.add('in-records');if(p==='updates')document.body.classList.add('in-updates');if(p==='formulae')document.body.classList.add('in-formulae');const home=$('homeScreen'),library=$('libraryView');if(home)home.hidden=p!=='home';if(library)library.hidden=p!=='library';document.querySelectorAll('.site-nav button').forEach(b=>b.classList.toggle('active',b.id===navIds[p]));if(p==='records'&&typeof renderRecordsUI==='function')renderRecordsUI();}
+ const pageScrollPositions={};
+ function currentPage(){return document.body.classList.contains('in-records')?'records':document.body.classList.contains('in-updates')?'updates':document.body.classList.contains('in-formulae')?'formulae':document.body.classList.contains('in-library')?'library':'home';}
+ function page(p){const previous=currentPage();pageScrollPositions[previous]={x:window.scrollX||0,y:window.scrollY||0};document.body.classList.remove('in-library','in-records','in-updates','in-formulae','in-talent');if(p==='library')document.body.classList.add('in-library');if(p==='records')document.body.classList.add('in-records');if(p==='updates')document.body.classList.add('in-updates');if(p==='formulae')document.body.classList.add('in-formulae');const home=$('homeScreen'),library=$('libraryView');if(home)home.hidden=p!=='home';if(library)library.hidden=p!=='library';document.querySelectorAll('.site-nav button').forEach(b=>b.classList.toggle('active',b.id===navIds[p]));if(p==='records'&&typeof renderRecordsUI==='function')renderRecordsUI();const saved=pageScrollPositions[p]||{x:0,y:0};requestAnimationFrame(()=>window.scrollTo(saved.x,saved.y));}
  $('navHome').onclick=()=>page('home');$('navLibrary').onclick=()=>page('library');$('navRecords').onclick=()=>page('records');$('navUpdates').onclick=()=>page('updates');$('navFormulae').onclick=()=>{page('formulae');landing();};
  const A=String.raw`<h3>First, know the variables</h3>
 <ul>
