@@ -1842,7 +1842,8 @@ function recordPostBaseline(talentId,capture,statusId){
   if(!ds){if(status)status.textContent='Create or select a Records dataset first.';return;}
   const result=capture();
   if(!result){if(status)status.textContent='Enter a valid post-baseline level and complete baseline inputs first.';return;}
-  const parent=ds.records.filter(r=>r.talentId===talentId).sort((a,b)=>b.ts-a.ts)[0];
+  const designated=ds.records.find(r=>r.id===ds.baselineId&&r.talentId===talentId);
+  const parent=designated||ds.records.filter(r=>r.talentId===talentId).sort((a,b)=>b.ts-a.ts)[0];
   if(!parent){if(status)status.textContent='Save a baseline snapshot for this talent in the active Records dataset first.';return;}
   const now=new Date(),entry={...result,calculatedAt:now.getTime(),calculatedIso:now.toISOString(),calculatedLocal:now.toLocaleString()};
   parent.postBaselineHistory=[...getPostBaselineHistory(parent),entry];
