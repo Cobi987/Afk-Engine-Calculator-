@@ -999,6 +999,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
 
 function renderAll(){renderGlobal();renderBP();renderWU();renderLoL();renderBreak();renderValidation();renderHistory()}
+let latestCalculatedSnapshot=null;
 function saveMainCalculatorSnapshot(talentId,buttonId,statusId){
  const button=$(buttonId),status=$(statusId);
  button?.addEventListener('click',()=>{
@@ -1007,6 +1008,7 @@ function saveMainCalculatorSnapshot(talentId,buttonId,statusId){
   if(!snapshot){if(status)status.textContent='Enter valid baseline inputs first, then calculate again.';return;}
   const ds=syncActiveDataset();
   if(!ds){if(status)status.textContent='Create or select a Records dataset before saving this calculation.';return;}
+  latestCalculatedSnapshot={...snapshot};
   const added=addRecordsFromSnapshots([snapshot],'calculate');
   if(status)status.textContent=added?'Current '+snapshot.talentName+' prediction saved as a new snapshot in '+ds.name+'.':'Could not save this calculation. Check that the result is valid.';
  });
@@ -1634,6 +1636,7 @@ function initExpConverterCalculator(detail){
   if(!snapshot){if(calculateStatus)calculateStatus.textContent='Enter valid Skill EXP/hr and Class EXP conversion values first.';return;}
   const ds=syncActiveDataset();
   if(!ds){if(calculateStatus)calculateStatus.textContent='Create or select a Records dataset before saving this calculation.';return;}
+  latestCalculatedSnapshot={...snapshot};
   const added=addRecordsFromSnapshots([snapshot],'calculate');
   if(calculateStatus)calculateStatus.textContent=added?'Current Class EXP result saved as a new Exp Converter snapshot in '+ds.name+'.':'Could not save this calculation. Check that the result is valid.';
  });
@@ -1902,6 +1905,7 @@ function savePostBaselineSnapshot(talentId,talentName,calculator,capture,statusI
   const resource=isLogs?result.logs:result.resource;
   const snapshot={talentId,talentName,calculator,disp:result.level,over:isLogs?0:Math.floor(num(prefix+'Over')),inv:result.raw,baselineDisp:result.baselineLevel,baselineInv:isLogs?result.baselineLevel:result.baselineRaw,resource,resourceLabel,exp:result.exp,inputs:isLogs?{lolPostLevel:result.level,lolBaseLevel:result.baselineLevel,qbase:num('qbase'),lolLogs:num('lolLogs'),lolExp:num('lolExp')}:{[prefix+'PostLevel']:result.level,[prefix+'BaseLevel']:result.baselineLevel,[prefix+'Over']:num(prefix+'Over'),[prefix+'Exp']:num(prefix+'Exp'),[prefix+(prefix==='bp'?'Ore':'Catch')]:num(prefix+(prefix==='bp'?'Ore':'Catch')),aos:num('aos')}};
   if(isLogs){snapshot.quantity=result.quantity;snapshot.baselineQuantity=result.baselineQuantity;snapshot.tooltip=result.tooltip;}
+  latestCalculatedSnapshot={...snapshot};
   const added=addRecordsFromSnapshots([snapshot],'calculate');
   if(status)status.textContent=added?'Calc 2 result saved as a new '+talentName+' snapshot in '+ds.name+'.':'Could not save this calculation. Check that the result is valid.';
 }
@@ -1984,9 +1988,18 @@ function addRecordsFromSnapshots(snaps,source){
 }
 function manualSaveRecords(){
   const ds=syncActiveDataset();if(!ds){alert('Create a dataset before saving a snapshot.');return;}
-  const n=addRecordsFromSnapshots(captureCalculatorSnapshot(),'manual');
-  if(!n)alert('Nothing to save yet. Enter valid calculator values first.');
-  else alert('Saved '+n+' snapshot(s) to '+ds.name+'.');
+  if(!latestCalculatedSnapshot){alert('Click a calculator Calculate button first.');return;}
+  const snapshot=latestCalculatedSnapshot;
+  if(!Number.isFinite(snapshot.resource)&&!Number.isFinite(snapshot.exp)&&!Number.isFinite(snapshot.classExp)){alert('The most recent calculation has no valid values to save.');return;}
+  const newest=ds.records.reduce((latest,record)=>!latest||record.ts>=latest.ts?record:latest,null);
+  const baselineWasNewest=!!newest&&ds.baselineId===newest.id;
+  if(newest){ds.records=ds.records.filter(record=>record.id!==newest.id);recordsCache=ds.records;}
+  const now=new Date(),id='r_'+now.getTime()+'_'+Math.random().toString(36).slice(2,8);
+  const entry={id,ts:now.getTime(),iso:now.toISOString(),local:now.toLocaleString(),source:'manual',...snapshot};
+  recordsCache.push(entry);ds.records=recordsCache;
+  if(baselineWasNewest)ds.baselineId=id;
+  saveRecordsStore();renderRecordsUI();
+  alert('Saved the most recent '+snapshot.talentName+' calculation, replacing the newest snapshot in '+ds.name+'.');
 }
 function filteredSortedRecords(ds){
   const q=normalizeQuery(($('recSearch')||{}).value||''),clsFilter=($('recFilterClass')||{}).value||'',sort=($('recSort')||{}).value||'newest';
