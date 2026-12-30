@@ -1192,19 +1192,7 @@ function initRegistryCarousel(){
    const mobSlide=mobSprite.closest('.talent-slide'),folder=mobSlide?.dataset.mobFolder;
    if(folder){
     e.preventDefault();e.stopPropagation();
-    if(mobSprite.dataset.mobDead==='true')return;
-    mobSprite.dataset.mobDead='true';
-    mobSprite.setAttribute('aria-label',(mobSlide.querySelector('.talent-name')?.textContent||'Monster')+' defeated');
-    mobSprite.src='https://idleontoolbox.com/monsters/'+folder+'/death.gif';
-    setTimeout(()=>{
-     mobSprite.style.opacity='0';
-     mobSprite.src='https://idleontoolbox.com/monsters/'+folder+'/static.png';
-     requestAnimationFrame(()=>requestAnimationFrame(()=>{
-      mobSprite.style.opacity='1';
-      mobSprite.dataset.mobDead='false';
-      mobSprite.setAttribute('aria-label',(mobSlide.querySelector('.talent-name')?.textContent||'Monster')+' sprite. Tap to defeat.');
-     }));
-    },5000);
+    activateMobSprite(mobSprite);
     return;
    }
   }
@@ -2233,9 +2221,80 @@ function librarySprite(item){
  return raw&&/\.(png|jpe?g|gif|webp|svg)(?:[?#].*)?$/i.test(raw)?raw:libraryFallbackSprite(item);
 }
 function libraryImage(item,className=""){
- const src=librarySprite(item),fallback=libraryFallbackSprite(item),name=item?.name||"";
- return '<img'+(className?' class="'+className+'"':'')+' src="'+src+'" data-fallback="'+fallback+'" alt="'+name.replace(/"/g,'&quot;')+'" onerror="if(this.dataset.fallback&&this.src!==this.dataset.fallback){this.src=this.dataset.fallback}else{this.style.visibility=\'hidden\'}">';
+ const src=librarySprite(item),fallback=libraryFallbackSprite(item),name=item?.name||"",isMob=!!item?.mobFolder;
+ const classes=[className,isMob?'mob-interactive-sprite':''].filter(Boolean).join(' ');
+ return '<img'+(classes?' class="'+classes+'"':'')+(isMob?' role="button" tabindex="0" data-mob-folder="'+item.mobFolder+'" data-static-src="'+src+'" aria-label="'+escapeHtml(name+' sprite. Tap to defeat.')+'"':'')+' src="'+src+'" data-fallback="'+fallback+'" alt="'+name.replace(/"/g,'&quot;')+'" onerror="if(this.dataset.fallback&&this.src!==this.dataset.fallback){this.src=this.dataset.fallback}else{this.style.visibility=\\'hidden\\'}">';
 }
+const mobGifDurations=new Map();
+async function mobGifDurationMs(url){
+ if(mobGifDurations.has(url))return mobGifDurations.get(url);
+ const pending=(async()=>{
+  const response=await fetch(url,{mode:'cors',cache:'force-cache'});
+  if(!response.ok)throw new Error('Could not read mob animation.');
+  const bytes=new Uint8Array(await response.arrayBuffer());
+  if(bytes.length<13||String.fromCharCode(...bytes.slice(0,3))!=='GIF')throw new Error('Invalid GIF data.');
+  let p=13,total=0,frames=0,delay=100;
+  const packed=bytes[10];if(packed&128)p+=3*(1<<((packed&7)+1));
+  while(p<bytes.length){
+   const marker=bytes[p++];
+   if(marker===0x3B)break;
+   if(marker===0x21){
+    const label=bytes[p++];
+    if(label===0xF9){
+     const size=bytes[p++];if(size>=4){p++;delay=(bytes[p]|(bytes[p+1]<<8))*10;p+=2;p++;p+=size-4;}else p+=size;
+     if(bytes[p]===0)p++;
+    }else{
+     while(p<bytes.length){const n=bytes[p++];if(!n)break;p+=n;}
+    }
+   }else if(marker===0x2C){
+    p+=9;const imagePacked=bytes[p-1];if(imagePacked&128)p+=3*(1<<((imagePacked&7)+1));
+    p++;while(p<bytes.length){const n=bytes[p++];if(!n)break;p+=n;}
+    total+=delay||100;frames++;delay=100;
+   }else break;
+  }
+  if(!frames||!total)throw new Error('GIF frame timing unavailable.');
+  return total;
+ })();
+ mobGifDurations.set(url,pending);
+ try{return await pending;}catch(error){mobGifDurations.delete(url);throw error;}
+}
+function activateMobSprite(sprite){
+ if(!sprite||sprite.dataset.mobDead==='true')return;
+ const folder=sprite.dataset.mobFolder||sprite.closest('.talent-slide')?.dataset.mobFolder;
+ if(!folder)return;
+ sprite.dataset.mobDead='true';
+ const name=sprite.alt||sprite.closest('.talent-slide')?.querySelector('.talent-name')?.textContent||'Monster';
+ sprite.setAttribute('aria-label',name+' defeated');
+ const deathUrl='https://idleontoolbox.com/monsters/'+folder+'/death.gif';
+ mobGifDurationMs(deathUrl).catch(()=>1500).then(duration=>{
+  sprite.src=deathUrl;
+  setTimeout(()=>{
+   sprite.style.opacity='0';
+   setTimeout(()=>{
+    sprite.src=sprite.dataset.staticSrc||'https://idleontoolbox.com/monsters/'+folder+'/static.png';
+    setTimeout(()=>{
+     sprite.style.opacity='1';
+     setTimeout(()=>{
+      sprite.dataset.mobDead='false';
+      sprite.setAttribute('aria-label',name+' sprite. Tap to defeat.');
+     },430);
+    },2500);
+   },430);
+  },duration);
+ });
+}
+document.addEventListener('click',e=>{
+ const sprite=e.target.closest?.('.mob-interactive-sprite');
+ if(!sprite)return;
+ e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
+ activateMobSprite(sprite);
+},true);
+document.addEventListener('keydown',e=>{
+ const sprite=e.target.closest?.('.mob-interactive-sprite');
+ if(!sprite||(e.key!=='Enter'&&e.key!==' '))return;
+ e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
+ activateMobSprite(sprite);
+},true);
 const LIBRARY_LATEX={
  "big-pick":"\\[F(L_{\\mathrm{inv}})=\\begin{cases}1,&L_{\\mathrm{inv}}=0\\\\1.39773980+1.44684254\\left(\\frac{L_{\\mathrm{inv}}}{L_{\\mathrm{inv}}+112.80747804}\\right)^{0.95306389},&L_{\\mathrm{inv}}\\geq1\\end{cases}\\]",
  "worming-undercover":"\\[F(L_{\\mathrm{inv}})=\\begin{cases}1,&L_{\\mathrm{inv}}=0\\\\1.39773980+1.44684254\\left(\\frac{L_{\\mathrm{inv}}}{L_{\\mathrm{inv}}+112.80747804}\\right)^{0.95306389},&L_{\\mathrm{inv}}\\geq1\\end{cases}\\]",
