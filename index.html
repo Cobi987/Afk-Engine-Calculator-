@@ -689,6 +689,7 @@ function comparisonSide(title,rows){return '<div class="baseline-target-side"><h
 function renderBaselineTarget(key){
  const host=$(key+'Comparison');if(!host)return;
  if(key==='bp'||key==='wu'){
+  updateBaselineFlag(key+'BaselineFlag',key+'Disp',key+'BaseLevel');
   if(!aosValid()){host.innerHTML='<span class="bad">'+(aosLevel()>50?'Max level of 50!':'Enter a whole-number AoS level from 0 to 50.')+'</span>';return;}
   const prefix=key,level=num(prefix+'Disp'),baseLevel=num(prefix+'BaseLevel'),over=num(prefix+'Over'),expInput=num(prefix+'Exp'),resourceInput=num(prefix+(key==='bp'?'Ore':'Catch'));
   if(![level,baseLevel,over,expInput,resourceInput].every(Number.isFinite)){host.innerHTML='<span class="muted">Enter the baseline and target levels, passive overlevels, and measured baseline rates to compare them.</span>';return;}
@@ -729,7 +730,7 @@ function renderPostLoL(){
 }
 function renderBP(){
  renderBaselineTarget('bp');
- const baseLevel=num('bpBaseLevel');updateBaselineFlag('bpBaselineFlag','bpDisp','bpBaseLevel');
+ const baseLevel=num('bpBaseLevel');
  if(!['bpBaseLevel','bpExp','bpOre'].every(id=>Number.isFinite(num(id)))||!Number.isFinite(num('bpOver'))){$('bpResult').innerHTML='<span class="muted">Enter the baseline level, passive overlevels, and baseline EXP/hr and ores/hr to calculate.</span>';return;}
  if(!aosValid()){$('bpResult').innerHTML='<span class="bad">'+(aosLevel()>50?'Max level of 50!':'Enter a whole-number AoS level from 0 to 50.')+'</span>';return;}
  const baseV=branchAValues('bp',baseLevel);
@@ -740,7 +741,7 @@ function renderBP(){
 }
 function renderWU(){
  renderBaselineTarget('wu');
- const baseLevel=num('wuBaseLevel');updateBaselineFlag('wuBaselineFlag','wuDisp','wuBaseLevel');
+ const baseLevel=num('wuBaseLevel');
  if(!['wuBaseLevel','wuExp','wuCatch'].every(id=>Number.isFinite(num(id)))||!Number.isFinite(num('wuOver'))){$('wuResult').innerHTML='<span class="muted">Enter the baseline level, passive overlevels, and baseline EXP/hr and catches/hr to calculate.</span>';return;}
  if(!aosValid()){$('wuResult').innerHTML='<span class="bad">'+(aosLevel()>50?'Max level of 50!':'Enter a whole-number AoS level from 0 to 50.')+'</span>';return;}
  const baseV=branchAValues('wu',baseLevel);
