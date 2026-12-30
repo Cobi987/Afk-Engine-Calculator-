@@ -488,11 +488,8 @@ $1https://idleontoolbox.com/data/UISkillIcon460.png$2Choppin' · Log On Logs</bu
 <div class="row">
 <div><label for="numberFormat">Large-number display</label><select id="numberFormat"><option value="suffix" selected>IdleOn-style suffixes (K–QQQ, then scientific)</option><option value="sci">Scientific notation</option><option value="full">Full expanded number</option></select></div>
 </div>
-<div class="row">
-<div><label for="aos">Attacks on Simmer level</label><input id="aos" max="1000" min="0" step="1" type="number"/></div>
-<div><label for="baseMode">How are your baselines recorded?</label><select id="baseMode"><option value="same">Baseline already includes this AoS level (recommended)</option><option value="zero">Baseline measured at AoS level 0</option></select></div>
-</div>
-<div class="result"><div class="metric"><span>AoS multiplier</span><strong id="aosMult">1.000000×</strong></div><div class="muted">M_AoS = 1 + 0.4 × AoS level / (AoS level + 100). If your baseline was measured at the same AoS level, the multiplier is already embedded and will not be applied again.</div></div>
+<div><label for="aos">Attacks on Simmer level (0–50)</label><input id="aos" max="50" min="0" step="1" type="number" inputmode="numeric"/><div id="aosValidation" class="bad" role="alert" aria-live="polite"></div></div>
+<div class="result"><div class="metric"><span>AoS multiplier</span><strong id="aosMult">1.000000×</strong></div><div class="muted">M_AoS = 1 + 0.4 × AoS level / (AoS level + 100). This multiplier is applied to Big Pick and Worming Undercover predictions. Log On Logs is unaffected.</div></div>
 </section>
 <section class="calc" id="mining">
 <h2 class="section-title panel-heading"><img alt="Big Pick talent icon" class="talent-icon" decoding="async" loading="lazy" src="https://idleontoolbox.com/data/UISkillIcon100.png"/>Mining · Big Pick</h2>
@@ -642,12 +639,13 @@ const fmt=(n,d=3)=>{
 };
 const units={1:1,K:1e3,M:1e6,B:1e9,T:1e12,Q:1e15,QQ:1e18,QQQ:1e21};
 function F(L){if(L<=0)return 1;return 1.39773980+1.44684254*Math.pow(L/(L+112.80747804),0.95306389)}
-function aos(){let l=Math.max(0,Number.isFinite(num('aos'))?num('aos'):0);return 1+(0.4*l)/(l+100)}
-function aosFactor(){return $('baseMode').value==='zero'?aos():1}
-function baselineAosAbsoluteFactor(){return $('baseMode').value==='zero'?1:aos()}
+function aosLevel(){const raw=$('aos').value.trim();return raw===''?0:Number(raw)}
+function aosValid(){const raw=$('aos').value.trim(),level=aosLevel();return raw===''||(Number.isInteger(level)&&level>=0&&level<=50)}
+function aos(){const level=aosLevel();return aosValid()?1+(0.4*level)/(level+100):NaN}
+function aosFactor(){return aos()}
 function combineMultipliers(...factors){return factors.reduce((product,factor)=>product*factor,1)}
 function metric(label,value,detail=''){return `<div class="metric"><span>${label}</span><strong>${value}</strong></div>${detail?`<div class="muted">${detail}</div>`:''}`}
-function renderGlobal(){$('aosMult').textContent=aos().toFixed(6)+'×';}
+function renderGlobal(){const valid=aosValid(),level=aosLevel();$('aosValidation').textContent=valid?'':(level>50?'Max level of 50!':'Enter a whole-number AoS level from 0 to 50.');$('aosMult').textContent=valid?aos().toFixed(6)+'×':'—';}
 const initialBaselineSnapshots={};
 function elapsedSince(timestamp){
  let ms=Math.max(0,Date.now()-timestamp),mins=Math.floor(ms/60000);
@@ -671,6 +669,7 @@ function baselineWarning(key){
 }
 function branchAValues(prefix,level){
  const overValue=num(prefix+'Over'),baseLevel=num(prefix+'BaseLevel');
+ if(!aosValid())return null;
  if(!Number.isInteger(level)||!Number.isFinite(overValue)||!Number.isInteger(baseLevel)||baseLevel<0)return null;
  const over=Math.floor(overValue),raw=level-over,baseRaw=baseLevel-over;
  if(raw<0||baseRaw<0)return null;
@@ -690,6 +689,7 @@ function comparisonSide(title,rows){return '<div class="baseline-target-side"><h
 function renderBaselineTarget(key){
  const host=$(key+'Comparison');if(!host)return;
  if(key==='bp'||key==='wu'){
+  if(!aosValid()){host.innerHTML='<span class="bad">'+(aosLevel()>50?'Max level of 50!':'Enter a whole-number AoS level from 0 to 50.')+'</span>';return;}
   const prefix=key,level=num(prefix+'Disp'),baseLevel=num(prefix+'BaseLevel'),over=num(prefix+'Over'),expInput=num(prefix+'Exp'),resourceInput=num(prefix+(key==='bp'?'Ore':'Catch'));
   if(![level,baseLevel,over,expInput,resourceInput].every(Number.isFinite)){host.innerHTML='<span class="muted">Enter the baseline and target levels, passive overlevels, and measured baseline rates to compare them.</span>';return;}
   const v=branchAValues(prefix,level);if(!v){host.innerHTML='<span class="bad">Check the baseline and target levels against the passive-overlevel floor.</span>';return;}
@@ -730,9 +730,10 @@ function renderBP(){
  renderBaselineTarget('bp');
  const baseLevel=num('bpBaseLevel'),level=num('bpDisp');updateBaselineFlag('bpBaselineFlag','bpDisp','bpBaseLevel');
  if(!['bpBaseLevel','bpDisp','bpExp','bpOre'].every(id=>Number.isFinite(num(id)))||!Number.isFinite(num('bpOver'))){$('bpResult').innerHTML='<span class="muted">Enter your baseline level, target level, passive overlevels, and baseline EXP/hr and ores/hr to calculate.</span>';return;}
+ if(!aosValid()){$('bpResult').innerHTML='<span class="bad">'+(aosLevel()>50?'Max level of 50!':'Enter a whole-number AoS level from 0 to 50.')+'</span>';return;}
  const v=branchAValues('bp',level),baseV=branchAValues('bp',baseLevel);
- if(!v){$('bpResult').innerHTML='<span class="bad">Target displayed level is below the entered passive-overlevel floor. Check the inputs.</span>';return;}
- $('bpResult').innerHTML=metric('Baseline raw invested points',fmt(baseV.baseRaw,0))+metric('Baseline talent bonus',baseV.baseRaw===0?'None (neutral 1.00000000×)':baseV.baseF.toFixed(8)+'×')+metric('Applied AoS factor',baselineAosAbsoluteFactor().toFixed(6)+'×')+metric('Combined multiplier',combineMultipliers(baseV.baseF,baselineAosAbsoluteFactor()).toFixed(8)+'×')+metric('Predicted EXP/hr',fmt(v.exp,4))+metric('Predicted ores/hr',fmt(v.resource,2));
+ if(!v||!baseV){$('bpResult').innerHTML='<span class="bad">Target displayed level is below the entered passive-overlevel floor. Check the inputs.</span>';return;}
+ $('bpResult').innerHTML=metric('Baseline raw invested points',fmt(baseV.baseRaw,0))+metric('Baseline talent bonus',baseV.baseRaw===0?'None (neutral 1.00000000×)':baseV.baseF.toFixed(8)+'×')+metric('Applied AoS factor',aos().toFixed(6)+'×')+metric('Combined multiplier',combineMultipliers(baseV.baseF,aos()).toFixed(8)+'×')+metric('Predicted EXP/hr',fmt(v.exp,4))+metric('Predicted ores/hr',fmt(v.resource,2));
  if(baseV&&$('bpBaseLevel').value.trim()!=='')rememberInitialBaseline('bp',baseLevel,[baseV.exp,baseV.resource]);
  
 }
@@ -740,9 +741,10 @@ function renderWU(){
  renderBaselineTarget('wu');
  const baseLevel=num('wuBaseLevel'),level=num('wuDisp');updateBaselineFlag('wuBaselineFlag','wuDisp','wuBaseLevel');
  if(!['wuBaseLevel','wuDisp','wuExp','wuCatch'].every(id=>Number.isFinite(num(id)))||!Number.isFinite(num('wuOver'))){$('wuResult').innerHTML='<span class="muted">Enter your baseline level, target level, passive overlevels, and baseline EXP/hr and catches/hr to calculate.</span>';return;}
+ if(!aosValid()){$('wuResult').innerHTML='<span class="bad">'+(aosLevel()>50?'Max level of 50!':'Enter a whole-number AoS level from 0 to 50.')+'</span>';return;}
  const v=branchAValues('wu',level),baseV=branchAValues('wu',baseLevel);
- if(!v){$('wuResult').innerHTML='<span class="bad">Target displayed level is below the entered passive-overlevel floor. Check the inputs.</span>';return;}
- $('wuResult').innerHTML=metric('Baseline raw invested points',fmt(baseV.baseRaw,0))+metric('Baseline talent bonus',baseV.baseRaw===0?'None (neutral 1.00000000×)':baseV.baseF.toFixed(8)+'×')+metric('Applied AoS factor',baselineAosAbsoluteFactor().toFixed(6)+'×')+metric('Combined multiplier',combineMultipliers(baseV.baseF,baselineAosAbsoluteFactor()).toFixed(8)+'×')+metric('Predicted EXP/hr',fmt(v.exp,4))+metric('Predicted catches/hr',fmt(v.resource,2));
+ if(!v||!baseV){$('wuResult').innerHTML='<span class="bad">Target displayed level is below the entered passive-overlevel floor. Check the inputs.</span>';return;}
+ $('wuResult').innerHTML=metric('Baseline raw invested points',fmt(baseV.baseRaw,0))+metric('Baseline talent bonus',baseV.baseRaw===0?'None (neutral 1.00000000×)':baseV.baseF.toFixed(8)+'×')+metric('Applied AoS factor',aos().toFixed(6)+'×')+metric('Combined multiplier',combineMultipliers(baseV.baseF,aos()).toFixed(8)+'×')+metric('Predicted EXP/hr',fmt(v.exp,4))+metric('Predicted catches/hr',fmt(v.resource,2));
  if(baseV&&$('wuBaseLevel').value.trim()!=='')rememberInitialBaseline('wu',baseLevel,[baseV.exp,baseV.resource]);
  
 }
@@ -1901,11 +1903,11 @@ function captureCalculatorSnapshot(){
   }
   if(Number.isFinite(num('bpDisp'))){
     const over=Math.floor(num('bpOver')),baseDisp=num('bpBaseLevel'),v=branchAValues('bp',num('bpDisp'));
-    if(v)snapshots.push({talentId:'big-pick',talentName:'Big Pick',calculator:'Mining',disp:num('bpDisp'),over,inv:v.raw,baselineDisp:baseDisp,baselineInv:v.baseRaw,resource:v.resource,resourceLabel:'ores/hr',exp:v.exp,aos:Number.isFinite(num('aos'))?num('aos'):0,baseMode:$('baseMode')?$('baseMode').value:'',inputs:{bpDisp:num('bpDisp'),bpBaseLevel:baseDisp,bpOver:num('bpOver'),bpExp:num('bpExp'),bpOre:num('bpOre'),aos:num('aos')}});
+    if(v)snapshots.push({talentId:'big-pick',talentName:'Big Pick',calculator:'Mining',disp:num('bpDisp'),over,inv:v.raw,baselineDisp:baseDisp,baselineInv:v.baseRaw,resource:v.resource,resourceLabel:'ores/hr',exp:v.exp,aos:Number.isFinite(num('aos'))?num('aos'):0 ,inputs:{bpDisp:num('bpDisp'),bpBaseLevel:baseDisp,bpOver:num('bpOver'),bpExp:num('bpExp'),bpOre:num('bpOre'),aos:num('aos')}});
   }
   if(Number.isFinite(num('wuDisp'))){
     const over=Math.floor(num('wuOver')),baseDisp=num('wuBaseLevel'),v=branchAValues('wu',num('wuDisp'));
-    if(v)snapshots.push({talentId:'worming-undercover',talentName:'Worming Undercover',calculator:'Fishing',disp:num('wuDisp'),over,inv:v.raw,baselineDisp:baseDisp,baselineInv:v.baseRaw,resource:v.resource,resourceLabel:'catches/hr',exp:v.exp,aos:Number.isFinite(num('aos'))?num('aos'):0,baseMode:$('baseMode')?$('baseMode').value:'',inputs:{wuDisp:num('wuDisp'),wuBaseLevel:baseDisp,wuOver:num('wuOver'),wuExp:num('wuExp'),wuCatch:num('wuCatch'),aos:num('aos')}});
+    if(v)snapshots.push({talentId:'worming-undercover',talentName:'Worming Undercover',calculator:'Fishing',disp:num('wuDisp'),over,inv:v.raw,baselineDisp:baseDisp,baselineInv:v.baseRaw,resource:v.resource,resourceLabel:'catches/hr',exp:v.exp,aos:Number.isFinite(num('aos'))?num('aos'):0 ,inputs:{wuDisp:num('wuDisp'),wuBaseLevel:baseDisp,wuOver:num('wuOver'),wuExp:num('wuExp'),wuCatch:num('wuCatch'),aos:num('aos')}});
   }
   if(Number.isFinite(num('lolDisp'))){
     const disp=num('lolDisp'),inv=disp,qb=Number.isFinite(num('qbase'))?num('qbase'):NaN,baseDisp=num('lolBaseLevel'),v=logValues(disp);
@@ -2302,7 +2304,7 @@ $('ocrMode').dispatchEvent(new Event('change'));
 <div class="guide-step"><h3>Step 3 — Check whether the talent is activated</h3><p>If \(L_{inv}=0\), use \(F(0)=1\). If \(L_{inv}\geq1\), use the curve in the next step.</p><p class="what"><b>Why?</b> The first raw point caused a separate jump in output. A single smooth formula starting at zero would miss that behavior.</p></div>
 <div class="guide-step"><h3>Step 4 — Calculate the Branch A multiplier</h3><div class="mathline">\[F(L_{inv})=1.39773980+1.44684254\left(\frac{L_{inv}}{L_{inv}+112.80747804}\right)^{0.95306389}\]</div><p>For example, at 39 raw invested points, the multiplier is approximately 1.79×. The exact result is calculated by the calculator.</p><p class="what"><b>Where did those long decimals come from?</b> They are not random in-game settings. I measured output at many talent levels, converted each observation into a multiplier against its baseline, then fitted the curve's constants together so its predictions matched the observations.</p></div>
 <div class="guide-step"><h3>Step 5 — Apply the multiplier to both outputs</h3><div class="mathline">\[\text{Predicted EXP/hr}=EXP_0\times F(L_{inv})\]</div><div class="mathline">\[\text{Predicted resources/hr}=R_0\times F(L_{inv})\]</div><p class="what"><b>Why the same multiplier?</b> My Phase 5 measurements showed Big Pick scaling EXP/hr and Ores/hr together at a 1:1 ratio. Phase 6 found the same shared function for Worming Undercover and Fishing catches.</p></div>
-<div class="guide-step"><h3>Step 6 — Account for Attacks on Simmer</h3><div class="mathline">\[M_{AoS}=1+\frac{0.4A_{AoS}}{A_{AoS}+100}\]</div><p>Apply this factor only if AoS is not already included in the baseline. My experiments confirmed its effect for Big Pick and Worming Undercover, not Log On Logs.</p><p class="what"><b>Important:</b> Do not multiply by AoS twice. Its interaction with Catching is still unconfirmed.</p></div>
+<div class="guide-step"><h3>Step 6 — Account for Attacks on Simmer</h3><div class="mathline">\[M_{AoS}=1+\frac{0.4A_{AoS}}{A_{AoS}+100}\]</div><p>Apply this factor to Big Pick and Worming Undercover predictions. My experiments confirmed its effect for these two talents, not Log On Logs.</p><p class="what"><b>Important:</b> Do not multiply by AoS twice. Its interaction with Catching is still unconfirmed.</p></div>
 <h3>How I found the curve's numbers</h3>
 <p>I first tested whether a simple exponential relationship explained Big Pick. The measurements did not match closely enough. I then tried a hyperbolic curve. Later, comparing characters with different passive overlevels revealed that I had been using the wrong level as the input. Once I re-indexed the observations to raw invested points and treated zero points as a separate case, the model became much more accurate.</p>
 <p>The final four constants were optimized together against the corrected observations. They are fitted parameters, not four numbers individually read from the game. I then tested the same constants on Worming Undercover without retuning them.</p>
@@ -2338,7 +2340,7 @@ $('ocrMode').dispatchEvent(new Event('change'));
 <h3>Output equations and AoS</h3>
 <div class="mathline">\[M_{AoS}=1+\frac{40A_{AoS}}{100(A_{AoS}+100)}=1+\frac{0.4A_{AoS}}{A_{AoS}+100}\]</div>
 <div class="mathline">\[R_{predicted}=R_0F(L_{inv})M_{AoS}\qquad EXP_{predicted}=EXP_0F(L_{inv})M_{AoS}\]</div>
-<p>Use \(M_{AoS}\) only when the supplied baseline is measured at AoS level zero. If AoS is already included in the baseline, do not multiply it again. AoS was experimentally confirmed for Big Pick and Worming Undercover, not Log On Logs. Catching remains unconfirmed.</p>
+<p>Use \(M_{AoS}\) to Big Pick and Worming Undercover predictions. AoS was experimentally confirmed for Big Pick and Worming Undercover, not Log On Logs. Catching remains unconfirmed.</p>
 <h3>Validation strategy and results</h3>
 <ul><li>Calibration used multiple Lunarite checkpoints, with a zero-point baseline and raw invested levels from 1 upward.</li><li>Blind validation included Death Bringer Copper Mining at BP 100 with \(L_{inv}=63\), plus Worming Undercover Small Fish observations at raw levels 0, 1, 27, and 80.</li><li>The same final constants were retained across Mining and Fishing; the reported average accuracy was approximately 99.95% across tested observations.</li><li>Displayed AFK Info values are rounded, so display-level percentage errors include output rounding.</li></ul>
 <div class="mathline">\[e_i=R_{observed,i}-R_{predicted,i}\qquad PE_i=\frac{|e_i|}{R_{observed,i}}\times100\%\]</div>
