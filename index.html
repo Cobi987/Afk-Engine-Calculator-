@@ -497,6 +497,24 @@ button:focus-visible{
 }
 button:disabled{cursor:not-allowed}
 @media(prefers-reduced-motion:reduce){button{transition:none!important}}
+
+/* Explicit carousel coverage: preserve its teal/amber state colours. */
+.carousel-controls #carouselPrev,
+.carousel-controls #carouselToggle,
+.carousel-controls #carouselNext{
+  font-family:"Ode to Idle Gaming",Arial,Helvetica,sans-serif!important;
+  border:4px solid #382619!important;
+  border-radius:0!important;
+  clip-path:polygon(
+    0 7px,7px 7px,7px 0,
+    calc(100% - 7px) 0,calc(100% - 7px) 7px,
+    100% 7px,100% calc(100% - 7px),
+    calc(100% - 7px) calc(100% - 7px),
+    calc(100% - 7px) 100%,7px 100%,
+    7px calc(100% - 7px),0 calc(100% - 7px)
+  )!important;
+  box-shadow:inset 0 2px 0 rgba(255,225,138,.48),inset 0 -3px 0 rgba(0,0,0,.22),0 3px 0 #17100b!important;
+}
 </style>
 </head>
 <body>
