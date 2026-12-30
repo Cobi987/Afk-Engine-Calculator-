@@ -1122,77 +1122,19 @@ function initRegistryCarousel(){
   const classification=LIBRARY_CLASSIFICATIONS.find(c=>c.members.includes(t.id)&&labels.includes(c.name.toLowerCase().replace(/[^a-z0-9]/g,'')))||LIBRARY_CLASSIFICATIONS.find(c=>c.members.includes(t.id));
   const classificationLabel=classification?'<div class="talent-classification"><img alt="'+classification.name+' icon" decoding="async" loading="lazy" src="'+classification.sprite+'"/><span class="class-dot">•</span><span>'+classification.name+'</span></div>':'';
   const q='<button aria-label="'+t.name+' information" class="qmark" type="button">?</button>';
-  return '<article class="talent-slide" data-carousel-key="'+item.key+'" data-entry-id="'+t.id+'">'+libraryImage(t).replace('<img','<img crossorigin="anonymous"')+classificationLabel+'<div class="talent-name">'+t.name+'</div>'+q+'</article>';
+  return '<article class="talent-slide" data-carousel-key="'+item.key+'" data-entry-id="'+t.id+'">'+libraryImage(t)+classificationLabel+'<div class="talent-name">'+t.name+'</div>'+q+'</article>';
  }).join('');
  const baseSlides=[...track.querySelectorAll('.talent-slide')],count=baseSlides.length;if(!count)return;
  const clone=s=>{const c=s.cloneNode(true);c.classList.remove('active');c.dataset.carouselClone='true';return c;};
  track.innerHTML='';baseSlides.forEach(s=>track.appendChild(clone(s)));baseSlides.forEach(s=>track.appendChild(s));baseSlides.forEach(s=>track.appendChild(clone(s)));
  const slides=[...track.querySelectorAll('.talent-slide')];
- // Match each aura to the sprite's dominant saturated colour.
- // Blue is the consistent fallback when the image host blocks canvas sampling.
- const auraFallback='#75c8ff';
- const auraBySource=new Map();
- function auraColorForSlide(slide,detectedColor){
-  return (slide.dataset.entryId==='big-pick'||slide.dataset.talent==='pick')?'#b65aff':detectedColor;
+ // Use one consistent blue aura for every carousel sprite.
+ const auraColor='#75c8ff';
+ function setSlideAura(slide){
+  slide.style.setProperty('--sprite-aura','rgba(117,200,255,.88)');
+  slide.style.setProperty('--sprite-aura-soft','rgba(117,200,255,.38)');
  }
- function applySlideAura(slide,color){setSlideAura(slide,auraColorForSlide(slide,color));}
- function setSlideAura(slide,color){
-  const rgb=color.match(/\d+/g)?.slice(0,3).map(Number);
-  if(!rgb||rgb.length!==3)return;
-  const [r,g,b]=rgb;
-  slide.style.setProperty('--sprite-aura',`rgba(${r},${g},${b},.88)`);
-  slide.style.setProperty('--sprite-aura-soft',`rgba(${r},${g},${b},.38)`);
- }
- function dominantSpriteColor(image){
-  const canvas=document.createElement('canvas');canvas.width=48;canvas.height=48;
-  const ctx=canvas.getContext('2d',{willReadFrequently:true});
-  ctx.drawImage(image,0,0,48,48);
-  const pixels=ctx.getImageData(0,0,48,48).data,bins=new Map();
-  for(let i=0;i<pixels.length;i+=4){
-   const r=pixels[i],g=pixels[i+1],b=pixels[i+2],a=pixels[i+3];
-   if(a<100)continue;
-   const max=Math.max(r,g,b),min=Math.min(r,g,b),delta=max-min;
-   const sat=max?delta/max:0;
-   if(sat<.2||max<38||min>238)continue;
-   let hue=0;
-   if(delta){
-    if(max===r)hue=60*(((g-b)/delta)%6);
-    else if(max===g)hue=60*((b-r)/delta+2);
-    else hue=60*((r-g)/delta+4);
-   }
-   if(hue<0)hue+=360;
-   const key=Math.floor(hue/15);
-   const bin=bins.get(key)||{score:0,r:0,g:0,b:0};
-   const weight=.65+sat*.7;
-   bin.score+=weight;bin.r+=r*weight;bin.g+=g*weight;bin.b+=b*weight;
-   bins.set(key,bin);
-  }
-  let best=null;
-  for(const bin of bins.values())if(!best||bin.score>best.score)best=bin;
-  if(!best)return null;
-  return '#'+[best.r,best.g,best.b].map(v=>Math.round(v/best.score).toString(16).padStart(2,'0')).join('');
- }
- const slidesBySource=new Map();
- slides.forEach(slide=>{
-  const img=slide.querySelector(':scope>img');if(!img)return;
-  const source=img.currentSrc||img.src;if(!source)return;
-  if(!slidesBySource.has(source))slidesBySource.set(source,[]);
-  slidesBySource.get(source).push(slide);
-  applySlideAura(slide,auraFallback);
- });
- slidesBySource.forEach((matchingSlides,source)=>{
-  if(auraBySource.has(source)){
-   matchingSlides.forEach(slide=>applySlideAura(slide,auraBySource.get(source)));return;
-  }
-  const probe=new Image();probe.crossOrigin='anonymous';
-  probe.onload=()=>{
-   let color=null;try{color=dominantSpriteColor(probe);}catch(error){/* Canvas access can be blocked by image-host CORS. */}
-   color=color||auraFallback;
-   auraBySource.set(source,color);matchingSlides.forEach(slide=>applySlideAura(slide,color));
-  };
-  probe.onerror=()=>{auraBySource.set(source,auraFallback);matchingSlides.forEach(slide=>setSlideAura(slide,auraFallback));};
-  probe.src=source;
- });
+ slides.forEach(setSlideAura);
  const savedCarousel=(()=>{try{return JSON.parse(localStorage.getItem('afkEngineRefreshState_v1')||'null')?.activeCarousel||'';}catch(e){return '';}})();const savedCarouselIndex=baseSlides.findIndex(slide=>slide.dataset.entryId===savedCarousel);let index=count+(savedCarouselIndex>=0?savedCarouselIndex:0),paused=false,timer=null,dragging=false,dragStart=0,dragOffset=0;
  function paint(animate=true){
   slides.forEach((s,i)=>s.classList.toggle('active',i===index));const active=slides[index];if(!active)return;
