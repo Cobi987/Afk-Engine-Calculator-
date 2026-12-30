@@ -2094,10 +2094,12 @@ async function importRecordsBackup(file){
 
 
 
-/* === Site-wide refresh survival ===
-   Persists user-editable state locally on this device. Records retain their
-   existing dedicated storage format; this layer preserves the surrounding UI.
-*/
+;
+
+renderAll();
+$('ocrMode').dispatchEvent(new Event('change'));
+
+/* === Site-wide refresh survival === */
 (function initRefreshSurvival(){
  const KEY='afkEngineRefreshState_v1';
  let saveTimer=null,restoring=false;
@@ -2130,6 +2132,7 @@ async function importRecordsBackup(file){
    librarySearchMode:document.querySelector('#libraryEntriesMode.active')?'entries':'classes',
    activeTab,activeCarousel,values,details,hidden,
    scrollX:window.scrollX||0,scrollY:window.scrollY||0,
+   results:[...document.querySelectorAll('.result,[id$="Result"],[id$="Status"],#ocrDetails,#ocrStatus')].filter(el=>el.id).map(el=>[el.id,el.innerHTML]),
    openDatasets:[...document.querySelectorAll('details.record-dataset[open]')].map(el=>el.dataset.dsid),
    chartMetrics:[...document.querySelectorAll('[id^="recChartMetric-"]')].map(el=>[el.id,el.value])
   };
@@ -2179,6 +2182,7 @@ async function importRecordsBackup(file){
    (state.hidden||[]).forEach(id=>$(id)?.classList.add('hidden'));
    (state.chartMetrics||[]).forEach(([id,value])=>{const el=$(id);if(el)el.value=value;});
    if(typeof renderAll==='function')renderAll();
+   (state.results||[]).forEach(([id,html])=>{const el=$(id);if(el)el.innerHTML=html;});
    if(typeof renderRecordsUI==='function'&&state.page==='records'){
     renderRecordsUI();
     (state.openDatasets||[]).forEach(id=>{const el=document.querySelector('details.record-dataset[data-dsid="'+CSS.escape(id)+'"]');if(el)el.open=true;});
@@ -2199,10 +2203,7 @@ async function importRecordsBackup(file){
  window.addEventListener('pagehide',saveState);
  restoreState();
  scheduleSave();
-})();
-
-renderAll();
-$('ocrMode').dispatchEvent(new Event('change'));
+})()
 </script>
 <script>
 (function(){
