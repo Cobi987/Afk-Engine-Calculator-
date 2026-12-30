@@ -584,17 +584,26 @@ button:disabled{cursor:not-allowed!important}
 </style>
 
 <style id="carousel-image-aura">
-/* Borderless carousel artwork with an image-colour aura. */
+/* Keep the sprite's own alpha silhouette; never glow the square image box. */
 .talent-slide>img{
+  display:block!important;
+  width:100%!important;
+  height:auto!important;
+  aspect-ratio:auto!important;
+  object-fit:contain!important;
+  padding:0!important;
   background:transparent!important;
   border:0!important;
   border-radius:0!important;
   box-shadow:none!important;
 }
 .talent-slide.active>img{
+  -webkit-filter:
+    drop-shadow(0 0 5px var(--sprite-aura,rgba(117,200,255,.8)))
+    drop-shadow(0 0 15px var(--sprite-aura-soft,rgba(117,200,255,.38)))!important;
   filter:
-    drop-shadow(0 0 9px var(--sprite-aura,rgba(117,200,255,.8)))
-    drop-shadow(0 0 23px var(--sprite-aura-soft,rgba(117,200,255,.42)))!important;
+    drop-shadow(0 0 5px var(--sprite-aura,rgba(117,200,255,.8)))
+    drop-shadow(0 0 15px var(--sprite-aura-soft,rgba(117,200,255,.38)))!important;
 }
 </style>
 </head>
