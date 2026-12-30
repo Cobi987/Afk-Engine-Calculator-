@@ -724,31 +724,31 @@ function renderPostLoL(){
 }
 function renderBP(){
  renderBaselineTarget('bp');
- const level=num('bpDisp');updateBaselineFlag('bpBaselineFlag','bpDisp','bpBaseLevel');
- if(!['bpDisp','bpBaseLevel','bpExp','bpOre'].every(id=>Number.isFinite(num(id)))||!Number.isFinite(num('bpOver'))){$('bpResult').innerHTML='<span class="muted">Enter your displayed level, passive overlevels, and baseline EXP/hr and ores/hr to calculate.</span>';return;}
+ const level=num('bpBaseLevel');updateBaselineFlag('bpBaselineFlag','bpDisp','bpBaseLevel');
+ if(!['bpBaseLevel','bpExp','bpOre'].every(id=>Number.isFinite(num(id)))||!Number.isFinite(num('bpOver'))){$('bpResult').innerHTML='<span class="muted">Enter your displayed level, passive overlevels, and baseline EXP/hr and ores/hr to calculate.</span>';return;}
  const v=branchAValues('bp',level);
  if(!v){$('bpResult').innerHTML='<span class="bad">Displayed level is below the entered passive-overlevel floor. Check the inputs.</span>';return;}
  $('bpResult').innerHTML=metric('Raw invested points',fmt(v.raw,0))+metric('Talent multiplier F(L)',v.f.toFixed(8)+'×')+metric('Applied AoS factor',v.g.toFixed(6)+'×')+metric('Combined multiplier',v.mult.toFixed(8)+'×')+metric('Predicted EXP/hr',fmt(v.exp,4))+metric('Predicted ores/hr',fmt(v.resource,2));
- if($('bpDisp').value.trim()!=='')rememberInitialBaseline('bp',level,[v.exp,v.resource]);
+ if($('bpBaseLevel').value.trim()!=='')rememberInitialBaseline('bp',level,[v.exp,v.resource]);
  
 }
 function renderWU(){
  renderBaselineTarget('wu');
- const level=num('wuDisp');updateBaselineFlag('wuBaselineFlag','wuDisp','wuBaseLevel');
- if(!['wuDisp','wuBaseLevel','wuExp','wuCatch'].every(id=>Number.isFinite(num(id)))||!Number.isFinite(num('wuOver'))){$('wuResult').innerHTML='<span class="muted">Enter your displayed level, passive overlevels, and baseline EXP/hr and catches/hr to calculate.</span>';return;}
+ const level=num('wuBaseLevel');updateBaselineFlag('wuBaselineFlag','wuDisp','wuBaseLevel');
+ if(!['wuBaseLevel','wuExp','wuCatch'].every(id=>Number.isFinite(num(id)))||!Number.isFinite(num('wuOver'))){$('wuResult').innerHTML='<span class="muted">Enter your displayed level, passive overlevels, and baseline EXP/hr and catches/hr to calculate.</span>';return;}
  const v=branchAValues('wu',level);
  if(!v){$('wuResult').innerHTML='<span class="bad">Displayed level is below the entered passive-overlevel floor. Check the inputs.</span>';return;}
  $('wuResult').innerHTML=metric('Raw invested points',fmt(v.raw,0))+metric('Talent multiplier F(L)',v.f.toFixed(8)+'×')+metric('Applied AoS factor',v.g.toFixed(6)+'×')+metric('Combined multiplier',v.mult.toFixed(8)+'×')+metric('Predicted EXP/hr',fmt(v.exp,4))+metric('Predicted catches/hr',fmt(v.resource,2));
- if($('wuDisp').value.trim()!=='')rememberInitialBaseline('wu',level,[v.exp,v.resource]);
+ if($('wuBaseLevel').value.trim()!=='')rememberInitialBaseline('wu',level,[v.exp,v.resource]);
  
 }
 function renderLoL(){
  renderBaselineTarget('lol');
- const level=num('lolDisp');updateBaselineFlag('lolBaselineFlag','lolDisp','lolBaseLevel');
- if(!['lolDisp','lolBaseLevel','qbase','lolLogs','lolExp'].every(id=>Number.isFinite(num(id)))){$('lolResult').innerHTML='<span class="muted">Enter the displayed level, Q_base, baseline logs/hr, and baseline EXP/hr to calculate.</span>';return;}
+ const level=num('lolBaseLevel');updateBaselineFlag('lolBaselineFlag','lolDisp','lolBaseLevel');
+ if(!['lolBaseLevel','qbase','lolLogs','lolExp'].every(id=>Number.isFinite(num(id)))){$('lolResult').innerHTML='<span class="muted">Enter the displayed level, Q_base, baseline logs/hr, and baseline EXP/hr to calculate.</span>';return;}
  const v=logValues(level);if(!v){$('lolResult').innerHTML='<span class="bad">Check the baseline level and Q_base. Baseline quantity per drop must be at least 1.</span>';return;}
  $('lolResult').innerHTML=metric('Baseline effective quantity',fmt(v.baseQ,0))+metric('Target effective quantity',fmt(v.q,0))+metric('Quantity ratio',(v.q/v.baseQ).toFixed(6)+'×')+metric('Predicted Logs/hr',fmt(v.logs,2))+metric('Predicted EXP/hr',fmt(v.exp,4));
- if($('lolDisp').value.trim()!=='')rememberInitialBaseline('lol',level,[v.logs,v.exp]);
+ if($('lolBaseLevel').value.trim()!=='')rememberInitialBaseline('lol',level,[v.logs,v.exp]);
  
 }
 function renderBreak(){
