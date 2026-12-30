@@ -629,6 +629,31 @@ button:focus-visible{outline:3px solid var(--pixel-gold-light)!important;outline
   button,input,select,textarea{transition:none!important}
 }
 </style>
+
+<!-- Pixel button press animation: a compact, sprite-like sink into the frame. -->
+<style>
+button:not(:disabled){
+  transition:transform 110ms steps(2,end),box-shadow 110ms steps(2,end),filter 110ms steps(2,end)!important;
+  transform-origin:center;
+}
+button:not(:disabled):active{
+  transform:translateY(2px) scale(.985)!important;
+  box-shadow:inset 0 2px 3px rgba(0,0,0,.38),inset 0 -1px 0 rgba(255,255,255,.08),0 0 0 var(--pixel-shadow)!important;
+  filter:brightness(.92) saturate(.96);
+}
+.exp-custom-e-button:not(:disabled){
+  transition:transform 110ms steps(2,end),box-shadow 110ms steps(2,end),filter 110ms steps(2,end)!important;
+}
+.exp-custom-e-button:not(:disabled):active{
+  transform:translateY(calc(-50% + 2px)) scale(.96)!important;
+  box-shadow:inset 0 2px 3px rgba(0,0,0,.38),0 0 0 var(--pixel-shadow)!important;
+  filter:brightness(.92);
+}
+button:disabled{filter:none}
+@media(prefers-reduced-motion:reduce){
+  button:not(:disabled),.exp-custom-e-button:not(:disabled){transition:none!important}
+}
+</style>
 </head>
 <body>
 <nav class="site-nav"><button class="active" id="navHome">HOME</button><button id="navLibrary"><img alt="Library" class="nav-icon" decoding="async" loading="eager" onerror="this.onerror=null;this.src='https://idleontoolbox.com/data/UISkillIcon12.png';this.classList.add('sprite-fallback');" src="https://idleontoolbox.com/data/ConTower1.png"/>LIBRARY</button><button id="navRecords"><img alt="Records" class="nav-icon" onerror="this.onerror=null;this.src='https://idleontoolbox.com/data/UISkillIcon32.png';this.classList.add('sprite-fallback');" src="https://idleontoolbox.com/data/Quest115.png"/>RECORDS</button><button id="navFormulae"><img alt="Formulae" class="nav-icon" decoding="async" loading="eager" src="https://idleontoolbox.com/data/Quest14.png"/>FORMULAE</button><button id="navUpdates">UPDATE NOTES</button></nav>
