@@ -4304,7 +4304,7 @@ function mobDropTableHtml(entry){
  const category=(name,sprite,groups,kind)=>{
   if(!groups.length)return '';
   const count=groups.reduce((sum,g)=>sum+g.rows.length,0);
-  return '<details class="mob-drop-table mob-drop-category-table mob-drop-'+kind+'"><summary><img src="'+sprite+'" alt="'+name+'" title="Couldn\\'t find the real sprites lmao" loading="lazy" decoding="async"><span>'+name+'</span><small>'+count+' items</small></summary>'+renderTable(groups)+'</details>';
+  return '<details class="mob-drop-table mob-drop-category-table mob-drop-'+kind+'"><summary><img src="'+sprite+'" alt="'+name+'" title="Couldn\'t find the real sprites lmao" loading="lazy" decoding="async"><span>'+name+'</span><small>'+count+' items</small></summary>'+renderTable(groups)+'</details>';
  };
  const baseGroups=data.groups.filter(g=>g.label==='Base Drops');
  const rareGroups=data.groups.filter(g=>g.label.startsWith('Rare Drop'));
