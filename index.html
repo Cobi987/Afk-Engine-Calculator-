@@ -547,9 +547,9 @@ $1https://idleontoolbox.com/data/UISkillIcon460.png$2Choppin' · Log On Logs</bu
 <h3>Baseline-relative comparison</h3>
 <div class="mathline">\[L_{base}=L_{disp,base}-\lfloor O\rfloor\qquad L_{target}=L_{disp,target}-\lfloor O\rfloor\]</div>
 <div class="mathline">\[\frac{E_{target}}{E_{base}}=\frac{F(L_{target})}{F(L_{base})}\times M_{AoS}\]</div>
-<p class="small-note">The calculator uses the talent level recorded with the measured baseline, rather than assuming the baseline talent level is zero. Unchanged bonuses are already embedded in the measured baseline and cancel in the target-to-baseline ratio. Keep other conditions fixed between readings. For Big Pick and Worming Undercover, select whether AoS is already included in the baseline; Log On Logs does not use AoS.</p>
+<p class="small-note">The calculator uses the talent level recorded with the measured baseline, rather than assuming the baseline talent level is zero. Unchanged bonuses are already embedded in the measured baseline and cancel in the target-to-baseline ratio. Keep other conditions fixed between readings. For Big Pick and Worming Undercover, the AoS multiplier is always applied to predictions. Log On Logs does not use AoS.</p>
 <h3>Calculator input notes</h3>
-<p class="small-note">For Big Pick and Worming Undercover, enter the displayed baseline talent level, baseline EXP/hr and resource/hr, target displayed level, and effective passive-overlevel floor. Raw invested points equal displayed level minus the floored passive-overlevel amount. The AoS adjustment is applied only when the baseline was measured at AoS level 0.</p>
+<p class="small-note">For Big Pick and Worming Undercover, enter the displayed baseline talent level, baseline EXP/hr and resource/hr, target displayed level, and effective passive-overlevel floor. Raw invested points equal displayed level minus the floored passive-overlevel amount. The AoS adjustment is always applied to Big Pick and Worming Undercover predictions.</p>
 <p class="small-note">For Log On Logs, enter the baseline displayed talent level, baseline Logs/hr and EXP/hr, and the unrounded \(Q_{base}\) from Choppin' Efficiency. The calculator derives the baseline and target effective quantity per drop, then scales the measured baseline drop rate by their ratio. The AFK Info integer alone cannot recover the unrounded \(Q_{base}\). The breakpoint finder identifies the next level where floored quantity increases.</p>
 <p class="small-note">EXP inputs accept K, M, B, T, Q, QQ, QQQ, or raw scientific notation. For example, \(2.81\times10^{21}\) is 2.81 QQQ. The display selector changes result formatting, not the underlying calculation.</p>
 <h3>Branch A — Big Pick and Worming Undercover</h3>
@@ -560,7 +560,7 @@ $1https://idleontoolbox.com/data/UISkillIcon460.png$2Choppin' · Log On Logs</bu
 <div class="model-history"><h4>How Branch A developed</h4><p>I started with an exponential model to explain the rising multiplier. The early fit left a persistent discrepancy, so I moved to a hyperbolic saturation model. The major breakthrough came when I separated displayed talent level from raw invested points: passive overlevels were not driving Big Pick's scaling. The first invested point also produced a distinct activation jump, so I rebuilt the model as a piecewise function. I then tested the same fitted curve on Worming Undercover and retained the shared constants.</p><p class="small-note"><i>“Why was the displayed level giving me the wrong answer?”</i> Because Branch A follows raw invested points, not the total displayed level.</p></div>
 <h3>Attacks on Simmer — Big Pick + Worming Undercover only</h3>
 <div class="mathline">\[M_{AoS}=1+\dfrac{0.4\,A}{A+100}\]</div>
-<p class="small-note">Attacks on Simmer affects Big Pick and Worming Undercover when not already included in the baseline. It does not affect Log On Logs. Its effect on Catching has not been confirmed.</p>
+<p class="small-note">Attacks on Simmer always affects Big Pick and Worming Undercover predictions. It does not affect Log On Logs. Its effect on Catching has not been confirmed.</p>
 <h3>Branch B — Log On Logs</h3>
 <div class="mathline">\[T(L_{disp})=14+1.86L_{disp}\quad (L_{inv}\geq1)\]</div>
 <div class="mathline">\[Q_{eff}=\begin{cases}\lfloor Q_{base}\rfloor,&amp;L_{inv}=0\\\left\lfloor Q_{base}\left(1+\dfrac{T(L_{disp})}{100}\right)\right\rfloor,&amp;L_{inv}\geq1\end{cases}\]</div>
@@ -714,6 +714,7 @@ function renderPostBranchA(key,prefix,resultId,levelId){
  if(input.value.trim()===''){host.innerHTML='<span class="muted">Enter a level to calculate.</span>';return;}
  const level=num(levelId);if(!Number.isFinite(level)||level<0||!Number.isInteger(level)){host.innerHTML='<span class="bad">Enter a valid whole-number level of 0 or higher.</span>';return;}
  if(![prefix+'BaseLevel',prefix+'Exp',prefix+(prefix==='bp'?'Ore':'Catch')].every(id=>Number.isFinite(num(id)))||!Number.isFinite(num(prefix+'Over'))){host.innerHTML='<span class="muted">Enter the baseline rates'+(level>0?' and passive overlevels':'')+' to calculate.</span>';return;}
+ if(!aosValid()){host.innerHTML='<span class="bad">'+(aosLevel()>50?'Max level of 50!':'Enter a whole-number AoS level from 0 to 50.')+'</span>';return;}
  const values=branchAValues(prefix,level);
  if(!values){host.innerHTML='<span class="bad">Displayed level is below the entered passive-overlevel floor. Check the inputs.</span>';return;}
  const label=prefix==='bp'?'ores':'catches';
