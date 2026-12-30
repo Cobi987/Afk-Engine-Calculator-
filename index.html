@@ -1391,7 +1391,6 @@ const LIBRARY_CLASS_MEMBERSHIP = LIBRARY_CLASSIFICATIONS.flatMap(c=>c.members.ma
 function libraryEntry(id){return TALENT_DB.find(x=>x.id===id)||null;}
 function libraryClass(id){return LIBRARY_CLASSIFICATIONS.find(x=>x.id===id)||null;}
 function libraryFallbackSprite(item){
- if(item?.id==="vial-mastery")return "https://idleontoolbox.com/etc/Rift_6.png";
  if(item?.id==="my-1st-chemistry-set")return "https://idleontoolbox.com/data/LabBonus10.png";
  const key=((item?.category||item?.skill||item?.name||"")+" "+(item?.name||"")).toLowerCase();
  if(key.includes("mining"))return "https://idleontoolbox.com/data/Copper.png";
@@ -1407,7 +1406,7 @@ function libraryFallbackSprite(item){
  return "https://idleontoolbox.com/data/UISkillIcon12.png";
 }
 function librarySprite(item){
- const individual={"big-pick":"https://idleontoolbox.com/data/UISkillIcon100.png","worming-undercover":"https://idleontoolbox.com/data/UISkillIcon115.png","log-on-logs":"https://idleontoolbox.com/data/UISkillIcon460.png","attacks-on-simmer":"https://idleontoolbox.com/data/UISkillIcon624.png","vial-mastery":"https://idleontoolbox.com/etc/Rift_6.png","my-1st-chemistry-set":"https://idleontoolbox.com/data/LabBonus10.png"};
+ const individual={"big-pick":"https://idleontoolbox.com/data/UISkillIcon100.png","worming-undercover":"https://idleontoolbox.com/data/UISkillIcon115.png","log-on-logs":"https://idleontoolbox.com/data/UISkillIcon460.png","attacks-on-simmer":"https://idleontoolbox.com/data/UISkillIcon624.png","my-1st-chemistry-set":"https://idleontoolbox.com/data/LabBonus10.png"};
  const raw=individual[item?.id]||item?.sprite||item?.imageSprite||"";
  return raw&&/\.(png|jpe?g|gif|webp|svg)(?:[?#].*)?$/i.test(raw)?raw:libraryFallbackSprite(item);
 }
