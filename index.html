@@ -4451,7 +4451,7 @@ function libraryReferenceColor(item){
  if(category.includes("drop"))return "#9edbd3";
  return "#a9dcf6";
 }
-function libraryReferenceTarget(id){return libraryEntry(id)||libraryClass(id);}
+function libraryReferenceTarget(id){if(id==="ref-anvil-1")return {id:"ref-anvil-1",name:"Anvil 1",sprite:"https://idleontoolbox.com/data/SmithingHammerChisel.png",url:"https://idleontoolbox.com/wiki/station/anvil"};return libraryEntry(id)||libraryClass(id);}
 function libraryReferenceMarkup(target,labelOverride){
  const isClass=!!target.members;
  const label=labelOverride||(target.id==="forest-fibre-card"?"Forest Tree Card":target.name);
@@ -4467,6 +4467,7 @@ function linkifyLibraryReferences(html,sourceId){
  if(sourceId!=="drop-beginner-recipe-copper-band")targets.push({id:"drop-beginner-recipe-copper-band",name:"Copper Band",label:"Copper Band"});
  if(sourceId!=="class-cards")targets.push({id:"class-cards",name:"card pool",label:"Card Pool"});
  if(sourceId!=="class-statues")targets.push({id:"class-statues",name:"statue system",label:"Statue System"});
+ if(sourceId!=="ref-anvil-1"){targets.push({id:"ref-anvil-1",name:"Anvil",label:"Anvil"});targets.push({id:"ref-anvil-1",name:"Anvil 1",label:"Anvil 1"});}
  targets.sort((a,b)=>b.name.length-a.name.length);
  const parts=String(html).split(/(<[^>]*>)/g);let insideAnchor=false;
  return parts.map(part=>{
