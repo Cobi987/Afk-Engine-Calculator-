@@ -694,7 +694,7 @@ function renderBaselineTarget(key){
   if(![level,baseLevel,over,expInput,resourceInput].every(Number.isFinite)){host.innerHTML='<span class="muted">Enter the baseline and target levels, passive overlevels, and measured baseline rates to compare them.</span>';return;}
   const v=branchAValues(prefix,level);if(!v){host.innerHTML='<span class="bad">Check the baseline and target levels against the passive-overlevel floor.</span>';return;}
   const unit=units[$(prefix+'ExpUnit').value],resourceLabel=key==='bp'?'Ores/hr':'Catches/hr';
-  const baselineTalentBonus=v.baseF,baselineAos=baselineAosAbsoluteFactor(),baselineCombined=combineMultipliers(baselineTalentBonus,baselineAos);
+  const baselineTalentBonus=v.baseF,baselineAos=aos(),baselineCombined=combineMultipliers(baselineTalentBonus,baselineAos);
   const targetTalentBonus=v.f,targetAos=aos(),targetCombined=combineMultipliers(targetTalentBonus,targetAos);
   const baselineRows=[['Raw invested points',fmt(v.baseRaw,0)],['Absolute talent bonus',baselineTalentBonus.toFixed(8)+'×'],['AoS factor',baselineAos.toFixed(6)+'×'],['Combined multiplier',baselineCombined.toFixed(8)+'×'],['EXP/hr',fmt(expInput*unit,4)],[resourceLabel,fmt(resourceInput,2)]];
   const targetRows=[['Raw invested points',fmt(v.raw,0)],['Absolute talent bonus',targetTalentBonus.toFixed(8)+'×'],['AoS factor',targetAos.toFixed(6)+'×'],['Combined multiplier',targetCombined.toFixed(8)+'×'],['EXP/hr',fmt(v.exp,4)],[resourceLabel,fmt(v.resource,2)]];
@@ -1911,7 +1911,7 @@ function captureCalculatorSnapshot(){
   }
   if(Number.isFinite(num('lolDisp'))){
     const disp=num('lolDisp'),inv=disp,qb=Number.isFinite(num('qbase'))?num('qbase'):NaN,baseDisp=num('lolBaseLevel'),v=logValues(disp);
-    if(v)snapshots.push({talentId:'log-on-logs',talentName:'Log On Logs',calculator:"Choppin'",disp,over:0,inv,baselineDisp:baseDisp,resource:v.logs,resourceLabel:'logs/hr',exp:v.exp,aos:0,baseMode:'n/a (LoL ignores AoS)',inputs:{lolDisp:disp,lolBaseLevel:baseDisp,qbase:qb,lolLogs:num('lolLogs'),lolExp:num('lolExp'),tooltip:v.t}});
+    if(v)snapshots.push({talentId:'log-on-logs',talentName:'Log On Logs',calculator:"Choppin'",disp,over:0,inv,baselineDisp:baseDisp,resource:v.logs,resourceLabel:'logs/hr',exp:v.exp,aos:0,inputs:{lolDisp:disp,lolBaseLevel:baseDisp,qbase:qb,lolLogs:num('lolLogs'),lolExp:num('lolExp'),tooltip:v.t}});
   }
   return snapshots;
 }
