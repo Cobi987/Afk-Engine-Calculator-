@@ -700,7 +700,7 @@ function logValues(level){
  const q0=Math.floor(qb),d=baseLogs/q0,logs=d*q;
  return {t,qb,q,d,logs,exp:baseExp};
 }
-function updateBaselineFlag(id,level){$(id).hidden=!(Number.isFinite(level)&&level===0);}
+function updateBaselineFlag(flagId,inputId){const field=$(inputId),raw=field?.value?.trim()??'';const explicitlyEntered=raw!==''&&Number.isFinite(Number(raw))&&Number(raw)===0;$(flagId).hidden=!explicitlyEntered;}
 function renderPostBranchA(key,prefix,resultId,levelId){
  const input=$(levelId),host=$(resultId);if(!input||!host)return;
  if(input.value.trim()===''){host.innerHTML='<span class="muted">Enter a level to calculate.</span>';return;}
@@ -719,7 +719,7 @@ function renderPostLoL(){
  host.innerHTML=metric('Tooltip bonus T',v.t.toFixed(2)+'%')+metric('Unrounded product',(level===0?v.qb:v.qb*(1+v.t/100)).toFixed(6))+metric('Effective QTY PER DROP',fmt(v.q,0))+metric('Base drops/hr',fmt(v.d,3))+metric('Predicted Logs/hr',fmt(v.logs,2))+metric('Predicted EXP/hr',fmt(v.exp,4))+(level===0&&differsFromInitial('lol',[v.logs,v.exp])?baselineWarning('lol'):'');
 }
 function renderBP(){
- const level=num('bpDisp');updateBaselineFlag('bpBaselineFlag',level);
+ const level=num('bpDisp');updateBaselineFlag('bpBaselineFlag','bpDisp');
  if(!['bpDisp','bpExp','bpOre'].every(id=>Number.isFinite(num(id)))||(level>0&&!Number.isFinite(num('bpOver')))){$('bpResult').innerHTML='<span class="muted">Enter your displayed level, passive overlevels, and baseline EXP/hr and ores/hr to calculate.</span>';renderPostBranchA('bp','bp','bpPostResult','bpPostLevel');return;}
  const v=branchAValues('bp',level);
  if(!v){$('bpResult').innerHTML='<span class="bad">Displayed level is below the entered passive-overlevel floor. Check the inputs.</span>';renderPostBranchA('bp','bp','bpPostResult','bpPostLevel');return;}
@@ -728,7 +728,7 @@ function renderBP(){
  renderPostBranchA('bp','bp','bpPostResult','bpPostLevel');
 }
 function renderWU(){
- const level=num('wuDisp');updateBaselineFlag('wuBaselineFlag',level);
+ const level=num('wuDisp');updateBaselineFlag('wuBaselineFlag','wuDisp');
  if(!['wuDisp','wuExp','wuCatch'].every(id=>Number.isFinite(num(id)))||(level>0&&!Number.isFinite(num('wuOver')))){$('wuResult').innerHTML='<span class="muted">Enter your displayed level, passive overlevels, and baseline EXP/hr and catches/hr to calculate.</span>';renderPostBranchA('wu','wu','wuPostResult','wuPostLevel');return;}
  const v=branchAValues('wu',level);
  if(!v){$('wuResult').innerHTML='<span class="bad">Displayed level is below the entered passive-overlevel floor. Check the inputs.</span>';renderPostBranchA('wu','wu','wuPostResult','wuPostLevel');return;}
@@ -737,7 +737,7 @@ function renderWU(){
  renderPostBranchA('wu','wu','wuPostResult','wuPostLevel');
 }
 function renderLoL(){
- const level=num('lolDisp');updateBaselineFlag('lolBaselineFlag',level);
+ const level=num('lolDisp');updateBaselineFlag('lolBaselineFlag','lolDisp');
  if(!['lolDisp','qbase','lolLogs','lolExp'].every(id=>Number.isFinite(num(id)))){$('lolResult').innerHTML='<span class="muted">Enter the displayed level, Q_base, baseline logs/hr, and baseline EXP/hr to calculate.</span>';renderPostLoL();return;}
  const v=logValues(level);
  $('lolResult').innerHTML=metric('Tooltip bonus T',v.t.toFixed(2)+'%')+metric('Unrounded product',(level===0?v.qb:v.qb*(1+v.t/100)).toFixed(6))+metric('Effective QTY PER DROP',fmt(v.q,0))+metric('Base drops/hr',fmt(v.d,3))+metric('Predicted Logs/hr',fmt(v.logs,2))+metric('Predicted EXP/hr',fmt(v.exp,4));
