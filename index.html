@@ -764,6 +764,24 @@ function renderValidation(){
  let e=(p-o)/o*100;
  $('vResult').innerHTML=metric('Absolute percentage error',Math.abs(e).toFixed(5)+'%')+metric('Signed error',e.toFixed(5)+'%')+metric('Difference',fmt(p-o,6));
 }
+function validationLabMarkup(calculatorName){
+ return '<section class="library-section validation-lab" data-validation-lab><h3>Validation Lab</h3><p class="muted">Compare this calculator\'s predicted value with your observed AFK Info value. Results update automatically as you enter both values.</p><div class="row"><div><label>Predicted value</label><input type="text" inputmode="decimal" autocomplete="off" data-validation-predicted placeholder="Enter predicted value"></div><div><label>Observed value</label><input type="text" inputmode="decimal" autocomplete="off" data-validation-observed placeholder="Enter observed value"></div></div><div class="result" data-validation-result><span class="muted">Enter both values to calculate the error.</span></div></section>';
+}
+function renderInlineValidation(lab){
+ const predicted=lab.querySelector('[data-validation-predicted]')?.value.trim()||'';
+ const observed=lab.querySelector('[data-validation-observed]')?.value.trim()||'';
+ const result=lab.querySelector('[data-validation-result]');
+ if(!result)return;
+ const p=Number(predicted.replace(/,/g,'')),o=Number(observed.replace(/,/g,''));
+ if(!predicted||!observed||!Number.isFinite(p)||!Number.isFinite(o)){
+  result.innerHTML='<span class="muted">Enter valid predicted and observed values.</span>';return;
+ }
+ if(o===0){
+  result.innerHTML='<span class="muted">Observed value must be nonzero to calculate percentage error.</span>';return;
+ }
+ const error=(p-o)/o*100;
+ result.innerHTML=metric('Absolute percentage error',Math.abs(error).toFixed(5)+'%')+metric('Signed error',error.toFixed(5)+'%')+metric('Difference',fmt(p-o,6));
+}
 
 // Optional Screenshot Scanner. It never writes to calculator inputs without an explicit click.
 const ocrSuffixes={k:1e3,m:1e6,b:1e9,t:1e12,q:1e15,qq:1e18,qqq:1e21};
@@ -1003,6 +1021,7 @@ saveMainCalculatorSnapshot('big-pick','bpCalculate','bpCalculateStatus');
 saveMainCalculatorSnapshot('worming-undercover','wuCalculate','wuCalculateStatus');
 saveMainCalculatorSnapshot('log-on-logs','lolCalculate','lolCalculateStatus');
 document.querySelectorAll('input,select').forEach(el=>{el.addEventListener('input',renderAll);el.addEventListener('change',renderAll);});
+document.addEventListener('input',e=>{if(e.target.matches('[data-validation-predicted],[data-validation-observed]')){const lab=e.target.closest('[data-validation-lab]');if(lab)renderInlineValidation(lab);}});
 
 // ========== AUTHORITATIVE TALENT DATABASE ==========
 const TALENT_DB = [
@@ -1719,6 +1738,7 @@ function openLibraryItem(id){
   if(savedConverter)toolHost.appendChild(savedConverter);
   else initExpConverterCalculator(detail);
  }
+ if(toolHost&&['big-pick','worming-undercover','log-on-logs','exp-converter'].includes(id))toolHost.insertAdjacentHTML('beforeend',validationLabMarkup(t.name));
  $('talentBack').onclick=()=>{stageTalentTools();document.body.classList.remove('in-talent');detail.innerHTML='';$('navLibrary')?.click();};
  detail.querySelectorAll('[data-related-id]').forEach(b=>b.addEventListener('click',()=>{
   const targetId=b.dataset.relatedId;
