@@ -705,6 +705,7 @@ function renderPostBranchA(key,prefix,resultId,levelId){
  const input=$(levelId),host=$(resultId);if(!input||!host)return;
  if(input.value.trim()===''){host.innerHTML='<span class="muted">Enter a level to calculate.</span>';return;}
  const level=num(levelId);if(!Number.isFinite(level)||level<0||!Number.isInteger(level)){host.innerHTML='<span class="bad">Enter a valid whole-number level of 0 or higher.</span>';return;}
+ if(![prefix+'Exp',prefix+(prefix==='bp'?'Ore':'Catch')].every(id=>Number.isFinite(num(id)))||(level>0&&!Number.isFinite(num(prefix+'Over')))){host.innerHTML='<span class="muted">Enter the baseline rates'+(level>0?' and passive overlevels':'')+' to calculate.</span>';return;}
  const values=branchAValues(prefix,level);
  if(!values){host.innerHTML='<span class="bad">Displayed level is below the entered passive-overlevel floor. Check the inputs.</span>';return;}
  const label=prefix==='bp'?'ores':'catches';
@@ -719,7 +720,7 @@ function renderPostLoL(){
 }
 function renderBP(){
  const level=num('bpDisp');updateBaselineFlag('bpBaselineFlag',level);
- if(!['bpDisp','bpOver','bpExp','bpOre'].every(id=>Number.isFinite(num(id)))){$('bpResult').innerHTML='<span class="muted">Enter your displayed level, passive overlevels, and baseline EXP/hr and ores/hr to calculate.</span>';renderPostBranchA('bp','bp','bpPostResult','bpPostLevel');return;}
+ if(!['bpDisp','bpExp','bpOre'].every(id=>Number.isFinite(num(id)))||(level>0&&!Number.isFinite(num('bpOver')))){$('bpResult').innerHTML='<span class="muted">Enter your displayed level, passive overlevels, and baseline EXP/hr and ores/hr to calculate.</span>';renderPostBranchA('bp','bp','bpPostResult','bpPostLevel');return;}
  const v=branchAValues('bp',level);
  if(!v){$('bpResult').innerHTML='<span class="bad">Displayed level is below the entered passive-overlevel floor. Check the inputs.</span>';renderPostBranchA('bp','bp','bpPostResult','bpPostLevel');return;}
  $('bpResult').innerHTML=metric('Raw invested points',fmt(v.raw,0))+metric('Talent multiplier F(L)',v.f.toFixed(8)+'×')+metric('Applied AoS factor',v.g.toFixed(6)+'×')+metric('Combined multiplier',v.mult.toFixed(8)+'×')+metric('Predicted EXP/hr',fmt(v.exp,4))+metric('Predicted ores/hr',fmt(v.resource,2));
@@ -728,7 +729,7 @@ function renderBP(){
 }
 function renderWU(){
  const level=num('wuDisp');updateBaselineFlag('wuBaselineFlag',level);
- if(!['wuDisp','wuOver','wuExp','wuCatch'].every(id=>Number.isFinite(num(id)))){$('wuResult').innerHTML='<span class="muted">Enter your displayed level, passive overlevels, and baseline EXP/hr and catches/hr to calculate.</span>';renderPostBranchA('wu','wu','wuPostResult','wuPostLevel');return;}
+ if(!['wuDisp','wuExp','wuCatch'].every(id=>Number.isFinite(num(id)))||(level>0&&!Number.isFinite(num('wuOver')))){$('wuResult').innerHTML='<span class="muted">Enter your displayed level, passive overlevels, and baseline EXP/hr and catches/hr to calculate.</span>';renderPostBranchA('wu','wu','wuPostResult','wuPostLevel');return;}
  const v=branchAValues('wu',level);
  if(!v){$('wuResult').innerHTML='<span class="bad">Displayed level is below the entered passive-overlevel floor. Check the inputs.</span>';renderPostBranchA('wu','wu','wuPostResult','wuPostLevel');return;}
  $('wuResult').innerHTML=metric('Raw invested points',fmt(v.raw,0))+metric('Talent multiplier F(L)',v.f.toFixed(8)+'×')+metric('Applied AoS factor',v.g.toFixed(6)+'×')+metric('Combined multiplier',v.mult.toFixed(8)+'×')+metric('Predicted EXP/hr',fmt(v.exp,4))+metric('Predicted catches/hr',fmt(v.resource,2));
