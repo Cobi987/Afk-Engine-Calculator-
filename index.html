@@ -1903,13 +1903,13 @@ function captureCalculatorSnapshot(){
       snapshots.push({talentId:'exp-converter',talentName:'Exp Converter',calculator:'Class EXP',disp:'—',over:0,inv:NaN,resource:NaN,resourceLabel:'',exp:skillValue,classExp,inputs:{skillExp:skillValue,conversion:conversionValue,customMode,customExponent:activeExponent}});
     }
   }
-  if(Number.isFinite(num('bpDisp'))){
-    const over=Math.floor(num('bpOver')),baseDisp=num('bpBaseLevel'),v=branchAValues('bp',num('bpDisp'));
-    if(v)snapshots.push({talentId:'big-pick',talentName:'Big Pick',calculator:'Mining',disp:num('bpDisp'),over,inv:v.raw,baselineDisp:baseDisp,baselineInv:v.baseRaw,resource:v.resource,resourceLabel:'ores/hr',exp:v.exp,aos:Number.isFinite(num('aos'))?num('aos'):0 ,inputs:{bpDisp:num('bpDisp'),bpBaseLevel:baseDisp,bpOver:num('bpOver'),bpExp:num('bpExp'),bpOre:num('bpOre'),aos:num('aos')}});
+  if(Number.isFinite(num('bpBaseLevel'))){
+    const baseDisp=num('bpBaseLevel'),over=Math.floor(num('bpOver')),v=branchAValues('bp',baseDisp);
+    if(v)snapshots.push({talentId:'big-pick',talentName:'Big Pick',calculator:'Mining',disp:baseDisp,over,inv:v.raw,baselineDisp:baseDisp,baselineInv:v.baseRaw,resource:v.resource,resourceLabel:'ores/hr',exp:v.exp,aos:Number.isFinite(num('aos'))?num('aos'):0 ,inputs:{bpBaseLevel:baseDisp,bpOver:num('bpOver'),bpExp:num('bpExp'),bpOre:num('bpOre'),aos:num('aos')}});
   }
-  if(Number.isFinite(num('wuDisp'))){
-    const over=Math.floor(num('wuOver')),baseDisp=num('wuBaseLevel'),v=branchAValues('wu',num('wuDisp'));
-    if(v)snapshots.push({talentId:'worming-undercover',talentName:'Worming Undercover',calculator:'Fishing',disp:num('wuDisp'),over,inv:v.raw,baselineDisp:baseDisp,baselineInv:v.baseRaw,resource:v.resource,resourceLabel:'catches/hr',exp:v.exp,aos:Number.isFinite(num('aos'))?num('aos'):0 ,inputs:{wuDisp:num('wuDisp'),wuBaseLevel:baseDisp,wuOver:num('wuOver'),wuExp:num('wuExp'),wuCatch:num('wuCatch'),aos:num('aos')}});
+  if(Number.isFinite(num('wuBaseLevel'))){
+    const baseDisp=num('wuBaseLevel'),over=Math.floor(num('wuOver')),v=branchAValues('wu',baseDisp);
+    if(v)snapshots.push({talentId:'worming-undercover',talentName:'Worming Undercover',calculator:'Fishing',disp:baseDisp,over,inv:v.raw,baselineDisp:baseDisp,baselineInv:v.baseRaw,resource:v.resource,resourceLabel:'catches/hr',exp:v.exp,aos:Number.isFinite(num('aos'))?num('aos'):0 ,inputs:{wuBaseLevel:baseDisp,wuOver:num('wuOver'),wuExp:num('wuExp'),wuCatch:num('wuCatch'),aos:num('aos')}});
   }
   if(Number.isFinite(num('lolDisp'))){
     const disp=num('lolDisp'),inv=disp,qb=Number.isFinite(num('qbase'))?num('qbase'):NaN,baseDisp=num('lolBaseLevel'),v=logValues(disp);
