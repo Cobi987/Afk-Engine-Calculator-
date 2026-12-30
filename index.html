@@ -720,29 +720,29 @@ function renderPostLoL(){
 }
 function renderBP(){
  const level=num('bpDisp');updateBaselineFlag('bpBaselineFlag','bpDisp');
- if(!['bpDisp','bpExp','bpOre'].every(id=>Number.isFinite(num(id)))||(level>0&&!Number.isFinite(num('bpOver')))){$('bpResult').innerHTML='<span class="muted">Enter your displayed level, passive overlevels, and baseline EXP/hr and ores/hr to calculate.</span>';renderPostBranchA('bp','bp','bpPostResult','bpPostLevel');return;}
+ if(!['bpDisp','bpExp','bpOre'].every(id=>Number.isFinite(num(id)))||(level>0&&!Number.isFinite(num('bpOver')))){$('bpResult').innerHTML='<span class="muted">Enter your displayed level, passive overlevels, and baseline EXP/hr and ores/hr to calculate.</span>';return;}
  const v=branchAValues('bp',level);
- if(!v){$('bpResult').innerHTML='<span class="bad">Displayed level is below the entered passive-overlevel floor. Check the inputs.</span>';renderPostBranchA('bp','bp','bpPostResult','bpPostLevel');return;}
+ if(!v){$('bpResult').innerHTML='<span class="bad">Displayed level is below the entered passive-overlevel floor. Check the inputs.</span>';return;}
  $('bpResult').innerHTML=metric('Raw invested points',fmt(v.raw,0))+metric('Talent multiplier F(L)',v.f.toFixed(8)+'×')+metric('Applied AoS factor',v.g.toFixed(6)+'×')+metric('Combined multiplier',v.mult.toFixed(8)+'×')+metric('Predicted EXP/hr',fmt(v.exp,4))+metric('Predicted ores/hr',fmt(v.resource,2));
  if($('bpDisp').value.trim()!=='')rememberInitialBaseline('bp',level,[v.exp,v.resource]);
- renderPostBranchA('bp','bp','bpPostResult','bpPostLevel');
+ 
 }
 function renderWU(){
  const level=num('wuDisp');updateBaselineFlag('wuBaselineFlag','wuDisp');
- if(!['wuDisp','wuExp','wuCatch'].every(id=>Number.isFinite(num(id)))||(level>0&&!Number.isFinite(num('wuOver')))){$('wuResult').innerHTML='<span class="muted">Enter your displayed level, passive overlevels, and baseline EXP/hr and catches/hr to calculate.</span>';renderPostBranchA('wu','wu','wuPostResult','wuPostLevel');return;}
+ if(!['wuDisp','wuExp','wuCatch'].every(id=>Number.isFinite(num(id)))||(level>0&&!Number.isFinite(num('wuOver')))){$('wuResult').innerHTML='<span class="muted">Enter your displayed level, passive overlevels, and baseline EXP/hr and catches/hr to calculate.</span>';return;}
  const v=branchAValues('wu',level);
- if(!v){$('wuResult').innerHTML='<span class="bad">Displayed level is below the entered passive-overlevel floor. Check the inputs.</span>';renderPostBranchA('wu','wu','wuPostResult','wuPostLevel');return;}
+ if(!v){$('wuResult').innerHTML='<span class="bad">Displayed level is below the entered passive-overlevel floor. Check the inputs.</span>';return;}
  $('wuResult').innerHTML=metric('Raw invested points',fmt(v.raw,0))+metric('Talent multiplier F(L)',v.f.toFixed(8)+'×')+metric('Applied AoS factor',v.g.toFixed(6)+'×')+metric('Combined multiplier',v.mult.toFixed(8)+'×')+metric('Predicted EXP/hr',fmt(v.exp,4))+metric('Predicted catches/hr',fmt(v.resource,2));
  if($('wuDisp').value.trim()!=='')rememberInitialBaseline('wu',level,[v.exp,v.resource]);
- renderPostBranchA('wu','wu','wuPostResult','wuPostLevel');
+ 
 }
 function renderLoL(){
  const level=num('lolDisp');updateBaselineFlag('lolBaselineFlag','lolDisp');
- if(!['lolDisp','qbase','lolLogs','lolExp'].every(id=>Number.isFinite(num(id)))){$('lolResult').innerHTML='<span class="muted">Enter the displayed level, Q_base, baseline logs/hr, and baseline EXP/hr to calculate.</span>';renderPostLoL();return;}
+ if(!['lolDisp','qbase','lolLogs','lolExp'].every(id=>Number.isFinite(num(id)))){$('lolResult').innerHTML='<span class="muted">Enter the displayed level, Q_base, baseline logs/hr, and baseline EXP/hr to calculate.</span>';return;}
  const v=logValues(level);
  $('lolResult').innerHTML=metric('Tooltip bonus T',v.t.toFixed(2)+'%')+metric('Unrounded product',(level===0?v.qb:v.qb*(1+v.t/100)).toFixed(6))+metric('Effective QTY PER DROP',fmt(v.q,0))+metric('Base drops/hr',fmt(v.d,3))+metric('Predicted Logs/hr',fmt(v.logs,2))+metric('Predicted EXP/hr',fmt(v.exp,4));
  if($('lolDisp').value.trim()!=='')rememberInitialBaseline('lol',level,[v.logs,v.exp]);
- renderPostLoL();
+ 
 }
 function renderBreak(){
  let qb=num('bqbase'),cur=num('bcurrent'),t=14+1.86*cur,q=Math.floor(qb*(1+t/100)),next=q+1;
@@ -2076,9 +2076,9 @@ async function importRecordsBackup(file){
   loadRecords();
   $('recDatasetSelect')?.addEventListener('change',e=>setActiveDataset(e.target.value));
   $('recSaveManual')?.addEventListener('click',manualSaveRecords);
-  $('bpPostCalculate')?.addEventListener('click',()=>recordPostBaseline('big-pick',()=>capturePostBaselineA('bp'),'bpPostStatus'));
-  $('wuPostCalculate')?.addEventListener('click',()=>recordPostBaseline('worming-undercover',()=>capturePostBaselineA('wu'),'wuPostStatus'));
-  $('lolPostCalculate')?.addEventListener('click',()=>recordPostBaseline('log-on-logs',capturePostBaselineLoL,'lolPostStatus'));
+  $('bpPostCalculate')?.addEventListener('click',()=>{renderPostBranchA('bp','bp','bpPostResult','bpPostLevel');recordPostBaseline('big-pick',()=>capturePostBaselineA('bp'),'bpPostStatus');});
+  $('wuPostCalculate')?.addEventListener('click',()=>{renderPostBranchA('wu','wu','wuPostResult','wuPostLevel');recordPostBaseline('worming-undercover',()=>capturePostBaselineA('wu'),'wuPostStatus');});
+  $('lolPostCalculate')?.addEventListener('click',()=>{renderPostLoL();recordPostBaseline('log-on-logs',capturePostBaselineLoL,'lolPostStatus');});
   $('recNewDataset')?.addEventListener('click',createRecordsDataset);
   $('recExportBackup')?.addEventListener('click',exportRecordsBackup);
   $('recImportBackup')?.addEventListener('click',()=>$('recImportFile')?.click());
