@@ -584,6 +584,11 @@ button:disabled{cursor:not-allowed!important}
 </style>
 
 <style id="carousel-image-aura">
+/* Carousel slides should not inherit the global card's dark bottom edge. */
+.carousel-track .talent-slide{
+  border:0!important;
+  box-shadow:none!important;
+}
 /* Keep the sprite's own alpha silhouette; never glow the square image box. */
 .talent-slide>img{
   display:block!important;
