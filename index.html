@@ -4452,9 +4452,9 @@ function libraryReferenceColor(item){
  return "#a9dcf6";
 }
 function libraryReferenceTarget(id){return libraryEntry(id)||libraryClass(id);}
-function libraryReferenceMarkup(target){
+function libraryReferenceMarkup(target,labelOverride){
  const isClass=!!target.members;
- const label=target.id==="forest-fibre-card"?"Forest Tree Card":target.name;
+ const label=labelOverride||(target.id==="forest-fibre-card"?"Forest Tree Card":target.name);
  const color=libraryReferenceColor(target),image=librarySprite(target);
  const action=isClass?"openLibraryClassification":"openTalentPage";
  return '<img src="'+escapeHtml(image)+'" alt="" aria-hidden="true" loading="lazy" decoding="async" style="width:20px;height:20px;object-fit:contain;vertical-align:-5px;image-rendering:pixelated;margin:0 3px 0 2px;pointer-events:none;"><a href="#library" onclick="'+action+'(\''+target.id+'\');return false;" style="color:'+color+';text-decoration:underline;text-underline-offset:2px;white-space:nowrap;">'+escapeHtml(label)+'</a>';
@@ -4463,7 +4463,10 @@ function linkifyLibraryReferences(html,sourceId){
  const targets=[];
  TALENT_DB.forEach(item=>{if(item.id!==sourceId&&item.name)targets.push({id:item.id,name:item.name});});
  LIBRARY_CLASSIFICATIONS.forEach(item=>{if(item.id!==sourceId&&item.name)targets.push({id:item.id,name:item.name});});
- if(sourceId!=="forest-fibre-card")targets.push({id:"forest-fibre-card",name:"Forest Tree Card"});
+ if(sourceId!=="forest-fibre-card")targets.push({id:"forest-fibre-card",name:"Forest Tree Card",label:"Forest Tree Card"});
+ if(sourceId!=="drop-beginner-recipe-copper-band")targets.push({id:"drop-beginner-recipe-copper-band",name:"Copper Band",label:"Copper Band"});
+ if(sourceId!=="class-cards")targets.push({id:"class-cards",name:"card pool",label:"Card Pool"});
+ if(sourceId!=="class-statues")targets.push({id:"class-statues",name:"statue system",label:"Statue System"});
  targets.sort((a,b)=>b.name.length-a.name.length);
  const parts=String(html).split(/(<[^>]*>)/g);let insideAnchor=false;
  return parts.map(part=>{
@@ -4473,11 +4476,11 @@ function linkifyLibraryReferences(html,sourceId){
    return part;
   }
   if(insideAnchor||!part)return part;
-  const lookup=new Map(targets.map(ref=>[ref.name.toLowerCase(),libraryReferenceTarget(ref.id)]));
+  const lookup=new Map(targets.map(ref=>[ref.name.toLowerCase(),{target:libraryReferenceTarget(ref.id),label:ref.label}]));
   const pattern=new RegExp("(^|[^A-Za-z0-9])("+targets.map(ref=>ref.name).join("|")+")(?![A-Za-z0-9])","gi");
   const out=part.replace(pattern,(match,prefix,name)=>{
-   const target=lookup.get(name.toLowerCase());
-   return prefix+(target?libraryReferenceMarkup(target):name);
+   const found=lookup.get(name.toLowerCase());
+   return prefix+(found?.target?libraryReferenceMarkup(found.target,found.label):name);
   });
   return out;
  }).join("");
