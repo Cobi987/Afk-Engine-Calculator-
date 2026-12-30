@@ -934,7 +934,7 @@ function initRegistryCarousel(){
  const clone=s=>{const c=s.cloneNode(true);c.classList.remove('active');c.dataset.carouselClone='true';return c;};
  track.innerHTML='';baseSlides.forEach(s=>track.appendChild(clone(s)));baseSlides.forEach(s=>track.appendChild(s));baseSlides.forEach(s=>track.appendChild(clone(s)));
  const slides=[...track.querySelectorAll('.talent-slide')];
- let index=count,paused=false,timer=null,dragging=false,dragStart=0,dragOffset=0;
+ const savedCarousel=(()=>{try{return JSON.parse(localStorage.getItem('afkEngineRefreshState_v1')||'null')?.activeCarousel||'';}catch(e){return '';}})();const savedCarouselIndex=baseSlides.findIndex(slide=>slide.dataset.entryId===savedCarousel);let index=count+(savedCarouselIndex>=0?savedCarouselIndex:0),paused=false,timer=null,dragging=false,dragStart=0,dragOffset=0;
  function paint(animate=true){
   slides.forEach((s,i)=>s.classList.toggle('active',i===index));const active=slides[index];if(!active)return;
   track.style.transition=animate?'':'none';track.style.transform='translateX('+(shell.clientWidth/2-(active.offsetLeft+active.offsetWidth/2))+'px)';
@@ -2120,7 +2120,7 @@ async function importRecordsBackup(file){
    document.body.classList.contains('in-library')?'library':'home';
   const libraryDetail=$('librarySearchDetail'),formulaDetail=$('formulaDetail');
   const activeTab=document.querySelector('.tab.active')?.dataset.tab||'all';
-  const activeCarousel=document.querySelector('#carouselTrack .talent-slide.active:not([data-carousel-clone])')?.dataset.entryId||'';
+  const activeCarousel=document.querySelector('#carouselTrack .talent-slide.active')?.dataset.entryId||'';
   const state={
    page,activeNav:document.querySelector('.site-nav button.active')?.id||'navHome',
    libraryId:libraryDetail?.dataset.currentLibraryId||'',
@@ -2158,6 +2158,7 @@ async function importRecordsBackup(file){
   const state=safeParse(localStorage.getItem(KEY));if(!state||typeof state!=='object')return;
   restoring=true;
   try{
+   if(state.librarySearchMode)setLibrarySearchMode(state.librarySearchMode);
    if(state.page==='library'){
     $('navLibrary')?.click();
     if(state.libraryId){
@@ -2170,7 +2171,6 @@ async function importRecordsBackup(file){
     $('navFormulae')?.click();
     if(state.formulaBranch)formula(state.formulaBranch,state.formulaMode||'noob');
    }else $('navHome')?.click();
-   if(state.librarySearchMode)setLibrarySearchMode(state.librarySearchMode);
    if(state.activeTab){
     const tab=document.querySelector('.tab[data-tab="'+CSS.escape(state.activeTab)+'"]');if(tab)tab.click();
    }
@@ -2183,10 +2183,6 @@ async function importRecordsBackup(file){
     renderRecordsUI();
     (state.openDatasets||[]).forEach(id=>{const el=document.querySelector('details.record-dataset[data-dsid="'+CSS.escape(id)+'"]');if(el)el.open=true;});
     (state.chartMetrics||[]).forEach(([id,value])=>{const el=$(id);if(el){el.value=value;el.dispatchEvent(new Event('change',{bubbles:true}));}});
-   }
-   if(state.activeCarousel){
-    const slide=document.querySelector('#carouselTrack .talent-slide[data-entry-id="'+CSS.escape(state.activeCarousel)+'"]:not([data-carousel-clone])');
-    if(slide)slide.click();
    }
    setTimeout(()=>window.scrollTo(state.scrollX||0,state.scrollY||0),80);
   }catch(e){console.warn('Some refresh state could not be restored:',e);}
