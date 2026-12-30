@@ -503,7 +503,7 @@ $1https://idleontoolbox.com/data/UISkillIcon460.png$2Choppin' · Log On Logs</bu
 <label>Baseline ores/hr</label><input id="bpOre" min="0" step="any" type="number"/>
 <div class="muted">Enter ordinary numbers or scientific notation (for example 2.81e21) with Raw number selected, or use a suffix unit. Keep the same ore, efficiency, AFK gains, prayers and other conditions as the target prediction.</div>
 </div>
-<div class="card"><h2>Prediction</h2><p class="sub">Phase 7 universal Branch A formula.</p><div class="result" id="bpResult"></div><details class="post-baseline-panel"><summary>Post-baseline calculation</summary><p class="muted">Test another displayed Big Pick level using the same baseline inputs and formula.</p><label for="bpPostLevel">Post-baseline displayed level</label><input id="bpPostLevel" min="0" step="1" type="number" placeholder="Enter any level, including 0"/><div class="result" id="bpPostResult"><span class="muted">Enter a level to calculate.</span></div><button class="action" id="bpPostCalculate" type="button">Calculate</button><div class="muted" id="bpPostStatus" aria-live="polite">Press Calculate to save this Calc 2 result as a new Big Pick snapshot in Records.</div></details></div>
+<div class="card"><h2>Prediction</h2><p class="sub">Phase 7 universal Branch A formula.</p><div class="result" id="bpResult"></div><button class="action" id="bpCalculate" type="button">Calculate</button><div class="muted" id="bpCalculateStatus" aria-live="polite">Press Calculate to save the current Big Pick prediction as a Records snapshot.</div><details class="post-baseline-panel"><summary>Post-baseline calculation</summary><p class="muted">Test another displayed Big Pick level using the same baseline inputs and formula.</p><label for="bpPostLevel">Post-baseline displayed level</label><input id="bpPostLevel" min="0" step="1" type="number" placeholder="Enter any level, including 0"/><div class="result" id="bpPostResult"><span class="muted">Enter a level to calculate.</span></div><button class="action" id="bpPostCalculate" type="button">Calculate</button><div class="muted" id="bpPostStatus" aria-live="polite">Press Calculate to save this Calc 2 result as a new Big Pick snapshot in Records.</div></details></div>
 </div>
 <div class="card baseline-target-wide"><h2>Baseline → Target</h2><p class="sub">Measured baseline results compared with the predicted target results.</p><div class="baseline-target-grid" id="bpComparison"></div></div>
 
@@ -518,7 +518,7 @@ $1https://idleontoolbox.com/data/UISkillIcon460.png$2Choppin' · Log On Logs</bu
 <div class="baseline-status"><span class="baseline-flag" id="wuBaselineFlag" hidden>BASELINE MATCH</span></div>
 <label>Baseline catches/hr</label><input id="wuCatch" min="0" step="any" type="number"/>
 </div>
-<div class="card"><h2>Prediction</h2><p class="sub">EXP and catches scale 1:1 under the proposed model.</p><div class="result" id="wuResult"></div><details class="post-baseline-panel"><summary>Post-baseline calculation</summary><p class="muted">Test another displayed Worming Undercover level using the same baseline inputs and formula.</p><label for="wuPostLevel">Post-baseline displayed level</label><input id="wuPostLevel" min="0" step="1" type="number" placeholder="Enter any level, including 0"/><div class="result" id="wuPostResult"><span class="muted">Enter a level to calculate.</span></div><button class="action" id="wuPostCalculate" type="button">Calculate</button><div class="muted" id="wuPostStatus" aria-live="polite">Press Calculate to save this Calc 2 result as a new Worming Undercover snapshot in Records.</div></details></div>
+<div class="card"><h2>Prediction</h2><p class="sub">EXP and catches scale 1:1 under the proposed model.</p><div class="result" id="wuResult"></div><button class="action" id="wuCalculate" type="button">Calculate</button><div class="muted" id="wuCalculateStatus" aria-live="polite">Press Calculate to save the current Worming Undercover prediction as a Records snapshot.</div><details class="post-baseline-panel"><summary>Post-baseline calculation</summary><p class="muted">Test another displayed Worming Undercover level using the same baseline inputs and formula.</p><label for="wuPostLevel">Post-baseline displayed level</label><input id="wuPostLevel" min="0" step="1" type="number" placeholder="Enter any level, including 0"/><div class="result" id="wuPostResult"><span class="muted">Enter a level to calculate.</span></div><button class="action" id="wuPostCalculate" type="button">Calculate</button><div class="muted" id="wuPostStatus" aria-live="polite">Press Calculate to save this Calc 2 result as a new Worming Undercover snapshot in Records.</div></details></div>
 </div>
 <div class="card baseline-target-wide"><h2>Baseline → Target</h2><p class="sub">Measured baseline results compared with the predicted target results.</p><div class="baseline-target-grid" id="wuComparison"></div></div>
 
@@ -535,7 +535,7 @@ $1https://idleontoolbox.com/data/UISkillIcon460.png$2Choppin' · Log On Logs</bu
 <div><label>Tooltip bonus override (optional; leave blank for automatic)</label><input id="lolTooltip" placeholder="Enter tooltip bonus if needed" step="any" type="number"/></div>
 <div class="muted">The calculator derives the tooltip bonus automatically when this field is left blank.</div>
 </div>
-<div class="card"><h2>Prediction</h2><p class="sub">The model treats EXP as invariant to Log On Logs itself.</p><div class="result" id="lolResult"></div><details class="post-baseline-panel"><summary>Post-baseline calculation</summary><p class="muted">Test another displayed Log On Logs level using the same baseline inputs and formula.</p><label for="lolPostLevel">Post-baseline displayed level</label><input id="lolPostLevel" min="0" step="1" type="number" placeholder="Enter any level, including 0"/><div class="result" id="lolPostResult"><span class="muted">Enter a level to calculate.</span></div><button class="action" id="lolPostCalculate" type="button">Calculate</button><div class="muted" id="lolPostStatus" aria-live="polite">Press Calculate to save this Calc 2 result as a new Log On Logs snapshot in Records.</div></details></div>
+<div class="card"><h2>Prediction</h2><p class="sub">The model treats EXP as invariant to Log On Logs itself.</p><div class="result" id="lolResult"></div><button class="action" id="lolCalculate" type="button">Calculate</button><div class="muted" id="lolCalculateStatus" aria-live="polite">Press Calculate to save the current Log On Logs prediction as a Records snapshot.</div><details class="post-baseline-panel"><summary>Post-baseline calculation</summary><p class="muted">Test another displayed Log On Logs level using the same baseline inputs and formula.</p><label for="lolPostLevel">Post-baseline displayed level</label><input id="lolPostLevel" min="0" step="1" type="number" placeholder="Enter any level, including 0"/><div class="result" id="lolPostResult"><span class="muted">Enter a level to calculate.</span></div><button class="action" id="lolPostCalculate" type="button">Calculate</button><div class="muted" id="lolPostStatus" aria-live="polite">Press Calculate to save this Calc 2 result as a new Log On Logs snapshot in Records.</div></details></div>
 </div>
 <div class="card baseline-target-wide"><h2>Baseline → Target</h2><p class="sub">Measured baseline results compared with the predicted target results.</p><div class="baseline-target-grid" id="lolComparison"></div></div>
 
@@ -999,6 +999,21 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
 
 function renderAll(){renderGlobal();renderBP();renderWU();renderLoL();renderBreak();renderValidation();renderHistory()}
+function saveMainCalculatorSnapshot(talentId,buttonId,statusId){
+ const button=$(buttonId),status=$(statusId);
+ button?.addEventListener('click',()=>{
+  renderAll();
+  const snapshot=captureCalculatorSnapshot().find(item=>item.talentId===talentId);
+  if(!snapshot){if(status)status.textContent='Enter valid baseline inputs first, then calculate again.';return;}
+  const ds=syncActiveDataset();
+  if(!ds){if(status)status.textContent='Create or select a Records dataset before saving this calculation.';return;}
+  const added=addRecordsFromSnapshots([snapshot],'calculate');
+  if(status)status.textContent=added?'Current '+snapshot.talentName+' prediction saved as a new snapshot in '+ds.name+'.':'Could not save this calculation. Check that the result is valid.';
+ });
+}
+saveMainCalculatorSnapshot('big-pick','bpCalculate','bpCalculateStatus');
+saveMainCalculatorSnapshot('worming-undercover','wuCalculate','wuCalculateStatus');
+saveMainCalculatorSnapshot('log-on-logs','lolCalculate','lolCalculateStatus');
 document.querySelectorAll('input,select').forEach(el=>{el.addEventListener('input',renderAll);el.addEventListener('change',renderAll);});
 document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{
  const tabScrollX=window.scrollX||0,tabScrollY=window.scrollY||0;
