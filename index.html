@@ -1158,7 +1158,7 @@ function initRegistryCarousel(){
   const classification=LIBRARY_CLASSIFICATIONS.find(c=>c.members.includes(t.id)&&labels.includes(c.name.toLowerCase().replace(/[^a-z0-9]/g,'')))||LIBRARY_CLASSIFICATIONS.find(c=>c.members.includes(t.id));
   const classificationLabel=classification?'<div class="talent-classification"><img alt="'+classification.name+' icon" decoding="async" loading="lazy" src="'+classification.sprite+'"/><span class="class-dot">•</span><span>'+classification.name+'</span></div>':'';
   const q='<button aria-label="'+t.name+' information" class="qmark" type="button">?</button>';
-  const sprite=libraryImage(t,t.mobFolder?'mob-interactive-sprite':'').replace('class="mob-interactive-sprite"','class="mob-interactive-sprite" role="button" tabindex="0" aria-label="'+t.name+' sprite. Tap to defeat."');
+  const sprite=libraryImage(t,t.mobFolder?'mob-interactive-sprite':'');
   return '<article class="talent-slide" data-carousel-key="'+item.key+'" data-entry-id="'+t.id+'"'+(t.mobFolder?' data-mob-folder="'+t.mobFolder+'"':'')+'>'+sprite+classificationLabel+'<div class="talent-name">'+t.name+'</div>'+q+'</article>';
  }).join('');
  const baseSlides=[...track.querySelectorAll('.talent-slide')],count=baseSlides.length;if(!count)return;
