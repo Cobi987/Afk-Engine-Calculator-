@@ -115,7 +115,7 @@ input:focus,select:focus{box-shadow:0 0 0 3px #8ed5ff25,0 0 18px #8ed5ff12}
 .talent-slide.active[data-talent="worm"] img{box-shadow:0 0 0 2px #ffb58a,0 0 18px 8px #e18a4aaa,0 0 48px 17px #b85a3288,0 9px 0 #0008}
 .talent-slide.active[data-talent="logs"] img{box-shadow:0 0 0 2px #d2b17b,0 0 18px 8px #a9783aaa,0 0 48px 17px #79502488,0 9px 0 #0008}
 .talent-slide.active[data-talent="aos"] img{box-shadow:0 0 0 2px #75c8ff,0 0 18px 8px #368bcaaa,0 0 48px 17px #23628b88,0 9px 0 #0008}
-.talent-slide .qmark{position:absolute;right:-12px;top:-12px;width:38px;height:38px;border-radius:50%;border:2px solid #57c8c1;background:#0b1420;color:#6fe0d5;font:700 22px system-ui,-apple-system,'Segoe UI',sans-serif;box-shadow:0 0 14px #48c8bf55;cursor:pointer;z-index:5}
+.talent-slide .qmark{position:relative!important;top:auto!important;right:auto!important;display:block!important;width:38px;height:38px;margin:10px auto 0!important;flex:0 0 auto;border-radius:50%;border:2px solid #57c8c1;background:#0b1420;color:#6fe0d5;font:700 22px system-ui,-apple-system,'Segoe UI',sans-serif;box-shadow:0 0 14px #48c8bf55;cursor:pointer;z-index:5}
 .talent-slide .talent-name{font:700 14px system-ui,-apple-system,'Segoe UI',sans-serif;color:#cbd5e4;margin-top:22px;line-height:1.8}
 .talent-slide .talent-skill{font:700 13px system-ui,-apple-system,'Segoe UI',sans-serif;color:#60c9bf;margin-top:8px}
 .carousel-controls{display:flex;align-items:center;gap:14px;margin-top:30px}
@@ -604,13 +604,6 @@ button:disabled{cursor:not-allowed!important}
   filter:
     drop-shadow(0 0 5px var(--sprite-aura,rgba(117,200,255,.8)))
     drop-shadow(0 0 15px var(--sprite-aura-soft,rgba(117,200,255,.38)))!important;
-}
-.talent-slide[data-entry-id="pot-of-gold-pack"] .qmark{
-  position:relative!important;
-  top:auto!important;
-  right:auto!important;
-  display:block!important;
-  margin:8px 0 0 auto!important;
 }
 </style>
 </head>
@@ -1129,7 +1122,7 @@ function initRegistryCarousel(){
   const classification=LIBRARY_CLASSIFICATIONS.find(c=>c.members.includes(t.id)&&labels.includes(c.name.toLowerCase().replace(/[^a-z0-9]/g,'')))||LIBRARY_CLASSIFICATIONS.find(c=>c.members.includes(t.id));
   const classificationLabel=classification?'<div class="talent-classification"><img alt="'+classification.name+' icon" decoding="async" loading="lazy" src="'+classification.sprite+'"/><span class="class-dot">•</span><span>'+classification.name+'</span></div>':'';
   const q='<button aria-label="'+t.name+' information" class="qmark" type="button">?</button>';
-  return '<article class="talent-slide" data-carousel-key="'+item.key+'" data-entry-id="'+t.id+'">'+libraryImage(t)+classificationLabel+'<div class="talent-name">'+t.name+'</div>'+q+'</article>';
+  return '<article class="talent-slide" data-carousel-key="'+item.key+'" data-entry-id="'+t.id+'">'+libraryImage(t).replace('<img','<img crossorigin="anonymous"')+classificationLabel+'<div class="talent-name">'+t.name+'</div>'+q+'</article>';
  }).join('');
  const baseSlides=[...track.querySelectorAll('.talent-slide')],count=baseSlides.length;if(!count)return;
  const clone=s=>{const c=s.cloneNode(true);c.classList.remove('active');c.dataset.carouselClone='true';return c;};
@@ -1140,7 +1133,7 @@ function initRegistryCarousel(){
  const auraFallback='#75c8ff';
  const auraBySource=new Map();
  function auraColorForSlide(slide,detectedColor){
-  return slide.dataset.entryId==='big-pick'?'#b65aff':detectedColor;
+  return (slide.dataset.entryId==='big-pick'||slide.dataset.talent==='pick')?'#b65aff':detectedColor;
  }
  function applySlideAura(slide,color){setSlideAura(slide,auraColorForSlide(slide,color));}
  function setSlideAura(slide,color){
