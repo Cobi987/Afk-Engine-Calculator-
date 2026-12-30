@@ -308,8 +308,6 @@ img.sprite-fallback{opacity:.85}
 .library-guide-results{display:none;margin-top:8px;padding:8px;border:1px solid #385366;border-radius:8px;background:#0a121d}
 .library-guide-results button{display:block;width:100%;text-align:left;padding:8px;border:0;border-radius:5px;background:transparent;color:#cfe8f2;cursor:pointer}
 .library-guide-results button:hover{background:#1b3040}
-.library-quick-links{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}
-.library-quick-links button{padding:8px 10px;border:1px solid #456779;border-radius:7px;background:#172737;color:#dcebf4;cursor:pointer;font:inherit;font-size:12px}
 .library-guide-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:10px}
 .library-guide-card{padding:12px;border:1px solid #2d4557;border-radius:9px;background:#101b29;min-width:0}
 .library-guide-card h3{margin:8px 0 6px;color:#edf5fc;font-size:15px}
@@ -321,7 +319,7 @@ img.sprite-fallback{opacity:.85}
 .guide-tag.experimental{background:#42351b;color:#f1d28a}
 .guide-tag.interpretation{background:#29334a;color:#b9caff}
 .library-guide-footnote{margin:12px 0 0;color:var(--muted);font-size:11px;line-height:1.5}
-@media(max-width:600px){.library-research-guide{padding:12px}.library-guide-grid{grid-template-columns:1fr}.library-quick-links button{flex:1 1 44%}}
+
 
 /* Skill classification rows: sprite immediately beside the label. */
 .talent-classification{display:flex;align-items:center;justify-content:center;gap:5px;margin:13px auto 8px;color:#f0f4fa;font:700 14px system-ui,-apple-system,'Segoe UI',sans-serif;letter-spacing:.02em;text-transform:uppercase;text-shadow:0 2px 4px #000}
@@ -2307,7 +2305,6 @@ $('ocrMode').dispatchEvent(new Event('change'));
     if(!el)return;
     el.scrollIntoView({behavior:'smooth',block:'start'});
   }
-  document.querySelectorAll('.library-quick-links [data-jump]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.jump)));
   if(input&&results){
     input.addEventListener('input',()=>{
       const q=input.value.trim().toLowerCase();
