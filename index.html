@@ -625,6 +625,64 @@ button:disabled{cursor:not-allowed!important}
     .mob-drop-category-table>summary small{font-size:10px;opacity:.68}
     .mob-drop-category-table[open]>summary{border-bottom:1px solid rgba(255,255,255,.09)}
   </style>
+<style>
+
+/* AFK RECORDS GRAPH v1 */
+.records-graph{margin:14px;padding:14px;border:1px solid #40536a;border-radius:12px;background:#0d1724;color:#edf2fa;min-width:0}
+.records-graph-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.records-graph-title{font-size:16px;font-weight:800;color:#dcecff}
+.records-graph-controls,.records-graph-control-group{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.records-graph button,.records-graph label{font:700 12px system-ui,-apple-system,'Segoe UI',sans-serif}
+.records-graph button{background:#1c2b3d;color:#eaf3ff!important;border:1px solid #425a73;border-radius:6px;padding:7px 10px;cursor:pointer}
+.records-graph button:hover{border-color:#8ed5ff;background:#263b51}
+.records-graph button[aria-pressed="true"]{border-color:#8ed5ff;color:#9edcff!important;background:#20394d}
+.records-graph button:disabled{opacity:.45;cursor:not-allowed}
+.records-graph .rg-toggle{display:inline-flex;align-items:center;gap:5px;margin:0;padding:5px 7px;color:#c8d4e8;font-size:11px;white-space:nowrap}
+.records-graph .rg-toggle input{width:14px;height:14px;margin:0;accent-color:#8ed5ff}
+.rg-scroll{width:100%;overflow-x:auto;overflow-y:hidden;border:1px solid #2c4056;border-radius:8px;background:linear-gradient(180deg,#101d2c,#0b1420);scroll-behavior:smooth;overscroll-behavior-x:contain}
+.rg-scroll svg{display:block;max-width:none;touch-action:pan-y;user-select:none}
+.rg-axis-label{fill:#aebed0;font:11px system-ui,-apple-system,'Segoe UI',sans-serif}
+.rg-axis-title{fill:#d5e4f4;font:700 11px system-ui,-apple-system,'Segoe UI',sans-serif}
+.rg-grid{stroke:#28394c;stroke-width:1;stroke-dasharray:3 5}
+.rg-baseline{stroke:#8ed5ff;stroke-width:1.7;stroke-dasharray:7 5;opacity:.9}
+.rg-series-line{fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;opacity:.94}
+.rg-new-segment{stroke-dasharray:1;stroke-dashoffset:1;animation:rgLineGrow .95s cubic-bezier(.22,.75,.18,1) forwards}
+.rg-point{stroke:#0b1420;stroke-width:1.5;cursor:pointer;transition:r .16s ease,stroke-width .16s ease}
+.rg-point:hover{stroke:#fff;stroke-width:2.5}
+.rg-point.rg-new-point{opacity:0;animation:rgPointFade .32s ease .7s forwards}
+.rg-point.rg-selected{stroke:#fff;stroke-width:3}
+.rg-crosshair{stroke:#e8f3ff;stroke-width:1;stroke-dasharray:4 4;opacity:.7;pointer-events:none}
+.rg-legend{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:11px 0 4px}
+.rg-legend-entry{display:inline-flex;align-items:center;gap:6px;background:#152336!important;padding:6px 9px!important}
+.rg-legend-entry[aria-pressed="false"]{opacity:.48;text-decoration:line-through}
+.rg-legend-entry img{width:22px;height:22px;object-fit:contain;image-rendering:pixelated}
+.rg-legend-entry .rg-fallback-icon{font-size:19px;line-height:1}
+.rg-line-swatch{width:19px;height:3px;border-radius:5px;display:inline-block}
+.rg-status-key{display:flex;gap:12px;flex-wrap:wrap;margin:7px 0 0;color:#b9c8d8;font-size:11px}
+.rg-status-key span{display:inline-flex;align-items:center;gap:5px}
+.rg-status-dot{width:9px;height:9px;border-radius:50%;display:inline-block;border:1px solid #0b1420}
+.rg-details{margin-top:12px;padding:13px;border:1px solid #3b5269;border-radius:8px;background:#111d2b;min-height:78px}
+.rg-details h4{margin:0 0 7px;color:#dcecff;font-size:14px}
+.rg-details-empty{color:#aebed0;font-size:12px;margin:0}
+.rg-detail-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:7px}
+.rg-detail-metric{display:flex;align-items:center;gap:8px;min-width:0;padding:8px;background:#19283a;border:1px solid #30445b;border-radius:6px}
+.rg-detail-metric img{width:27px;height:27px;object-fit:contain;image-rendering:pixelated;flex:0 0 27px}
+.rg-detail-metric .rg-fallback-icon{font-size:22px;flex:0 0 27px;text-align:center}
+.rg-detail-metric-copy{min-width:0;display:flex;flex-direction:column;gap:2px}
+.rg-detail-metric-copy small{color:#aebed0;font-size:10px}
+.rg-detail-metric-copy strong{color:#f1f6fc;font-size:13px;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.rg-empty{padding:22px 12px;text-align:center;color:#aebed0;font-size:13px}
+.rg-empty strong{display:block;color:#e5effa;margin-bottom:4px}
+.records-graph:fullscreen{width:100%;height:100%;max-height:100%;overflow:auto;border:0;border-radius:0;padding:18px;background:#0b1420}
+.records-graph.rg-compact .rg-compact-hide{display:none!important}
+.records-graph.rg-compact .records-graph-head{margin-bottom:5px}
+.records-graph.rg-compact .rg-scroll{border-color:#40536a}
+@keyframes rgLineGrow{to{stroke-dashoffset:0}}
+@keyframes rgPointFade{to{opacity:1}}
+@media(max-width:700px){.records-graph{margin:10px;padding:10px}.records-graph-controls{width:100%}.records-graph-control-group{gap:4px}.records-graph button{padding:7px 8px}.rg-details{padding:10px}.rg-detail-metrics{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){.rg-new-segment,.rg-point.rg-new-point{animation:none!important;opacity:1!important}.rg-scroll{scroll-behavior:auto}}
+
+</style>
 </head>
 <body>
 <nav class="site-nav"><button class="active" id="navHome">HOME</button><button id="navLibrary"><img alt="Library" class="nav-icon" decoding="async" loading="eager" onerror="this.onerror=null;this.src='https://idleontoolbox.com/data/UISkillIcon12.png';this.classList.add('sprite-fallback');" src="https://idleontoolbox.com/data/ConTower1.png"/>LIBRARY</button><button id="navRecords"><img alt="Records" class="nav-icon" onerror="this.onerror=null;this.src='https://idleontoolbox.com/data/UISkillIcon32.png';this.classList.add('sprite-fallback');" src="https://idleontoolbox.com/data/Quest115.png"/>RECORDS</button><button id="navFormulae"><img alt="Formulae" class="nav-icon" decoding="async" loading="eager" src="https://idleontoolbox.com/data/Quest14.png"/>FORMULAE</button><button id="navUpdates">UPDATE NOTES</button></nav>
@@ -5751,5 +5809,202 @@ const D=String.raw`<h3>Coin conversion</h3>
  // Result selection is handled by initLibrarySearch so long-press previews can suppress the follow-up click.
  // 
 })();
+</script>
+<script>
+
+/* AFK RECORDS GRAPH v1 */
+(function initAFKRecordsGraph(){
+'use strict';
+const PREF_KEY='afkRecordsGraphPrefs_v1';
+const DEFAULTS={visibility:{},autoScroll:false,followGraph:false,hZoom:1,vZoom:1,gridX:true,gridY:true,crosshair:true,compact:false};
+const COLORS={resource:'#7ec8ff',skillExp:'#c49bff',classExp:'#ffd166',kills:'#ff8b8b',coins:'#e8c56a'};
+const ICONS={skillExp:'https://idleontoolbox.com/data/XPskill.png',classExp:'https://idleontoolbox.com/data/XP.png',coins:'https://idleontoolbox.com/data/Coins5.png'};
+const lastCounts=new Map(),selected=new Map();
+let prefs=readPrefs();
+function readPrefs(){try{const raw=JSON.parse(localStorage.getItem(PREF_KEY)||'{}');return {...DEFAULTS,...raw,visibility:{...(raw.visibility||{})}};}catch(e){return {...DEFAULTS,visibility:{}};}}
+function savePrefs(){try{localStorage.setItem(PREF_KEY,JSON.stringify(prefs));}catch(e){console.warn('Could not save graph preferences:',e);}}
+function esc(v){return typeof escapeHtml==='function'?escapeHtml(v):String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function fmt(v){return typeof formatNumRec==='function'?formatNumRec(v):Number(v).toLocaleString();}
+function orderedRecords(ds){return (ds.records||[]).map((r,i)=>({...r,__originalIndex:i})).sort((a,b)=>(Number(a.ts)||0)-(Number(b.ts)||0)||a.__originalIndex-b.__originalIndex);}
+function metricValue(rec,key){
+ if(key==='resource')return Number.isFinite(rec.resource)?rec.resource:NaN;
+ if(key==='skillExp')return rec.talentId==='exp-converter'&&Number.isFinite(rec.exp)?rec.exp:NaN;
+ if(key==='classExp')return rec.talentId==='exp-converter'?(Number.isFinite(rec.classExp)?rec.classExp:NaN):(Number.isFinite(rec.classExp)?rec.classExp:(Number.isFinite(rec.exp)?rec.exp:NaN));
+ if(key==='kills')return Number.isFinite(rec.kills)?rec.kills:NaN;
+ if(key==='coins')return Number.isFinite(rec.coins)?rec.coins:NaN;
+ return NaN;
+}
+function metricLabel(key,rec){
+ if(key==='resource')return rec?.resourceLabel||'Resource/hr';
+ if(key==='skillExp')return 'Skill EXP/hr';
+ if(key==='classExp')return 'Class EXP/hr';
+ if(key==='kills')return 'Kills/hr';
+ return 'Coins/hr';
+}
+function resourceSprite(rec){
+ const calc=String(rec?.calculator||'').toLowerCase();
+ if(calc.includes('mining'))return 'https://idleontoolbox.com/data/Copper.png';
+ if(calc.includes('fishing'))return 'https://idleontoolbox.com/data/Fish1.png';
+ if(calc.includes('choppin'))return 'https://idleontoolbox.com/data/OakTree.png';
+ return 'https://idleontoolbox.com/data/UISkillIcon12.png';
+}
+function metricSprite(key,rec){if(key==='resource')return resourceSprite(rec);if(key==='kills')return '';return ICONS[key]||'';}
+function metricIcon(key,rec){
+ const src=metricSprite(key,rec);
+ return src?'<img src="'+src+'" alt="'+esc(metricLabel(key,rec))+'" loading="lazy" onerror="this.style.display=\\'none\\'"/>':'<span class="rg-fallback-icon" aria-hidden="true">💀</span>';
+}
+function metricDefs(records){
+ return [{key:'resource',color:COLORS.resource},{key:'skillExp',color:COLORS.skillExp},{key:'classExp',color:COLORS.classExp},{key:'kills',color:COLORS.kills},{key:'coins',color:COLORS.coins}]
+ .map(d=>{const rec=records.find(r=>Number.isFinite(metricValue(r,d.key)));return rec?{...d,label:metricLabel(d.key,rec),sprite:metricSprite(d.key,rec),icon:metricIcon(d.key,rec)}:null;}).filter(Boolean);
+}
+function statusColor(value,isFirst){if(isFirst)return '#65aaff';if(value>100)return '#42cf82';if(value<100)return '#f06464';return '#9aa4b2';}
+function safeId(v){return String(v).replace(/[^a-zA-Z0-9_-]/g,'_');}
+function makeGraph(ds){
+ const id=safeId(ds.id),records=orderedRecords(ds),defs=metricDefs(records);
+ const card=document.createElement('section');card.className='records-graph';card.id='recordsGraph-'+id;card.dataset.graphDataset=ds.id;
+ card.innerHTML='<div class="records-graph-head"><div class="records-graph-title">Progress History</div><div class="records-graph-controls">'+
+ '<div class="records-graph-control-group"><button type="button" data-action="hminus" aria-label="Zoom out horizontally">H −</button><button type="button" data-action="hplus" aria-label="Zoom in horizontally">H +</button><button type="button" data-action="hreset">Reset H</button><button type="button" data-action="vminus" aria-label="Zoom out vertically">V −</button><button type="button" data-action="vplus" aria-label="Zoom in vertically">V +</button><button type="button" data-action="vreset">Reset V</button><button type="button" data-action="latest">Go to Latest</button></div>'+
+ '<div class="records-graph-control-group rg-compact-hide"><label class="rg-toggle"><input type="checkbox" data-pref="autoScroll"> Auto Scroll</label><label class="rg-toggle"><input type="checkbox" data-pref="followGraph"> Follow Graph</label><label class="rg-toggle"><input type="checkbox" data-pref="gridX"> Vertical grid</label><label class="rg-toggle"><input type="checkbox" data-pref="gridY"> Horizontal grid</label><label class="rg-toggle"><input type="checkbox" data-pref="crosshair"> Crosshair</label></div>'+
+ '<div class="records-graph-control-group"><button type="button" data-action="compact" aria-pressed="false">Compact</button><button type="button" data-action="fullscreen">Fullscreen</button><button type="button" data-action="resetPrefs" class="rg-compact-hide">Reset Preferences</button></div></div></div>'+
+ '<div class="rg-legend" role="group" aria-label="Metric legend" data-legend></div><div class="rg-status-key"><span><i class="rg-status-dot" style="background:#65aaff"></i>Baseline</span><span><i class="rg-status-dot" style="background:#42cf82"></i>Above first snapshot</span><span><i class="rg-status-dot" style="background:#f06464"></i>Below first snapshot</span><span><i class="rg-status-dot" style="background:#9aa4b2"></i>Equal to first snapshot</span></div>'+
+ '<div class="rg-scroll" data-scroll><div data-svg-host></div></div><div class="rg-details" data-details><p class="rg-details-empty">Select a point to inspect snapshot details.</p></div>';
+ const root=card.querySelector('[data-svg-host]');
+ if(!records.length){root.innerHTML='<div class="rg-empty"><strong>No snapshots yet.</strong>Save a calculator snapshot to begin building this graph.</div>';}
+ else if(!defs.length){root.innerHTML='<div class="rg-empty"><strong>No graphable metrics.</strong>This dataset has no supported hourly measurements yet.</div>';}
+ else renderGraph(card,ds,records,defs);
+ bindControls(card,ds,records,defs);
+ return card;
+}
+function renderGraph(card,ds,records,defs){
+ const scroll=card.querySelector('[data-scroll]'),host=card.querySelector('[data-svg-host]'),legend=card.querySelector('[data-legend]');
+ const visible=defs.filter(d=>prefs.visibility[d.key]!==false);
+ legend.innerHTML='<button type="button" data-action="showAll">Show All</button><button type="button" data-action="hideAll">Hide All</button>'+defs.map(d=>'<button type="button" class="rg-legend-entry" data-metric="'+d.key+'" aria-pressed="'+(visible.includes(d)?'true':'false')+'">'+d.icon+'<span>'+esc(d.label)+'</span><i class="rg-line-swatch" style="background:'+d.color+'"></i></button>').join('');
+ if(!visible.length){host.innerHTML='<div class="rg-empty"><strong>No metrics selected.</strong>Choose a metric from the legend to display its line.</div>';renderDetails(card,ds,records,selected.get(ds.id));return;}
+ const viewport=Math.max(320,scroll.clientWidth||card.clientWidth||Math.max(320,window.innerWidth-64)),height=card.classList.contains('rg-fullscreen')?460:340;
+ const step=88*prefs.hZoom,marginL=72,marginR=30,top=24,bottom=height-48;
+ const width=Math.max(viewport,marginL+Math.max(0,records.length-1)*step+marginR);
+ const plotWidth=width-marginL-marginR,plotHeight=bottom-top;
+ const series=visible.map(d=>{
+  const pts=[];let baseline=NaN;
+  records.forEach((r,i)=>{const value=metricValue(r,d.key);if(!Number.isFinite(value))return;if(!Number.isFinite(baseline))baseline=value;const indexed=baseline!==0?value/baseline*100:(value===0?100:NaN);if(Number.isFinite(indexed))pts.push({i,x:marginL+i*step,yValue:indexed,value,baseline,first:pts.length===0,rec:r});});
+  return {...d,pts,baseline};
+ }).filter(s=>s.pts.length);
+ const all=series.flatMap(s=>s.pts.map(p=>p.yValue));
+ let min=all.length?Math.min(...all):90,max=all.length?Math.max(...all):110;
+ if(min===max){const pad=Math.max(5,Math.abs(min)*.08);min-=pad;max+=pad;}
+ let pad=(max-min)*.1;if(!Number.isFinite(pad)||pad===0)pad=5;min-=pad;max+=pad;
+ const mid=(min+max)/2,range=(max-min)/prefs.vZoom;min=mid-range/2;max=mid+range/2;
+ const y=v=>bottom-(v-min)/(max-min)*plotHeight,x=i=>marginL+i*step;
+ let svg='<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Normalized progress line graph" width="'+width+'" height="'+height+'" viewBox="0 0 '+width+' '+height+'"><rect width="100%" height="100%" fill="transparent"/>';
+ if(prefs.gridY)for(let i=0;i<5;i++){const v=min+(max-min)*i/4;svg+='<line class="rg-grid" x1="'+marginL+'" y1="'+y(v)+'" x2="'+(width-marginR)+'" y2="'+y(v)+'"/><text class="rg-axis-label" x="'+(marginL-10)+'" y="'+(y(v)+4)+'" text-anchor="end">'+v.toFixed(0)+'</text>';}
+ else for(let i=0;i<5;i++){const v=min+(max-min)*i/4;svg+='<text class="rg-axis-label" x="'+(marginL-10)+'" y="'+(y(v)+4)+'" text-anchor="end">'+v.toFixed(0)+'</text>';}
+ if(min<=100&&max>=100)svg+='<line class="rg-baseline" x1="'+marginL+'" y1="'+y(100)+'" x2="'+(width-marginR)+'" y2="'+y(100)+'"/><text class="rg-axis-label" x="'+(marginL-10)+'" y="'+(y(100)-7)+'" text-anchor="end" fill="#8ed5ff">100</text>';
+ if(prefs.gridX)records.forEach((r,i)=>{svg+='<line class="rg-grid" x1="'+x(i)+'" y1="'+top+'" x2="'+x(i)+'" y2="'+bottom+'"/>';});
+ svg+='<text class="rg-axis-title" x="17" y="'+(top+plotHeight/2)+'" transform="rotate(-90 17 '+(top+plotHeight/2)+')" text-anchor="middle">Indexed value</text><text class="rg-axis-title" x="'+(marginL+plotWidth/2)+'" y="'+(height-10)+'" text-anchor="middle">Snapshot order</text>';
+ records.forEach((r,i)=>{if(!prefs.gridX||records.length<28||i%Math.ceil(records.length/28)===0)svg+='<text class="rg-axis-label" x="'+x(i)+'" y="'+(bottom+18)+'" text-anchor="middle">'+(i+1)+'</text>';});
+ const lastCount=lastCounts.get(ds.id),isNew=Number.isFinite(lastCount)&&records.length>lastCount;
+ series.forEach(s=>{
+  if(!s.pts.length)return;
+  if(records.length===1&&s.pts.length===1){const py=y(100);svg+='<line class="rg-series-line" stroke="'+s.color+'" x1="'+marginL+'" y1="'+py+'" x2="'+(width-marginR)+'" y2="'+py+'"/>';}
+  else if(s.pts.length>1){
+   const hasNew=isNew&&s.pts[s.pts.length-1].i===records.length-1;
+   const oldPts=hasNew?s.pts.slice(0,-1):s.pts,last=hasNew?s.pts[s.pts.length-1]:null;
+   if(oldPts.length>1)svg+='<polyline class="rg-series-line" stroke="'+s.color+'" points="'+oldPts.map(p=>p.x+','+y(p.yValue)).join(' ')+'"/>';
+   if(last&&oldPts.length){const prev=oldPts[oldPts.length-1];svg+='<path class="rg-series-line rg-new-segment" pathLength="1" stroke="'+s.color+'" d="M '+prev.x+' '+y(prev.yValue)+' L '+last.x+' '+y(last.yValue)+'"/>';}
+  }
+  s.pts.forEach(p=>{
+   const isLast=isNew&&p.i===records.length-1,isSelected=selected.get(ds.id)===p.i,cy=y(p.yValue),fill=statusColor(p.yValue,p.first);
+   svg+='<circle class="rg-point'+(isLast?' rg-new-point':'')+(isSelected?' rg-selected':'')+'" data-index="'+p.i+'" data-metric="'+s.key+'" cx="'+p.x+'" cy="'+cy+'" r="'+(isSelected?8:5.2)+'" fill="'+fill+'"><title>Snapshot '+(p.i+1)+': '+esc(s.label)+' '+esc(fmt(p.value))+'</title></circle>';
+  });
+ });
+ if(prefs.crosshair)svg+='<line class="rg-crosshair" data-cross-x x1="'+marginL+'" y1="'+top+'" x2="'+marginL+'" y2="'+bottom+'" style="display:none"/><line class="rg-crosshair" data-cross-y x1="'+marginL+'" y1="'+top+'" x2="'+(width-marginR)+'" y2="'+top+'" style="display:none"/>';
+ svg+='</svg>';host.innerHTML=svg;
+ const svgEl=host.querySelector('svg');
+ if(isNew){svgEl.animate?.([{opacity:.78,transform:'scaleY(.99)'},{opacity:1,transform:'scaleY(1)'}],{duration:650,easing:'cubic-bezier(.22,.75,.18,1)'});}
+ if(Number.isInteger(selected.get(ds.id)))renderDetails(card,ds,records,selected.get(ds.id));else renderDetails(card,ds,records,null);
+ if(isNew&&(prefs.autoScroll||prefs.followGraph)){requestAnimationFrame(()=>scroll.scrollTo({left:Math.max(0,scroll.scrollWidth-scroll.clientWidth),behavior:'smooth'}));}
+ lastCounts.set(ds.id,records.length);
+ let touchStart=null;
+ svgEl.addEventListener('pointerdown',e=>{if(e.pointerType==='touch')touchStart={x:e.clientX,y:e.clientY};});
+ svgEl.addEventListener('pointermove',e=>{
+  const rect=svgEl.getBoundingClientRect(),scaleX=width/rect.width,scaleY=height/rect.height;
+  const px=(e.clientX-rect.left)*scaleX,py=(e.clientY-rect.top)*scaleY;
+  const idx=Math.max(0,Math.min(records.length-1,Math.round((px-marginL)/step)));
+  const touchMoved=e.pointerType==='touch'&&touchStart&&Math.hypot(e.clientX-touchStart.x,e.clientY-touchStart.y)>8;
+  if(e.pointerType==='mouse'||e.pointerType==='pen'||touchMoved){selected.set(ds.id,idx);renderDetails(card,ds,records,idx);updateSelectedMarkers(svgEl,idx);}
+  const cx=svgEl.querySelector('[data-cross-x]'),cy=svgEl.querySelector('[data-cross-y]');
+  if(cx&&cy){cx.style.display='block';cy.style.display='block';cx.setAttribute('x1',x(idx));cx.setAttribute('x2',x(idx));cy.setAttribute('y1',Math.max(top,Math.min(bottom,py)));cy.setAttribute('y2',Math.max(top,Math.min(bottom,py)));}
+ });
+ svgEl.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'){const cx=svgEl.querySelector('[data-cross-x]'),cy=svgEl.querySelector('[data-cross-y]');if(cx)cx.style.display='none';if(cy)cy.style.display='none';}});
+ svgEl.addEventListener('click',e=>{
+  const point=e.target.closest('[data-index]');if(!point)return;
+  const idx=Number(point.dataset.index);
+  if(selected.get(ds.id)===idx){selected.delete(ds.id);renderDetails(card,ds,records,null);updateSelectedMarkers(svgEl,null);}
+  else{selected.set(ds.id,idx);renderDetails(card,ds,records,idx);updateSelectedMarkers(svgEl,idx);}
+ });
+}
+function updateSelectedMarkers(svg,index){svg.querySelectorAll('.rg-point').forEach(p=>{const active=index!==null&&Number(p.dataset.index)===index;p.classList.toggle('rg-selected',active);p.setAttribute('r',active?'8':'5.2');});}
+function renderDetails(card,ds,records,index){
+ const host=card.querySelector('[data-details]');if(!host)return;
+ if(!Number.isInteger(index)||!records[index]){host.innerHTML='<p class="rg-details-empty">Select a point to inspect snapshot details.</p>';return;}
+ const rec=records[index],keys=['resource','skillExp','classExp','kills','coins'],items=keys.map(key=>({key,value:metricValue(rec,key)})).filter(x=>Number.isFinite(x.value));
+ host.innerHTML='<h4>Snapshot '+(index+1)+' · '+esc(rec.local||new Date(rec.ts).toLocaleString())+'</h4>'+(items.length?'<div class="rg-detail-metrics">'+items.map(item=>'<div class="rg-detail-metric">'+metricIcon(item.key,rec)+'<span class="rg-detail-metric-copy"><small>'+esc(metricLabel(item.key,rec))+'</small><strong>'+esc(fmt(item.value))+'</strong></span></div>').join('')+'</div>':'<p class="rg-details-empty">No hourly metrics were recorded in this snapshot.</p>');
+}
+function bindControls(card,ds,records,defs){
+ card.addEventListener('click',e=>{
+  const metric=e.target.closest('[data-metric]');if(metric&&metric.classList.contains('rg-legend-entry')){prefs.visibility[metric.dataset.metric]=prefs.visibility[metric.dataset.metric]===false;savePrefs();rerenderOne(ds.id);return;}
+  const btn=e.target.closest('[data-action]');if(!btn)return;
+  const action=btn.dataset.action;
+  if(action==='showAll'){defs.forEach(d=>prefs.visibility[d.key]=true);savePrefs();rerenderOne(ds.id);}
+  else if(action==='hideAll'){defs.forEach(d=>prefs.visibility[d.key]=false);savePrefs();rerenderOne(ds.id);}
+  else if(action==='hplus'){prefs.hZoom=Math.min(4,prefs.hZoom*1.2);savePrefs();rerenderOne(ds.id);}
+  else if(action==='hminus'){prefs.hZoom=Math.max(.35,prefs.hZoom/1.2);savePrefs();rerenderOne(ds.id);}
+  else if(action==='hreset'){prefs.hZoom=1;savePrefs();rerenderOne(ds.id);}
+  else if(action==='vplus'){prefs.vZoom=Math.min(8,prefs.vZoom*1.2);savePrefs();rerenderOne(ds.id);}
+  else if(action==='vminus'){prefs.vZoom=Math.max(.35,prefs.vZoom/1.2);savePrefs();rerenderOne(ds.id);}
+  else if(action==='vreset'){prefs.vZoom=1;savePrefs();rerenderOne(ds.id);}
+  else if(action==='latest'){const sc=card.querySelector('[data-scroll]');sc?.scrollTo({left:sc.scrollWidth,behavior:'smooth'});const latest=records.length-1;if(latest>=0){selected.set(ds.id,latest);renderDetails(card,ds,records,latest);}}
+  else if(action==='compact'){prefs.compact=!prefs.compact;savePrefs();rerenderOne(ds.id);}
+  else if(action==='fullscreen'){toggleFullscreen(card);}
+  else if(action==='resetPrefs'){if(!confirm('Reset graph preferences to their defaults? This will not delete or change any snapshots.'))return;prefs={...DEFAULTS,visibility:{}};savePrefs();document.querySelectorAll('.records-graph').forEach(g=>rerenderOne(g.dataset.graphDataset));}
+ });
+ card.querySelectorAll('[data-pref]').forEach(input=>{const key=input.dataset.pref;input.checked=!!prefs[key];input.addEventListener('change',()=>{prefs[key]=input.checked;savePrefs();if(key==='gridX'||key==='gridY'||key==='crosshair')rerenderOne(ds.id);});});
+ card.classList.toggle('rg-compact',!!prefs.compact);
+ const compactBtn=card.querySelector('[data-action="compact"]');if(compactBtn)compactBtn.setAttribute('aria-pressed',String(!!prefs.compact));
+ card.querySelectorAll('[data-pref]').forEach(input=>input.checked=!!prefs[input.dataset.pref]);
+ const sc=card.querySelector('[data-scroll]');
+ sc?.addEventListener('wheel',e=>{e.preventDefault();prefs.hZoom=Math.max(.35,Math.min(4,prefs.hZoom*(e.deltaY<0?1.12:1/1.12)));savePrefs();rerenderOne(ds.id);},{passive:false});
+ let pinch=0;
+ sc?.addEventListener('touchstart',e=>{if(e.touches.length===2)pinch=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);},{passive:true});
+ sc?.addEventListener('touchmove',e=>{if(e.touches.length!==2||!pinch)return;const next=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY),ratio=next/pinch;if(Math.abs(ratio-1)>.035){prefs.hZoom=Math.max(.35,Math.min(4,prefs.hZoom*ratio));pinch=next;savePrefs();rerenderOne(ds.id);}},{passive:true});
+}
+function toggleFullscreen(card){if(document.fullscreenElement===card){document.exitFullscreen?.();return;}if(card.requestFullscreen){card.requestFullscreen().catch(()=>card.classList.toggle('rg-fullscreen'));}else card.classList.toggle('rg-fullscreen');}
+document.addEventListener('fullscreenchange',()=>document.querySelectorAll('.records-graph').forEach(card=>{const b=card.querySelector('[data-action="fullscreen"]');if(b)b.textContent=document.fullscreenElement===card?'Exit Fullscreen':'Fullscreen';}));
+function rerenderOne(id){
+ const old=document.querySelector('.records-graph[data-graph-dataset="'+CSS.escape(String(id))+'"]');
+ const ds=typeof recordsDatasets!=='undefined'?recordsDatasets.find(d=>d.id===id):null;
+ if(!old||!ds)return;
+ const next=makeGraph(ds);old.replaceWith(next);
+}
+function installGraphs(){
+ if(typeof recordsDatasets==='undefined')return;
+ const root=document.getElementById('recordsDatasetsRoot');if(!root)return;
+ recordsDatasets.forEach(ds=>{
+  const details=root.querySelector('details[data-dsid="'+CSS.escape(String(ds.id))+'"]');if(!details)return;
+  details.querySelector('.records-graph')?.remove();
+  const summary=details.querySelector('.records-snapshot-summary'),table=details.querySelector('.records-table-wrap'),empty=details.querySelector('.records-empty');
+  const node=makeGraph(ds);
+  if(summary)summary.after(node);else if(empty)empty.before(node);else details.appendChild(node);
+ });
+}
+const originalRender=window.renderRecordsUI;
+if(typeof originalRender==='function')window.renderRecordsUI=function(){originalRender();installGraphs();};
+const originalAdd=window.addRecordsFromSnapshots;
+if(typeof originalAdd==='function')window.addRecordsFromSnapshots=function(snaps,source){const n=originalAdd(snaps,source);installGraphs();return n;};
+window.addEventListener('resize',()=>{clearTimeout(window.__afkGraphResize);window.__afkGraphResize=setTimeout(installGraphs,140);});
+document.addEventListener('DOMContentLoaded',installGraphs);
+setTimeout(()=>{if(typeof renderRecordsUI==='function')renderRecordsUI();installGraphs();},0);
+})();
+
 </script>
 </body></html>
