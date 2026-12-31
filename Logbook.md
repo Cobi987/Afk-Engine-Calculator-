@@ -164,3 +164,10 @@ This log begins with the new graph implementation. It intentionally excludes all
 - Updated Blunder Hills mob General Info to use each mob's complete description, so every listed Main base drop and Card drop is linked to its corresponding Library entry.
 - Applied a red link color to Red Frisbee to match its name. Existing item sprite assets remain sourced from their Library entries.
 - Verification: all 5 non-empty inline JavaScript blocks passed syntax parsing; all 14 raw inline image tags were removed from the General Info map. Browser visual testing and deployed-site verification have not been performed.
+
+
+### Pixel Game primary font test (temporary)
+- Added both Pixel Game OpenType files to the `fonts/` directory, preserving their original blob contents.
+- Temporarily configured `Pixel Game.otf` as the primary site font through `@font-face`, retaining the existing 700-weight typography and system font fallbacks.
+- `Pixel Game Extrude.otf` remains available for comparison but is not applied.
+- This is a reversible visual test, not a permanent font adoption. Browser rendering and deployed-site verification have not been performed.
