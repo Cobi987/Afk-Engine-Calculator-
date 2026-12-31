@@ -5492,6 +5492,15 @@ function psFormatRate(r){
  const v=psRatNumber(r);
  return Number.isFinite(v)?v.toLocaleString(undefined,{maximumFractionDigits:4}):'—';
 }
+function psFormatClassExpRate(r){
+ const v=psRatNumber(r);
+ if(!Number.isFinite(v))return '—';
+ const a=Math.abs(v),sign=v<0?'-':'';
+ if(a>=1e24)return v.toExponential(4);
+ const tiers=[[1e21,'QQQ'],[1e18,'QQ'],[1e15,'Q'],[1e12,'T'],[1e9,'B'],[1e6,'M'],[1e3,'K']];
+ for(const [unit,suffix] of tiers)if(a>=unit)return sign+(a/unit).toLocaleString('en-US',{maximumFractionDigits:4})+suffix;
+ return v.toLocaleString('en-US',{maximumFractionDigits:4});
+}
 function psUpdateCoinSet(prefix){
  const root=$(prefix);if(!root)return;
  const rows=[...root.querySelectorAll('[data-ps-coin-row]')];let previousTier=null;
@@ -5593,7 +5602,7 @@ function calculatePowerStrikeV02(){
  const predictedCoin=(baseCoin*BigInt(Math.round(multiplier*1e12))+500000000000n)/1000000000000n;
  $('psV02Result').innerHTML=psMetric('V.0.2 multiplier',multiplier.toFixed(8)+'×')+
   psMetric('Predicted Kills/hr',psFormatRate(predictedKills))+
-  psMetric('Predicted Class EXP/hr',psFormatRate(predictedExp))+
+  psMetric('Predicted Class EXP/hr',psFormatClassExpRate(predictedExp))+
   psMetric('Predicted coins/hr',psV02FormatCoinCopper(predictedCoin))+
   '<div class="ps-result-note">PS0 is handled as an exact 1.00000000× boundary. V.0.2 is experimental; accuracy outside the tested range is not established.</div>';
  const snapshot={talentId:'power-strike',talentName:'Power Strike',calculator:'Power Strike V.0.2',disp:level,over:0,inv:level,resource:NaN,resourceLabel:'',exp:NaN,classExp:psRatNumber(predictedExp),kills:psRatNumber(predictedKills),coins:Number(predictedCoin),coinsExact:String(predictedCoin),modelVersion:'V.0.2',inputs:{investedPoints:level,referenceKills:psRatNumber(kills),referenceClassExp:psRatNumber(exp),referenceCoins:String(baseCoin),multiplier}};
