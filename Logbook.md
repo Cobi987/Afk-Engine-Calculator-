@@ -69,3 +69,9 @@ This log begins with the new graph implementation. It intentionally excludes all
 - Corrected a JavaScript quoting issue in the Kills/hr fallback marker and verified that all five inline JavaScript blocks parse successfully.
 - Follow Graph now eases the horizontal viewport along with the new line segment; Auto Scroll remains a separate smooth jump toward the newest end after a snapshot is added.
 - Dataset re-renders preserve the current horizontal scroll position when Auto Scroll and Follow Graph are both OFF.
+
+
+### Records controller integration and validation
+- Connected the graph module to the Records controller's private dataset and renderer scope through a small bridge, so graph insertion runs after the existing Records UI is rendered.
+- Re-ran syntax validation after the integration change: all five inline JavaScript blocks parse successfully.
+- Browser interaction testing and deployed-site verification have not yet been performed.
