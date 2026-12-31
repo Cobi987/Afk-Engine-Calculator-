@@ -1094,13 +1094,6 @@ button:disabled{cursor:not-allowed!important}
 
 </style>
 
-<!-- Final typography override: keep Pixel Operator above all site-specific font rules. -->
-<style id="afk-pixel-operator-final">
-body,
-body *:not(i):not(svg):not(path):not(.icon):not([class*="icon-"]) {
-  font-family: "Pixel Operator", sans-serif !important;
-}
-</style>
 </head>
 <body>
 <nav class="site-nav"><button class="active" id="navHome">HOME</button><button id="navLibrary"><img alt="Library" class="nav-icon" decoding="async" loading="eager" onerror="this.onerror=null;this.src='https://idleontoolbox.com/data/UISkillIcon12.png';this.classList.add('sprite-fallback');" src="https://idleontoolbox.com/data/ConTower1.png"/>LIBRARY</button><button id="navRecords"><img alt="Records" class="nav-icon" onerror="this.onerror=null;this.src='https://idleontoolbox.com/data/UISkillIcon32.png';this.classList.add('sprite-fallback');" src="https://idleontoolbox.com/data/Quest115.png"/>RECORDS</button><button id="navFormulae"><img alt="Formulae" class="nav-icon" decoding="async" loading="eager" src="https://idleontoolbox.com/data/Quest14.png"/>FORMULAE</button><button id="navUpdates">UPDATE NOTES</button></nav>
@@ -6534,4 +6527,12 @@ setTimeout(()=>{const render=bridge?.getRender?.();if(typeof render==='function'
 })();
 
 </script>
+<!-- Final typography override: place after all page styles so Pixel Operator wins the cascade. -->
+<style id="afk-pixel-operator-final">
+html,
+body,
+body *:not(i):not(svg):not(path):not(.icon):not([class*="icon-"]) {
+  font-family: "Pixel Operator", sans-serif !important;
+}
+</style>
 </body></html>
