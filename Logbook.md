@@ -201,10 +201,11 @@ This log begins with the new graph implementation. It intentionally excludes all
 - Kept both font files in `fonts/` for possible later inspection; no font assets were deleted or modified.
 - The test indicates the font can be applied by the browser, but its glyph mapping/character support is unsuitable for the site's text as currently rendered. No further diagnosis of the font file has been performed.
 
-### Pixel Operator font application and cascade correction
-- **Font asset declaration — `index.html`, lines 356-364:** defines the embedded Pixel Operator font and its regular-weight face. The font asset itself was retained; this change did not replace the font file.
-- **Earlier global font rules — `index.html`, lines 309-318 and 946:** these existing rules assign Arial to general text and Ode to Idle Gaming to selected headings and controls. They explain why the earlier Pixel Operator rule did not reliably take effect.
-- **Earlier Pixel Operator override — `index.html`, line 753:** this override was placed before later body-level font rules, so it could be superseded in the CSS cascade.
-- **Final Pixel Operator override — `index.html`, lines 6530-6537:** removed the ineffective head-level placement and added the final override after the page's other styles. It targets the page's text elements while excluding icon-related elements.
-- **Logbook record:** this entry documents the exact source-file locations involved. The line numbers above refer to `index.html`, not to the lines of this Logbook entry.
-- **Verification:** the source order and line locations were checked. Browser rendering and deployed-site behavior have not been independently verified.
+### Pixel Operator font loading correction
+- **Font asset declaration — `index.html`, lines 360-366:** contains the embedded Pixel Operator TrueType font and its `@font-face` declaration.
+- **Root cause — `index.html`, line 362:** the Base64 font data had been split across many physical lines inside an unquoted CSS `url()`. The browser could reject that malformed URL and fall back to its default sans-serif font, which appeared as Arial.
+- **Font URL correction — `index.html`, line 362:** removed all whitespace from the Base64 payload and enclosed the complete data URL in quotes. The embedded font bytes were preserved; only the CSS URL formatting changed.
+- **Earlier font rules — `index.html`, lines 308-318 and line 562:** these define the existing Ode to Idle Gaming and Arial typography rules. The final Pixel Operator rule takes precedence over them.
+- **Earlier Pixel Operator rule — `index.html`, lines 367-371:** retains the earlier head-level font declaration. It is not relied upon as the final override.
+- **Final Pixel Operator override — `index.html`, lines 6146-6152:** applies Pixel Operator after the page's other styles.
+- **Verification:** checked the embedded font's TrueType signature and internal family name (Pixel Operator), confirmed the Base64 payload is now a single-line quoted CSS URL, and checked the final override's location. Actual browser rendering and deployed-site behavior have not yet been independently verified.
