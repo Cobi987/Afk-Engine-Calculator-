@@ -863,7 +863,7 @@ button:disabled{cursor:not-allowed!important}
 <div class="footer">Wood's Idleon AFK Engine · Phase 7 mathematical models</div>
 </div></section>
 <div aria-modal="true" id="didYouKnowModal" role="dialog"><div class="modal-card"><h2 id="didTitle"></h2><p id="didBody"></p><button id="closeDid">CLOSE</button></div></div>
-<section id="formulaeView" aria-label="Formulae"><div class="formulae-landing" id="formulaeLanding"><button type="button" class="formula-branch-card" data-branch="A"><span class="formula-branch-title">BRANCH A FORMULA</span><span class="formula-branch-subtitle">Big Pick · Worming Undercover</span></button><button type="button" class="formula-branch-card" data-branch="B"><span class="formula-branch-title">BRANCH B FORMULA</span><span class="formula-branch-subtitle">Log On Logs</span></button><button type="button" class="formula-branch-card" data-branch="C"><span class="formula-branch-title">EXP CONVERSION FORMULA</span><span class="formula-branch-subtitle">Exp Converter</span></button><button type="button" class="formula-branch-card" data-branch="D"><span class="formula-branch-title">COINS</span><span class="formula-branch-subtitle">Coin conversion</span></button><button type="button" class="formula-branch-card" data-branch="PS"><span class="formula-branch-title">POWER STRIKE</span><span class="formula-branch-subtitle">Warrior · Experimental V.06</span></button></div><article class="formula-detail hidden" id="formulaDetail"></article></section>
+<section id="formulaeView" aria-label="Formulae"><div class="formulae-landing" id="formulaeLanding"><button type="button" class="formula-branch-card" data-branch="A"><span class="formula-branch-title">BRANCH A FORMULA</span><span class="formula-branch-subtitle">Big Pick · Worming Undercover</span></button><button type="button" class="formula-branch-card" data-branch="B"><span class="formula-branch-title">BRANCH B FORMULA</span><span class="formula-branch-subtitle">Log On Logs</span></button><button type="button" class="formula-branch-card" data-branch="C"><span class="formula-branch-title">EXP CONVERSION FORMULA</span><span class="formula-branch-subtitle">Exp Converter</span></button><button type="button" class="formula-branch-card" data-branch="D"><span class="formula-branch-title">COINS</span><span class="formula-branch-subtitle">Coin conversion</span></button><button type="button" class="formula-branch-card" data-branch="PS"><span class="formula-branch-title">POWER STRIKE</span><span class="formula-branch-subtitle">Warrior · V.0.2 (In Progress)</span></button></div><article class="formula-detail hidden" id="formulaDetail"></article></section>
 <section id="updatesView"><div class="card"><div class="kicker">Release history</div><h2 class="section-title">Update Notes · v0.0.1</h2><p>Initial release.</p></div></section>
 <section id="recordsView">
 <div class="records-header"><h2><img alt="Records" decoding="async" loading="lazy" onerror="this.onerror=null;this.src='https://idleontoolbox.com/data/UISkillIcon32.png';this.classList.add('sprite-fallback');" src="https://idleontoolbox.com/data/Quest115.png"/>Records</h2><span class="pill">Persistent AFK history</span></div>
@@ -1366,10 +1366,10 @@ const TALENT_DB = [
   skill: 'Combat',
   sprite: 'https://idleontoolbox.com/data/UISkillIcon90.png',
   description: 'Warrior attack talent investigated for its effect on AFK kills, EXP, and coin output.',
-  practical: 'Experimental V.06 bidirectional ratio model. Coin changes can estimate Kills/hr and EXP/hr; measured Kills/hr and EXP/hr changes can independently estimate coins. No level-only prediction is currently claimed.',
-  keywords: ['warrior','power strike','afk kills','kills per hour','exp','coins','coin scaling','v.06','experimental'],
-  formula: 'V.06: r_C = C_comparison/C_start; K_comparison ≈ K_start × r_C; EXP_comparison ≈ EXP_start × r_C. Reverse estimates: C_K = C_start × (K_comparison/K_start); C_EXP = C_start × (EXP_comparison/EXP_start).',
-  evidence: 'Experimental coin-derived scaling model; validation ongoing',
+  practical: 'Experimental V.0.2 level-based nonlinear model is in progress. It estimates a shared AFK multiplier from raw invested Power Strike points. The existing V.06 bidirectional ratio calculator remains available separately for coin-derived and output-derived estimates.',
+  keywords: ['warrior','power strike','afk kills','kills per hour','exp','coins','coin scaling','v.0.2','v.06','nonlinear','saturating exponential','experimental','in progress'],
+  formula: 'V.0.2 (in progress): M(0)=1; for L≥1, M(L)=1.84268549−0.72878165·e^(−0.01357314·(L−1)). Predicted Kills/hr, Class EXP/hr, and Coins/hr each equal their own baseline multiplied by M(L). Raw invested points L = displayed level − passive overlevels.',
+  evidence: 'Experimental saturating-exponential fit; first blind validation at 94 invested points had approximately 0.216% multiplier error. Further validation required.',
   related: []
 },
 {
@@ -5641,7 +5641,35 @@ const Bn=String.raw`<h3>Variable definitions</h3>
 <h3>Interpretation and boundaries</h3>
 <ul><li>Raw investment controls activation; displayed level controls the tooltip percentage once active.</li><li>At \(L_{inv}=0\), use \(\lfloor Q_{base}\rfloor\) directly.</li><li>Use floor, not round-to-nearest.</li><li>EXP/hr is invariant to Log On Logs in the tested model.</li><li>Attacks on Simmer is excluded from Branch B.</li></ul>
 <p>The model is supported by the listed Forest Tree observations. The tooltip coefficients and quantization rule are empirical conclusions from those tests, not a claim of independently inspected game source code.</p>`;
- const D=String.raw`<h3>Coin conversion</h3>
+ const PS=String.raw`<div class="notice">IN PROGRESS · Experimental level-based model. This formula is documented for research and is not yet connected to the AFK calculator.</div>
+<h3>V.0.2 model</h3>
+<p>Power Strike is modeled as one shared scaling multiplier for Kills/hr, Class EXP/hr, and Coins/hr. The model input is raw invested Power Strike points, not the displayed talent level.</p>
+<div class="mathline">\\[M(0)=1\\]</div>
+<div class="mathline">\\[M(L)=1.84268549-0.72878165e^{-0.01357314(L-1)},\\quad L\\geq1\\]</div>
+<p>Convert the displayed talent level into raw invested points before evaluating the model:</p>
+<div class="mathline">\\[L=L_{disp}-O_{passive}\\]</div>
+<p>Each output uses its own measured baseline and the same multiplier:</p>
+<div class="mathline">\\[K_{pred}=K_0M(L)\\]</div>
+<div class="mathline">\\[EXP_{pred}=EXP_0M(L)\\]</div>
+<div class="mathline">\\[C_{pred}=C_0M(L)\\]</div>
+<h3>Fitted parameters</h3>
+<ul><li>1.84268549: fitted asymptotic multiplier.</li><li>0.72878165: fitted initial offset from the asymptote.</li><li>0.01357314: fitted exponential rate.</li></ul>
+<p>These are empirical fit parameters, not verified game constants. The model treats PS0 as a separate boundary condition because the first invested point has a distinct activation jump.</p>
+<h3>Blind validation record</h3>
+<table><thead><tr><th>Measurement</th><th>Prediction</th><th>Actual</th></tr></thead><tbody>
+<tr><td>PS133 Kills/hr</td><td>733,115</td><td>731,530</td></tr>
+<tr><td>PS133 Class EXP/hr</td><td>1,850,356</td><td>1,846,357</td></tr>
+<tr><td>PS133 Coins/hr</td><td>56.650252T</td><td>56.527806T</td></tr>
+<tr><td>PS133 multiplier</td><td>1.636845×</td><td>≈1.6333065×</td></tr>
+</tbody></table>
+<p>The first blind validation used 94 raw invested points (displayed PS133 with 39 passive overlevels). Its multiplier prediction error was approximately 0.216%. The test point is now recorded as validation data, not an independent future test.</p>
+<h3>Shared-scaling evidence</h3>
+<p>At the PS133 validation point, the independently calculated multipliers from Kills, Class EXP, and Coins agreed to approximately six decimal places. Earlier measurements at 75 and 88 invested points showed similarly close agreement. This supports the shared-multiplier hypothesis, but does not prove exact identity under every game condition.</p>
+<h3>Model boundaries and status</h3>
+<ul><li>Input is raw invested Power Strike points.</li><li>Passive overlevels are subtracted from displayed level.</li><li>PS0 is handled separately.</li><li>The current fitted range is based on observations through 121 invested points.</li><li>Do not extrapolate beyond the observed range as if accuracy were established.</li><li>More blind tests are required before considering this model complete.</li></ul>
+<h3>Separate V.06 calculator</h3>
+<p>The Power Strike Library calculator still contains the earlier V.06 bidirectional ratio method. It is retained as a separate experimental tool and is not the level-based V.0.2 model.</p>`;
+const D=String.raw`<h3>Coin conversion</h3>
 <p>The basic formula goes like this, or rather, the conversion.</p>
 <p>Each coin tier is worth 100 of the previous tier. That means 100 Copper Coins make 1 Silver Coin, and 100 Silver Coins make 1 Gold Coin. So, 10,000 Copper Coins equal 1 Gold Coin.</p>
 <div class="mathline">\[100\text{ Copper Coins}=1\text{ Silver Coin}\]</div>
@@ -5657,8 +5685,8 @@ const Bn=String.raw`<h3>Variable definitions</h3>
 <div class="guide-step"><h3>Step 3 — Convert your Skill EXP</h3><p>Multiply your hourly Skill EXP by the conversion number, then divide by 100.</p><details><summary>Show the formula</summary><div class="mathline">\[\text{Class EXP/hr}=\text{Skill EXP/hr}\times\frac{\text{Displayed conversion}}{100}\]</div></details></div>
 <p><b>Example:</b> If the displayed conversion is 3,026, every 100 Skill EXP gives 3,026 Class EXP. The calculator applies this conversion to your hourly Skill EXP.</p>`;function landing(){ $('formulaeLanding').classList.remove('hidden');$('formulaDetail').classList.add('hidden');$('formulaDetail').innerHTML='';$('formulaDetail').dataset.currentFormulaBranch='';$('formulaDetail').dataset.currentFormulaMode='noob'; }
  function typesetMath(el){const run=()=>{if(!window.MathJax?.typesetPromise)return;try{window.MathJax.typesetClear?.([el]);window.MathJax.typesetPromise([el]).catch(err=>console.error('MathJax typesetting failed:',err));}catch(err){console.error('MathJax typesetting failed:',err);}};const mj=window.MathJax;if(mj?.startup?.promise){mj.startup.promise.then(run).catch(err=>console.error('MathJax startup failed:',err));}else if(mj?.typesetPromise){run();}else{window.addEventListener('load',()=>{const ready=window.MathJax;if(ready?.startup?.promise)ready.startup.promise.then(run).catch(err=>console.error('MathJax startup failed:',err));else run();},{once:true});}}
- function formula(branch,mode='noob'){const detail=$('formulaDetail');const isExp=branch==='C'||branch==='D';const content=branch==='A'?(mode==='noob'?A:An):branch==='B'?(mode==='noob'?B:Bn):branch==='D'?D:C;$('formulaeLanding').classList.add('hidden');detail.classList.remove('hidden');const title=branch==='A'?'Branch A Formula':branch==='B'?'Branch B Formula':branch==='D'?'Coins':'EXP Conversion Formulae';const kicker=branch==='A'?'Big Pick · Worming Undercover':branch==='B'?'Log On Logs · Choppin\'':branch==='D'?'Copper · Silver · Gold · Higher tiers':'Exp Converter · Cards · Vials · Chips';detail.dataset.currentFormulaBranch=branch;detail.dataset.currentFormulaMode=mode;detail.innerHTML=`<button class="formula-back" id="formulaBack">← Formulae</button><div class="formula-mode-row"><div><div class="kicker">${kicker}</div><h2>${title}</h2></div>${isExp?'':'<div class="formula-mode-toggle"><button data-mode="noob" class="'+(mode==='noob'?'active':'')+'">🐣 Noob mode</button><button data-mode="nerd" class="'+(mode==='nerd'?'active':'')+'">🤓 Nerd mode</button></div>'}</div>${content}`;$('formulaBack').onclick=landing;detail.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>formula(branch,b.dataset.mode));typesetMath(detail);}
- document.querySelectorAll('.formula-branch-card').forEach(b=>b.onclick=()=>b.dataset.branch==='PS'?openLibraryItem('power-strike'):formula(b.dataset.branch));
+ function formula(branch,mode='noob'){const detail=$('formulaDetail');const isExp=branch==='C'||branch==='D'||branch==='PS';const content=branch==='PS'?PS:branch==='A'?(mode==='noob'?A:An):branch==='B'?(mode==='noob'?B:Bn):branch==='D'?D:C;$('formulaeLanding').classList.add('hidden');detail.classList.remove('hidden');const title=branch==='PS'?'Power Strike V.0.2 (In Progress)':branch==='A'?'Branch A Formula':branch==='B'?'Branch B Formula':branch==='D'?'Coins':'EXP Conversion Formulae';const kicker=branch==='PS'?'Warrior · Experimental nonlinear scaling':branch==='A'?'Big Pick · Worming Undercover':branch==='B'?'Log On Logs · Choppin\\'':branch==='D'?'Copper · Silver · Gold · Higher tiers':'Exp Converter · Cards · Vials · Chips';detail.dataset.currentFormulaBranch=branch;detail.dataset.currentFormulaMode=mode;detail.innerHTML=`<button class="formula-back" id="formulaBack">← Formulae</button><div class="formula-mode-row"><div><div class="kicker">${kicker}</div><h2>${title}</h2></div>${isExp?'':'<div class="formula-mode-toggle"><button data-mode="noob" class="'+(mode==='noob'?'active':'')+'">🐣 Noob mode</button><button data-mode="nerd" class="'+(mode==='nerd'?'active':'')+'">🤓 Nerd mode</button></div>'}${content}`;detail.querySelector('#formulaBack').onclick=landing;detail.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>formula(branch,b.dataset.mode));typesetMath(detail);}
+ document.querySelectorAll('.formula-branch-card').forEach(b=>b.onclick=()=>formula(b.dataset.branch));
   function openTalent(id){openLibraryItem(id);}
  window.openFormulaBranch=function(branch){$('navFormulae')?.click();landing();formula(branch);};
  window.openTalentPage=openTalent;
