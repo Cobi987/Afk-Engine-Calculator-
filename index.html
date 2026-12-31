@@ -5909,21 +5909,24 @@ function renderGraph(card,ds,records,defs){
  const plotWidth=width-marginL-marginR,plotHeight=bottom-top;
  const series=visible.map(d=>{
   const matching=records.map((r,i)=>({r,i})).filter(item=>seriesIdentity(item.r,d.key)===d.identity);
-  const baselineItem=matching.find(item=>Number.isFinite(metricValue(item.r,d.key)));
+  const isPowerStrike=matching.some(item=>item.r.talentId==='power-strike');
+  // Power Strike is anchored to the user's explicitly unequipped PS0 reading,
+  // even if a higher-level snapshot appears earlier in chronological order.
+  const baselineItem=(isPowerStrike?matching.find(item=>item.r.inv===0&&item.r.hotbarEquipped===false&&Number.isFinite(metricValue(item.r,d.key))):null)
+   ||matching.find(item=>Number.isFinite(metricValue(item.r,d.key)));
   const baseline=baselineItem?metricValue(baselineItem.r,d.key):NaN;
   const pts=[],segments=[];let segment=[];
+  if(baselineItem){
+   // Synthetic geometry anchor only: it is not a selectable or recorded snapshot.
+   // Start at the shared chart origin, then keep every real point at its true x-position.
+   segment.push({i:0,x:marginL,yValue:100,value:baseline,baseline,first:true,rec:baselineItem.r,synthetic:true});
+  }
   matching.forEach(({r,i})=>{
    const value=metricValue(r,d.key);
    if(!Number.isFinite(value)){if(segment.length)segments.push(segment);segment=[];return;}
    const indexed=baseline!==0?value/baseline*100:(value===0?100:NaN);
    if(!Number.isFinite(indexed)){if(segment.length)segments.push(segment);segment=[];return;}
-   if(i===baselineItem.i){
-    // Every metric begins at the same shared chart origin (snapshot 1, baseline 100).
-    // Its first observed measurement remains at its true snapshot position.
-    const origin={i,x:marginL,yValue:100,value:baseline,baseline,first:true,rec:r,synthetic:true};
-    segment.push(origin);
-   }
-   const point={i,x:marginL+i*step,yValue:indexed,value,baseline,first:i===baselineItem.i,rec:r};
+   const point={i,x:marginL+i*step,yValue:indexed,value,baseline,first:i===baselineItem?.i,rec:r};
    pts.push(point);segment.push(point);
   });
   if(segment.length)segments.push(segment);
