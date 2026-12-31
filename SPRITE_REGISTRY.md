@@ -3,18 +3,18 @@
 **Repository:** `Cobi987/Afk-Engine-Calculator-`  
 **Branch:** `calculator-v0.0.1-revision`  
 **Source inspected:** `index.html` at blob `b9acbb54ed78e040f6632a69ab2ba6cc5d6e2727`  
-**Purpose:** Inventory of image sprites currently referenced by the live-site branch. This is a reference document, not a runtime asset manifest. Updating this file does not change website behavior.
+**Purpose:** Inventory of image sprites currently referenced by the live-site branch. This is a reference document, not a runtime asset manifest.
 
 ## Scope and counting
 
-- Includes unique image URLs found in the current `index.html` source, including images used by the home page, Library, classification labels, mob collection, drop tables, and inline references.
+- Includes unique external image URLs found in the current `index.html` source: home page, Library, classification labels, mob collection, drop tables, and inline references.
 - Duplicate uses of the same URL are listed once.
-- Includes the embedded base64 sprite assets as named code constants where applicable.
-- Does not attempt to catalogue all Idleon sprites in the game.
-- Future/research-only coin sprite candidates are intentionally excluded unless the URL is already used by the website.
-- A URL's presence in source confirms it is referenced by the website, not that its remote image has been independently revalidated in a browser.
+- Also records two embedded base64 category sprites used by the drop-table UI.
+- Does not catalogue every Idleon sprite in the game.
+- Research-only coin candidates are excluded unless already referenced by the website.
+- A URL in source confirms it is referenced by the website, not that its remote image was independently revalidated in a browser.
 
-**Inventory from source scan:** 159 unique image URL references (116 Idleon Toolbox `/data/` assets, 41 mob animation/image URLs, 0 embedded data URLs, 1 background URL).
+**External image inventory:** 159 unique URL references (116 Idleon Toolbox `/data/` assets, 41 mob image/animation URLs, 1 background URL).
 
 ## 1. Site background
 
@@ -22,7 +22,7 @@
 
 ## 2. Mob collection sprites and animations
 
-These are the currently referenced mob assets. Each mob may have a static image plus idle, walk, and death animation URLs.
+Static images and animation assets currently referenced for the mob collection:
 
 - [death.gif](https://idleontoolbox.com/monsters/Crystal0/death.gif)
 - [idle.gif](https://idleontoolbox.com/monsters/Crystal0/idle.gif)
@@ -66,17 +66,18 @@ These are the currently referenced mob assets. Each mob may have a static image 
 - [static.png](https://idleontoolbox.com/monsters/snakeG/static.png)
 - [walk.gif](https://idleontoolbox.com/monsters/snakeG/walk.gif)
 
-## 3. Embedded classification sprites
+## 3. Embedded drop-category sprites
 
-These sprites are embedded directly as base64 data in JavaScript constants rather than hosted as external image URLs.
-
-- None detected.
+These are embedded base64 images in `index.html`, not external URLs:
+- `MOB_DROP_RARE_SPRITE`: Rare Drops classification icon.
+- `MOB_DROP_SUPER_RARE_SPRITE`: Super Rare Drops classification icon.
 
 ## 4. Library classification sprites
 
-The following sprite URLs are assigned to the Library's classification/category records in `LIBRARY_CLASSIFICATIONS`.
+The following URLs are assigned to classification records in `LIBRARY_CLASSIFICATIONS`.
 
 - [CardsA0.png](https://idleontoolbox.com/data/CardsA0.png)
+- [Coins5.png](https://idleontoolbox.com/data/Coins5.png)
 - [ConsoleChip0.png](https://idleontoolbox.com/data/ConsoleChip0.png)
 - [Copper.png](https://idleontoolbox.com/data/Copper.png)
 - [EquipmentShirts10.png](https://idleontoolbox.com/data/EquipmentShirts10.png)
@@ -110,7 +111,7 @@ The following sprite URLs are assigned to the Library's classification/category 
 
 ## 5. Other Idleon Toolbox item, talent, UI, and drop-table sprites
 
-These are additional unique `/data/` sprites referenced elsewhere in the site source, including talent icons, navigation/UI icons, Library item sprites, mob drop-table entries, target-level iconography, and supporting mechanics.
+Additional unique `/data/` sprites referenced elsewhere in the site source, including talent icons, navigation/UI icons, Library item sprites, mob drop-table entries, target-level iconography, and supporting mechanics.
 
 - [CardsA10.png](https://idleontoolbox.com/data/CardsA10.png)
 - [CardsA11.png](https://idleontoolbox.com/data/CardsA11.png)
@@ -124,7 +125,6 @@ These are additional unique `/data/` sprites referenced elsewhere in the site so
 - [CardsA9.png](https://idleontoolbox.com/data/CardsA9.png)
 - [CardsB1.png](https://idleontoolbox.com/data/CardsB1.png)
 - [CardsC7.png](https://idleontoolbox.com/data/CardsC7.png)
-- [Coins5.png](https://idleontoolbox.com/data/Coins5.png)
 - [ConTower1.png](https://idleontoolbox.com/data/ConTower1.png)
 - [ConsoleChip20.png](https://idleontoolbox.com/data/ConsoleChip20.png)
 - [ConsoleChip21.png](https://idleontoolbox.com/data/ConsoleChip21.png)
@@ -218,18 +218,18 @@ These are additional unique `/data/` sprites referenced elsewhere in the site so
 - [bon_u.png](https://idleontoolbox.com/data/bon_u.png)
 - [rtt0.png](https://idleontoolbox.com/data/rtt0.png)
 
-## 6. URL reuse and classification rules
+## 6. Registry maintenance rules
 
-- A sprite may serve more than one role. For example, an item sprite may appear in a Library entry and in a mob's drop table.
-- Classification sprites represent a category; they are not interchangeable with individual item sprites. The Cards category uses its dedicated Cards classification sprite, while individual card entries retain their own card sprites.
-- Mob sprites are grouped separately from item sprites because their static and animated assets use the `/monsters/` path.
-- When adding a new sprite, record its classification, display name, exact source URL, where it is used, and whether the asset has been visually verified.
-- Do not silently replace a verified URL with a search-result guess. Mark uncertain candidates as unverified until previewed.
+- A sprite can serve multiple roles. The same item may appear in a Library entry and a mob drop table.
+- Classification sprites represent categories; they are not interchangeable with individual item sprites. Cards uses its dedicated Cards classification sprite, while individual card entries retain their own card sprites.
+- Mob sprites are grouped separately because their static and animated assets use the `/monsters/` path.
+- When adding a sprite, record its classification, display name, exact source URL, usage location, and visual-verification status.
+- Mark uncertain candidates as unverified until previewed. Do not silently replace verified URLs with search-result guesses.
 
 ## 7. Not included
 
-The 15-denomination coin sprite set discussed during research is not added as a confirmed website asset set here. Only coin sprites already referenced in the current website source are included above. Additional coin-tier URLs should be added when their exact image files are verified and actually adopted by the site.
+The 15-denomination coin sprite set discussed during research is not added as a confirmed website asset set. Only coin sprites already referenced in the current source are included above. Add further coin-tier URLs when exact files are verified and adopted by the site.
 
 ---
 
-*Generated from a source scan of the current branch's `index.html`. Re-scan after future sprite additions so this registry remains synchronized.*
+*Generated from a source scan of the current branch's `index.html`. Re-scan after future sprite additions to keep this registry synchronized.*
