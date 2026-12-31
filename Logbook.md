@@ -1,0 +1,66 @@
+# AFK Engine Calculator Change Log
+
+## 2026-12-31: Fresh Records line graph implementation
+
+This log begins with the new graph implementation. It intentionally excludes all repository changes and project work completed before this entry.
+
+### Records progress graph
+- Added a fresh line graph to each Records dataset, independent of the previously removed chart implementation.
+- The horizontal axis represents chronological snapshot order.
+- Each metric is normalized independently against its first recorded value in that dataset. Its first value is indexed to 100.
+- Available metric series are Resource/hr, Skill EXP/hr, Class EXP/hr, Kills/hr, and Coins/hr. A series is offered only when the dataset contains that metric.
+- Resource labels are retained from the saved record (for example, ores/hr, catches/hr, or logs/hr).
+- Skill EXP is read from Exp Converter snapshots. Class EXP is read from the Class EXP field or the other calculator EXP values, so Exp Converter Skill EXP is not misclassified as Class EXP.
+- Each metric has a distinct line color. Point status colors are independent: blue for the first/baseline point, green when above that metric's first-ever value, red when below it, and grey when equal to it.
+- Point status is compared with the metric's first-ever recorded value in the dataset, never the preceding snapshot.
+- Smart Expand uses the highest and lowest currently visible indexed values and adds proportional padding. Hidden metrics are excluded from the vertical scale.
+- A single-snapshot series is drawn flat at the 100 baseline.
+- Gridlines can be toggled independently by axis. The 100 baseline is shown distinctly whenever it falls within the vertical range.
+- The legend shows metric sprites, names, line colors, individual visibility toggles, and Show All / Hide All controls.
+- Hiding every metric displays an explanatory empty state. Hidden metrics and saved measurements remain intact.
+
+### Snapshot inspection
+- Added a dedicated details panel below each graph.
+- Desktop pointer hover and click, plus mobile tap and touch-swipe inspection, update the selected snapshot details.
+- The selected snapshot is visually highlighted. Clicking the selected point again deselects it.
+- The unselected panel displays: “Select a point to inspect snapshot details.”
+- Snapshot details show the snapshot order, timestamp, metric sprites, metric names, and exact saved values.
+- Multiple metrics from one snapshot are displayed together in the details panel.
+
+### Graph navigation and zoom
+- Added horizontal zoom controls, mouse-wheel zoom, mobile pinch zoom, and Reset H.
+- Added vertical zoom controls and Reset V. Vertical zoom is separate from Smart Expand.
+- Added Go to Latest, which scrolls to the newest snapshot without changing zoom.
+- The graph begins at the available width and grows horizontally with snapshot history; horizontal scrolling becomes available as the timeline outgrows the viewport.
+- Added optional Auto Scroll and Follow Graph settings. Both default to OFF and can be enabled independently.
+- Added Compact Mode and Fullscreen Mode. The legend and Y-axis labels remain visible in Compact Mode.
+
+### Animation
+- New snapshot segments propagate from the preceding recorded point using a gentle easing curve.
+- The newly added point fades in as the line reaches it.
+- Existing points remain visible and stationary during the new-segment animation.
+- Reduced-motion preferences disable the line and marker entrance animations.
+
+### Preferences and persistence
+- Added persistent graph preferences in a separate localStorage key named afkRecordsGraphPrefs_v1.
+- Metric visibility, Auto Scroll, Follow Graph, horizontal and vertical zoom, gridline toggles, crosshair, and Compact Mode are retained across dataset switches and page reloads.
+- Added Reset Preferences with a confirmation prompt. It restores graph defaults without deleting snapshots or changing measurements.
+- Defaults: all available metrics visible; Auto Scroll OFF; Follow Graph OFF; horizontal and vertical zoom at 1×; both gridline directions ON; crosshair ON; Compact Mode OFF.
+
+### Sprite choices
+- Class EXP/hr uses the yellow XP sprite: https://idleontoolbox.com/data/XP.png
+- Skill EXP/hr uses the rainbow XP sprite: https://idleontoolbox.com/data/XPskill.png
+- Coins/hr uses the Dementia coin sprite: https://idleontoolbox.com/data/Coins5.png
+- Resource/hr uses a generic resource sprite selected from the saved calculator type (Mining, Fishing, or Choppin').
+- Kills/hr currently uses a skull glyph fallback because the exact base AFK kill-count skull asset was not available among the repository's verified assets during this implementation. The intended asset remains the 0-kill Multikill skull; Death Note skull sprites were deliberately not substituted.
+
+### Data integrity and scope
+- Existing Records snapshot storage, snapshot creation/deletion, dataset management, summary comparisons, filters, tables, export/import, and baseline classification were left in place.
+- The graph is a presentation layer over existing saved snapshots. It does not rewrite, normalize, or mutate stored measurements.
+- Graph preferences are separate from the Records dataset backup format.
+- This implementation targets only calculator-v0.0.1-revision. The main branch was not changed.
+
+### Verification status
+- GitHub accepted the graph implementation commit.
+- Automated syntax and runtime checks are still required after fetching the committed file.
+- No claim is made that the live browser UI or deployed site has been tested.
