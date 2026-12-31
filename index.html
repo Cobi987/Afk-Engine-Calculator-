@@ -5015,14 +5015,14 @@ function captureCalculatorSnapshot(){
   }
   return snapshots;
 }
-function recordsForCalculator(ds,talentId){
-  return ds.records.filter(r=>r&&r.talentId===talentId).sort((a,b)=>a.ts-b.ts);
+function recordsForCalculator(ds,talentId,calculator){
+  return ds.records.filter(r=>r&&r.talentId===talentId&&(!calculator||r.calculator===calculator)).sort((a,b)=>a.ts-b.ts);
 }
-function recordsBaselineFor(ds,talentId){
-  return recordsForCalculator(ds,talentId)[0]||null;
+function recordsBaselineFor(ds,talentId,calculator){
+  return recordsForCalculator(ds,talentId,calculator)[0]||null;
 }
 function recordsPreviousFor(ds,rec){
-  const history=recordsForCalculator(ds,rec.talentId);
+  const history=recordsForCalculator(ds,rec.talentId,rec.calculator);
   const index=history.findIndex(item=>item.id===rec.id);
   return index>0?history[index-1]:null;
 }
@@ -5039,7 +5039,7 @@ function classifyAgainstBaseline(rec,baseline){
   return {class:cls,label,resPct,expPct,classExpPct,resAbs,expAbs,classExpAbs};
 }
 function recordsLevelAnnotation(ds,rec){
-  const baseline=recordsBaselineFor(ds,rec.talentId);
+  const baseline=recordsBaselineFor(ds,rec.talentId,rec.calculator);
   if(!baseline||baseline.id===rec.id)return null;
   const previous=recordsPreviousFor(ds,rec);
   if(previous&&Number(previous.disp)===Number(rec.disp)&&Number(previous.over||0)===Number(rec.over||0))return {label:'Neutral',class:'unchanged',delta:0};
@@ -5050,12 +5050,13 @@ function recordsLevelAnnotation(ds,rec){
   }
   return null;
 }
+function recordHasMeasurement(snap){return !!snap&&['resource','exp','classExp','kills','coins'].some(key=>Number.isFinite(snap[key]));}
 function addRecordsFromSnapshots(snaps,source){
   if(!snaps||!snaps.length)return 0;
   const ds=syncActiveDataset();if(!ds)return 0;
   const now=new Date();let added=0;
   for(const snap of snaps){
-    if(!Number.isFinite(snap.resource)&&!Number.isFinite(snap.exp)&&!Number.isFinite(snap.classExp))continue;
+    if(!recordHasMeasurement(snap))continue;
     recordsCache.push({id:'r_'+now.getTime()+'_'+Math.random().toString(36).slice(2,8),ts:now.getTime(),iso:now.toISOString(),local:now.toLocaleString(),source:source||'manual',...snap});
     added++;
   }
@@ -5066,20 +5067,15 @@ function manualSaveRecords(){
   const ds=syncActiveDataset();if(!ds){alert('Create a dataset before saving a snapshot.');return;}
   if(!latestCalculatedSnapshot){alert('Click a calculator Calculate button first.');return;}
   const snapshot=latestCalculatedSnapshot;
-  if(!Number.isFinite(snapshot.resource)&&!Number.isFinite(snapshot.exp)&&!Number.isFinite(snapshot.classExp)){alert('The most recent calculation has no valid values to save.');return;}
-  const newest=ds.records.reduce((latest,record)=>!latest||record.ts>=latest.ts?record:latest,null);
-  const baselineWasNewest=!!newest&&ds.baselineId===newest.id;
-  if(newest){ds.records=ds.records.filter(record=>record.id!==newest.id);recordsCache=ds.records;}
+  if(!recordHasMeasurement(snapshot)){alert('The most recent calculation has no valid values to save.');return;}
   const now=new Date(),id='r_'+now.getTime()+'_'+Math.random().toString(36).slice(2,8);
-  const entry={id,ts:now.getTime(),iso:now.toISOString(),local:now.toLocaleString(),source:'manual',...snapshot};
-  recordsCache.push(entry);ds.records=recordsCache;
-  if(baselineWasNewest)ds.baselineId=id;
-  saveRecordsStore();renderRecordsUI();
-  alert('Saved the most recent '+snapshot.talentName+' calculation, replacing the newest snapshot in '+ds.name+'.');
+  ds.records.push({id,ts:now.getTime(),iso:now.toISOString(),local:now.toLocaleString(),source:'manual',...snapshot});
+  recordsCache=ds.records;saveRecordsStore();renderRecordsUI();
+  alert('Saved a new '+snapshot.talentName+' snapshot in '+ds.name+'. Previous snapshots were preserved.');
 }
 function filteredSortedRecords(ds){
   const q=normalizeQuery(($('recSearch')||{}).value||''),clsFilter=($('recFilterClass')||{}).value||'',sort=($('recSort')||{}).value||'newest';
-  let list=ds.records.map(r=>({...r,_class:classifyAgainstBaseline(r,recordsBaselineFor(ds,r.talentId))}));
+  let list=ds.records.map(r=>({...r,_class:classifyAgainstBaseline(r,recordsBaselineFor(ds,r.talentId,r.calculator))}));
   if(q)list=list.filter(r=>[r.talentName,r.calculator,r.local,r.resourceLabel,String(r.disp),String(r.inv),r._class.label,r._class.class].join(' ').toLowerCase().includes(q));
   if(clsFilter)list=list.filter(r=>r._class.class===clsFilter);
   list.sort((a,b)=>sort==='oldest'?a.ts-b.ts:sort==='resHigh'?(b.resource||0)-(a.resource||0):sort==='resLow'?(a.resource||0)-(b.resource||0):sort==='expHigh'?(b.exp||0)-(a.exp||0):sort==='class'?a._class.label.localeCompare(b._class.label)||b.ts-a.ts:b.ts-a.ts);
@@ -5569,6 +5565,11 @@ function calculatePowerStrikeV02(){
   psMetric('Predicted Class EXP/hr',psFormatRate(predictedExp))+
   psMetric('Predicted coins/hr',psV02FormatCoinCopper(predictedCoin))+
   '<div class="ps-result-note">PS0 is handled as an exact 1.00000000× boundary. V.0.2 is experimental; accuracy outside the tested range is not established.</div>';
+ const snapshot={talentId:'power-strike',talentName:'Power Strike',calculator:'Power Strike V.0.2',disp:level,over:0,inv:level,resource:NaN,resourceLabel:'',exp:psRatNumber(predictedExp),classExp:psRatNumber(predictedExp),kills:psRatNumber(predictedKills),coins:Number(predictedCoin),coinsExact:String(predictedCoin),modelVersion:'V.0.2',inputs:{investedPoints:level,referenceKills:psRatNumber(kills),referenceClassExp:psRatNumber(exp),referenceCoins:String(baseCoin),multiplier}};
+ latestCalculatedSnapshot={...snapshot};
+ const added=addRecordsFromSnapshots([snapshot],'calculate');
+ const note=document.createElement('div');note.className='ps-result-note';note.textContent=added?'Saved this Power Strike V.0.2 prediction as a new Records snapshot.':'Could not save this Power Strike snapshot to Records.';
+ $('psV02Result').appendChild(note);
 }
 function psEstimateLevelFromRatio(ratio,referenceLevel){
  const base=psV02Multiplier(referenceLevel);
