@@ -138,3 +138,12 @@ This log begins with the new graph implementation. It intentionally excludes all
 - Kept all Y-axis tick labels right-aligned with `text-anchor="end"`, so full tick values extend leftward from their anchor within the increased margin.
 - No graph layout structure or dynamic snapshot selection card markup was changed.
 - Verification: pending syntax checks and source review. Browser visual testing and deployed-site verification have not been performed.
+
+
+### Blunder Hills mob Library cleanup and secret slayer badges
+- Rewrote the General Info text for all ten current Blunder Hills mobs to be brief and explicitly identify each mob's Card drop. Removed the previous “associated with” phrasing from each mob's description and practical summary.
+- Updated each mob's Library General Info entry to identify its Blunder Hills location and corresponding Card drop. Existing Card drop records and their ten verified sprite URLs remain unchanged.
+- Added one persistent global mob-kill counter shared by the Carousel and Library sprite interactions. Each successful mob click increments the same counter.
+- Added three one-time secret badge unlocks at 10, 50, and 100 total mob kills: Secret Slayer I, Secret Slayer II, and Secret Slayer III. Progress and awarded tiers persist in local storage.
+- Updated click-to-kill animation handling to strip the GIF's Netscape looping extension, allowing one play-through. The completed death pose remains visible for 1.5 seconds, fades out over 0.75 seconds, then the static mob sprite returns with a 1-second fade-in.
+- Verification: all five non-empty inline JavaScript blocks passed syntax parsing. Source checks confirmed all ten mob descriptions and practical summaries meet the brief format, and the badge thresholds and animation timing are present. Browser interaction and visual timing have not yet been tested.
