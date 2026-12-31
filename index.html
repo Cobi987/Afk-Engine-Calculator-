@@ -395,6 +395,7 @@ button.action:focus-visible{outline:3px solid #ffe18a;outline-offset:4px}
 /* Power Strike bidirectional coin calculator */
 .talent-calculator-host #powerStrikeCalc{grid-column:1/-1;width:100%;max-width:100%;min-width:0}.talent-calculator-host:has(#powerStrikeCalc){grid-template-columns:minmax(0,1fr)}
 .ps-guide{margin:0 0 14px}.ps-guide ol{margin:8px 0 4px;padding-left:22px;color:#d6e2ef}.ps-guide li{margin:5px 0}.ps-mode-tabs{display:flex;gap:9px;flex-wrap:wrap;margin:14px 0}.ps-mode-tabs button{flex:1 1 220px;border:1px solid #526c83;border-radius:9px;background:#182638;color:#dce9f5;padding:12px;font:700 14px system-ui;cursor:pointer}.ps-mode-tabs button.active{border-color:#8ed5ff;background:#25435b;color:#fff;box-shadow:0 0 0 2px #8ed5ff22}.ps-coin-set{margin-top:14px;padding:12px;border:1px solid #344155;border-radius:12px;background:#111a27}.ps-coin-set h3{font-size:14px;margin:0 0 8px;color:#a9dcf6}.ps-coin-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.ps-coin-row{display:grid;grid-template-columns:36px minmax(0,1fr) minmax(0,1fr);gap:7px;align-items:end;padding:8px;background:#172333;border:1px solid #2e4055;border-radius:8px;min-width:0}.ps-coin-row img{width:32px;height:32px;object-fit:contain;image-rendering:pixelated;align-self:center}.ps-coin-row img[hidden]{display:block;visibility:hidden}.ps-coin-row label{font-size:11px;margin:0 0 4px}.ps-coin-row select,.ps-coin-row input{padding:8px 7px;font-size:12px;min-width:0}.ps-coin-set .muted{margin-top:7px}.ps-coin-set [data-ps-coin-error]:empty{display:none}.ps-coin-chips{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.ps-coin-chip{display:inline-flex;align-items:center;gap:5px;padding:5px 8px;border:1px solid #40556c;border-radius:8px;background:#172333;font-size:13px}.ps-coin-chip img{width:24px;height:24px;object-fit:contain;image-rendering:pixelated}.ps-coin-guide-trigger{margin:0 0 10px}.ps-coin-dialog{width:min(720px,calc(100% - 28px));max-height:min(82vh,760px);padding:18px;border:3px solid #526c83;border-radius:5px;background:#111a27;color:#edf2fa;box-shadow:0 8px 0 #08121e,0 18px 55px #000b}.ps-coin-dialog::backdrop{background:#050a12cc;backdrop-filter:blur(3px)}.ps-coin-dialog-head{display:flex;align-items:center;justify-content:space-between;gap:12px}.ps-coin-dialog-head h2{margin:0;color:#a9dcf6;font-size:16px}.ps-coin-dialog .sub{margin:8px 0 14px}.ps-coin-sprite-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px}.ps-coin-sprite-item{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-width:0;min-height:88px;padding:8px 4px;border:2px solid #344d64;background:#172638;box-shadow:0 3px 0 #08121e;border-radius:3px;text-align:center;font-size:11px}.ps-coin-sprite-item img{width:42px;height:42px;object-fit:contain;image-rendering:pixelated}.ps-coin-sprite-item span{overflow-wrap:anywhere}@media(max-width:520px){.ps-coin-sprite-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.ps-coin-dialog{padding:12px}}.ps-result-note{margin-top:10px;padding:9px 11px;border-radius:8px;background:#172333;color:#c7d7e7;font-size:12px}.ps-metric-value{text-align:right;min-width:0}.ps-mode-panel[hidden],[data-ps-panel][hidden]{display:none!important}@media(max-width:760px){.ps-coin-grid{grid-template-columns:1fr}.ps-coin-row{grid-template-columns:32px minmax(0,1fr) minmax(0,1fr)}}
+.hotbar-option{display:flex;align-items:center;gap:8px;margin:9px 0;color:var(--muted);font-weight:700}.hotbar-option input{width:auto;min-width:16px;accent-color:var(--accent)}
 </style>
 <script>
 window.MathJax = {tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};
@@ -747,7 +748,7 @@ button:disabled{cursor:not-allowed!important}
 <div class="grid">
 <div class="card">
 <h2>Inputs</h2><p class="sub">Branch A: continuous gathering-hit multiplier.</p>
-<div><label for="bpBaseLevel">Baseline displayed Big Pick level</label><input id="bpBaseLevel" min="0" step="1" type="number" placeholder="Enter measured baseline level"/></div>
+<div><label for="bpBaseLevel">Baseline displayed Big Pick level</label><input id="bpBaseLevel" min="0" step="1" type="number" placeholder="Enter measured baseline level"/></div><label class="hotbar-option"><input id="bpHotbarEquipped" type="checkbox" checked/> Equipped on hotbar</label>
 <div class="row"><div class="overlevel-field"><label for="bpOver">Passive overlevels (effective floor)</label><input id="bpOver" min="0" type="number"/><details class="overlevel-help"><summary aria-label="How to find passive overlevels" title="How to find passive overlevels">?</summary><div class="overlevel-help-pop">Passive overlevels are talent levels granted by bonuses, not points you invest directly. To find them quickly, reset Big Pick, then invest exactly 1 point. If it is already level 0, just invest 1 point. Read its displayed level and subtract 1. The result is your passive overlevels.</div></details></div><div><label for="bpDisp"><img class="target-sprite" alt="" src="https://idleontoolbox.com/data/VaultUpg4.png"/> Target displayed Big Pick level</label><input id="bpDisp" min="0" step="1" type="number"/></div></div>
 <div class="row"><div><label>Baseline EXP/hr</label><input id="bpExp" inputmode="decimal" min="0" step="any" type="text"/></div><div><label>EXP unit</label><select id="bpExpUnit"><option value="1">Raw number / scientific input</option><option value="K">Thousand (K)</option><option value="M">Million (M)</option><option value="B">Billion (B)</option><option value="T">Trillion (T)</option><option value="Q">Quadrillion (Q)</option><option value="QQ">Quintillion (QQ)</option><option value="QQQ">Sextillion (QQQ)</option></select></div></div>
 <div class="baseline-status"><span class="baseline-flag" id="bpBaselineFlag" hidden>BASELINE MATCH</span></div>
@@ -763,7 +764,7 @@ button:disabled{cursor:not-allowed!important}
 <h2 class="section-title panel-heading"><img alt="Worming Undercover talent icon" class="talent-icon" decoding="async" loading="lazy" src="https://idleontoolbox.com/data/UISkillIcon115.png"/>Fishing · Worming Undercover</h2>
 <div class="grid">
 <div class="card"><h2>Inputs</h2><p class="sub">Branch A: same fitted continuous function as Big Pick.</p>
-<div><label for="wuBaseLevel">Baseline displayed Worming Undercover level</label><input id="wuBaseLevel" min="0" step="1" type="number" placeholder="Enter measured baseline level"/></div>
+<div><label for="wuBaseLevel">Baseline displayed Worming Undercover level</label><input id="wuBaseLevel" min="0" step="1" type="number" placeholder="Enter measured baseline level"/></div><label class="hotbar-option"><input id="wuHotbarEquipped" type="checkbox" checked/> Equipped on hotbar</label>
 <div class="row"><div class="overlevel-field"><label for="wuOver">Passive overlevels (effective floor)</label><input id="wuOver" min="0" type="number"/><details class="overlevel-help"><summary aria-label="How to find passive overlevels" title="How to find passive overlevels">?</summary><div class="overlevel-help-pop">Passive overlevels are talent levels granted by bonuses, not points you invest directly. To find them quickly, reset Worming Undercover, then invest exactly 1 point. If it is already level 0, just invest 1 point. Read its displayed level and subtract 1. The result is your passive overlevels.</div></details></div><div><label for="wuDisp"><img class="target-sprite" alt="" src="https://idleontoolbox.com/data/VaultUpg4.png"/> Target displayed Worming Undercover level</label><input id="wuDisp" min="0" step="1" type="number"/></div></div>
 <div class="row"><div><label>Baseline EXP/hr</label><input id="wuExp" inputmode="decimal" min="0" step="any" type="text"/></div><div><label>EXP unit</label><select id="wuExpUnit"><option value="1">Raw number / scientific input</option><option value="K">Thousand (K)</option><option value="M">Million (M)</option><option value="B">Billion (B)</option><option value="T">Trillion (T)</option><option value="Q">Quadrillion (Q)</option><option value="QQ">Quintillion (QQ)</option><option value="QQQ">Sextillion (QQQ)</option></select></div></div>
 <div class="baseline-status"><span class="baseline-flag" id="wuBaselineFlag" hidden>BASELINE MATCH</span></div>
@@ -792,7 +793,7 @@ button:disabled{cursor:not-allowed!important}
 
 </section>
 <section class="calc" id="powerStrikeCalc">
-<h2 class="section-title panel-heading"><img alt="Power Strike talent icon" class="talent-icon" decoding="async" loading="lazy" src="https://idleontoolbox.com/data/UISkillIcon90.png"/>Warrior · Power Strike <span class="pill">V.0.2 + V.06 · EXPERIMENTAL</span></h2>
+<h2 class="section-title panel-heading"><img alt="Power Strike talent icon" class="talent-icon" decoding="async" loading="lazy" src="https://idleontoolbox.com/data/UISkillIcon90.png"/>Warrior · Power Strike <span class="pill">V.0.2 + V.06 · EXPERIMENTAL</span></h2><label class="hotbar-option"><input id="psHotbarEquipped" type="checkbox" checked/> Equipped on hotbar</label>
 <div class="card ps-guide"><h2>Quick guide</h2><p class="sub">Use two AFK readings taken at different Power Strike levels, with the rest of your setup unchanged.</p><ol><li><b>Coins → Kills + EXP:</b> enter both coin readings and the starting kills/hr and EXP/hr.</li><li><b>Kills + EXP → Coins:</b> enter both kills/hr and EXP/hr readings, plus the starting coin reading.</li><li>Choose the highest denomination first. Each following row offers only the next lower denomination; stop whenever your reading has no more tiers.</li></ol><p class="muted">The two V.06 modes remain ratio-based. After a successful calculation, the optional inverse predictor uses V.0.2 to estimate the comparison reading's invested Power Strike level and AFK gains. These models remain experimental, not an official V1 formula.</p></div>
 
 <div class="card" id="psV02ForwardCard" style="margin:14px 0">
@@ -971,10 +972,10 @@ function branchAValues(prefix,level){
  if(!Number.isInteger(level)||!Number.isFinite(overValue)||!Number.isInteger(baseLevel)||baseLevel<0)return null;
  const over=Math.floor(overValue),raw=level-over,baseRaw=baseLevel-over;
  if(raw<0||baseRaw<0)return null;
- const f=F(raw),baseF=F(baseRaw),g=aosFactor(),mult=(f/baseF)*g;
+ const f=F(raw),baseF=F(baseRaw),g=aosFactor(),hotbarEquipped=$(prefix+'HotbarEquipped')?.checked!==false,talentRatio=hotbarEquipped?f/baseF:1,mult=talentRatio*g;
  const exp=num(prefix+'Exp')*units[$(prefix+'ExpUnit').value]*mult;
  const resource=num(prefix+(prefix==='bp'?'Ore':'Catch'))*mult;
- return {raw,baseRaw,f,baseF,g,mult,exp,resource};
+ return {raw,baseRaw,f,baseF,g,hotbarEquipped,talentRatio,mult,exp,resource};
 }
 function logQuantity(level,qb){const active=level>0,t=active?14+1.86*level:0;return {t,q:active?Math.floor(qb*(1+t/100)):Math.floor(qb)};}
 function logValues(level){
@@ -996,7 +997,7 @@ function renderBaselineTarget(key){
   const baselineTalentBonus=v.baseF,baselineAos=aos(),baselineCombined=combineMultipliers(baselineTalentBonus,baselineAos);
   const targetTalentBonus=v.f,targetAos=aos(),targetCombined=combineMultipliers(targetTalentBonus,targetAos);
   const baselineRows=[['Raw invested points',fmt(v.baseRaw,0)],['Absolute talent bonus',baselineTalentBonus.toFixed(8)+'×'],['AoS factor',baselineAos.toFixed(6)+'×'],['Combined multiplier',baselineCombined.toFixed(8)+'×'],['EXP/hr',fmt(expInput*unit,4)],[resourceLabel,fmt(resourceInput,2)]];
-  const targetRows=[['Raw invested points',fmt(v.raw,0)],['Absolute talent bonus',targetTalentBonus.toFixed(8)+'×'],['AoS factor',targetAos.toFixed(6)+'×'],['Combined multiplier',targetCombined.toFixed(8)+'×'],['EXP/hr',fmt(v.exp,4)],[resourceLabel,fmt(v.resource,2)]];
+  const targetRows=[['Raw invested points',fmt(v.raw,0)],['Equipped on hotbar',v.hotbarEquipped?'Yes':'No'],['Absolute talent bonus',targetTalentBonus.toFixed(8)+'×'],['Talent ratio vs baseline',v.talentRatio.toFixed(8)+'×'],['AoS factor',targetAos.toFixed(6)+'×'],['Combined multiplier',v.mult.toFixed(8)+'×'],['EXP/hr',fmt(v.exp,4)],[resourceLabel,fmt(v.resource,2)]];
   host.innerHTML=comparisonSide('BASELINE',baselineRows)+'<div class="baseline-target-arrow" aria-hidden="true">➜</div>'+comparisonSide('TARGET',targetRows);
  }else{
   const baseLevel=num('lolBaseLevel'),level=num('lolDisp'),qb=num('qbase'),baseLogs=num('lolLogs'),baseExp=num('lolExp')*units[$('lolExpUnit').value],v=logValues(level);
@@ -1017,7 +1018,7 @@ function renderPostBranchA(key,prefix,resultId,levelId){
  const values=branchAValues(prefix,level);
  if(!values){host.innerHTML='<span class="bad">Displayed level is below the entered passive-overlevel floor. Check the inputs.</span>';return;}
  const label=prefix==='bp'?'ores':'catches';
- host.innerHTML=metric('Target raw invested points',fmt(values.raw,0))+metric('Baseline raw invested points',fmt(values.baseRaw,0))+metric('Absolute talent bonus',values.f.toFixed(8)+'×')+metric('AoS factor',aos().toFixed(6)+'×')+metric('Combined multiplier',combineMultipliers(values.f,aos()).toFixed(8)+'×')+metric('Predicted EXP/hr',fmt(values.exp,4))+metric('Predicted '+label+'/hr',fmt(values.resource,2))+(level===num(prefix+'BaseLevel')&&differsFromInitial(key,[values.exp,values.resource])?baselineWarning(key):'');
+ host.innerHTML=metric('Target raw invested points',fmt(values.raw,0))+metric('Baseline raw invested points',fmt(values.baseRaw,0))+metric('Equipped on hotbar',values.hotbarEquipped?'Yes':'No')+metric('Absolute talent bonus',values.f.toFixed(8)+'×')+metric('Talent ratio vs baseline',values.talentRatio.toFixed(8)+'×')+metric('AoS factor',aos().toFixed(6)+'×')+metric('Combined multiplier',values.mult.toFixed(8)+'×')+metric('Predicted EXP/hr',fmt(values.exp,4))+metric('Predicted '+label+'/hr',fmt(values.resource,2))+(level===num(prefix+'BaseLevel')&&differsFromInitial(key,[values.exp,values.resource])?baselineWarning(key):'');
 }
 function renderPostLoL(){
  const input=$('lolPostLevel'),host=$('lolPostResult');if(!input||!host)return;
@@ -4947,7 +4948,7 @@ function capturePostBaselineA(prefix){
   const level=Number(input.value);if(!Number.isInteger(level)||level<0)return null;
   if(![prefix+'BaseLevel',prefix+'Exp',prefix+(prefix==='bp'?'Ore':'Catch')].every(id=>Number.isFinite(num(id)))||!Number.isFinite(num(prefix+'Over')))return null;
   const v=branchAValues(prefix,level);if(!v)return null;
-  return {level,baselineLevel:num(prefix+'BaseLevel'),raw:v.raw,baselineRaw:v.baseRaw,multiplier:combineMultipliers(v.f,aos()),exp:v.exp,resource:v.resource,resourceLabel:prefix==='bp'?'ores/hr':'catches/hr'};
+  return {level,baselineLevel:num(prefix+'BaseLevel'),raw:v.raw,baselineRaw:v.baseRaw,multiplier:v.mult,hotbarEquipped:v.hotbarEquipped,exp:v.exp,resource:v.resource,resourceLabel:prefix==='bp'?'ores/hr':'catches/hr'};
 }
 function capturePostBaselineLoL(){
   const input=$('lolPostLevel');if(!input||input.value.trim()==='')return null;
@@ -4967,7 +4968,7 @@ function savePostBaselineSnapshot(talentId,talentName,calculator,capture,statusI
   if(!result){if(status)status.textContent='Enter a valid Calc 2 level and complete the calculator inputs first.';return;}
   const isLogs=talentId==='log-on-logs';
   const resource=isLogs?result.logs:result.resource;
-  const snapshot={talentId,talentName,calculator,disp:result.level,over:isLogs?0:Math.floor(num(prefix+'Over')),inv:result.raw,baselineDisp:result.baselineLevel,baselineInv:isLogs?result.baselineLevel:result.baselineRaw,resource,resourceLabel,exp:result.exp,inputs:isLogs?{lolPostLevel:result.level,lolBaseLevel:result.baselineLevel,qbase:num('qbase'),lolLogs:num('lolLogs'),lolExp:num('lolExp')}:{[prefix+'PostLevel']:result.level,[prefix+'BaseLevel']:result.baselineLevel,[prefix+'Over']:num(prefix+'Over'),[prefix+'Exp']:num(prefix+'Exp'),[prefix+(prefix==='bp'?'Ore':'Catch')]:num(prefix+(prefix==='bp'?'Ore':'Catch')),aos:num('aos')}};
+  const snapshot={talentId,talentName,calculator,disp:result.level,over:isLogs?0:Math.floor(num(prefix+'Over')),inv:result.raw,baselineDisp:result.baselineLevel,baselineInv:isLogs?result.baselineLevel:result.baselineRaw,resource,resourceLabel,exp:result.exp,hotbarEquipped:isLogs?undefined:result.hotbarEquipped,inputs:isLogs?{lolPostLevel:result.level,lolBaseLevel:result.baselineLevel,qbase:num('qbase'),lolLogs:num('lolLogs'),lolExp:num('lolExp')}:{[prefix+'PostLevel']:result.level,[prefix+'BaseLevel']:result.baselineLevel,[prefix+'Over']:num(prefix+'Over'),[prefix+'Exp']:num(prefix+'Exp'),[prefix+(prefix==='bp'?'Ore':'Catch')]:num(prefix+(prefix==='bp'?'Ore':'Catch')),aos:num('aos'),hotbarEquipped:result.hotbarEquipped}};
   if(isLogs){snapshot.quantity=result.quantity;snapshot.baselineQuantity=result.baselineQuantity;snapshot.tooltip=result.tooltip;}
   latestCalculatedSnapshot={...snapshot};
   const added=addRecordsFromSnapshots([snapshot],'calculate');
@@ -5013,11 +5014,11 @@ function captureCalculatorSnapshot(){
   }
   if(Number.isFinite(num('bpBaseLevel'))){
     const baseDisp=num('bpBaseLevel'),over=Math.floor(num('bpOver')),v=branchAValues('bp',baseDisp);
-    if(v)snapshots.push({talentId:'big-pick',talentName:'Big Pick',calculator:'Mining',disp:baseDisp,over,inv:v.raw,baselineDisp:baseDisp,baselineInv:v.baseRaw,resource:v.resource,resourceLabel:'ores/hr',exp:v.exp,aos:Number.isFinite(num('aos'))?num('aos'):0 ,inputs:{bpBaseLevel:baseDisp,bpOver:num('bpOver'),bpExp:num('bpExp'),bpOre:num('bpOre'),aos:num('aos')}});
+    if(v)snapshots.push({talentId:'big-pick',talentName:'Big Pick',calculator:'Mining',disp:baseDisp,over,inv:v.raw,baselineDisp:baseDisp,baselineInv:v.baseRaw,resource:v.resource,resourceLabel:'ores/hr',exp:v.exp,aos:Number.isFinite(num('aos'))?num('aos'):0,hotbarEquipped:v.hotbarEquipped,inputs:{bpBaseLevel:baseDisp,bpOver:num('bpOver'),bpExp:num('bpExp'),bpOre:num('bpOre'),aos:num('aos'),hotbarEquipped:v.hotbarEquipped}});
   }
   if(Number.isFinite(num('wuBaseLevel'))){
     const baseDisp=num('wuBaseLevel'),over=Math.floor(num('wuOver')),v=branchAValues('wu',baseDisp);
-    if(v)snapshots.push({talentId:'worming-undercover',talentName:'Worming Undercover',calculator:'Fishing',disp:baseDisp,over,inv:v.raw,baselineDisp:baseDisp,baselineInv:v.baseRaw,resource:v.resource,resourceLabel:'catches/hr',exp:v.exp,aos:Number.isFinite(num('aos'))?num('aos'):0 ,inputs:{wuBaseLevel:baseDisp,wuOver:num('wuOver'),wuExp:num('wuExp'),wuCatch:num('wuCatch'),aos:num('aos')}});
+    if(v)snapshots.push({talentId:'worming-undercover',talentName:'Worming Undercover',calculator:'Fishing',disp:baseDisp,over,inv:v.raw,baselineDisp:baseDisp,baselineInv:v.baseRaw,resource:v.resource,resourceLabel:'catches/hr',exp:v.exp,aos:Number.isFinite(num('aos'))?num('aos'):0,hotbarEquipped:v.hotbarEquipped,inputs:{wuBaseLevel:baseDisp,wuOver:num('wuOver'),wuExp:num('wuExp'),wuCatch:num('wuCatch'),aos:num('aos'),hotbarEquipped:v.hotbarEquipped}});
   }
   if(Number.isFinite(num('lolBaseLevel'))){
     const disp=num('lolBaseLevel'),inv=disp,qb=Number.isFinite(num('qbase'))?num('qbase'):NaN,baseDisp=disp,v=logValues(disp);
@@ -5167,7 +5168,7 @@ function renderDatasetChart(ds){
  legend+='<span class="records-chart-legend-item">🟢 Surplus</span><span class="records-chart-legend-item">🔴 Deficit</span><span class="records-chart-legend-item">⚪ No change</span>';
  host.dataset.selectedTypes=selected.filter(k=>series.some(s=>s.metric===k)).join(',');
  host.dataset.chartMode=mode;host.innerHTML=controls+'<div class="records-chart-scroll"><div class="records-chart-legend">'+legend+'</div><svg style="width:100%;max-width:100%;height:auto" viewBox="0 0 '+W+' '+H+'" role="group" aria-label="Responsive indexed chart; each metric series connects its actual snapshots">'+grid+axes+svg+'</svg></div>';
- function show(i){const z=flat[i];if(!z)return;const {s,p}=z;detail.innerHTML='<div class="records-chart-detail-metric">'+recordsMetricIcon(s.metric,34)+'<strong>'+escapeHtml(s.label)+'</strong></div>'+recordsIdentityMarkup(s.talentId,s.talentName,s.calculator)+'<br>'+escapeHtml(new Date(p.rec.ts).toLocaleString())+'<br>Value: <strong>'+formatNumRec(p.value)+'</strong><br>Change from previous comparable snapshot: <strong>'+(p.delta>0?'+':'')+formatNumRec(p.delta)+'</strong><br>Status: <strong>'+escapeHtml(p.status)+'</strong><br>Index (first snapshot = 100): '+p.index.toFixed(2);}
+ function show(i){const z=flat[i];if(!z)return;const {s,p}=z;detail.innerHTML='<div class="records-chart-detail-metric">'+recordsMetricIcon(s.metric,34)+'<strong>'+escapeHtml(s.label)+'</strong></div>'+recordsIdentityMarkup(s.talentId,s.talentName,s.calculator)+'<br>'+escapeHtml(new Date(p.rec.ts).toLocaleString())+'<br>Value: <strong>'+formatNumRec(p.value)+'</strong><br>Change from previous comparable snapshot: <strong>'+(p.delta>0?'+':'')+formatNumRec(p.delta)+'</strong><br>Status: <strong>'+escapeHtml(p.status)+'</strong>'+(p.rec.hotbarEquipped!==undefined?'<br>Equipped on hotbar: <strong>'+(p.rec.hotbarEquipped?'Yes':'No')+'</strong>':'')+'<br>Index (first snapshot = 100): '+p.index.toFixed(2);}
  function wire(){host.querySelectorAll('[data-series-type]').forEach(el=>el.addEventListener('change',()=>{host.dataset.selectedTypes=[...host.querySelectorAll('[data-series-type]:checked')].map(x=>x.dataset.seriesType).join(',');renderDatasetChart(ds);}));host.querySelectorAll('[data-chart-mode]').forEach(el=>el.addEventListener('click',()=>{host.dataset.chartMode=el.dataset.chartMode;renderDatasetChart(ds);}));host.querySelectorAll('[data-chart-point]').forEach(el=>{el.addEventListener('click',()=>show(Number(el.dataset.chartPoint)));el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();show(Number(el.dataset.chartPoint));}});});}
  wire();show(flat.length-1);
 }
@@ -5186,7 +5187,8 @@ function renderDatasetTable(ds){
     const history=getPostBaselineHistory(r);const post=history.length?'<div class="rec-diff">'+history.map((p,i)=>'Post-baseline #'+(i+1)+' · Lv '+escapeHtml(p.level)+(Number.isFinite(p.resource)?' · '+formatNumRec(p.resource)+' '+escapeHtml(p.resourceLabel||'resource/hr'):'')+(Number.isFinite(p.logs)?' · '+formatNumRec(p.logs)+' logs/hr':'')+(Number.isFinite(p.exp)?' · '+formatNumRec(p.exp)+' EXP/hr':'')).join('<br>')+'</div>':'';
     const levelNote=recordsLevelAnnotation(ds,r),levelText='Disp = '+(Number.isFinite(r.disp)?formatNumRec(r.disp):'—')+' • Olvl = '+(Number.isFinite(r.over)?formatNumRec(r.over):'0');
       const levelNoteText=levelNote?' <span class="rec-class '+levelNote.class+'">('+levelNote.label+(levelNote.delta>0?' +'+formatNumRec(levelNote.delta)+' levels':levelNote.delta<0?' '+formatNumRec(levelNote.delta)+' levels':'')+')</span>':'';
-     return '<tr><td><input type="checkbox" class="rec-check" data-dsid="'+escapeHtml(ds.id)+'" data-rid="'+escapeHtml(r.id)+'"></td><td>'+escapeHtml(r.local||new Date(r.ts).toLocaleString())+'<div class="rec-diff">'+escapeHtml((r.source||'')+(r.modelVersion?' · '+r.modelVersion:''))+'</div></td><td>'+recordsIdentityMarkup(r.talentId,r.talentName,r.calculator)+'</td><td>'+escapeHtml(levelText)+levelNoteText+'<div class="rec-diff">Inv '+(Number.isFinite(r.inv)?r.inv.toFixed(0):'—')+'</div>'+post+'</td><td>'+formatNumRec(r.resource)+' '+escapeHtml(r.resourceLabel||'')+rd+'</td><td>'+formatNumRec(r.exp)+ed+'</td><td>'+formatNumRec(r.classExp)+ced+'</td><td>'+formatNumRec(r.kills)+'</td><td>'+formatNumRec(r.coins)+'</td><td><span class="rec-class '+cls+'">'+label+'</span></td><td><button type="button" class="rec-btn rec-del-one" data-dsid="'+escapeHtml(ds.id)+'" data-rid="'+escapeHtml(r.id)+'">✕</button></td></tr>';
+    const hotbarNote=['big-pick','worming-undercover','power-strike'].includes(r.talentId)?'<div class="rec-diff">Hotbar: '+(r.hotbarEquipped?'Equipped':'Not equipped')+'</div>':'';
+     return '<tr><td><input type="checkbox" class="rec-check" data-dsid="'+escapeHtml(ds.id)+'" data-rid="'+escapeHtml(r.id)+'"></td><td>'+escapeHtml(r.local||new Date(r.ts).toLocaleString())+'<div class="rec-diff">'+escapeHtml((r.source||'')+(r.modelVersion?' · '+r.modelVersion:''))+'</div></td><td>'+recordsIdentityMarkup(r.talentId,r.talentName,r.calculator)+'</td><td>'+escapeHtml(levelText)+levelNoteText+'<div class="rec-diff">Inv '+(Number.isFinite(r.inv)?r.inv.toFixed(0):'—')+'</div>'+hotbarNote+post+'</td><td>'+formatNumRec(r.resource)+' '+escapeHtml(r.resourceLabel||'')+rd+'</td><td>'+formatNumRec(r.exp)+ed+'</td><td>'+formatNumRec(r.classExp)+ced+'</td><td>'+formatNumRec(r.kills)+'</td><td>'+formatNumRec(r.coins)+'</td><td><span class="rec-class '+cls+'">'+label+'</span></td><td><button type="button" class="rec-btn rec-del-one" data-dsid="'+escapeHtml(ds.id)+'" data-rid="'+escapeHtml(r.id)+'">✕</button></td></tr>';
   }).join('');
   tbody.querySelectorAll('.rec-del-one').forEach(btn=>btn.onclick=()=>{
     if(!confirm('Delete this snapshot?'))return;
@@ -5572,17 +5574,20 @@ function psValidateCoinInputs(prefixes){
 }
 
 const PS_V02={a:1.84268549,b:0.72878165,k:0.01357314};
+const PS_HOTBAR_INITIAL=497727/447883;
+const PS_V02_LEVEL_ONE_RAW=PS_V02.a-PS_V02.b;
 let psLastComparison=null;
 function psV02Multiplier(level){
  const L=Math.max(0,Math.floor(Number(level)));
  if(L===0)return 1;
- return PS_V02.a-PS_V02.b*Math.exp(-PS_V02.k*(L-1));
+ const raw=PS_V02.a-PS_V02.b*Math.exp(-PS_V02.k*(L-1));
+ return PS_HOTBAR_INITIAL*raw/PS_V02_LEVEL_ONE_RAW;
 }
 function psV02InvertMultiplier(multiplier){
- const m=Number(multiplier);
- if(!Number.isFinite(m)||m<1-1e-10||m>=PS_V02.a)return null;
- if(Math.abs(m-1)<1e-10)return 0;
- const x=(PS_V02.a-m)/PS_V02.b;
+ const m=Number(multiplier),rawMultiplier=m*PS_V02_LEVEL_ONE_RAW/PS_HOTBAR_INITIAL;
+ if(!Number.isFinite(m)||!Number.isFinite(rawMultiplier)||rawMultiplier<1-1e-10||rawMultiplier>=PS_V02.a)return null;
+ if(Math.abs(rawMultiplier-1)<1e-10)return 0;
+ const x=(PS_V02.a-rawMultiplier)/PS_V02.b;
  if(!(x>0&&x<=1))return null;
  return 1-Math.log(x)/PS_V02.k;
 }
@@ -5598,17 +5603,18 @@ function calculatePowerStrikeV02(){
  if(level===null||level<0||!kills||!exp||coinSet.error){
   $('psV02Result').innerHTML='<span class="bad">Enter a whole-number invested level (0 or higher) and positive reference Kills/hr, Class EXP/hr, and a valid reference coin reading.</span>';return;
  }
- const multiplier=psV02Multiplier(level);
+ const hotbarEquipped=$('psHotbarEquipped')?.checked!==false;
+ const multiplier=hotbarEquipped?psV02Multiplier(level):1;
  const predictedKills=psScaleRate(kills,BigInt(Math.round(multiplier*1e12)),1000000000000n);
  const predictedExp=psScaleRate(exp,BigInt(Math.round(multiplier*1e12)),1000000000000n);
  const baseCoin=coinSet.total;
  const predictedCoin=(baseCoin*BigInt(Math.round(multiplier*1e12))+500000000000n)/1000000000000n;
- $('psV02Result').innerHTML=psMetric('V.0.2 multiplier',multiplier.toFixed(8)+'×')+
+ $('psV02Result').innerHTML=psMetric('Equipped on hotbar',hotbarEquipped?'Yes':'No')+psMetric('V.0.2 multiplier',multiplier.toFixed(8)+'×')+
   psMetric('Predicted Kills/hr',psFormatRate(predictedKills))+
   psMetric('Predicted Class EXP/hr',psFormatClassExpRate(predictedExp))+
   psMetric('Predicted coins/hr',psV02FormatCoinCopper(predictedCoin))+
   '<div class="ps-result-note">PS0 is handled as an exact 1.00000000× boundary. V.0.2 is experimental; accuracy outside the tested range is not established.</div>';
- const snapshot={talentId:'power-strike',talentName:'Power Strike',calculator:'Power Strike V.0.2',disp:level,over:0,inv:level,resource:NaN,resourceLabel:'',exp:NaN,classExp:psRatNumber(predictedExp),kills:psRatNumber(predictedKills),coins:Number(predictedCoin),coinsExact:String(predictedCoin),modelVersion:'V.0.2',inputs:{investedPoints:level,referenceKills:psRatNumber(kills),referenceClassExp:psRatNumber(exp),referenceCoins:String(baseCoin),multiplier}};
+ const snapshot={talentId:'power-strike',talentName:'Power Strike',calculator:'Power Strike V.0.2',disp:level,over:0,inv:level,resource:NaN,resourceLabel:'',exp:NaN,classExp:psRatNumber(predictedExp),kills:psRatNumber(predictedKills),coins:Number(predictedCoin),coinsExact:String(predictedCoin),modelVersion:'V.0.2',hotbarEquipped,inputs:{investedPoints:level,referenceKills:psRatNumber(kills),referenceClassExp:psRatNumber(exp),referenceCoins:String(baseCoin),multiplier,hotbarEquipped}};
  latestCalculatedSnapshot={...snapshot};
  const added=addRecordsFromSnapshots([snapshot],'calculate');
  const note=document.createElement('div');note.className='ps-result-note';note.textContent=added?'Saved this Power Strike V.0.2 prediction as a new Records snapshot.':'Could not save this Power Strike snapshot to Records.';
@@ -5628,6 +5634,7 @@ function psUpdateInversePredictor(){
   $('psInverseResult').innerHTML='<span class="bad">Enter valid whole-number reference invested points and passive overlevels.</span>';
   $('psInverseGains').innerHTML='';return;
  }
+ if($('psHotbarEquipped')?.checked===false){$('psInverseResult').innerHTML='<span class="muted">Power Strike is marked as not equipped on the hotbar. Its talent level cannot be inferred from this AFK comparison using the equipped-talent model.</span>'; $('psInverseGains').innerHTML='';return;}
  const d=psLastComparison, candidates=[];
  const add=(label,ratio)=>{const level=psEstimateLevelFromRatio(ratio,refLevel);candidates.push({label,ratio,level});};
  if(d.mode==='coins'){add('Coin-derived (also used for predicted Kills and EXP)',d.rC);}
@@ -5715,6 +5722,7 @@ function initPowerStrikeCalculator(){
  $('psCloseCoinGuide').addEventListener('click',()=>coinDialog.close());
  coinDialog.addEventListener('click',event=>{if(event.target===coinDialog)coinDialog.close();});
  $('psCalculate').addEventListener('click',calculatePowerStrike);
+ $('psHotbarEquipped')?.addEventListener('change',()=>{if(psLastComparison)psUpdateInversePredictor();});
 }
 initPowerStrikeCalculator();
 
