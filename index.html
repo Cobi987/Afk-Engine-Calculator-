@@ -854,8 +854,9 @@ button:disabled{cursor:not-allowed!important}
 <p class="sub">Estimate the comparison reading's invested Power Strike level from the observed AFK-output ratios. The reference level is context for the first reading; the target level is inferred, not entered.</p>
 <div class="row">
 <div><label for="psPredictReferenceLevel">Reference reading's invested PS points</label><input id="psPredictReferenceLevel" type="number" min="0" step="1" value="0"/></div>
-<div><label>Model</label><input value="V.0.2 · saturating exponential" readonly/></div>
+<div><label for="psPredictPassiveOverlevels">Passive overlevels</label><input id="psPredictPassiveOverlevels" type="number" min="0" step="1" value="0"/></div>
 </div>
+<p class="muted">The predictor estimates invested points. Passive overlevels are added only when showing the equivalent displayed level.</p>
 <div class="result" id="psInverseResult"><span class="muted">Calculate a V.06 comparison first.</span></div>
 <div class="result" id="psInverseGains"><span class="muted">Estimated AFK gains will appear here.</span></div>
 </details>
@@ -5594,7 +5595,7 @@ function psUpdateInversePredictor(){
  const rows=valid.map(x=>psMetric(x.label,x.level.toFixed(3)+' invested points ('+x.ratio.toFixed(9)+'×)')).join('');
  const invalidNote=invalid.length?'<div class="ps-result-note">One or more estimates fell outside the invertible V.0.2 range and were excluded from the interval.</div>':'';
  $('psInverseResult').innerHTML=psMetric('Conservative estimated invested-level range',lo+'–'+hi)+rows+
-  psMetric('Estimated displayed-level range (if passive overlevels are unchanged)',lo+'–'+hi)+
+  psMetric('Estimated displayed talent-level range',lo+Math.floor(Number($('psPredictPassiveOverlevels').value||0))+'–'+hi+Math.floor(Number($('psPredictPassiveOverlevels').value||0)))+
   '<div class="ps-result-note">The interval uses the lowest and highest valid individual estimates. It is not an average. Estimates from the same source are correlated and should not be treated as independent confirmation.</div>'+invalidNote;
  const base=d.base;
  const ratioLo=psV02Multiplier(lo)/psV02Multiplier(refLevel),ratioHi=psV02Multiplier(hi)/psV02Multiplier(refLevel);
@@ -5611,6 +5612,7 @@ function psUpdateInversePredictor(){
 function initPowerStrikeV02(){
  $('psV02Calculate')?.addEventListener('click',calculatePowerStrikeV02);
  $('psPredictReferenceLevel')?.addEventListener('input',psUpdateInversePredictor);
+ $('psPredictPassiveOverlevels')?.addEventListener('input',psUpdateInversePredictor);
 }
 initPowerStrikeV02();
 
@@ -5766,7 +5768,7 @@ const Bn=String.raw`<h3>Variable definitions</h3>
 <h3>Interpretation and boundaries</h3>
 <ul><li>Raw investment controls activation; displayed level controls the tooltip percentage once active.</li><li>At \(L_{inv}=0\), use \(\lfloor Q_{base}\rfloor\) directly.</li><li>Use floor, not round-to-nearest.</li><li>EXP/hr is invariant to Log On Logs in the tested model.</li><li>Attacks on Simmer is excluded from Branch B.</li></ul>
 <p>The model is supported by the listed Forest Tree observations. The tooltip coefficients and quantization rule are empirical conclusions from those tests, not a claim of independently inspected game source code.</p>`;
- const PS=String.raw`<div class="notice">IN PROGRESS · Experimental level-based model. This formula is documented for research and is not yet connected to the AFK calculator.</div>
+ const PS=String.raw`<div class="notice">IN PROGRESS · Experimental level-based model. V.0.2 now powers the forward Power Strike calculator and the inverse level-estimation panel. The separate V.06 comparison calculator remains available.</div>
 <h3>V.0.2 model</h3>
 <p>Power Strike is modeled as one shared scaling multiplier for Kills/hr, Class EXP/hr, and Coins/hr. The model input is raw invested Power Strike points, not the displayed talent level.</p>
 <div class="mathline">\[M(0)=1\]</div>
