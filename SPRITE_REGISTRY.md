@@ -78,6 +78,28 @@ The following URLs are assigned to classification records in `LIBRARY_CLASSIFICA
 
 - [CardsA0.png](https://idleontoolbox.com/data/CardsA0.png)
 - [Coins5.png](https://idleontoolbox.com/data/Coins5.png)
+
+### Base Drops coin denomination sprites
+
+All 15 coin denominations belong to the **Base Drops** classification. They are denominations of the single Coins drop entry (`drop-coins`), rather than 15 separate drop-item records. Each denomination has its own sprite:
+
+- Copper — [Coins1.png](https://idleontoolbox.com/data/Coins1.png)
+- Silver — [Coins2.png](https://idleontoolbox.com/data/Coins2.png)
+- Gold — [Coins3.png](https://idleontoolbox.com/data/Coins3.png)
+- Platinum — [Coins4.png](https://idleontoolbox.com/data/Coins4.png)
+- Dementia — [Coins5.png](https://idleontoolbox.com/data/Coins5.png)
+- Void — [Coins6.png](https://idleontoolbox.com/data/Coins6.png)
+- Lustre — [Coins7.png](https://idleontoolbox.com/data/Coins7.png)
+- Starfire — [Coins8.png](https://idleontoolbox.com/data/Coins8.png)
+- Dreadlo — [Coins9.png](https://idleontoolbox.com/data/Coins9.png)
+- Godshard — [Coins10.png](https://idleontoolbox.com/data/Coins10.png)
+- Sunder — [Coins11.png](https://idleontoolbox.com/data/Coins11.png)
+- Tydal — [Coins12.png](https://idleontoolbox.com/data/Coins12.png)
+- Marbiglass — [Coins13.png](https://idleontoolbox.com/data/Coins13.png)
+- Orberal — [Coins14.png](https://idleontoolbox.com/data/Coins14.png)
+- Eclipse — [Coins15.png](https://idleontoolbox.com/data/Coins15.png)
+
+The Base Drops classification sprite remains Coins5.png; the list above documents the full denomination sprite family used by the Coins drop entry.
 - [ConsoleChip0.png](https://idleontoolbox.com/data/ConsoleChip0.png)
 - [Copper.png](https://idleontoolbox.com/data/Copper.png)
 - [EquipmentShirts10.png](https://idleontoolbox.com/data/EquipmentShirts10.png)
@@ -233,7 +255,7 @@ No additional planned calculator sprites are currently catalogued in this sectio
 
 ## 7. Not included
 
-The 15-denomination coin sprite set discussed during research is not added as a confirmed website asset set. Only coin sprites already referenced in the current source are included above. Add further coin-tier URLs when exact files are verified and adopted by the site.
+The 15-denomination coin sprite family is documented under the Base Drops classification above. Its inclusion records the denomination-to-asset reference set; it does not imply that all 15 sprites are currently referenced as separate image URLs in index.html.
 
 ---
 
