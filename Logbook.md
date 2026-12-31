@@ -117,3 +117,7 @@ This log begins with the new graph implementation. It intentionally excludes all
 - The synthetic baseline geometry anchor is now inserted before chronological real points. This keeps line geometry correctly ordered even when the chosen PS0 reference is not the earliest timestamp; actual snapshots remain at their recorded positions and are the only selectable points.
 - If an unequipped PS0 snapshot is absent from that dataset/series, the graph safely falls back to its existing first-valid-snapshot baseline. No measurement is fabricated or inserted.
 - The user's recorded PS0 reference is 447,883 Kills/hr and 1,130,441 Class EXP/hr; the PS160 comparison is 762,727 Kills/hr and 1,925,099 Class EXP/hr (approximately +70.3% for both). These are reference observations, not hard-coded graph data.
+
+### Power Strike zero-level input validation fix
+- Updated the shared Power Strike whole-number input parser to accept zero as a valid non-negative whole number, including the V.0.2 invested Power Strike level input.
+- Kept the rational parser's default behavior strict: reference Kills/hr, Class EXP/hr, coin/rate readings still reject zero unless a caller explicitly opts into zero. This avoids accidentally treating empty/zero measurements as valid positive baselines.
