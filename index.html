@@ -259,6 +259,13 @@ body.in-records #navRecords{opacity:1;border-color:var(--accent);color:var(--acc
 .records-search-row{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
 .records-search-row input,.records-search-row select{padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--panel2);color:var(--text);font-family:system-ui,-apple-system,'Segoe UI',sans-serif;font-weight:700;font-size:14px}
 .records-search-row input{flex:1;min-width:140px}
+.records-chart-series-controls{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0}
+.records-chart-series-controls label{display:flex;align-items:center;gap:5px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;font-size:12px}
+.records-chart-series-controls input{accent-color:var(--accent)}
+.records-chart-legend{display:flex;flex-wrap:wrap;gap:7px 12px;margin:8px 0;font-size:11px;color:var(--muted)}
+.records-chart-legend-item{display:inline-flex;align-items:center;gap:5px}
+.records-chart-legend-swatch{width:16px;height:3px;display:inline-block;border-radius:3px}
+.records-chart svg{width:100%;height:auto;display:block;overflow:visible}
 .records-table-wrap{overflow:auto;max-height:60vh;border:1px solid var(--line);border-radius:10px}
 .records-table{width:100%;border-collapse:collapse;font-size:13px}
 .records-table th,.records-table td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
@@ -5111,35 +5118,41 @@ function renderDatasetSnapshotSummary(ds){
   }).join('');
   host.innerHTML='<h3>First vs latest snapshot</h3>'+sections;
 }
+function recordsMetricValues(rec){
+ const v=[];
+ if(Number.isFinite(rec.resource))v.push({key:'resource',label:rec.resourceLabel||'Resource/hr',value:rec.resource});
+ if(rec.talentId==='exp-converter'&&Number.isFinite(rec.exp))v.push({key:'skillExp',label:'Skill EXP/hr',value:rec.exp});
+ const ce=Number.isFinite(rec.classExp)?rec.classExp:(rec.talentId!=='exp-converter'&&Number.isFinite(rec.exp)?rec.exp:NaN);
+ if(Number.isFinite(ce))v.push({key:'classExp',label:'Class EXP/hr',value:ce});
+ if(Number.isFinite(rec.kills))v.push({key:'kills',label:'Kills/hr',value:rec.kills});
+ if(Number.isFinite(rec.coins))v.push({key:'coins',label:'Coins/hr',value:rec.coins});
+ return v;
+}
+const RECORD_METRICS=[['resource','Resource/hr'],['skillExp','Skill EXP/hr'],['classExp','Class EXP/hr'],['kills','Kills/hr'],['coins','Coins/hr']];
+const RECORD_COLORS=['#55a8ff','#b58cff','#e5a64b','#40bd91','#e879a8','#7fbdc7','#c0c56b','#ed8469'];
 function renderDatasetChart(ds){
-  const host=$('recordsChart-'+ds.id),detail=$('recordsChartDetail-'+ds.id);if(!host||!detail)return;
-  const metric=$('recChartMetric-'+ds.id)?.value||'resource';
-  const data=ds.records.filter(r=>Number.isFinite(r.ts)&&Number.isFinite(r[metric])&&r.talentId).sort((a,b)=>a.ts-b.ts);
-  const label=metric==='exp'?'EXP/hr':metric==='classExp'?'Class EXP/hr':(data[0]?.resourceLabel||'Resource/hr');
-  if(!data.length){const hasSnapshots=ds.records.length>0;host.innerHTML='<div class="records-empty records-chart-empty"><strong>'+(hasSnapshots?'No '+escapeHtml(metric==='resource'?'resource/hr':metric==='exp'?'EXP/hr':'Class EXP/hr')+' measurements in this dataset yet.':'No chart data yet.')+'</strong><p>'+(hasSnapshots?'Try another chart metric, or save a snapshot that includes this measurement.':'Save a calculator snapshot to start building this progress chart.')+'</p></div>';detail.textContent=hasSnapshots?'No saved snapshots contain a value for the selected metric.':'A chart-point summary will appear here after a snapshot is saved.';return;}
-  const measuredWidth=Math.floor(host.getBoundingClientRect().width),W=Math.max(320,measuredWidth||900),H=280,R=18,T=18,B=48;
-  const groups=new Map();
-  data.forEach(rec=>{if(!groups.has(rec.talentId))groups.set(rec.talentId,[]);groups.get(rec.talentId).push(rec);});
-  const plotted=[...groups.values()].map(records=>{records.sort((a,b)=>a.ts-b.ts);const base=records[0][metric];return records.map((rec,i)=>({rec,delta:rec[metric]-base,previous:i?records[i-1]:null}));});
-  const allDeltas=plotted.flat().map(p=>p.delta),min=Math.min(0,...allDeltas),max=Math.max(0,...allDeltas);
-  const yChars=Math.max(...[min,max].map(v=>formatChartTick(v).length)),L=Math.max(76,Math.min(150,Math.round(yChars*7+22)));
-  const innerW=Math.max(1,W-L-R),innerH=H-T-B,span=max-min||Math.max(Math.abs(data[0][metric])*.05,1),padding=span*.08,low=min-padding,high=max+padding;
-  const firstTs=Math.min(...data.map(r=>r.ts)),lastTs=Math.max(...data.map(r=>r.ts)),timeSpan=lastTs-firstTs;
-  const x=ts=>timeSpan===0?L+innerW/2:L+(ts-firstTs)/timeSpan*innerW,y=v=>T+innerH-(v-low)/(high-low||1)*innerH,neutralY=y(0);
-  const pointMap=new Map();
-  plotted.forEach(group=>group.forEach(p=>pointMap.set(p.rec.id,{x:x(p.rec.ts),y:y(p.delta),delta:p.delta})));
-  const grid=Array.from({length:5},(_,i)=>{const v=low+(high-low)*i/4,yy=y(v),neutral=Math.abs(v)<Math.abs(high-low)*.000001;return '<line x1="'+L+'" y1="'+yy.toFixed(2)+'" x2="'+(W-R)+'" y2="'+yy.toFixed(2)+'" stroke="'+(neutral?'currentColor':'#aeb4c0')+'" opacity="'+(neutral?'.7':'.25')+'" stroke-width="'+(neutral?'1.5':'1')+'"/><text x="'+(L-9)+'" y="'+(yy+4).toFixed(2)+'" text-anchor="end" fill="currentColor" opacity=".88" font-size="11">'+escapeHtml(formatChartTick(v))+'</text>';}).join('');
-  const lineSegments=plotted.map(group=>group.slice(1).map((p,i)=>{const prev=group[i],a=pointMap.get(prev.rec.id),b=pointMap.get(p.rec.id),change=p.rec[metric]-prev.rec[metric],color=change>0?'#36b56a':change<0?'#e05252':'#9aa0aa';return '<line x1="'+a.x.toFixed(2)+'" y1="'+a.y.toFixed(2)+'" x2="'+b.x.toFixed(2)+'" y2="'+b.y.toFixed(2)+'" stroke="'+color+'" stroke-width="3.2" stroke-linecap="round"><title>'+escapeHtml(p.rec.talentName+' · '+(change>0?'Increasing':change<0?'Decreasing':'Neutral'))+'</title></line>';}).join('')).join('');
-  const pointDots=data.map(r=>{const p=pointMap.get(r.id);return '<circle cx="'+p.x.toFixed(2)+'" cy="'+p.y.toFixed(2)+'" r="3.5" fill="#9aa0aa" stroke="currentColor" stroke-width=".8"/>';}).join('');
-  const hitTargets=data.map((r,i)=>{const p=pointMap.get(r.id);return '<circle tabindex="0" role="button" aria-label="'+escapeHtml(r.talentName+' '+label+' '+formatNumRec(r[metric])+'; change from its first snapshot '+formatNumRec(p.delta))+'" data-chart-index="'+i+'" cx="'+p.x.toFixed(2)+'" cy="'+p.y.toFixed(2)+'" r="10" fill="transparent" stroke="transparent"><title>'+escapeHtml(r.talentName+' · '+new Date(r.ts).toLocaleString()+' · '+label+': '+formatNumRec(r[metric])+' · Change from its first snapshot: '+(p.delta>0?'+':'')+formatNumRec(p.delta))+'</title></circle>';}).join('');
-  const tickCount=Math.min(W<480?3:5,data.length);
-  const dateTicks=Array.from({length:tickCount},(_,i)=>{const target=firstTs+timeSpan*i/Math.max(1,tickCount-1);return data.reduce((best,r)=>Math.abs(r.ts-target)<Math.abs(best.ts-target)?r:best,data[0]);}).filter((r,i,arr)=>i===0||r.ts!==arr[i-1].ts);
-  const dates=dateTicks.map((r,i)=>{const xx=x(r.ts),anchor=i===0?'start':i===dateTicks.length-1?'end':'middle';return '<line x1="'+xx.toFixed(2)+'" y1="'+(T+innerH)+'" x2="'+xx.toFixed(2)+'" y2="'+(T+innerH+5)+'" stroke="#aeb4c0" opacity=".55"/><text x="'+xx.toFixed(2)+'" y="'+(H-15)+'" text-anchor="'+anchor+'" fill="currentColor" opacity=".86" font-size="'+(W<420?9:10)+'">'+escapeHtml(new Date(r.ts).toLocaleDateString(undefined,{month:'short',day:'numeric'}))+'</text>';}).join('');
-  const last=data[data.length-1],lastPoint=pointMap.get(last.id);
-  host.innerHTML='<div class="records-chart-legend" aria-label="Chart legend"><span class="records-chart-legend-item"><span class="records-chart-legend-line" style="border-top-color:#36b56a"></span>Increasing</span><span class="records-chart-legend-item"><span class="records-chart-legend-line" style="border-top-color:#e05252"></span>Decreasing</span><span class="records-chart-legend-item"><span class="records-chart-legend-line" style="border-top-color:#9aa0aa"></span>No change</span><span class="records-chart-legend-item">Change from each calculator\'s first snapshot ('+escapeHtml(label)+')</span></div><svg viewBox="0 0 '+W+' '+H+'" role="group" aria-label="'+escapeHtml(label)+' change from each calculator baseline chart" preserveAspectRatio="none">'+grid+lineSegments+pointDots+hitTargets+dates+'</svg>';
-  const showPoint=i=>{const rec=data[i];if(!rec)return;const plottedPoint=pointMap.get(rec.id),delta=plottedPoint.delta;let summary=escapeHtml(new Date(rec.ts).toLocaleString())+' · '+recordsIdentityMarkup(rec.talentId,rec.talentName,rec.calculator)+' · Disp '+escapeHtml(rec.disp)+' · Olvl '+escapeHtml(rec.over??0)+' · '+escapeHtml(label)+': '+formatNumRec(rec[metric])+' · Change from this calculator\'s first snapshot: '+(delta>0?'+':'')+formatNumRec(delta);const history=getPostBaselineHistory(rec);if(history.length)summary+=' · Post-baseline history: '+history.map((p,j)=>'#'+(j+1)+' Lv '+p.level+(metric==='resource'&&Number.isFinite(p.resource)?' '+(p.resourceLabel||'resource/hr')+' '+formatNumRec(p.resource):metric==='exp'&&Number.isFinite(p.exp)?' EXP/hr '+formatNumRec(p.exp):'')).join('; ');detail.innerHTML=summary;};
-  host.querySelectorAll('[data-chart-index]').forEach(el=>{el.addEventListener('click',()=>showPoint(Number(el.dataset.chartIndex)));el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();showPoint(Number(el.dataset.chartIndex));}});});
-  showPoint(data.length-1);
+ const host=$('recordsChart-'+ds.id),detail=$('recordsChartDetail-'+ds.id);if(!host||!detail)return;
+ const selected=(host.dataset.selectedTypes||RECORD_METRICS.map(x=>x[0]).join(',')).split(',');
+ const map=new Map();
+ ds.records.forEach(rec=>recordsMetricValues(rec).forEach(m=>{const key=[rec.talentId,rec.calculator,m.key].join('|');if(!map.has(key))map.set(key,{talentId:rec.talentId,talentName:rec.talentName,calculator:rec.calculator,metric:m.key,label:m.label});}));
+ const series=[...map.values()],plotted=series.filter(s=>selected.includes(s.metric)).map(s=>{
+  const rows=ds.records.filter(r=>r.talentId===s.talentId&&r.calculator===s.calculator).map(r=>({rec:r,m:recordsMetricValues(r).find(x=>x.key===s.metric)})).filter(x=>x.m&&Number.isFinite(x.rec.ts)).sort((x,y)=>x.rec.ts-y.rec.ts);
+  const base=rows[0]?.m.value;
+  return {...s,points:rows.map((x,i)=>({rec:x.rec,value:x.m.value,index:base===0?100:x.m.value/base*100,delta:i?x.m.value-rows[i-1].m.value:0,status:!i?'baseline':x.m.value>rows[i-1].m.value?'surplus':x.m.value<rows[i-1].m.value?'deficit':'unchanged'}))};
+ }).filter(s=>s.points.length);
+ const controls='<div class="records-chart-series-controls">'+RECORD_METRICS.map(([key,label])=>{const n=series.filter(s=>s.metric===key).length;return '<label><input type="checkbox" data-series-type="'+key+'" '+(n&&selected.includes(key)?'checked':'')+' '+(!n?'disabled':'')+'/> '+label+' ('+n+')</label>';}).join('')+'</div>';
+ if(!plotted.length){host.innerHTML=controls+'<div class="records-empty"><strong>No chart data for selected types.</strong><p>Save snapshots containing supported measurements.</p></div>';detail.textContent='Select an available data type.';wire();return;}
+ const all=plotted.flatMap(s=>s.points),W=Math.max(320,Math.floor(host.getBoundingClientRect().width)||900),H=300,L=62,R=18,T=18,B=42,max=Math.max(100,...all.map(p=>p.index)),high=max*1.08||1,first=Math.min(...all.map(p=>p.rec.ts)),last=Math.max(...all.map(p=>p.rec.ts)),span=last-first,iw=W-L-R,ih=H-T-B;
+ const x=t=>span?L+(t-first)/span*iw:L+iw/2,y=v=>T+ih-v/high*ih;
+ const grid=Array.from({length:5},(_,i)=>{const v=high*i/4,yy=y(v);return '<line x1="'+L+'" y1="'+yy+'" x2="'+(W-R)+'" y2="'+yy+'" stroke="currentColor" opacity=".16"/><text x="'+(L-8)+'" y="'+(yy+4)+'" text-anchor="end" fill="currentColor" font-size="10">'+v.toFixed(0)+'</text>';}).join('');
+ let svg='',flat=[],legend='';
+ plotted.forEach((s,i)=>{const color=RECORD_COLORS[i%RECORD_COLORS.length],pts=s.points;legend+='<span class="records-chart-legend-item"><i class="records-chart-legend-swatch" style="background:'+color+'"></i>'+escapeHtml(s.talentName+' · '+s.calculator+' · '+s.label)+'</span>';if(pts.length>1)svg+='<polyline fill="none" stroke="'+color+'" stroke-width="2.5" stroke-linejoin="round" points="'+pts.map(p=>x(p.rec.ts).toFixed(2)+','+y(p.index).toFixed(2)).join(' ')+'"/>';pts.forEach(p=>{const i=flat.length;flat.push({s,p});const dot=p.status==='surplus'?'#36b56a':p.status==='deficit'?'#e05252':p.status==='unchanged'?'#9aa0aa':color;svg+='<circle tabindex="0" role="button" data-chart-point="'+i+'" cx="'+x(p.rec.ts).toFixed(2)+'" cy="'+y(p.index).toFixed(2)+'" r="5" fill="'+dot+'" stroke="'+color+'" stroke-width="1.5"><title>'+escapeHtml(s.talentName+' · '+s.calculator+' · '+s.label+' · '+formatNumRec(p.value)+' · '+p.status)+'</title></circle>';});});
+ legend+='<span class="records-chart-legend-item">🟢 Surplus</span><span class="records-chart-legend-item">🔴 Deficit</span><span class="records-chart-legend-item">⚪ No change</span>';
+ host.dataset.selectedTypes=selected.filter(k=>series.some(s=>s.metric===k)).join(',');
+ host.innerHTML=controls+'<div class="records-chart-legend">'+legend+'</div><svg viewBox="0 0 '+W+' '+H+'" role="group" aria-label="Indexed chart, first snapshot equals 100">'+grid+svg+'</svg>';
+ function show(i){const z=flat[i];if(!z)return;const {s,p}=z;detail.innerHTML=recordsIdentityMarkup(s.talentId,s.talentName,s.calculator)+' · '+escapeHtml(s.label)+'<br>'+escapeHtml(new Date(p.rec.ts).toLocaleString())+'<br>Value: <strong>'+formatNumRec(p.value)+'</strong><br>Change from previous comparable snapshot: <strong>'+(p.delta>0?'+':'')+formatNumRec(p.delta)+'</strong><br>Status: <strong>'+escapeHtml(p.status)+'</strong><br>Index (first snapshot = 100): '+p.index.toFixed(2);}
+ function wire(){host.querySelectorAll('[data-series-type]').forEach(el=>el.addEventListener('change',()=>{host.dataset.selectedTypes=[...host.querySelectorAll('[data-series-type]:checked')].map(x=>x.dataset.seriesType).join(',');renderDatasetChart(ds);}));host.querySelectorAll('[data-chart-point]').forEach(el=>{el.addEventListener('click',()=>show(Number(el.dataset.chartPoint)));el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();show(Number(el.dataset.chartPoint));}});});}
+ wire();show(flat.length-1);
 }
 function renderDatasetTable(ds){
   const tbody=$('recordsTbody-'+ds.id),empty=$('recordsEmpty-'+ds.id),wrap=$('recordsTableWrap-'+ds.id),pager=$('recordsPager-'+ds.id);if(!tbody)return;
