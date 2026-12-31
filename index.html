@@ -913,7 +913,9 @@ button:disabled{cursor:not-allowed!important}
 </div>
 <div class="records-search-row"><input id="recSearch" placeholder="Search talent, level, classification, date…" type="search"/>
 <select id="recSort"><option value="newest">Newest first</option><option value="oldest">Oldest first</option><option value="resHigh">Highest resource</option><option value="resLow">Lowest resource</option><option value="expHigh">Highest EXP</option><option value="class">By classification</option></select>
-<select id="recFilterClass"><option value="">All classifications</option><option value="improvement">Improvement</option><option value="decrease">Decrease</option><option value="mixed">Mixed</option><option value="unchanged">Unchanged</option><option value="baseline">Baseline</option></select></div>
+<select id="recFilterClass"><option value="">All statuses</option><option value="surplus">Surplus</option><option value="deficit">Deficit</option><option value="mixed">Mixed</option><option value="unchanged">No change</option><option value="baseline">Baseline</option></select>
+ <select id="recFilterType" aria-label="Filter by data type"><option value="">All data types</option><option value="resource">Resource/hr</option><option value="skillExp">Skill EXP/hr</option><option value="classExp">Class EXP/hr</option><option value="kills">Kills/hr</option><option value="coins">Coins/hr</option></select>
+ <select id="recFilterCalculator" aria-label="Filter by calculator"><option value="">All calculators</option></select></div>
 <div id="recordsDatasetsRoot"></div>
 </section>
 <div class="library-search-only" id="libraryView"><div class="library-search-wrap"><div class="library-search-bar"><img alt="Library" class="library-search-icon" decoding="async" loading="eager" onerror="this.onerror=null;this.src='https://idleontoolbox.com/data/UISkillIcon12.png';" src="https://idleontoolbox.com/data/UISkillIcon12.png"/><div class="library-search-row">
@@ -4906,7 +4908,8 @@ function recordsIdentityMarkup(talentId,talentName,calculator){
   const entry=libraryEntry(talentId)||{id:talentId||'',name:talentName||'Unknown talent'};
   const classId=calculator==='Mining'?'class-mining':calculator==='Fishing'?'class-fishing':calculator==="Choppin'"?'class-choppin':calculator==='Class EXP'?'class-star-talent':'';
   const skill=classId?libraryClass(classId):null;
-  return '<span class="records-identity">'+libraryImage(entry,'records-talent-sprite')+'<span>'+escapeHtml(talentName||entry.name||'Unknown talent')+'</span>'+(skill?'<span class="records-identity-separator">•</span>'+libraryImage(skill,'records-skill-sprite')+'<span>'+escapeHtml(skill.name)+'</span>':'')+'</span>';
+  const sprite=talentId==='power-strike'?'<img class="records-talent-sprite" src="https://idleontoolbox.com/data/UISkillIcon90.png" alt="Power Strike" loading="lazy"/>':libraryImage(entry,'records-talent-sprite');
+  return '<span class="records-identity">'+sprite+'<span>'+escapeHtml(talentName||entry.name||'Unknown talent')+'</span>'+(skill?'<span class="records-identity-separator">•</span>'+libraryImage(skill,'records-skill-sprite')+'<span>'+escapeHtml(skill.name)+'</span>':'')+'</span>';
 }
 function datasetTag(ds){
   const keys=[...new Map(ds.records.map(r=>[(r.talentId||r.talentName||'unknown')+'|'+(r.calculator||''),r])).values()];
@@ -5035,10 +5038,11 @@ function recordsPreviousFor(ds,rec){
 }
 function classifyAgainstBaseline(rec,baseline){
   if(!baseline||baseline.id===rec.id)return {class:'baseline',label:'Baseline',resPct:0,expPct:0,classExpPct:0,resAbs:0,expAbs:0,classExpAbs:0};
-  const r0=baseline.resource,r1=rec.resource,e0=baseline.exp,e1=rec.exp,c0=baseline.classExp,c1=rec.classExp;
+  const r0=baseline.resource,r1=rec.resource,e0=baseline.exp,e1=rec.exp,c0=baseline.classExp,c1=rec.classExp,k0=baseline.kills,k1=rec.kills,n0=baseline.coins,n1=rec.coins;
   const resAbs=Number.isFinite(r0)&&Number.isFinite(r1)?r1-r0:NaN,expAbs=Number.isFinite(e0)&&Number.isFinite(e1)?e1-e0:NaN,classExpAbs=Number.isFinite(c0)&&Number.isFinite(c1)?c1-c0:NaN;
   const resPct=Number.isFinite(r0)&&r0!==0&&Number.isFinite(r1)?(r1-r0)/r0*100:NaN,expPct=Number.isFinite(e0)&&e0!==0&&Number.isFinite(e1)?(e1-e0)/e0*100:NaN,classExpPct=Number.isFinite(c0)&&c0!==0&&Number.isFinite(c1)?(c1-c0)/c0*100:NaN;
-  const values=[resAbs,expAbs,classExpAbs].filter(Number.isFinite),up=values.some(v=>v>0),down=values.some(v=>v<0);
+  const killsAbs=Number.isFinite(k0)&&Number.isFinite(k1)?k1-k0:NaN,coinsAbs=Number.isFinite(n0)&&Number.isFinite(n1)?n1-n0:NaN;
+  const values=[resAbs,expAbs,classExpAbs,killsAbs,coinsAbs].filter(Number.isFinite),up=values.some(v=>v>0),down=values.some(v=>v<0);
   let cls='unchanged',label='Unchanged';
   if(up&&down){cls='mixed';label='Mixed';}
   else if(up){cls='surplus';label='Surplus';}
@@ -5081,10 +5085,12 @@ function manualSaveRecords(){
   alert('Saved a new '+snapshot.talentName+' snapshot in '+ds.name+'. Previous snapshots were preserved.');
 }
 function filteredSortedRecords(ds){
-  const q=normalizeQuery(($('recSearch')||{}).value||''),clsFilter=($('recFilterClass')||{}).value||'',sort=($('recSort')||{}).value||'newest';
+  const q=normalizeQuery(($('recSearch')||{}).value||''),clsFilter=($('recFilterClass')||{}).value||'',sort=($('recSort')||{}).value||'newest',typeFilter=($('recFilterType')||{}).value||'',calcFilter=($('recFilterCalculator')||{}).value||'';
   let list=ds.records.map(r=>({...r,_class:classifyAgainstBaseline(r,recordsBaselineFor(ds,r.talentId,r.calculator))}));
-  if(q)list=list.filter(r=>[r.talentName,r.calculator,r.local,r.resourceLabel,String(r.disp),String(r.inv),r._class.label,r._class.class].join(' ').toLowerCase().includes(q));
+  if(q)list=list.filter(r=>[r.talentName,r.calculator,r.local,r.resourceLabel,String(r.disp),String(r.inv),r._class.label,r._class.class,recordsMetricValues(r).map(m=>m.label).join(' ')].join(' ').toLowerCase().includes(q));
   if(clsFilter)list=list.filter(r=>r._class.class===clsFilter);
+  if(typeFilter)list=list.filter(r=>recordsMetricValues(r).some(m=>m.key===typeFilter));
+  if(calcFilter)list=list.filter(r=>(r.calculator||'')===calcFilter);
   list.sort((a,b)=>sort==='oldest'?a.ts-b.ts:sort==='resHigh'?(b.resource||0)-(a.resource||0):sort==='resLow'?(a.resource||0)-(b.resource||0):sort==='expHigh'?(b.exp||0)-(a.exp||0):sort==='class'?a._class.label.localeCompare(b._class.label)||b.ts-a.ts:b.ts-a.ts);
   return list;
 }
@@ -5188,6 +5194,8 @@ function renderRecordsUI(){
   const root=$('recordsDatasetsRoot');if(!root)return;
   const openIds=new Set([...root.querySelectorAll('details[data-dsid][open]')].map(el=>el.dataset.dsid));
   const selector=$('recDatasetSelect'),newBtn=$('recNewDataset');
+  const calcFilter=$('recFilterCalculator'),oldCalc=calcFilter?.value||'';
+  if(calcFilter){const names=[...new Set(syncActiveDataset()?.records.map(r=>r.calculator).filter(Boolean)||[])].sort();calcFilter.innerHTML='<option value="">All calculators</option>'+names.map(n=>'<option value="'+escapeHtml(n)+'">'+escapeHtml(n)+'</option>').join('');calcFilter.value=names.includes(oldCalc)?oldCalc:'';}
   if(selector){
     selector.innerHTML=recordsDatasets.map((ds,i)=>'<option value="'+escapeHtml(ds.id)+'">'+escapeHtml(ds.name||('Dataset '+(i+1)))+'</option>').join('');
     selector.value=activeDatasetId||'';
@@ -5302,6 +5310,8 @@ async function importRecordsBackup(file){
   $('recSearch')?.addEventListener('input',()=>{recordsPages={};renderRecordsUI();});
   $('recSort')?.addEventListener('change',()=>{recordsPages={};renderRecordsUI();});
   $('recFilterClass')?.addEventListener('change',()=>{recordsPages={};renderRecordsUI();});
+  $('recFilterType')?.addEventListener('change',()=>{recordsPages={};renderRecordsUI();});
+  $('recFilterCalculator')?.addEventListener('change',()=>{recordsPages={};renderRecordsUI();});
   setInterval(()=>{const ds=syncActiveDataset();if(ds)addRecordsFromSnapshots(captureCalculatorSnapshot(),'auto');},60*60*1000);
 })();
 
@@ -5578,7 +5588,7 @@ function calculatePowerStrikeV02(){
   psMetric('Predicted Class EXP/hr',psFormatRate(predictedExp))+
   psMetric('Predicted coins/hr',psV02FormatCoinCopper(predictedCoin))+
   '<div class="ps-result-note">PS0 is handled as an exact 1.00000000× boundary. V.0.2 is experimental; accuracy outside the tested range is not established.</div>';
- const snapshot={talentId:'power-strike',talentName:'Power Strike',calculator:'Power Strike V.0.2',disp:level,over:0,inv:level,resource:NaN,resourceLabel:'',exp:psRatNumber(predictedExp),classExp:psRatNumber(predictedExp),kills:psRatNumber(predictedKills),coins:Number(predictedCoin),coinsExact:String(predictedCoin),modelVersion:'V.0.2',inputs:{investedPoints:level,referenceKills:psRatNumber(kills),referenceClassExp:psRatNumber(exp),referenceCoins:String(baseCoin),multiplier}};
+ const snapshot={talentId:'power-strike',talentName:'Power Strike',calculator:'Power Strike V.0.2',disp:level,over:0,inv:level,resource:NaN,resourceLabel:'',exp:NaN,classExp:psRatNumber(predictedExp),kills:psRatNumber(predictedKills),coins:Number(predictedCoin),coinsExact:String(predictedCoin),modelVersion:'V.0.2',inputs:{investedPoints:level,referenceKills:psRatNumber(kills),referenceClassExp:psRatNumber(exp),referenceCoins:String(baseCoin),multiplier}};
  latestCalculatedSnapshot={...snapshot};
  const added=addRecordsFromSnapshots([snapshot],'calculate');
  const note=document.createElement('div');note.className='ps-result-note';note.textContent=added?'Saved this Power Strike V.0.2 prediction as a new Records snapshot.':'Could not save this Power Strike snapshot to Records.';
