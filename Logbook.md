@@ -171,3 +171,10 @@ This log begins with the new graph implementation. It intentionally excludes all
 - Temporarily configured `Pixel Game.otf` as the primary site font through `@font-face`, retaining the existing 700-weight typography and system font fallbacks.
 - `Pixel Game Extrude.otf` remains available for comparison but is not applied.
 - This is a reversible visual test, not a permanent font adoption. Browser rendering and deployed-site verification have not been performed.
+
+
+### Pixel Game primary font test rollback
+- Reverted the temporary primary-font test after the user reported that the rendered font still appeared unchanged.
+- Removed the Pixel Game `@font-face` declaration and restored all 29 primary font stacks to the original system-font stack.
+- Kept `fonts/Pixel Game.otf` and `fonts/Pixel Game Extrude.otf` in the `fonts/` directory; no font files were changed or removed.
+- Browser rendering and deployed-site behavior remain unverified.
