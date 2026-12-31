@@ -787,6 +787,22 @@ button:disabled{cursor:not-allowed!important}
 <section class="calc" id="powerStrikeCalc">
 <h2 class="section-title panel-heading"><img alt="Power Strike talent icon" class="talent-icon" decoding="async" loading="lazy" src="https://idleontoolbox.com/data/UISkillIcon90.png"/>Warrior · Power Strike <span class="pill">EXPERIMENTAL V.06</span></h2>
 <div class="card ps-guide"><h2>Quick guide</h2><p class="sub">Use two AFK readings taken at different Power Strike levels, with the rest of your setup unchanged.</p><ol><li><b>Coins → Kills + EXP:</b> enter both coin readings and the starting kills/hr and EXP/hr.</li><li><b>Kills + EXP → Coins:</b> enter both kills/hr and EXP/hr readings, plus the starting coin reading.</li><li>Choose the highest denomination first. Each following row offers only the next lower denomination; stop whenever your reading has no more tiers.</li></ol><p class="muted">No level prediction is required. This is an experimental ratio calculator, not an official V1 formula.</p></div>
+
+<div class="card" id="psV02ForwardCard" style="margin:14px 0">
+<h2>Power Strike · V.0.2 Forward Calculator <span class="pill">EXPERIMENTAL</span></h2>
+<p class="sub">Predict AFK outputs from raw invested Power Strike points and a measured reference reading. Passive overlevels are not included in the formula input.</p>
+<div class="row">
+<div><label for="psV02Level">Invested Power Strike points</label><input id="psV02Level" type="number" min="0" step="1" value="0" placeholder="e.g. 50"/></div>
+<div><label for="psV02BaseCoins">Reference coins (Copper-equivalent total)</label><input id="psV02BaseCoins" type="text" inputmode="decimal" placeholder="e.g. 34.609426T"/></div>
+</div>
+<div class="row">
+<div><label for="psV02BaseKills">Reference Kills/hr</label><input id="psV02BaseKills" type="text" inputmode="decimal" placeholder="e.g. 447883"/></div>
+<div><label for="psV02BaseExp">Reference Class EXP/hr</label><input id="psV02BaseExp" type="text" inputmode="decimal" placeholder="e.g. 1130441"/></div>
+</div>
+<p class="muted">The reference readings should correspond to PS0 for direct baseline prediction. For a nonzero reference level, use the comparison-based V.06 calculator below. Coin input is the total value expressed in Copper units.</p>
+<div class="result" id="psV02Result"><span class="muted">Enter a level and reference outputs, then calculate.</span></div>
+<button class="action" id="psV02Calculate" type="button">Calculate with V.0.2</button>
+</div>
 <button type="button" class="action ps-coin-guide-trigger" id="psOpenCoinGuide">View coin sprites</button>
 <dialog class="ps-coin-dialog" id="psCoinSpriteDialog" aria-labelledby="psCoinDialogTitle">
 <div class="ps-coin-dialog-head"><h2 id="psCoinDialogTitle">Coin sprite guide</h2><button type="button" class="action" id="psCloseCoinGuide" aria-label="Close coin sprite guide">Close</button></div>
@@ -833,6 +849,16 @@ button:disabled{cursor:not-allowed!important}
 </div>
 </div>
 <div class="card baseline-target-wide"><h2>Starting reading → Comparison</h2><p class="sub">The comparison shows the measured ratio used by the calculator.</p><div class="baseline-target-grid" id="psComparison"><span class="muted">No calculation yet.</span></div></div>
+<details class="card" id="psInversePredictor" style="margin-top:14px" hidden>
+<summary style="cursor:pointer;font-size:18px;font-weight:800;color:#a9dcf6">Power Strike level predictor · V.0.2</summary>
+<p class="sub">Estimate the comparison reading's invested Power Strike level from the observed AFK-output ratios. The reference level is context for the first reading; the target level is inferred, not entered.</p>
+<div class="row">
+<div><label for="psPredictReferenceLevel">Reference reading's invested PS points</label><input id="psPredictReferenceLevel" type="number" min="0" step="1" value="0"/></div>
+<div><label>Model</label><input value="V.0.2 · saturating exponential" readonly/></div>
+</div>
+<div class="result" id="psInverseResult"><span class="muted">Calculate a V.06 comparison first.</span></div>
+<div class="result" id="psInverseGains"><span class="muted">Estimated AFK gains will appear here.</span></div>
+</details>
 </section>
 <section class="calc" id="validate">
 <h2 class="section-title">Validation lab</h2>
@@ -5485,6 +5511,7 @@ function psSetMode(mode){
  document.querySelectorAll('[data-ps-panel]').forEach(p=>p.hidden=p.dataset.psPanel!==mode);
  $('psResult').innerHTML='<span class="muted">Enter the readings, then calculate.</span>';
  $('psComparison').innerHTML='<span class="muted">No calculation yet.</span>';
+ $('psInversePredictor').hidden=true;psLastComparison=null;
  $('psStatus').textContent='The two reverse estimates are shown separately. They are not automatically averaged.';
 }
 function psValidateCoinInputs(prefixes){
@@ -5496,6 +5523,97 @@ function psValidateCoinInputs(prefixes){
  });
  return valid;
 }
+
+const PS_V02={a:1.84268549,b:0.72878165,k:0.01357314};
+let psLastComparison=null;
+function psV02Multiplier(level){
+ const L=Math.max(0,Math.floor(Number(level)));
+ if(L===0)return 1;
+ return PS_V02.a-PS_V02.b*Math.exp(-PS_V02.k*(L-1));
+}
+function psV02InvertMultiplier(multiplier){
+ const m=Number(multiplier);
+ if(!Number.isFinite(m)||m<1-1e-10||m>=PS_V02.a)return null;
+ if(Math.abs(m-1)<1e-10)return 0;
+ const x=(PS_V02.a-m)/PS_V02.b;
+ if(!(x>0&&x<=1))return null;
+ return 1-Math.log(x)/PS_V02.k;
+}
+function psV02FormatCoinCopper(total){
+ if(total<=0n)return '0 Copper';
+ return psCoinMarkup(total);
+}
+function calculatePowerStrikeV02(){
+ const levelRaw=$('psV02Level').value.trim();
+ const level=Number(levelRaw);
+ const kills=psParseRational($('psV02BaseKills').value);
+ const exp=psParseRational($('psV02BaseExp').value);
+ const coins=psParseRational($('psV02BaseCoins').value);
+ if(!/^\d+$/.test(levelRaw)||!Number.isSafeInteger(level)||level<0||!kills||!exp||!coins){
+  $('psV02Result').innerHTML='<span class="bad">Enter a whole-number invested level (0 or higher) and positive reference Kills/hr, Class EXP/hr, and Copper-equivalent coins.</span>';return;
+ }
+ const multiplier=psV02Multiplier(level);
+ const predictedKills=psScaleRate(kills,BigInt(Math.round(multiplier*1e12)),1000000000000n);
+ const predictedExp=psScaleRate(exp,BigInt(Math.round(multiplier*1e12)),1000000000000n);
+ const baseCoin=(coins.n+(coins.d/2n))/coins.d;
+ const predictedCoin=(baseCoin*BigInt(Math.round(multiplier*1e12))+500000000000n)/1000000000000n;
+ $('psV02Result').innerHTML=psMetric('V.0.2 multiplier',multiplier.toFixed(8)+'×')+
+  psMetric('Predicted Kills/hr',psFormatRate(predictedKills))+
+  psMetric('Predicted Class EXP/hr',psFormatRate(predictedExp))+
+  psMetric('Predicted coins/hr',psV02FormatCoinCopper(predictedCoin))+
+  '<div class="ps-result-note">PS0 is handled as an exact 1.00000000× boundary. V.0.2 is experimental; accuracy outside the tested range is not established.</div>';
+}
+function psEstimateLevelFromRatio(ratio,referenceLevel){
+ const base=psV02Multiplier(referenceLevel);
+ const target=base*ratio;
+ return psV02InvertMultiplier(target);
+}
+function psUpdateInversePredictor(){
+ const root=$('psInversePredictor');
+ if(!root||!psLastComparison)return;
+ const refRaw=$('psPredictReferenceLevel').value.trim(),refLevel=Number(refRaw);
+ if(!/^\d+$/.test(refRaw)||!Number.isSafeInteger(refLevel)||refLevel<0){
+  $('psInverseResult').innerHTML='<span class="bad">Enter a valid whole-number reference invested level.</span>';
+  $('psInverseGains').innerHTML='';return;
+ }
+ const d=psLastComparison, candidates=[];
+ const add=(label,ratio)=>{const level=psEstimateLevelFromRatio(ratio,refLevel);candidates.push({label,ratio,level});};
+ if(d.mode==='coins'){add('Coin-derived (also used for predicted Kills and EXP)',d.rC);}
+ else{
+  add('Kills-derived',d.rK);add('EXP-derived',d.rE);
+  add('Coins inferred from Kills',d.rCoinK);add('Coins inferred from EXP',d.rCoinE);
+ }
+ const valid=candidates.filter(x=>x.level!==null&&Number.isFinite(x.level));
+ const invalid=candidates.filter(x=>x.level===null||!Number.isFinite(x.level));
+ if(!valid.length){
+  $('psInverseResult').innerHTML='<span class="bad">The observed ratio cannot be inverted within the V.0.2 model range. Check the readings and reference level.</span>';
+  $('psInverseGains').innerHTML='';return;
+ }
+ const low=Math.min(...valid.map(x=>x.level)),high=Math.max(...valid.map(x=>x.level));
+ const lo=Math.max(0,Math.floor(low)),hi=Math.max(0,Math.ceil(high));
+ const rows=valid.map(x=>psMetric(x.label,x.level.toFixed(3)+' invested points ('+x.ratio.toFixed(9)+'×)')).join('');
+ const invalidNote=invalid.length?'<div class="ps-result-note">One or more estimates fell outside the invertible V.0.2 range and were excluded from the interval.</div>':'';
+ $('psInverseResult').innerHTML=psMetric('Conservative estimated invested-level range',lo+'–'+hi)+rows+
+  psMetric('Estimated displayed-level range (if passive overlevels are unchanged)',lo+'–'+hi)+
+  '<div class="ps-result-note">The interval uses the lowest and highest valid individual estimates. It is not an average. Estimates from the same source are correlated and should not be treated as independent confirmation.</div>'+invalidNote;
+ const base=d.base;
+ const ratioLo=psV02Multiplier(lo)/psV02Multiplier(refLevel),ratioHi=psV02Multiplier(hi)/psV02Multiplier(refLevel);
+ const scaleRate=(r,m)=>psScaleRate(r,BigInt(Math.round(m*1e12)),1000000000000n);
+ const coinLo=(base.coin*BigInt(Math.round(ratioLo*1e12))+500000000000n)/1000000000000n;
+ const coinHi=(base.coin*BigInt(Math.round(ratioHi*1e12))+500000000000n)/1000000000000n;
+ $('psInverseGains').innerHTML='<h3>Estimated AFK gains across the level range</h3>'+
+  psMetric('Kills/hr',psFormatRate(scaleRate(base.kills,ratioLo))+' – '+psFormatRate(scaleRate(base.kills,ratioHi)))+
+  psMetric('Class EXP/hr',psFormatRate(scaleRate(base.exp,ratioLo))+' – '+psFormatRate(scaleRate(base.exp,ratioHi)))+
+  psMetric('Coins/hr · lower estimate',psV02FormatCoinCopper(coinLo))+
+  psMetric('Coins/hr · upper estimate',psV02FormatCoinCopper(coinHi))+
+  '<div class="ps-result-note">These are V.0.2 projections from the first/reference AFK reading. Coin totals are rounded to the nearest Copper. Display rounding and the experimental model contribute uncertainty.</div>';
+}
+function initPowerStrikeV02(){
+ $('psV02Calculate')?.addEventListener('click',calculatePowerStrikeV02);
+ $('psPredictReferenceLevel')?.addEventListener('input',psUpdateInversePredictor);
+}
+initPowerStrikeV02();
+
 function calculatePowerStrike(){
  const mode=document.querySelector('[data-ps-mode].active')?.dataset.psMode||'coins';
  if(mode==='coins'){
@@ -5505,9 +5623,12 @@ function calculatePowerStrike(){
   if(!baseKills||!baseExp||baseCoin<=0n||compareCoin<=0n){$('psResult').innerHTML='<span class="bad">Enter positive starting Kills/hr, EXP/hr, and both coin readings.</span>';return;}
   const kills=psScaleRate(baseKills,compareCoin,baseCoin),exp=psScaleRate(baseExp,compareCoin,baseCoin);
   const ratio=Number(compareCoin)/Number(baseCoin);
+  psLastComparison={mode:'coins',rK:ratio,rE:ratio,rC:ratio,base:{kills:baseKills,exp:baseExp,coin:baseCoin}};
+  $('psInversePredictor').hidden=false;
   $('psResult').innerHTML=psMetric('Coin-derived ratio',ratio.toFixed(9)+'×')+psMetric('Predicted Kills/hr',psFormatRate(kills))+psMetric('Predicted EXP/hr',psFormatRate(exp))+'<div class="ps-result-note">Both outputs use the same coin-derived ratio. These are estimates from the experimental V.06 relationship.</div>';
   $('psComparison').innerHTML=psMetric('Starting coin value',psCoinMarkup(baseCoin))+psMetric('Comparison coin value',psCoinMarkup(compareCoin))+psMetric('Coin ratio',ratio.toFixed(9)+'×');
   $('psStatus').textContent='Calculated from the two coin readings. Check that both readings use the same AFK conditions.';
+  psUpdateInversePredictor();
  }else{
   if(!psValidateCoinInputs(['psRateCoinBase'])){$('psResult').innerHTML='<span class="bad">Invalid coin input!</span>';return;}
   const baseCoin=psParseCoinSet('psRateCoinBase').total;
@@ -5517,9 +5638,13 @@ function calculatePowerStrike(){
   const fromKills=psScaleCoin(baseCoin,tk,bk),fromExp=psScaleCoin(baseCoin,te,be);
   const rk=psRatNumber(tk)/psRatNumber(bk),re=psRatNumber(te)/psRatNumber(be);
   const gap=Number.isFinite(rk)&&Number.isFinite(re)&&re!==0?Math.abs((rk-re)/re)*100:NaN;
+  const coinRatioK=Number(fromKills)/Number(baseCoin),coinRatioE=Number(fromExp)/Number(baseCoin);
+  psLastComparison={mode:'rates',rK:rk,rE:re,rCoinK:coinRatioK,rCoinE:coinRatioE,base:{kills:bk,exp:be,coin:baseCoin}};
+  $('psInversePredictor').hidden=false;
   $('psResult').innerHTML=psMetric('Kills ratio',rk.toFixed(9)+'×')+psMetric('EXP ratio',re.toFixed(9)+'×')+psMetric('Coin estimate from Kills',psCoinMarkup(fromKills))+psMetric('Coin estimate from EXP',psCoinMarkup(fromExp))+psMetric('Difference between estimates',Number.isFinite(gap)?gap.toFixed(6)+'%':'—')+'<div class="ps-result-note">The two estimates are intentionally kept separate. A difference may come from AFK display rounding or a mismatch between the readings. No automatic averaging or pass/fail threshold is applied.</div>';
   $('psComparison').innerHTML=psMetric('Starting coin value',psCoinMarkup(baseCoin))+psMetric('Kills-derived coin estimate',psCoinMarkup(fromKills))+psMetric('EXP-derived coin estimate',psCoinMarkup(fromExp));
   $('psStatus').textContent='Reverse calculation complete. Compare the two coin estimates rather than treating either as guaranteed exact.';
+  psUpdateInversePredictor();
  }
 }
 function initPowerStrikeCalculator(){
