@@ -347,6 +347,11 @@ button.action:focus-visible{outline:3px solid #ffe18a;outline-offset:4px}
 .hotbar-option{display:flex;align-items:center;gap:8px;margin:9px 0;color:var(--muted);font-weight:700}.hotbar-option input{width:auto;min-width:16px;accent-color:var(--accent)}
 /* Keep dataset action and data-type text readable on the dark Records panels. */
 .record-dataset button,.record-dataset button *{color:var(--text)!important}
+.record-dataset .records-table th{color:var(--accent)!important}
+.record-dataset .records-table td{color:var(--text)!important}
+.record-dataset .records-table td .rec-diff{color:var(--muted)!important}
+.record-dataset .records-table td .pos,.record-dataset .records-table td .rec-class.improvement{color:var(--good)!important}
+.record-dataset .records-table td .neg,.record-dataset .records-table td .rec-class.decrease{color:var(--bad)!important}
 </style>
 <script>
 window.MathJax = {tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};
@@ -639,8 +644,12 @@ button:disabled{cursor:not-allowed!important}
 .records-graph button:disabled{opacity:.45;cursor:not-allowed}
 .records-graph .rg-toggle{display:inline-flex;align-items:center;gap:5px;margin:0;padding:5px 7px;color:#c8d4e8;font-size:11px;white-space:nowrap}
 .records-graph .rg-toggle input{width:14px;height:14px;margin:0;accent-color:#8ed5ff}
-.rg-scroll{width:100%;overflow-x:auto;overflow-y:hidden;border:1px solid #2c4056;border-radius:8px;background:linear-gradient(180deg,#101d2c,#0b1420);scroll-behavior:smooth;overscroll-behavior-x:contain}
-.rg-scroll svg{display:block;max-width:none;touch-action:pan-y;user-select:none}
+.rg-scroll{width:100%;overflow-x:auto;overflow-y:hidden;border:1px solid #2c4056;border-radius:8px;background:linear-gradient(180deg,#101d2c,#0b1420);scroll-behavior:smooth;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:#6686a5 #101d2c}
+.rg-scroll::-webkit-scrollbar{height:10px}
+.rg-scroll::-webkit-scrollbar-track{background:#101d2c}
+.rg-scroll::-webkit-scrollbar-thumb{background:#6686a5;border-radius:8px}
+.rg-scroll [data-svg-host]{width:max-content;min-width:100%}
+.rg-scroll svg{display:block;max-width:none;touch-action:pan-x pan-y;user-select:none}
 .rg-axis-label{fill:#aebed0;font:11px system-ui,-apple-system,'Segoe UI',sans-serif}
 .rg-axis-title{fill:#d5e4f4;font:700 11px system-ui,-apple-system,'Segoe UI',sans-serif}
 .rg-grid{stroke:#28394c;stroke-width:1;stroke-dasharray:3 5}
@@ -5083,7 +5092,7 @@ function renderDatasetSnapshotSummary(ds){
   if(!groups.size){host.innerHTML='<h3>Snapshot comparison</h3><p class="records-summary-empty">Save a calculator snapshot to compare its first and latest results.</p>';return;}
   const metricDefs=[
     {key:'resource',label:'Resource/hr'},
-    {key:'exp',label:'EXP/hr'},
+    {key:'exp',label:'Skill EXP/hr'},
     {key:'classExp',label:'Class EXP/hr'},
     {key:'kills',label:'Kills/hr'},
     {key:'coins',label:'Coins/hr'}
@@ -5098,7 +5107,7 @@ function renderDatasetSnapshotSummary(ds){
       const cls=delta>0?'pos':delta<0?'neg':'';
       const signed=(delta>0?'+':'')+formatNumRec(delta);
       const percent=Number.isFinite(pct)?' ('+(pct>0?'+':'')+pct.toFixed(2)+'%)':' (percentage unavailable from zero baseline)';
-      const metricLabel=m.key==='resource'?(first.resourceLabel||m.label):m.key==='exp'?(first.talentId==='exp-converter'?'Skill EXP/hr':m.label):m.label;
+      const metricLabel=m.key==='resource'?'Resource/hr':m.label;
       return '<div class="records-summary-metric">'+escapeHtml(metricLabel)+'<strong class="'+cls+'">'+escapeHtml(signed+percent)+'</strong></div>';
     }).join('');
     return '<div class="records-summary-group">'+identity+'<p class="records-summary-meta">First: '+escapeHtml(first.local||new Date(first.ts).toLocaleString())+' · Latest: '+escapeHtml(latest.local||new Date(latest.ts).toLocaleString())+'</p>'+(metrics?'<div class="records-summary-metrics">'+metrics+'</div>':'<p class="records-summary-empty">No comparable measurements are available between the first and latest snapshots.</p>')+'</div>';
@@ -5107,7 +5116,7 @@ function renderDatasetSnapshotSummary(ds){
 }
 function recordsMetricValues(rec){
  const v=[];
- if(Number.isFinite(rec.resource))v.push({key:'resource',label:rec.resourceLabel||'Resource/hr',value:rec.resource});
+ if(Number.isFinite(rec.resource))v.push({key:'resource',label:'Resource/hr',value:rec.resource});
  if(Number.isFinite(rec.exp))v.push({key:'skillExp',label:'Skill EXP/hr',value:rec.exp});
  if(Number.isFinite(rec.classExp))v.push({key:'classExp',label:'Class EXP/hr',value:rec.classExp});
  if(Number.isFinite(rec.kills))v.push({key:'kills',label:'Kills/hr',value:rec.kills});
@@ -5126,11 +5135,11 @@ function renderDatasetTable(ds){
     const rd=Number.isFinite(c.resPct)?'<div class="rec-diff '+(c.resPct>0?'pos':c.resPct<0?'neg':'')+'">'+(c.resPct>0?'+':'')+c.resPct.toFixed(2)+'%</div>':'';
     const ed=Number.isFinite(c.expPct)?'<div class="rec-diff '+(c.expPct>0?'pos':c.expPct<0?'neg':'')+'">'+(c.expPct>0?'+':'')+c.expPct.toFixed(2)+'%</div>':'';
     const ced=Number.isFinite(c.classExpPct)?'<div class="rec-diff '+(c.classExpPct>0?'pos':c.classExpPct<0?'neg':'')+'">'+(c.classExpPct>0?'+':'')+c.classExpPct.toFixed(2)+'%</div>':'';
-    const history=getPostBaselineHistory(r);const post=history.length?'<div class="rec-diff">'+history.map((p,i)=>'Post-baseline #'+(i+1)+' · Lv '+escapeHtml(p.level)+(Number.isFinite(p.resource)?' · '+formatNumRec(p.resource)+' '+escapeHtml(p.resourceLabel||'resource/hr'):'')+(Number.isFinite(p.logs)?' · '+formatNumRec(p.logs)+' logs/hr':'')+(Number.isFinite(p.exp)?' · '+formatNumRec(p.exp)+' EXP/hr':'')).join('<br>')+'</div>':'';
+    const history=getPostBaselineHistory(r);const post=history.length?'<div class="rec-diff">'+history.map((p,i)=>'Post-baseline #'+(i+1)+' · Lv '+escapeHtml(p.level)+(Number.isFinite(p.resource)?' · '+formatNumRec(p.resource)+' Resource/hr':'')+(Number.isFinite(p.logs)?' · '+formatNumRec(p.logs)+' logs/hr':'')+(Number.isFinite(p.exp)?' · '+formatNumRec(p.exp)+' Skill EXP/hr':'')).join('<br>')+'</div>':'';
     const levelNote=recordsLevelAnnotation(ds,r),levelText='Disp = '+(Number.isFinite(r.disp)?formatNumRec(r.disp):'—')+' • Olvl = '+(Number.isFinite(r.over)?formatNumRec(r.over):'0');
       const levelNoteText=levelNote?' <span class="rec-class '+levelNote.class+'">('+levelNote.label+(levelNote.delta>0?' +'+formatNumRec(levelNote.delta)+' levels':levelNote.delta<0?' '+formatNumRec(levelNote.delta)+' levels':'')+')</span>':'';
     const hotbarNote=['big-pick','worming-undercover','power-strike'].includes(r.talentId)?'<div class="rec-diff">Hotbar: '+(r.hotbarEquipped===true?'Equipped':r.hotbarEquipped===false?'Not equipped':'Not recorded')+'</div>':'';
-     return '<tr><td><input type="checkbox" class="rec-check" data-dsid="'+escapeHtml(ds.id)+'" data-rid="'+escapeHtml(r.id)+'"></td><td>'+escapeHtml(r.local||new Date(r.ts).toLocaleString())+'<div class="rec-diff">'+escapeHtml((r.source||'')+(r.modelVersion?' · '+r.modelVersion:''))+'</div></td><td>'+recordsIdentityMarkup(r.talentId,r.talentName,r.calculator)+'</td><td>'+escapeHtml(levelText)+levelNoteText+'<div class="rec-diff">Inv '+(Number.isFinite(r.inv)?r.inv.toFixed(0):'—')+'</div>'+hotbarNote+post+'</td><td>'+formatNumRec(r.resource)+' '+escapeHtml(r.resourceLabel||'')+rd+'</td><td>'+formatNumRec(r.exp)+ed+'</td><td>'+formatNumRec(r.classExp)+ced+'</td><td>'+formatNumRec(r.kills)+'</td><td>'+formatNumRec(r.coins)+'</td><td><span class="rec-class '+cls+'">'+label+'</span></td><td><button type="button" class="rec-btn rec-del-one" data-dsid="'+escapeHtml(ds.id)+'" data-rid="'+escapeHtml(r.id)+'">✕</button></td></tr>';
+     return '<tr><td><input type="checkbox" class="rec-check" data-dsid="'+escapeHtml(ds.id)+'" data-rid="'+escapeHtml(r.id)+'"></td><td>'+escapeHtml(r.local||new Date(r.ts).toLocaleString())+'<div class="rec-diff">'+escapeHtml((r.source||'')+(r.modelVersion?' · '+r.modelVersion:''))+'</div></td><td>'+recordsIdentityMarkup(r.talentId,r.talentName,r.calculator)+'</td><td>'+escapeHtml(levelText)+levelNoteText+'<div class="rec-diff">Inv '+(Number.isFinite(r.inv)?r.inv.toFixed(0):'—')+'</div>'+hotbarNote+post+'</td><td>'+formatNumRec(r.resource)+rd+'</td><td>'+formatNumRec(r.exp)+ed+'</td><td>'+formatNumRec(r.classExp)+ced+'</td><td>'+formatNumRec(r.kills)+'</td><td>'+formatNumRec(r.coins)+'</td><td><span class="rec-class '+cls+'">'+label+'</span></td><td><button type="button" class="rec-btn rec-del-one" data-dsid="'+escapeHtml(ds.id)+'" data-rid="'+escapeHtml(r.id)+'">✕</button></td></tr>';
   }).join('');
   tbody.querySelectorAll('.rec-del-one').forEach(btn=>btn.onclick=()=>{
     if(!confirm('Delete this snapshot?'))return;
@@ -5158,7 +5167,7 @@ function renderRecordsUI(){
   if(newBtn){newBtn.textContent='+ New Dataset ('+recordsDatasets.length+'/3)';newBtn.disabled=recordsDatasets.length>=3;}
   root.innerHTML=recordsDatasets.map((ds,i)=>{
     const tag=datasetTag(ds),count=ds.records.length;
-    return '<details class="record-dataset" data-dsid="'+escapeHtml(ds.id)+'" '+(openIds.has(ds.id)||i===0?'open':'')+'><summary><span class="dataset-summary-name">'+escapeHtml(ds.name)+'</span><span class="dataset-summary-tag">'+tag+'</span><span class="dataset-summary-count">'+count+' snapshots</span><button type="button" class="rec-btn dataset-header-action" data-ds-action="rename" data-dsid="'+escapeHtml(ds.id)+'">Rename</button><button type="button" class="rec-btn dataset-header-action" data-ds-action="delete" data-dsid="'+escapeHtml(ds.id)+'">Delete</button></summary><section class="records-snapshot-summary" id="recordsSnapshotSummary-'+escapeHtml(ds.id)+'"></section><div class="records-empty" id="recordsEmpty-'+escapeHtml(ds.id)+'"><strong>No snapshots in this dataset yet.</strong><p>Save a calculator snapshot to begin building this dataset history.</p></div><div class="records-table-wrap" id="recordsTableWrap-'+escapeHtml(ds.id)+'" style="display:none"><table class="records-table"><thead><tr><th>Select</th><th>Date / Time</th><th>Talent</th><th>Level / Inv</th><th>Resource/hr</th><th>EXP/hr</th><th>Class EXP/hr</th><th>Kills/hr</th><th>Coins/hr</th><th>vs Baseline</th><th></th></tr></thead><tbody id="recordsTbody-'+escapeHtml(ds.id)+'"></tbody></table></div><div class="records-pager" id="recordsPager-'+escapeHtml(ds.id)+'"></div></details>';
+    return '<details class="record-dataset" data-dsid="'+escapeHtml(ds.id)+'" '+(openIds.has(ds.id)||i===0?'open':'')+'><summary><span class="dataset-summary-name">'+escapeHtml(ds.name)+'</span><span class="dataset-summary-tag">'+tag+'</span><span class="dataset-summary-count">'+count+' snapshots</span><button type="button" class="rec-btn dataset-header-action" data-ds-action="rename" data-dsid="'+escapeHtml(ds.id)+'">Rename</button><button type="button" class="rec-btn dataset-header-action" data-ds-action="delete" data-dsid="'+escapeHtml(ds.id)+'">Delete</button></summary><section class="records-snapshot-summary" id="recordsSnapshotSummary-'+escapeHtml(ds.id)+'"></section><div class="records-empty" id="recordsEmpty-'+escapeHtml(ds.id)+'"><strong>No snapshots in this dataset yet.</strong><p>Save a calculator snapshot to begin building this dataset history.</p></div><div class="records-table-wrap" id="recordsTableWrap-'+escapeHtml(ds.id)+'" style="display:none"><table class="records-table"><thead><tr><th>Select</th><th>Date / Time</th><th>Talent</th><th>Level / Inv</th><th>Resource/hr</th><th>Skill EXP/hr</th><th>Class EXP/hr</th><th>Kills/hr</th><th>Coins/hr</th><th>vs Baseline</th><th></th></tr></thead><tbody id="recordsTbody-'+escapeHtml(ds.id)+'"></tbody></table></div><div class="records-pager" id="recordsPager-'+escapeHtml(ds.id)+'"></div></details>';
   }).join('');
   root.querySelectorAll('[data-ds-action="rename"]').forEach(b=>b.onclick=e=>{e.preventDefault();e.stopPropagation();renameRecordsDataset(b.dataset.dsid);});
   root.querySelectorAll('[data-ds-action="delete"]').forEach(b=>b.onclick=e=>{e.preventDefault();e.stopPropagation();deleteRecordsDataset(b.dataset.dsid);});
@@ -5822,7 +5831,7 @@ function getDatasets(){return bridge?.getDatasets?.()||[];}
 const DEFAULTS={visibility:{},autoScroll:false,followGraph:false,hZoom:1,vZoom:1,gridX:true,gridY:true,crosshair:true,compact:false};
 const COLORS={resource:'#7ec8ff',skillExp:'#c49bff',classExp:'#ffd166',kills:'#ff8b8b',coins:'#e8c56a'};
 const ICONS={skillExp:'https://idleontoolbox.com/data/XPskill.png',classExp:'https://idleontoolbox.com/data/XP.png',coins:'https://idleontoolbox.com/data/Coins5.png'};
-const lastCounts=new Map(),selected=new Map();
+const lastCounts=new Map(),selected=new Map(),historyPlayback=new Map();
 let prefs=readPrefs();
 function readPrefs(){try{const raw=JSON.parse(localStorage.getItem(PREF_KEY)||'{}');return {...DEFAULTS,...raw,visibility:{...(raw.visibility||{})}};}catch(e){return {...DEFAULTS,visibility:{}};}}
 function savePrefs(){try{localStorage.setItem(PREF_KEY,JSON.stringify(prefs));}catch(e){console.warn('Could not save graph preferences:',e);}}
@@ -5831,23 +5840,19 @@ function fmt(v){return typeof formatNumRec==='function'?formatNumRec(v):Number(v
 function orderedRecords(ds){return (ds.records||[]).map((r,i)=>({...r,__originalIndex:i})).sort((a,b)=>(Number(a.ts)||0)-(Number(b.ts)||0)||a.__originalIndex-b.__originalIndex);}
 function metricValue(rec,key){
  if(key==='resource')return Number.isFinite(rec.resource)?rec.resource:NaN;
- if(key==='skillExp')return rec.talentId==='exp-converter'&&Number.isFinite(rec.exp)?rec.exp:NaN;
- if(key==='classExp'){
-  if(rec.talentId==='exp-converter')return Number.isFinite(rec.classExp)?rec.classExp:NaN;
-  if(Number.isFinite(rec.classExp))return rec.classExp;
-  return Number.isFinite(rec.exp)?rec.exp:NaN;
- }
+ if(key==='skillExp')return Number.isFinite(rec.exp)?rec.exp:NaN;
+ if(key==='classExp')return Number.isFinite(rec.classExp)?rec.classExp:NaN;
  if(key==='kills')return Number.isFinite(rec.kills)?rec.kills:NaN;
  if(key==='coins')return Number.isFinite(rec.coins)?rec.coins:NaN;
  return NaN;
 }
-function seriesIdentity(rec,key){return JSON.stringify([String(rec.talentId||''),String(rec.calculator||''),key==='resource'?String(rec.resourceLabel||''):'']);}
+function seriesIdentity(rec,key){return JSON.stringify([String(rec.talentId||''),String(rec.calculator||'')]);}
 function seriesDescription(rec){
  const calc=String(rec.calculator||'').trim(),talent=String(rec.talentName||'').trim();
  return [calc,talent&&talent.toLowerCase()!==calc.toLowerCase()?talent:''].filter(Boolean).join(' · ')||'Unclassified calculator';
 }
 function metricLabel(key,rec){
- if(key==='resource')return rec?.resourceLabel||'Resource/hr';
+ if(key==='resource')return 'Resource/hr';
  if(key==='skillExp')return 'Skill EXP/hr';
  if(key==='classExp')return 'Class EXP/hr';
  if(key==='kills')return 'Kills/hr';
@@ -5880,7 +5885,7 @@ function makeGraph(ds){
  const id=safeId(ds.id),records=orderedRecords(ds),defs=metricDefs(records);
  const card=document.createElement('section');card.className='records-graph';card.id='recordsGraph-'+id;card.dataset.graphDataset=ds.id;
  card.innerHTML='<div class="records-graph-head"><div class="records-graph-title">Progress History</div><div class="records-graph-controls">'+
- '<div class="records-graph-control-group"><button type="button" data-action="hminus" aria-label="Zoom out horizontally">H −</button><button type="button" data-action="hplus" aria-label="Zoom in horizontally">H +</button><button type="button" data-action="hreset">Reset H</button><button type="button" data-action="vminus" aria-label="Zoom out vertically">V −</button><button type="button" data-action="vplus" aria-label="Zoom in vertically">V +</button><button type="button" data-action="vreset">Reset V</button><button type="button" data-action="latest">Go to Latest</button></div>'+
+ '<div class="records-graph-control-group"><button type="button" data-action="playHistory" '+(records.length?'':'disabled')+'>Play History</button><button type="button" data-action="hminus" aria-label="Zoom out horizontally">H −</button><button type="button" data-action="hplus" aria-label="Zoom in horizontally">H +</button><button type="button" data-action="hreset">Reset H</button><button type="button" data-action="vminus" aria-label="Zoom out vertically">V −</button><button type="button" data-action="vplus" aria-label="Zoom in vertically">V +</button><button type="button" data-action="vreset">Reset V</button><button type="button" data-action="latest">Go to Latest</button></div>'+
  '<div class="records-graph-control-group rg-compact-hide"><label class="rg-toggle"><input type="checkbox" data-pref="autoScroll"> Auto Scroll</label><label class="rg-toggle"><input type="checkbox" data-pref="followGraph"> Follow Graph</label><label class="rg-toggle"><input type="checkbox" data-pref="gridX"> Vertical grid</label><label class="rg-toggle"><input type="checkbox" data-pref="gridY"> Horizontal grid</label><label class="rg-toggle"><input type="checkbox" data-pref="crosshair"> Crosshair</label></div>'+
  '<div class="records-graph-control-group"><button type="button" data-action="compact" aria-pressed="false">Compact</button><button type="button" data-action="fullscreen">Fullscreen</button><button type="button" data-action="resetPrefs" class="rg-compact-hide">Reset Preferences</button></div></div></div>'+
  '<div class="rg-legend" role="group" aria-label="Metric legend" data-legend></div><div class="rg-status-key"><span><i class="rg-status-dot" style="background:#65aaff"></i>Baseline</span><span><i class="rg-status-dot" style="background:#42cf82"></i>Above first snapshot</span><span><i class="rg-status-dot" style="background:#f06464"></i>Below first snapshot</span><span><i class="rg-status-dot" style="background:#9aa4b2"></i>Equal to first snapshot</span></div>'+
@@ -5923,6 +5928,7 @@ function renderGraph(card,ds,records,defs){
  let pad=(max-min)*.1;if(!Number.isFinite(pad)||pad===0)pad=5;min-=pad;max+=pad;
  const mid=(min+max)/2,range=(max-min)/prefs.vZoom;min=mid-range/2;max=mid+range/2;
  const y=v=>bottom-(v-min)/(max-min)*plotHeight,x=i=>marginL+i*step;
+ const clipId='rg-history-clip-'+safeId(ds.id);
  let svg='<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Normalized progress line graph" width="'+width+'" height="'+height+'" viewBox="0 0 '+width+' '+height+'"><rect width="100%" height="100%" fill="transparent"/>';
  if(prefs.gridY)for(let i=0;i<5;i++){const v=min+(max-min)*i/4;svg+='<line class="rg-grid" x1="'+marginL+'" y1="'+y(v)+'" x2="'+(width-marginR)+'" y2="'+y(v)+'"/><text class="rg-axis-label" x="'+(marginL-10)+'" y="'+(y(v)+4)+'" text-anchor="end">'+v.toFixed(0)+'</text>';}
  else for(let i=0;i<5;i++){const v=min+(max-min)*i/4;svg+='<text class="rg-axis-label" x="'+(marginL-10)+'" y="'+(y(v)+4)+'" text-anchor="end">'+v.toFixed(0)+'</text>';}
@@ -5931,6 +5937,7 @@ function renderGraph(card,ds,records,defs){
  svg+='<text class="rg-axis-title" x="17" y="'+(top+plotHeight/2)+'" transform="rotate(-90 17 '+(top+plotHeight/2)+')" text-anchor="middle">Indexed value</text><text class="rg-axis-title" x="'+(marginL+plotWidth/2)+'" y="'+(height-10)+'" text-anchor="middle">Snapshot order</text>';
  records.forEach((r,i)=>{if(!prefs.gridX||records.length<28||i%Math.ceil(records.length/28)===0)svg+='<text class="rg-axis-label" x="'+x(i)+'" y="'+(bottom+18)+'" text-anchor="middle">'+(i+1)+'</text>';});
  const lastCount=lastCounts.get(ds.id),isNew=Number.isFinite(lastCount)&&records.length>lastCount;
+ svg+='<defs><clipPath id="'+clipId+'"><rect data-history-reveal x="0" y="'+top+'" width="'+width+'" height="'+plotHeight+'"/></clipPath></defs><g clip-path="url(#'+clipId+')">';
  series.forEach(s=>{
   s.segments.forEach(segment=>{
    if(segment.length<2)return;
@@ -5944,6 +5951,7 @@ function renderGraph(card,ds,records,defs){
    svg+='<circle class="rg-point'+(isLast?' rg-new-point':'')+(isSelected?' rg-selected':'')+'" data-index="'+p.i+'" data-metric="'+esc(s.id)+'" cx="'+p.x+'" cy="'+cy+'" r="'+(isSelected?8:5.2)+'" fill="'+fill+'"><title>Snapshot '+(p.i+1)+': '+esc(s.label)+' '+esc(fmt(p.value))+'</title></circle>';
   });
  });
+ svg+='</g>';
  if(prefs.crosshair)svg+='<line class="rg-crosshair" data-cross-x x1="'+marginL+'" y1="'+top+'" x2="'+marginL+'" y2="'+bottom+'" style="display:none"/><line class="rg-crosshair" data-cross-y x1="'+marginL+'" y1="'+top+'" x2="'+(width-marginR)+'" y2="'+top+'" style="display:none"/>';
  svg+='</svg>';host.innerHTML=svg;
  const svgEl=host.querySelector('svg');
@@ -5971,6 +5979,39 @@ function renderGraph(card,ds,records,defs){
  });
 }
 function updateSelectedMarkers(svg,index){svg.querySelectorAll('.rg-point').forEach(p=>{const active=index!==null&&Number(p.dataset.index)===index;p.classList.toggle('rg-selected',active);p.setAttribute('r',active?'8':'5.2');});}
+function stopHistoryPlayback(card){
+ const id=card?.dataset?.graphDataset,state=historyPlayback.get(id);
+ if(state){state.playing=false;if(state.raf)cancelAnimationFrame(state.raf);historyPlayback.delete(id);}
+}
+function toggleHistoryPlayback(card,ds,records){
+ const id=ds.id,existing=historyPlayback.get(id),button=card.querySelector('[data-action="playHistory"]');
+ if(existing){
+  if(existing.playing){existing.playing=false;if(existing.raf)cancelAnimationFrame(existing.raf);button.textContent='Resume History';}
+  else{existing.playing=true;existing.lastTime=performance.now();button.textContent='Pause History';existing.raf=requestAnimationFrame(existing.tick);}
+  return;
+ }
+ const svg=card.querySelector('[data-svg-host] svg'),clip=svg?.querySelector('[data-history-reveal]'),scroll=card.querySelector('[data-scroll]');
+ if(!svg||!clip||!scroll||!records.length)return;
+ const width=Number(svg.getAttribute('width'))||scroll.scrollWidth,marginL=72,marginR=30;
+ const duration=Math.min(15000,Math.max(2400,records.length*420));
+ const state={playing:true,elapsed:0,lastTime:performance.now(),raf:0,duration,lastIndex:-1,tick:null};
+ const update=index=>{if(index===state.lastIndex)return;state.lastIndex=index;selected.set(id,index);renderDetails(card,ds,records,index);updateSelectedMarkers(svg,index);};
+ state.tick=now=>{
+  if(!state.playing)return;
+  state.elapsed+=Math.max(0,now-state.lastTime);state.lastTime=now;
+  const progress=Math.min(1,state.elapsed/duration);
+  clip.setAttribute('width',String(width*progress));
+  const index=Math.min(records.length-1,Math.floor(progress*Math.max(0,records.length-1)));
+  update(index);
+  const revealEdge=marginL+Math.max(0,width-marginL-marginR)*progress;
+  const target=Math.max(0,revealEdge-scroll.clientWidth+36);
+  if(target>scroll.scrollLeft)scroll.scrollLeft=target;
+  if(progress<1)state.raf=requestAnimationFrame(state.tick);
+  else{state.playing=false;historyPlayback.delete(id);button.textContent='Replay History';clip.setAttribute('width',String(width));update(records.length-1);}
+ };
+ selected.delete(id);renderDetails(card,ds,records,null);updateSelectedMarkers(svg,null);
+ clip.setAttribute('width','0');scroll.scrollLeft=0;button.textContent='Pause History';historyPlayback.set(id,state);state.raf=requestAnimationFrame(state.tick);
+}
 function renderDetails(card,ds,records,index){
  const host=card.querySelector('[data-details]');if(!host)return;
  if(!Number.isInteger(index)||!records[index]){host.innerHTML='<p class="rg-details-empty">Select a point to inspect snapshot details.</p>';return;}
@@ -5991,6 +6032,7 @@ function bindControls(card,ds,records,defs){
   else if(action==='vminus'){prefs.vZoom=Math.max(.35,prefs.vZoom/1.2);savePrefs();rerenderOne(ds.id);}
   else if(action==='vreset'){prefs.vZoom=1;savePrefs();rerenderOne(ds.id);}
   else if(action==='latest'){const sc=card.querySelector('[data-scroll]');sc?.scrollTo({left:sc.scrollWidth,behavior:'smooth'});const latest=records.length-1;if(latest>=0){selected.set(ds.id,latest);renderDetails(card,ds,records,latest);}}
+  else if(action==='playHistory'){toggleHistoryPlayback(card,ds,records);}
   else if(action==='compact'){prefs.compact=!prefs.compact;savePrefs();rerenderOne(ds.id);}
   else if(action==='fullscreen'){toggleFullscreen(card);}
   else if(action==='resetPrefs'){if(!confirm('Reset graph preferences to their defaults? This will not delete or change any snapshots.'))return;prefs={...DEFAULTS,visibility:{}};savePrefs();document.querySelectorAll('.records-graph').forEach(g=>rerenderOne(g.dataset.graphDataset));}
@@ -6000,7 +6042,6 @@ function bindControls(card,ds,records,defs){
  const compactBtn=card.querySelector('[data-action="compact"]');if(compactBtn)compactBtn.setAttribute('aria-pressed',String(!!prefs.compact));
  card.querySelectorAll('[data-pref]').forEach(input=>input.checked=!!prefs[input.dataset.pref]);
  const sc=card.querySelector('[data-scroll]');
- sc?.addEventListener('wheel',e=>{e.preventDefault();prefs.hZoom=Math.max(.35,Math.min(4,prefs.hZoom*(e.deltaY<0?1.12:1/1.12)));savePrefs();rerenderOne(ds.id);},{passive:false});
  let pinch=0;
  sc?.addEventListener('touchstart',e=>{if(e.touches.length===2)pinch=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);},{passive:true});
  sc?.addEventListener('touchmove',e=>{if(e.touches.length!==2||!pinch)return;const next=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY),ratio=next/pinch;if(Math.abs(ratio-1)>.035){prefs.hZoom=Math.max(.35,Math.min(4,prefs.hZoom*ratio));pinch=next;savePrefs();rerenderOne(ds.id);}},{passive:true});
@@ -6011,7 +6052,7 @@ function rerenderOne(id){
  const old=document.querySelector('.records-graph[data-graph-dataset="'+CSS.escape(String(id))+'"]');
  const ds=getDatasets().find(d=>d.id===id);
  if(!old||!ds)return;
- const left=old.querySelector('[data-scroll]')?.scrollLeft||0;const next=makeGraph(ds);old.replaceWith(next);requestAnimationFrame(()=>{if(!prefs.autoScroll&&!prefs.followGraph){const sc=next.querySelector('[data-scroll]');if(sc)sc.scrollLeft=left;}});
+ stopHistoryPlayback(old);const left=old.querySelector('[data-scroll]')?.scrollLeft||0;const next=makeGraph(ds);old.replaceWith(next);requestAnimationFrame(()=>{if(!prefs.autoScroll&&!prefs.followGraph){const sc=next.querySelector('[data-scroll]');if(sc)sc.scrollLeft=left;}});
 }
 function installGraphs(){
  const datasets=getDatasets();if(!datasets.length)return;
