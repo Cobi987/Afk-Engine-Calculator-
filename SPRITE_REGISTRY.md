@@ -218,7 +218,15 @@ Additional unique `/data/` sprites referenced elsewhere in the site source, incl
 - [bon_u.png](https://idleontoolbox.com/data/bon_u.png)
 - [rtt0.png](https://idleontoolbox.com/data/rtt0.png)
 
-## 6. Registry maintenance rules
+## 6. Identified sprites for planned calculators
+
+These sprites have been identified for planned calculator work but are not yet confirmed as referenced by the current `index.html` source. They are kept separate from the currently-used asset inventory above.
+
+- **Power Strike** (Warrior talent): [UISkillIcon90.png](https://idleontoolbox.com/data/UISkillIcon90.png)
+  - Usage: Power Strike calculator talent icon.
+  - Status: Exact Idleon Toolbox asset URL identified; not yet confirmed in the website source.
+
+## 7. Registry maintenance rules
 
 - A sprite can serve multiple roles. The same item may appear in a Library entry and a mob drop table.
 - Classification sprites represent categories; they are not interchangeable with individual item sprites. Cards uses its dedicated Cards classification sprite, while individual card entries retain their own card sprites.
