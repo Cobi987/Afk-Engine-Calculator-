@@ -121,3 +121,12 @@ This log begins with the new graph implementation. It intentionally excludes all
 ### Power Strike zero-level input validation fix
 - Updated the shared Power Strike whole-number input parser to accept zero as a valid non-negative whole number, including the V.0.2 invested Power Strike level input.
 - Kept the rational parser's default behavior strict: reference Kills/hr, Class EXP/hr, coin/rate readings still reject zero unless a caller explicitly opts into zero. This avoids accidentally treating empty/zero measurements as valid positive baselines.
+
+
+### Records graph null-gap and Y-axis clipping correction
+- Made each metric series retain a snapshot-aligned values array. Snapshots that do not belong to that calculator/talent series, or that lack a finite measurement, are represented as `null`, never as zero.
+- Kept line construction segmented at null entries and explicitly marked each series with `spanGaps: false`; missing snapshots therefore cannot be bridged by a line or rendered as a false zero-value ramp.
+- Clamped the graph's lower Y-axis bound to zero after vertical zoom calculations, preventing negative values and gridlines from appearing below zero.
+- Increased the chart's left plotting margin from 72px to 104px so Y-axis tick labels have additional room on narrow mobile viewports. Updated the history-playback viewport calculation to use the same plotting margin.
+- Preserved the existing graph layout and dynamic snapshot selection cards; no snapshot-selection card markup or layout was changed.
+- Verification: pending syntax checks and source review. Browser visual testing and deployed-site verification have not been performed.
