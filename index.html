@@ -591,7 +591,7 @@ button:disabled{cursor:not-allowed!important}
   border-radius:0!important;
   box-shadow:none!important;
 }
-.mob-interactive-sprite{cursor:pointer;transition:opacity .42s ease,filter .24s ease;touch-action:manipulation}
+.mob-interactive-sprite{cursor:pointer;transition:opacity .75s ease,filter .24s ease;touch-action:manipulation}
 .talent-slide>img.mob-interactive-sprite:active{transform:scale(.96)}
 .talent-slide>img.mob-interactive-sprite[data-mob-dead="true"]{cursor:default}
 .talent-slide>img.mob-interactive-sprite:focus-visible{outline:2px solid #ffe18a;outline-offset:5px}
@@ -1906,8 +1906,8 @@ const TALENT_DB = [
     "class": "Monster",
     "category": "Monster",
     "skill": "Blunder Hills",
-    "description": "Crystal Carrot is a Blunder Hills monster associated with All eight statue types.",
-    "practical": "Statue-drop research entry. Associated statue drops: All eight statue types.",
+    "description": "Crystal Carrot is a Blunder Hills mob. Card drop: Crystal Carrot Card.",
+    "practical": "Blunder Hills mob. Card drop: Crystal Carrot Card.",
     "keywords": [
       "monster",
       "mob",
@@ -1934,8 +1934,8 @@ const TALENT_DB = [
     "class": "Monster",
     "category": "Monster",
     "skill": "Blunder Hills",
-    "description": "Wood Mushroom is a Blunder Hills monster associated with Speed, Feasty, Beholder, Mining, Lumberbob, and Bullseye Statues.",
-    "practical": "Statue-drop research entry. Associated statue drops: Speed, Feasty, Beholder, Mining, Lumberbob, and Bullseye Statues.",
+    "description": "Wood Mushroom is a Blunder Hills mob. Card drop: Wood Mushroom Card.",
+    "practical": "Blunder Hills mob. Card drop: Wood Mushroom Card.",
     "keywords": [
       "monster",
       "mob",
@@ -1967,8 +1967,8 @@ const TALENT_DB = [
     "class": "Monster",
     "category": "Monster",
     "skill": "Blunder Hills",
-    "description": "Carrotman is a Blunder Hills monster associated with Power Statue.",
-    "practical": "Statue-drop research entry. Associated statue drops: Power Statue.",
+    "description": "Carrotman is a Blunder Hills mob. Card drop: Carrotman Card.",
+    "practical": "Blunder Hills mob. Card drop: Carrotman Card.",
     "keywords": [
       "monster",
       "mob",
@@ -1995,8 +1995,8 @@ const TALENT_DB = [
     "class": "Monster",
     "category": "Monster",
     "skill": "Blunder Hills",
-    "description": "Slime is a Blunder Hills monster associated with Power Statue.",
-    "practical": "Statue-drop research entry. Associated statue drops: Power Statue.",
+    "description": "Slime is a Blunder Hills mob. Card drop: Slime Card.",
+    "practical": "Blunder Hills mob. Card drop: Slime Card.",
     "keywords": [
       "monster",
       "mob",
@@ -2023,8 +2023,8 @@ const TALENT_DB = [
     "class": "Monster",
     "category": "Monster",
     "skill": "Blunder Hills",
-    "description": "Baby Boa is a Blunder Hills monster associated with Power Statue.",
-    "practical": "Statue-drop research entry. Associated statue drops: Power Statue.",
+    "description": "Baby Boa is a Blunder Hills mob. Card drop: Baby Boa Card.",
+    "practical": "Blunder Hills mob. Card drop: Baby Boa Card.",
     "keywords": [
       "monster",
       "mob",
@@ -2051,8 +2051,8 @@ const TALENT_DB = [
     "class": "Monster",
     "category": "Monster",
     "skill": "Blunder Hills",
-    "description": "Gigafrog is a Blunder Hills monster associated with Health Statue.",
-    "practical": "Statue-drop research entry. Associated statue drops: Health Statue.",
+    "description": "Gigafrog is a Blunder Hills mob. Card drop: Gigafrog Card.",
+    "practical": "Blunder Hills mob. Card drop: Gigafrog Card.",
     "keywords": [
       "monster",
       "mob",
@@ -2079,8 +2079,8 @@ const TALENT_DB = [
     "class": "Monster",
     "category": "Monster",
     "skill": "Blunder Hills",
-    "description": "Poop is a Blunder Hills monster associated with Health and Feasty Statues.",
-    "practical": "Statue-drop research entry. Associated statue drops: Health and Feasty Statues.",
+    "description": "Poop is a Blunder Hills mob. Card drop: Poop Card.",
+    "practical": "Blunder Hills mob. Card drop: Poop Card.",
     "keywords": [
       "monster",
       "mob",
@@ -2108,8 +2108,8 @@ const TALENT_DB = [
     "class": "Monster",
     "category": "Monster",
     "skill": "Blunder Hills",
-    "description": "Rat is a Blunder Hills monster associated with Health and Feasty Statues.",
-    "practical": "Statue-drop research entry. Associated statue drops: Health and Feasty Statues.",
+    "description": "Rat is a Blunder Hills mob. Card drop: Rat Card.",
+    "practical": "Blunder Hills mob. Card drop: Rat Card.",
     "keywords": [
       "monster",
       "mob",
@@ -2137,8 +2137,8 @@ const TALENT_DB = [
     "class": "Monster",
     "category": "Monster",
     "skill": "Blunder Hills",
-    "description": "Wode Board is a Blunder Hills monster associated with Health Statue.",
-    "practical": "Statue-drop research entry. Associated statue drops: Health Statue.",
+    "description": "Wode Board is a Blunder Hills mob. Card drop: Wode Board Card.",
+    "practical": "Blunder Hills mob. Card drop: Wode Board Card.",
     "keywords": [
       "monster",
       "mob",
@@ -2165,8 +2165,8 @@ const TALENT_DB = [
     "class": "Monster",
     "category": "Monster",
     "skill": "Blunder Hills",
-    "description": "Glublin is a Blunder Hills monster associated with Health Statue.",
-    "practical": "Statue-drop research entry. Associated statue drops: Health Statue.",
+    "description": "Glublin is a Blunder Hills mob. Card drop: Glublin Card.",
+    "practical": "Blunder Hills mob. Card drop: Glublin Card.",
     "keywords": [
       "monster",
       "mob",
@@ -4206,8 +4206,13 @@ async function mobGifDurationMs(url){
  const pending=(async()=>{
   const response=await fetch(url,{mode:'cors',cache:'force-cache'});
   if(!response.ok)throw new Error('Could not read mob animation.');
-  const bytes=new Uint8Array(await response.arrayBuffer());
+  let bytes=new Uint8Array(await response.arrayBuffer());
   if(bytes.length<13||String.fromCharCode(...bytes.slice(0,3))!=='GIF')throw new Error('Invalid GIF data.');
+  const loopTag=[0x21,0xFF,0x0B,78,69,84,83,67,65,80,69,50,46,48,3,1];
+  for(let i=0;i<=bytes.length-loopTag.length-3;i++){
+   let found=true;for(let j=0;j<loopTag.length;j++){if(bytes[i+j]!==loopTag[j]){found=false;break;}}
+   if(found){const end=i+19;bytes=new Uint8Array([...bytes.slice(0,i),...bytes.slice(end)]);break;}
+  }
   let p=13,total=0,frames=0,delay=100;
   const packed=bytes[10];if(packed&128)p+=3*(1<<((packed&7)+1));
   while(p<bytes.length){
@@ -4228,10 +4233,30 @@ async function mobGifDurationMs(url){
    }else break;
   }
   if(!frames||!total)throw new Error('GIF frame timing unavailable.');
-  return total;
+  return {duration:total,src:URL.createObjectURL(new Blob([bytes],{type:'image/gif'}))};
  })();
  mobGifDurations.set(url,pending);
  try{return await pending;}catch(error){mobGifDurations.delete(url);throw error;}
+}
+const MOB_KILL_PROGRESS_KEY='afkMobKillProgress_v1';
+function readMobKillProgress(){
+ try{const saved=JSON.parse(localStorage.getItem(MOB_KILL_PROGRESS_KEY)||'null');return {kills:Math.max(0,Math.floor(Number(saved?.kills)||0)),awarded:Array.isArray(saved?.awarded)?saved.awarded:[]};}
+ catch(error){return {kills:0,awarded:[]};}
+}
+function showMobBadgeToast(tier,kills){
+ let toast=document.getElementById('mobBadgeToast');
+ if(!toast){toast=document.createElement('div');toast.id='mobBadgeToast';toast.setAttribute('role','status');toast.setAttribute('aria-live','polite');toast.style.cssText='position:fixed;z-index:99999;left:50%;bottom:22px;transform:translate(-50%,18px);opacity:0;pointer-events:none;width:min(340px,calc(100vw - 28px));padding:14px 18px;border:2px solid #e8c56a;border-radius:14px;background:linear-gradient(135deg,#27364a,#151d2a);box-shadow:0 12px 38px #000b;color:#fff;text-align:center;transition:opacity .28s ease,transform .28s ease';document.body.appendChild(toast);}
+ toast.innerHTML='<div style="font-size:10px;letter-spacing:.14em;color:#f5d77c;font-weight:900">SECRET BADGE UNLOCKED</div><strong style="display:block;font-size:20px;margin-top:3px">'+tier+'</strong><span style="font-size:12px;color:#d6dfec">'+kills+' total mob kills</span>';
+ toast.style.opacity='1';toast.style.transform='translate(-50%,0)';
+ clearTimeout(toast._hideTimer);toast._hideTimer=setTimeout(()=>{toast.style.opacity='0';toast.style.transform='translate(-50%,18px)';},3600);
+}
+function recordMobKill(){
+ const progress=readMobKillProgress();progress.kills++;
+ const tiers=[{at:10,name:'Secret Slayer I'},{at:50,name:'Secret Slayer II'},{at:100,name:'Secret Slayer III'}];
+ const unlocked=tiers.filter(t=>progress.kills>=t.at&&!progress.awarded.includes(t.name));
+ progress.awarded.push(...unlocked.map(t=>t.name));
+ try{localStorage.setItem(MOB_KILL_PROGRESS_KEY,JSON.stringify(progress));}catch(error){console.warn('Could not save mob kill progress.',error);}
+ unlocked.forEach(t=>showMobBadgeToast(t.name,progress.kills));
 }
 function activateMobSprite(sprite){
  if(!sprite||sprite.dataset.mobDead==='true')return;
@@ -4240,26 +4265,30 @@ function activateMobSprite(sprite){
  sprite.dataset.mobDead='true';
  const name=sprite.alt||sprite.closest('.talent-slide')?.querySelector('.talent-name')?.textContent||'Monster';
  sprite.setAttribute('aria-label',name+' defeated');
+ recordMobKill();
  const deathUrl='https://idleontoolbox.com/monsters/'+folder+'/death.gif';
  const imageReady=new Promise(resolve=>{
   sprite.addEventListener('load',resolve,{once:true});
   sprite.addEventListener('error',resolve,{once:true});
  });
- sprite.src=deathUrl;
- Promise.all([mobGifDurationMs(deathUrl).catch(()=>1500),imageReady]).then(([duration])=>{
+ Promise.all([mobGifDurationMs(deathUrl).catch(()=>({duration:1500,src:deathUrl})),imageReady]).then(([asset])=>{
+  if(asset.src!==deathUrl)sprite.src=asset.src;
   setTimeout(()=>{
-   sprite.style.opacity='0';
+   sprite.style.transition='opacity .75s ease';
    setTimeout(()=>{
-    sprite.src=sprite.dataset.staticSrc||'https://idleontoolbox.com/monsters/'+folder+'/static.png';
+    sprite.style.opacity='0';
     setTimeout(()=>{
-     sprite.style.opacity='1';
+     sprite.src=sprite.dataset.staticSrc||'https://idleontoolbox.com/monsters/'+folder+'/static.png';
+     sprite.style.transition='opacity 1s ease';
+     requestAnimationFrame(()=>{sprite.style.opacity='1';});
      setTimeout(()=>{
       sprite.dataset.mobDead='false';
       sprite.setAttribute('aria-label',name+' sprite. Tap to defeat.');
-     },430);
-    },2500);
-   },430);
-  },duration);
+      sprite.style.transition='';
+     },1000);
+    },750);
+   },1500);
+  },asset.duration);
  });
 }
 document.addEventListener('click',e=>{
@@ -4502,16 +4531,16 @@ const LIBRARY_GENERAL_INFO={
  'statue-lumberbob':"Lumberbob Statue is included in the Blunder Hills statue-drop collection. Recorded monster sources: Crystal Carrot, Wood Mushroom.",
  'statue-beholder':"Beholder Statue is included in the Blunder Hills statue-drop collection. Recorded monster sources: Crystal Carrot, Wood Mushroom.",
  'statue-bullseye':"Bullseye Statue is included in the Blunder Hills statue-drop collection. Recorded monster sources: Crystal Carrot, Wood Mushroom.",
- 'mob-crystal-carrot':"Crystal Carrot is a Blunder Hills monster associated with All eight statue types. Animations: <img src=\"https://idleontoolbox.com/monsters/Crystal0/idle.gif\" alt=\"\" aria-hidden=\"true\" style=\"width:34px;height:34px;object-fit:contain;vertical-align:middle;image-rendering:pixelated;margin-right:4px;\"> <a href=\"https://idleontoolbox.com/monsters/Crystal0/idle.gif\" target=\"_blank\" rel=\"noopener\">Idle</a> <img src=\"https://idleontoolbox.com/monsters/Crystal0/walk.gif\" alt=\"\" aria-hidden=\"true\" style=\"width:34px;height:34px;object-fit:contain;vertical-align:middle;image-rendering:pixelated;margin-right:4px;\"> <a href=\"https://idleontoolbox.com/monsters/Crystal0/walk.gif\" target=\"_blank\" rel=\"noopener\">Walking</a> <img src=\"https://idleontoolbox.com/monsters/Crystal0/death.gif\" alt=\"\" aria-hidden=\"true\" style=\"width:34px;height:34px;object-fit:contain;vertical-align:middle;image-rendering:pixelated;margin-right:4px;\"> <a href=\"https://idleontoolbox.com/monsters/Crystal0/death.gif\" target=\"_blank\" rel=\"noopener\">Death</a>.",
- 'mob-wood-mushroom':"Wood Mushroom is a Blunder Hills monster associated with Speed, Feasty, Beholder, Mining, Lumberbob, and Bullseye Statues. Animations: <img src=\"https://idleontoolbox.com/monsters/mushW/idle.gif\" alt=\"\" aria-hidden=\"true\" style=\"width:34px;height:34px;object-fit:contain;vertical-align:middle;image-rendering:pixelated;margin-right:4px;\"> <a href=\"https://idleontoolbox.com/monsters/mushW/idle.gif\" target=\"_blank\" rel=\"noopener\">Idle</a> <img src=\"https://idleontoolbox.com/monsters/mushW/walk.gif\" alt=\"\" aria-hidden=\"true\" style=\"width:34px;height:34px;object-fit:contain;vertical-align:middle;image-rendering:pixelated;margin-right:4px;\"> <a href=\"https://idleontoolbox.com/monsters/mushW/walk.gif\" target=\"_blank\" rel=\"noopener\">Walking</a> <img src=\"https://idleontoolbox.com/monsters/mushW/death.gif\" alt=\"\" aria-hidden=\"true\" style=\"width:34px;height:34px;object-fit:contain;vertical-align:middle;image-rendering:pixelated;margin-right:4px;\"> <a href=\"https://idleontoolbox.com/monsters/mushW/death.gif\" target=\"_blank\" rel=\"noopener\">Death</a>.",
- 'mob-carrotman':"Carrotman is a Blunder Hills monster associated with Power Statue. Animations: <img src=\"https://idleontoolbox.com/monsters/carrotO/idle.gif\" alt=\"\" aria-hidden=\"true\" style=\"width:34px;height:34px;object-fit:contain;vertical-align:middle;image-rendering:pixelated;margin-right:4px;\"> <a href=\"https://idleontoolbox.com/monsters/carrotO/idle.gif\" target=\"_blank\" rel=\"noopener\">Idle</a> <img src=\"https://idleontoolbox.com/monsters/carrotO/walk.gif\" alt=\"\" aria-hidden=\"true\" style=\"width:34px;height:34px;object-fit:contain;vertical-align:middle;image-rendering:pixelated;margin-right:4px;\"> <a href=\"https://idleontoolbox.com/monsters/carrotO/walk.gif\" target=\"_blank\" rel=\"noopener\">Walking</a> <img src=\"https://idleontoolbox.com/monsters/carrotO/death.gif\" alt=\"\" aria-hidden=\"true\" style=\"width:34px;height:34px;object-fit:contain;vertical-align:middle;image-rendering:pixelated;margin-right:4px;\"> <a href=\"https://idleontoolbox.com/monsters/carrotO/death.gif\" target=\"_blank\" rel=\"noopener\">Death</a>.",
- 'mob-slime':"Slime is a Blunder Hills monster associated with Power Statue. Animations: <img src=\"https://idleontoolbox.com/monsters/slimeG/idle.gif\" alt=\"\" aria-hidden=\"true\" style=\"width:34px;height:34px;object-fit:contain;vertical-align:middle;image-rendering:pixelated;margin-right:4px;\"> <a href=\"https://idleontoolbox.com/monsters/slimeG/idle.gif\" target=\"_blank\" rel=\"noopener\">Idle</a> <img src=\"https://idleontoolbox.com/monsters/slimeG/walk.gif\" alt=\"\" aria-hidden=\"true\" style=\"width:34px;height:34px;object-fit:contain;vertical-align:middle;image-rendering:pixelated;margin-right:4px;\"> <a href=\"https://idleontoolbox.com/monsters/slimeG/walk.gif\" target=\"_blank\" rel=\"noopener\">Walking</a> <img src=\"https://idleontoolbox.com/monsters/slimeG/death.gif\" alt=\"\" aria-hidden=\"true\" style=\"width:34px;height:34px;object-fit:contain;vertical-align:middle;image-rendering:pixelated;margin-right:4px;\"> <a href=\"https://idleontoolbox.com/monsters/slimeG/death.gif\" target=\"_blank\" rel=\"noopener\">Death</a>.",
- 'mob-baby-boa':"Baby Boa is a Blunder Hills monster associated with Power Statue. Animations: <img src=\"https://idleontoolbox.com/monsters/snakeG/idle.gif\" alt=\"\" aria-hidden=\"true\" style=\"width:34px;height:34px;object-fit:contain;vertical-align:middle;image-rendering:pixelated;margin-right:4px;\"> <a href=\"https://idleontoolbox.com/monsters/snakeG/idle.gif\" target=\"_blank\" rel=\"noopener\">Idle</a> <img src=\"https://idleontoolbox.com/monsters/snakeG/walk.gif\" alt=\"\" aria-hidden=\"true\" style=\"width:34px;height:34px;object-fit:contain;vertical-align:middle;image-rendering:pixelated;margin-right:4px;\"> <a href=\"https://idleontoolbox.com/monsters/snakeG/walk.gif\" target=\"_blank\" rel=\"noopener\">Walking</a> <img src=\"https://idleontoolbox.com/monsters/snakeG/death.gif\" alt=\"\" aria-hidden=\"true\" style=\"width:34px;height:34px;object-fit:contain;vertical-align:middle;image-rendering:pixelated;margin-right:4px;\"> <a href=\"https://idleontoolbox.com/monsters/snakeG/death.gif\" target=\"_blank\" rel=\"noopener\">Death</a>.",
- 'mob-gigafrog':"Gigafrog is a Blunder Hills monster associated with Health Statue. Animations: <img src=\"https://idleontoolbox.com/monsters/frogBIG/idle.gif\" alt=\"\" aria-hidden=\"true\" style=\"width:34px;height:34px;object-fit:contain;vertical-align:middle;image-rendering:pixelated;margin-right:4px;\"> <a href=\"https://idleontoolbox.com/monsters/frogBIG/idle.gif\" target=\"_blank\" rel=\"noopener\">Idle</a> <img src=\"https://idleontoolbox.com/monsters/frogBIG/walk.gif\" alt=\"\" aria-hidden=\"true\" style=\"width:34px;height:34px;object-fit:contain;vertical-align:middle;image-rendering:pixelated;margin-right:4px;\"> <a href=\"https://idleontoolbox.com/monsters/frogBIG/walk.gif\" target=\"_blank\" rel=\"noopener\">Walking</a> <img src=\"https://idleontoolbox.com/monsters/frogBIG/death.gif\" alt=\"\" aria-hidden=\"true\" style=\"width:34px;height:34px;object-fit:contain;vertical-align:middle;image-rendering:pixelated;margin-right:4px;\"> <a href=\"https://idleontoolbox.com/monsters/frogBIG/death.gif\" target=\"_blank\" rel=\"noopener\">Death</a>.",
- 'mob-poop':"Poop is a Blunder Hills monster associated with Health and Feasty Statues. Animations: <img src=\"https://idleontoolbox.com/monsters/poopSmall/idle.gif\" alt=\"\" aria-hidden=\"true\" style=\"width:34px;height:34px;object-fit:contain;vertical-align:middle;image-rendering:pixelated;margin-right:4px;\"> <a href=\"https://idleontoolbox.com/monsters/poopSmall/idle.gif\" target=\"_blank\" rel=\"noopener\">Idle</a> <img src=\"https://idleontoolbox.com/monsters/poopSmall/walk.gif\" alt=\"\" aria-hidden=\"true\" style=\"width:34px;height:34px;object-fit:contain;vertical-align:middle;image-rendering:pixelated;margin-right:4px;\"> <a href=\"https://idleontoolbox.com/monsters/poopSmall/walk.gif\" target=\"_blank\" rel=\"noopener\">Walking</a> <img src=\"https://idleontoolbox.com/monsters/poopSmall/death.gif\" alt=\"\" aria-hidden=\"true\" style=\"width:34px;height:34px;object-fit:contain;vertical-align:middle;image-rendering:pixelated;margin-right:4px;\"> <a href=\"https://idleontoolbox.com/monsters/poopSmall/death.gif\" target=\"_blank\" rel=\"noopener\">Death</a>.",
- 'mob-rat':"Rat is a Blunder Hills monster associated with Health and Feasty Statues. Animations: <img src=\"https://idleontoolbox.com/monsters/ratB/idle.gif\" alt=\"\" aria-hidden=\"true\" style=\"width:34px;height:34px;object-fit:contain;vertical-align:middle;image-rendering:pixelated;margin-right:4px;\"> <a href=\"https://idleontoolbox.com/monsters/ratB/idle.gif\" target=\"_blank\" rel=\"noopener\">Idle</a> <img src=\"https://idleontoolbox.com/monsters/ratB/walk.gif\" alt=\"\" aria-hidden=\"true\" style=\"width:34px;height:34px;object-fit:contain;vertical-align:middle;image-rendering:pixelated;margin-right:4px;\"> <a href=\"https://idleontoolbox.com/monsters/ratB/walk.gif\" target=\"_blank\" rel=\"noopener\">Walking</a> <img src=\"https://idleontoolbox.com/monsters/ratB/death.gif\" alt=\"\" aria-hidden=\"true\" style=\"width:34px;height:34px;object-fit:contain;vertical-align:middle;image-rendering:pixelated;margin-right:4px;\"> <a href=\"https://idleontoolbox.com/monsters/ratB/death.gif\" target=\"_blank\" rel=\"noopener\">Death</a>.",
- 'mob-wode-board':"Wode Board is a Blunder Hills monster associated with Health Statue. Animations: <img src=\"https://idleontoolbox.com/monsters/plank/idle.gif\" alt=\"\" aria-hidden=\"true\" style=\"width:34px;height:34px;object-fit:contain;vertical-align:middle;image-rendering:pixelated;margin-right:4px;\"> <a href=\"https://idleontoolbox.com/monsters/plank/idle.gif\" target=\"_blank\" rel=\"noopener\">Idle</a> <img src=\"https://idleontoolbox.com/monsters/plank/walk.gif\" alt=\"\" aria-hidden=\"true\" style=\"width:34px;height:34px;object-fit:contain;vertical-align:middle;image-rendering:pixelated;margin-right:4px;\"> <a href=\"https://idleontoolbox.com/monsters/plank/walk.gif\" target=\"_blank\" rel=\"noopener\">Walking</a> <img src=\"https://idleontoolbox.com/monsters/plank/death.gif\" alt=\"\" aria-hidden=\"true\" style=\"width:34px;height:34px;object-fit:contain;vertical-align:middle;image-rendering:pixelated;margin-right:4px;\"> <a href=\"https://idleontoolbox.com/monsters/plank/death.gif\" target=\"_blank\" rel=\"noopener\">Death</a>.",
- 'mob-glublin':"Glublin is a Blunder Hills monster associated with Health Statue. Animations: <img src=\"https://idleontoolbox.com/monsters/goblinG/idle.gif\" alt=\"\" aria-hidden=\"true\" style=\"width:34px;height:34px;object-fit:contain;vertical-align:middle;image-rendering:pixelated;margin-right:4px;\"> <a href=\"https://idleontoolbox.com/monsters/goblinG/idle.gif\" target=\"_blank\" rel=\"noopener\">Idle</a> <img src=\"https://idleontoolbox.com/monsters/goblinG/walk.gif\" alt=\"\" aria-hidden=\"true\" style=\"width:34px;height:34px;object-fit:contain;vertical-align:middle;image-rendering:pixelated;margin-right:4px;\"> <a href=\"https://idleontoolbox.com/monsters/goblinG/walk.gif\" target=\"_blank\" rel=\"noopener\">Walking</a> <img src=\"https://idleontoolbox.com/monsters/goblinG/death.gif\" alt=\"\" aria-hidden=\"true\" style=\"width:34px;height:34px;object-fit:contain;vertical-align:middle;image-rendering:pixelated;margin-right:4px;\"> <a href=\"https://idleontoolbox.com/monsters/goblinG/death.gif\" target=\"_blank\" rel=\"noopener\">Death</a>.",
+ 'mob-crystal-carrot':"Crystal Carrot is a Blunder Hills mob that can drop the Crystal Carrot Card.",
+ 'mob-wood-mushroom':"Wood Mushroom is a Blunder Hills mob that can drop the Wood Mushroom Card.",
+ 'mob-carrotman':"Carrotman is a Blunder Hills mob that can drop the Carrotman Card.",
+ 'mob-slime':"Slime is a Blunder Hills mob that can drop the Slime Card.",
+ 'mob-baby-boa':"Baby Boa is a Blunder Hills mob that can drop the Baby Boa Card.",
+ 'mob-gigafrog':"Gigafrog is a Blunder Hills mob that can drop the Gigafrog Card.",
+ 'mob-poop':"Poop is a Blunder Hills mob that can drop the Poop Card.",
+ 'mob-rat':"Rat is a Blunder Hills mob that can drop the Rat Card.",
+ 'mob-wode-board':"Wode Board is a Blunder Hills mob that can drop the Wode Board Card.",
+ 'mob-glublin':"Glublin is a Blunder Hills mob that can drop the Glublin Card.",
  'drop-beginner-recipe-fur-shirt':"Unlocks <img src=\"https://idleontoolbox.com/data/EquipmentShirts10.png\" alt=\"\" aria-hidden=\"true\" style=\"width:28px;height:28px;object-fit:contain;vertical-align:middle;image-rendering:pixelated;margin:0 4px;\">Fur Shirt."
 };
 const MOB_BASE_DROPS={"mob-crystal-carrot":{"name":"Crystallin","sprite":"StampC3"},"mob-wood-mushroom":{"name":"Woodular Circle","sprite":"TreeInterior1b"},"mob-carrotman":{"name":"Carrot Cube","sprite":"Jungle3"},"mob-slime":{"name":"Slime Sludge","sprite":"Jungle1"},"mob-baby-boa":{"name":"Snake Skin","sprite":"Jungle2"},"mob-gigafrog":{"name":"Bullfrog Horn","sprite":"Forest3"},"mob-poop":{"name":"Corn Kernels","sprite":"Sewers1"},"mob-rat":{"name":"Rats Tail","sprite":"Sewers2"},"mob-wode-board":{"name":"Plank","sprite":"Forest2"},"mob-glublin":{"name":"Glublin Ear","sprite":"Forest1"}};
