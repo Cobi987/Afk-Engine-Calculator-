@@ -147,3 +147,11 @@ This log begins with the new graph implementation. It intentionally excludes all
 - Added three one-time secret badge unlocks at 10, 50, and 100 total mob kills: Secret Slayer I, Secret Slayer II, and Secret Slayer III. Progress and awarded tiers persist in local storage.
 - Updated click-to-kill animation handling to strip the GIF's Netscape looping extension, allowing one play-through. The completed death pose remains visible for 1.5 seconds, fades out over 0.75 seconds, then the static mob sprite returns with a 1-second fade-in.
 - Verification: all five non-empty inline JavaScript blocks passed syntax parsing. Source checks confirmed all ten mob descriptions and practical summaries meet the brief format, and the badge thresholds and animation timing are present. Browser interaction and visual timing have not yet been tested.
+
+
+### Blunder Hills mob General Info base-drop restoration
+- Restored the complete set of recorded MAIN/Base Drop items to the General Info descriptions and practical summaries for all ten current Blunder Hills mobs.
+- Kept each mob's separate Card drop reference intact. Card entries and the shared Coins entry are not duplicated in the Main base drops list.
+- Included shared base drops under every applicable source mob, including Special Talent Book: Bored To Death Lv 100 for Slime and Baby Boa, and Hot Dog for Gigafrog and Wode Board.
+- No drop-table classifications, drop records, sprite URLs, or mob-kill behavior were changed.
+- Verification: source assertions checked all ten restored drop lists and their separate Card drop references. Browser rendering and deployed-site behavior have not been tested.
