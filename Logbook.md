@@ -201,8 +201,10 @@ This log begins with the new graph implementation. It intentionally excludes all
 - Kept both font files in `fonts/` for possible later inspection; no font assets were deleted or modified.
 - The test indicates the font can be applied by the browser, but its glyph mapping/character support is unsuitable for the site's text as currently rendered. No further diagnosis of the font file has been performed.
 
-### Pixel Operator final cascade correction
-- Moved the final Pixel Operator override from the document head to the end of the body, after the page's later style blocks. The previous placement allowed subsequent body-level CSS, including button typography rules, to take precedence.
-- Kept the existing embedded Pixel Operator font file and its regular-weight declaration unchanged.
-- The final override is now at `index.html` lines 6531-6537; the earlier head-level override was removed.
-- No browser rendering or deployed-site verification has been performed yet.
+### Pixel Operator font application and cascade correction
+- **Font asset declaration — `index.html`, lines 356-364:** defines the embedded Pixel Operator font and its regular-weight face. The font asset itself was retained; this change did not replace the font file.
+- **Earlier global font rules — `index.html`, lines 309-318 and 946:** these existing rules assign Arial to general text and Ode to Idle Gaming to selected headings and controls. They explain why the earlier Pixel Operator rule did not reliably take effect.
+- **Earlier Pixel Operator override — `index.html`, line 753:** this override was placed before later body-level font rules, so it could be superseded in the CSS cascade.
+- **Final Pixel Operator override — `index.html`, lines 6530-6537:** removed the ineffective head-level placement and added the final override after the page's other styles. It targets the page's text elements while excluding icon-related elements.
+- **Logbook record:** this entry documents the exact source-file locations involved. The line numbers above refer to `index.html`, not to the lines of this Logbook entry.
+- **Verification:** the source order and line locations were checked. Browser rendering and deployed-site behavior have not been independently verified.
