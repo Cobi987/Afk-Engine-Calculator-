@@ -5832,10 +5832,19 @@ function orderedRecords(ds){return (ds.records||[]).map((r,i)=>({...r,__original
 function metricValue(rec,key){
  if(key==='resource')return Number.isFinite(rec.resource)?rec.resource:NaN;
  if(key==='skillExp')return rec.talentId==='exp-converter'&&Number.isFinite(rec.exp)?rec.exp:NaN;
- if(key==='classExp')return rec.talentId==='exp-converter'?(Number.isFinite(rec.classExp)?rec.classExp:NaN):(Number.isFinite(rec.classExp)?rec.classExp:(Number.isFinite(rec.exp)?rec.exp:NaN));
+ if(key==='classExp'){
+  if(rec.talentId==='exp-converter')return Number.isFinite(rec.classExp)?rec.classExp:NaN;
+  if(Number.isFinite(rec.classExp))return rec.classExp;
+  return Number.isFinite(rec.exp)?rec.exp:NaN;
+ }
  if(key==='kills')return Number.isFinite(rec.kills)?rec.kills:NaN;
  if(key==='coins')return Number.isFinite(rec.coins)?rec.coins:NaN;
  return NaN;
+}
+function seriesIdentity(rec,key){return JSON.stringify([String(rec.talentId||''),String(rec.calculator||''),key==='resource'?String(rec.resourceLabel||''):'']);}
+function seriesDescription(rec){
+ const calc=String(rec.calculator||'').trim(),talent=String(rec.talentName||'').trim();
+ return [calc,talent&&talent.toLowerCase()!==calc.toLowerCase()?talent:''].filter(Boolean).join(' · ')||'Unclassified calculator';
 }
 function metricLabel(key,rec){
  if(key==='resource')return rec?.resourceLabel||'Resource/hr';
@@ -5857,8 +5866,13 @@ function metricIcon(key,rec){
  return src?'<img src="'+src+'" alt="'+esc(metricLabel(key,rec))+'" loading="lazy" onerror="this.style.display=\'none\'"/>':'<span class="rg-fallback-icon" aria-hidden="true">💀</span>';
 }
 function metricDefs(records){
- return [{key:'resource',color:COLORS.resource},{key:'skillExp',color:COLORS.skillExp},{key:'classExp',color:COLORS.classExp},{key:'kills',color:COLORS.kills},{key:'coins',color:COLORS.coins}]
- .map(d=>{const rec=records.find(r=>Number.isFinite(metricValue(r,d.key)));return rec?{...d,label:metricLabel(d.key,rec),sprite:metricSprite(d.key,rec),icon:metricIcon(d.key,rec)}:null;}).filter(Boolean);
+ const defs=[];
+ [{key:'resource',color:COLORS.resource},{key:'skillExp',color:COLORS.skillExp},{key:'classExp',color:COLORS.classExp},{key:'kills',color:COLORS.kills},{key:'coins',color:COLORS.coins}].forEach(base=>{
+  const groups=new Map();
+  records.forEach(rec=>{if(!Number.isFinite(metricValue(rec,base.key)))return;const id=seriesIdentity(rec,base.key);if(!groups.has(id))groups.set(id,rec);});
+  groups.forEach((rec,identity)=>{const detail=seriesDescription(rec),baseLabel=metricLabel(base.key,rec);defs.push({...base,id:base.key+'::'+identity,label:groups.size>1?baseLabel+' · '+detail:baseLabel,sprite:metricSprite(base.key,rec),icon:metricIcon(base.key,rec),identity,groupCount:groups.size});});
+ });
+ return defs;
 }
 function statusColor(value,isFirst){if(isFirst)return '#65aaff';if(value>100)return '#42cf82';if(value<100)return '#f06464';return '#9aa4b2';}
 function safeId(v){return String(v).replace(/[^a-zA-Z0-9_-]/g,'_');}
@@ -5880,17 +5894,28 @@ function makeGraph(ds){
 }
 function renderGraph(card,ds,records,defs){
  const scroll=card.querySelector('[data-scroll]'),host=card.querySelector('[data-svg-host]'),legend=card.querySelector('[data-legend]');
- const visible=defs.filter(d=>prefs.visibility[d.key]!==false);
- legend.innerHTML='<button type="button" data-action="showAll">Show All</button><button type="button" data-action="hideAll">Hide All</button>'+defs.map(d=>'<button type="button" class="rg-legend-entry" data-metric="'+d.key+'" aria-pressed="'+(visible.includes(d)?'true':'false')+'">'+d.icon+'<span>'+esc(d.label)+'</span><i class="rg-line-swatch" style="background:'+d.color+'"></i></button>').join('');
+ const visible=defs.filter(d=>prefs.visibility[d.id]!==false);
+ legend.innerHTML='<button type="button" data-action="showAll">Show All</button><button type="button" data-action="hideAll">Hide All</button>'+defs.map(d=>'<button type="button" class="rg-legend-entry" data-metric="'+esc(d.id)+'" aria-pressed="'+(visible.includes(d)?'true':'false')+'">'+d.icon+'<span>'+esc(d.label)+'</span><i class="rg-line-swatch" style="background:'+d.color+'"></i></button>').join('');
  if(!visible.length){host.innerHTML='<div class="rg-empty"><strong>No metrics selected.</strong>Choose a metric from the legend to display its line.</div>';renderDetails(card,ds,records,selected.get(ds.id));return;}
  const viewport=Math.max(320,scroll.clientWidth||card.clientWidth||Math.max(320,window.innerWidth-64)),height=card.classList.contains('rg-fullscreen')?460:340;
  const step=88*prefs.hZoom,marginL=72,marginR=30,top=24,bottom=height-48;
  const width=Math.max(viewport,marginL+Math.max(0,records.length-1)*step+marginR);
  const plotWidth=width-marginL-marginR,plotHeight=bottom-top;
  const series=visible.map(d=>{
-  const pts=[];let baseline=NaN;
-  records.forEach((r,i)=>{const value=metricValue(r,d.key);if(!Number.isFinite(value))return;if(!Number.isFinite(baseline))baseline=value;const indexed=baseline!==0?value/baseline*100:(value===0?100:NaN);if(Number.isFinite(indexed))pts.push({i,x:marginL+i*step,yValue:indexed,value,baseline,first:pts.length===0,rec:r});});
-  return {...d,pts,baseline};
+  const matching=records.map((r,i)=>({r,i})).filter(item=>seriesIdentity(item.r,d.key)===d.identity);
+  const baselineItem=matching.find(item=>Number.isFinite(metricValue(item.r,d.key)));
+  const baseline=baselineItem?metricValue(baselineItem.r,d.key):NaN;
+  const pts=[],segments=[];let segment=[];
+  matching.forEach(({r,i})=>{
+   const value=metricValue(r,d.key);
+   if(!Number.isFinite(value)){if(segment.length)segments.push(segment);segment=[];return;}
+   const indexed=baseline!==0?value/baseline*100:(value===0?100:NaN);
+   if(!Number.isFinite(indexed)){if(segment.length)segments.push(segment);segment=[];return;}
+   const point={i,x:marginL+i*step,yValue:indexed,value,baseline,first:i===baselineItem.i,rec:r};
+   pts.push(point);segment.push(point);
+  });
+  if(segment.length)segments.push(segment);
+  return {...d,pts,segments,baseline};
  }).filter(s=>s.pts.length);
  const all=series.flatMap(s=>s.pts.map(p=>p.yValue));
  let min=all.length?Math.min(...all):90,max=all.length?Math.max(...all):110;
@@ -5907,17 +5932,16 @@ function renderGraph(card,ds,records,defs){
  records.forEach((r,i)=>{if(!prefs.gridX||records.length<28||i%Math.ceil(records.length/28)===0)svg+='<text class="rg-axis-label" x="'+x(i)+'" y="'+(bottom+18)+'" text-anchor="middle">'+(i+1)+'</text>';});
  const lastCount=lastCounts.get(ds.id),isNew=Number.isFinite(lastCount)&&records.length>lastCount;
  series.forEach(s=>{
-  if(!s.pts.length)return;
-  if(records.length===1&&s.pts.length===1){const py=y(100);svg+='<line class="rg-series-line" stroke="'+s.color+'" x1="'+marginL+'" y1="'+py+'" x2="'+(width-marginR)+'" y2="'+py+'"/>';}
-  else if(s.pts.length>1){
-   const hasNew=isNew&&s.pts[s.pts.length-1].i===records.length-1;
-   const oldPts=hasNew?s.pts.slice(0,-1):s.pts,last=hasNew?s.pts[s.pts.length-1]:null;
+  s.segments.forEach(segment=>{
+   if(segment.length<2)return;
+   const hasNew=isNew&&segment[segment.length-1].i===records.length-1;
+   const oldPts=hasNew?segment.slice(0,-1):segment,last=hasNew?segment[segment.length-1]:null;
    if(oldPts.length>1)svg+='<polyline class="rg-series-line" stroke="'+s.color+'" points="'+oldPts.map(p=>p.x+','+y(p.yValue)).join(' ')+'"/>';
    if(last&&oldPts.length){const prev=oldPts[oldPts.length-1];svg+='<path class="rg-series-line rg-new-segment" pathLength="1" stroke="'+s.color+'" d="M '+prev.x+' '+y(prev.yValue)+' L '+last.x+' '+y(last.yValue)+'"/>';}
-  }
+  });
   s.pts.forEach(p=>{
    const isLast=isNew&&p.i===records.length-1,isSelected=selected.get(ds.id)===p.i,cy=y(p.yValue),fill=statusColor(p.yValue,p.first);
-   svg+='<circle class="rg-point'+(isLast?' rg-new-point':'')+(isSelected?' rg-selected':'')+'" data-index="'+p.i+'" data-metric="'+s.key+'" cx="'+p.x+'" cy="'+cy+'" r="'+(isSelected?8:5.2)+'" fill="'+fill+'"><title>Snapshot '+(p.i+1)+': '+esc(s.label)+' '+esc(fmt(p.value))+'</title></circle>';
+   svg+='<circle class="rg-point'+(isLast?' rg-new-point':'')+(isSelected?' rg-selected':'')+'" data-index="'+p.i+'" data-metric="'+esc(s.id)+'" cx="'+p.x+'" cy="'+cy+'" r="'+(isSelected?8:5.2)+'" fill="'+fill+'"><title>Snapshot '+(p.i+1)+': '+esc(s.label)+' '+esc(fmt(p.value))+'</title></circle>';
   });
  });
  if(prefs.crosshair)svg+='<line class="rg-crosshair" data-cross-x x1="'+marginL+'" y1="'+top+'" x2="'+marginL+'" y2="'+bottom+'" style="display:none"/><line class="rg-crosshair" data-cross-y x1="'+marginL+'" y1="'+top+'" x2="'+(width-marginR)+'" y2="'+top+'" style="display:none"/>';
@@ -5958,8 +5982,8 @@ function bindControls(card,ds,records,defs){
   const metric=e.target.closest('[data-metric]');if(metric&&metric.classList.contains('rg-legend-entry')){prefs.visibility[metric.dataset.metric]=prefs.visibility[metric.dataset.metric]===false;savePrefs();rerenderOne(ds.id);return;}
   const btn=e.target.closest('[data-action]');if(!btn)return;
   const action=btn.dataset.action;
-  if(action==='showAll'){defs.forEach(d=>prefs.visibility[d.key]=true);savePrefs();rerenderOne(ds.id);}
-  else if(action==='hideAll'){defs.forEach(d=>prefs.visibility[d.key]=false);savePrefs();rerenderOne(ds.id);}
+  if(action==='showAll'){defs.forEach(d=>prefs.visibility[d.id]=true);savePrefs();rerenderOne(ds.id);}
+  else if(action==='hideAll'){defs.forEach(d=>prefs.visibility[d.id]=false);savePrefs();rerenderOne(ds.id);}
   else if(action==='hplus'){prefs.hZoom=Math.min(4,prefs.hZoom*1.2);savePrefs();rerenderOne(ds.id);}
   else if(action==='hminus'){prefs.hZoom=Math.max(.35,prefs.hZoom/1.2);savePrefs();rerenderOne(ds.id);}
   else if(action==='hreset'){prefs.hZoom=1;savePrefs();rerenderOne(ds.id);}
