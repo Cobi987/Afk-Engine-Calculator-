@@ -912,7 +912,7 @@ button:disabled{cursor:not-allowed!important}
 <button id="recClearAll" type="button">Clear current dataset</button>
 </div>
 <div class="records-search-row"><input id="recSearch" placeholder="Search talent, level, classification, date…" type="search"/>
-<select id="recSort"><option value="newest">Newest first</option><option value="oldest">Oldest first</option><option value="resHigh">Highest resource</option><option value="resLow">Lowest resource</option><option value="expHigh">Highest EXP</option><option value="class">By classification</option></select>
+<select id="recSort"><option value="newest">Newest first</option><option value="oldest">Oldest first</option><option value="resHigh">Highest resource</option><option value="resLow">Lowest resource</option><option value="expHigh">Highest EXP</option><option value="metricHigh">Highest selected metric</option><option value="metricLow">Lowest selected metric</option><option value="class">By status</option></select>
 <select id="recFilterClass"><option value="">All statuses</option><option value="surplus">Surplus</option><option value="deficit">Deficit</option><option value="mixed">Mixed</option><option value="unchanged">No change</option><option value="baseline">Baseline</option></select>
  <select id="recFilterType" aria-label="Filter by data type"><option value="">All data types</option><option value="resource">Resource/hr</option><option value="skillExp">Skill EXP/hr</option><option value="classExp">Class EXP/hr</option><option value="kills">Kills/hr</option><option value="coins">Coins/hr</option></select>
  <select id="recFilterCalculator" aria-label="Filter by calculator"><option value="">All calculators</option></select></div>
@@ -5091,7 +5091,8 @@ function filteredSortedRecords(ds){
   if(clsFilter)list=list.filter(r=>r._class.class===clsFilter);
   if(typeFilter)list=list.filter(r=>recordsMetricValues(r).some(m=>m.key===typeFilter));
   if(calcFilter)list=list.filter(r=>(r.calculator||'')===calcFilter);
-  list.sort((a,b)=>sort==='oldest'?a.ts-b.ts:sort==='resHigh'?(b.resource||0)-(a.resource||0):sort==='resLow'?(a.resource||0)-(b.resource||0):sort==='expHigh'?(b.exp||0)-(a.exp||0):sort==='class'?a._class.label.localeCompare(b._class.label)||b.ts-a.ts:b.ts-a.ts);
+  const metricValue=r=>recordsMetricValues(r).find(m=>m.key===typeFilter)?.value??NaN;
+  list.sort((a,b)=>sort==='oldest'?a.ts-b.ts:sort==='resHigh'?(b.resource||0)-(a.resource||0):sort==='resLow'?(a.resource||0)-(b.resource||0):sort==='expHigh'?(b.exp||0)-(a.exp||0):sort==='metricHigh'?(metricValue(b)||0)-(metricValue(a)||0):sort==='metricLow'?(metricValue(a)||0)-(metricValue(b)||0):sort==='class'?a._class.label.localeCompare(b._class.label)||b.ts-a.ts:b.ts-a.ts);
   return list;
 }
 function renderDatasetSnapshotSummary(ds){
@@ -5106,7 +5107,9 @@ function renderDatasetSnapshotSummary(ds){
   const metricDefs=[
     {key:'resource',label:'Resource/hr'},
     {key:'exp',label:'EXP/hr'},
-    {key:'classExp',label:'Class EXP/hr'}
+    {key:'classExp',label:'Class EXP/hr'},
+    {key:'kills',label:'Kills/hr'},
+    {key:'coins',label:'Coins/hr'}
   ];
   const sections=[...groups.entries()].map(([talentId,records])=>{
     records.sort((a,b)=>a.ts-b.ts);
@@ -5176,7 +5179,7 @@ function renderDatasetTable(ds){
     const history=getPostBaselineHistory(r);const post=history.length?'<div class="rec-diff">'+history.map((p,i)=>'Post-baseline #'+(i+1)+' · Lv '+escapeHtml(p.level)+(Number.isFinite(p.resource)?' · '+formatNumRec(p.resource)+' '+escapeHtml(p.resourceLabel||'resource/hr'):'')+(Number.isFinite(p.logs)?' · '+formatNumRec(p.logs)+' logs/hr':'')+(Number.isFinite(p.exp)?' · '+formatNumRec(p.exp)+' EXP/hr':'')).join('<br>')+'</div>':'';
     const levelNote=recordsLevelAnnotation(ds,r),levelText='Disp = '+(Number.isFinite(r.disp)?formatNumRec(r.disp):'—')+' • Olvl = '+(Number.isFinite(r.over)?formatNumRec(r.over):'0');
       const levelNoteText=levelNote?' <span class="rec-class '+levelNote.class+'">('+levelNote.label+(levelNote.delta>0?' +'+formatNumRec(levelNote.delta)+' levels':levelNote.delta<0?' '+formatNumRec(levelNote.delta)+' levels':'')+')</span>':'';
-     return '<tr><td><input type="checkbox" class="rec-check" data-dsid="'+escapeHtml(ds.id)+'" data-rid="'+escapeHtml(r.id)+'"></td><td>'+escapeHtml(r.local||new Date(r.ts).toLocaleString())+'<div class="rec-diff">'+escapeHtml(r.source||'')+'</div></td><td>'+recordsIdentityMarkup(r.talentId,r.talentName,r.calculator)+'</td><td>'+escapeHtml(levelText)+levelNoteText+'<div class="rec-diff">Inv '+(Number.isFinite(r.inv)?r.inv.toFixed(0):'—')+'</div>'+post+'</td><td>'+formatNumRec(r.resource)+' '+escapeHtml(r.resourceLabel||'')+rd+'</td><td>'+formatNumRec(r.exp)+ed+'</td><td>'+formatNumRec(r.classExp)+ced+'</td><td>'+formatNumRec(r.kills)+'</td><td>'+formatNumRec(r.coins)+'</td><td><span class="rec-class '+cls+'">'+label+'</span></td><td><button type="button" class="rec-btn rec-del-one" data-dsid="'+escapeHtml(ds.id)+'" data-rid="'+escapeHtml(r.id)+'">✕</button></td></tr>';
+     return '<tr><td><input type="checkbox" class="rec-check" data-dsid="'+escapeHtml(ds.id)+'" data-rid="'+escapeHtml(r.id)+'"></td><td>'+escapeHtml(r.local||new Date(r.ts).toLocaleString())+'<div class="rec-diff">'+escapeHtml((r.source||'')+(r.modelVersion?' · '+r.modelVersion:''))+'</div></td><td>'+recordsIdentityMarkup(r.talentId,r.talentName,r.calculator)+'</td><td>'+escapeHtml(levelText)+levelNoteText+'<div class="rec-diff">Inv '+(Number.isFinite(r.inv)?r.inv.toFixed(0):'—')+'</div>'+post+'</td><td>'+formatNumRec(r.resource)+' '+escapeHtml(r.resourceLabel||'')+rd+'</td><td>'+formatNumRec(r.exp)+ed+'</td><td>'+formatNumRec(r.classExp)+ced+'</td><td>'+formatNumRec(r.kills)+'</td><td>'+formatNumRec(r.coins)+'</td><td><span class="rec-class '+cls+'">'+label+'</span></td><td><button type="button" class="rec-btn rec-del-one" data-dsid="'+escapeHtml(ds.id)+'" data-rid="'+escapeHtml(r.id)+'">✕</button></td></tr>';
   }).join('');
   tbody.querySelectorAll('.rec-del-one').forEach(btn=>btn.onclick=()=>{
     if(!confirm('Delete this snapshot?'))return;
