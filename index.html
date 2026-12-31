@@ -5922,7 +5922,7 @@ function renderGraph(card,ds,records,defs){
  const svgEl=host.querySelector('svg');
  if(isNew){svgEl.animate?.([{opacity:.78,transform:'scaleY(.99)'},{opacity:1,transform:'scaleY(1)'}],{duration:650,easing:'cubic-bezier(.22,.75,.18,1)'});}
  if(Number.isInteger(selected.get(ds.id)))renderDetails(card,ds,records,selected.get(ds.id));else renderDetails(card,ds,records,null);
- if(isNew&&(prefs.autoScroll||prefs.followGraph)){requestAnimationFrame(()=>scroll.scrollTo({left:Math.max(0,scroll.scrollWidth-scroll.clientWidth),behavior:'smooth'}));}
+ if(isNew&&prefs.followGraph){const start=scroll.scrollLeft,target=Math.max(0,scroll.scrollWidth-scroll.clientWidth),begin=performance.now(),duration=950;const follow=now=>{const p=Math.min(1,(now-begin)/duration),eased=1-Math.pow(1-p,3);scroll.scrollLeft=start+(target-start)*eased;if(p<1)requestAnimationFrame(follow);};requestAnimationFrame(follow);}else if(isNew&&prefs.autoScroll){requestAnimationFrame(()=>scroll.scrollTo({left:Math.max(0,scroll.scrollWidth-scroll.clientWidth),behavior:'smooth'}));}
  lastCounts.set(ds.id,records.length);
  let touchStart=null;
  svgEl.addEventListener('pointerdown',e=>{if(e.pointerType==='touch')touchStart={x:e.clientX,y:e.clientY};});
@@ -5984,17 +5984,18 @@ function rerenderOne(id){
  const old=document.querySelector('.records-graph[data-graph-dataset="'+CSS.escape(String(id))+'"]');
  const ds=typeof recordsDatasets!=='undefined'?recordsDatasets.find(d=>d.id===id):null;
  if(!old||!ds)return;
- const next=makeGraph(ds);old.replaceWith(next);
+ const left=old.querySelector('[data-scroll]')?.scrollLeft||0;const next=makeGraph(ds);old.replaceWith(next);requestAnimationFrame(()=>{if(!prefs.autoScroll&&!prefs.followGraph){const sc=next.querySelector('[data-scroll]');if(sc)sc.scrollLeft=left;}});
 }
 function installGraphs(){
  if(typeof recordsDatasets==='undefined')return;
  const root=document.getElementById('recordsDatasetsRoot');if(!root)return;
  recordsDatasets.forEach(ds=>{
   const details=root.querySelector('details[data-dsid="'+CSS.escape(String(ds.id))+'"]');if(!details)return;
-  details.querySelector('.records-graph')?.remove();
+  const prior=details.querySelector('.records-graph'),left=prior?.querySelector('[data-scroll]')?.scrollLeft||0;prior?.remove();
   const summary=details.querySelector('.records-snapshot-summary'),table=details.querySelector('.records-table-wrap'),empty=details.querySelector('.records-empty');
   const node=makeGraph(ds);
   if(summary)summary.after(node);else if(empty)empty.before(node);else details.appendChild(node);
+  requestAnimationFrame(()=>{if(!prefs.autoScroll&&!prefs.followGraph){const sc=node.querySelector('[data-scroll]');if(sc)sc.scrollLeft=left;}});
  });
 }
 const originalRender=window.renderRecordsUI;
