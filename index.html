@@ -5411,7 +5411,7 @@ $('ocrMode').dispatchEvent(new Event('change'));
 /* Power Strike V.06 bidirectional calculator */
 const PS_COIN_TIERS=["Copper","Silver","Gold","Platinum","Dementia","Void","Lustre","Starfire","Dreadlo","Godshard","Sunder","Tydal","Marbiglass","Orberal","Eclipse"];
 const PS_SUFFIX_POWER={k:3,m:6,b:9,t:12,q:15,qq:18,qqq:21};
-function psParseRational(raw){
+function psParseRational(raw,allowZero=false){
  const text=String(raw??'').trim().replace(/,/g,'').replace(/[\s\u00a0\u202f]/g,'');
  const m=text.match(/^([+]?(?:\d+(?:\.\d*)?|\.\d+))(?:e([+-]?\d+))?(QQQ|QQ|Q|K|M|B|T)?$/i);
  if(!m)return null;
@@ -5420,11 +5420,11 @@ function psParseRational(raw){
  let n=BigInt(parts.join('')),d=10n**BigInt(decimals);
  const power=exp+(PS_SUFFIX_POWER[suffix]||0);
  if(power>0)n*=10n**BigInt(power);else if(power<0)d*=10n**BigInt(-power);
- if(n<=0n)return null;
+ if(n<0n||(!allowZero&&n===0n))return null;
  return {n,d};
 }
 function psParseWholeInput(raw){
- const parsed=psParseRational(raw);
+ const parsed=psParseRational(raw,true);
  if(!parsed||parsed.n%parsed.d!==0n)return null;
  const value=parsed.n/parsed.d;
  if(value>BigInt(Number.MAX_SAFE_INTEGER))return null;
