@@ -5851,7 +5851,7 @@ function resourceSprite(rec){
 function metricSprite(key,rec){if(key==='resource')return resourceSprite(rec);if(key==='kills')return '';return ICONS[key]||'';}
 function metricIcon(key,rec){
  const src=metricSprite(key,rec);
- return src?'<img src="'+src+'" alt="'+esc(metricLabel(key,rec))+'" loading="lazy" onerror="this.style.display=\\'none\\'"/>':'<span class="rg-fallback-icon" aria-hidden="true">💀</span>';
+ return src?'<img src="'+src+'" alt="'+esc(metricLabel(key,rec))+'" loading="lazy" onerror="this.style.display=\'none\'"/>':'<span class="rg-fallback-icon" aria-hidden="true">💀</span>';
 }
 function metricDefs(records){
  return [{key:'resource',color:COLORS.resource},{key:'skillExp',color:COLORS.skillExp},{key:'classExp',color:COLORS.classExp},{key:'kills',color:COLORS.kills},{key:'coins',color:COLORS.coins}]
