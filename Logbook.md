@@ -90,3 +90,7 @@ This log begins with the new graph implementation. It intentionally excludes all
 - Actual saved values remain the plotted points. No synthetic intermediate values or smoothing were added, so real spikes, dips, fluctuations, and plateaus remain visible.
 - Updated legend visibility preferences to target each distinct metric series independently.
 - Verification after this correction: all five non-empty inline JavaScript blocks passed syntax parsing. Browser interaction testing and live deployment verification have not been performed.
+
+### Records dataset text-contrast correction
+- Removed the document-wide `button, button * { color: #000 !important }` rule, which forced black text across all buttons and button contents, including controls inside the dark Records datasets.
+- Replaced it with a Records-dataset-scoped readable text rule using the site's light text variable. This restores contrast for dataset controls without imposing black text on unrelated buttons throughout the site.
