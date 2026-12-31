@@ -1,0 +1,235 @@
+# Sprite Classification Registry
+
+**Repository:** `Cobi987/Afk-Engine-Calculator-`  
+**Branch:** `calculator-v0.0.1-revision`  
+**Source inspected:** `index.html` at blob `b9acbb54ed78e040f6632a69ab2ba6cc5d6e2727`  
+**Purpose:** Inventory of image sprites currently referenced by the live-site branch. This is a reference document, not a runtime asset manifest. Updating this file does not change website behavior.
+
+## Scope and counting
+
+- Includes unique image URLs found in the current `index.html` source, including images used by the home page, Library, classification labels, mob collection, drop tables, and inline references.
+- Duplicate uses of the same URL are listed once.
+- Includes the embedded base64 sprite assets as named code constants where applicable.
+- Does not attempt to catalogue all Idleon sprites in the game.
+- Future/research-only coin sprite candidates are intentionally excluded unless the URL is already used by the website.
+- A URL's presence in source confirms it is referenced by the website, not that its remote image has been independently revalidated in a browser.
+
+**Inventory from source scan:** 159 unique image URL references (116 Idleon Toolbox `/data/` assets, 41 mob animation/image URLs, 0 embedded data URLs, 1 background URL).
+
+## 1. Site background
+
+- [Background.png](https://idleon.wiki/images/2/26/Background.png)
+
+## 2. Mob collection sprites and animations
+
+These are the currently referenced mob assets. Each mob may have a static image plus idle, walk, and death animation URLs.
+
+- [death.gif](https://idleontoolbox.com/monsters/Crystal0/death.gif)
+- [idle.gif](https://idleontoolbox.com/monsters/Crystal0/idle.gif)
+- [static.png](https://idleontoolbox.com/monsters/Crystal0/static.png)
+- [walk.gif](https://idleontoolbox.com/monsters/Crystal0/walk.gif)
+- [death.gif](https://idleontoolbox.com/monsters/carrotO/death.gif)
+- [idle.gif](https://idleontoolbox.com/monsters/carrotO/idle.gif)
+- [static.png](https://idleontoolbox.com/monsters/carrotO/static.png)
+- [walk.gif](https://idleontoolbox.com/monsters/carrotO/walk.gif)
+- [death.gif](https://idleontoolbox.com/monsters/frogBIG/death.gif)
+- [idle.gif](https://idleontoolbox.com/monsters/frogBIG/idle.gif)
+- [static.png](https://idleontoolbox.com/monsters/frogBIG/static.png)
+- [walk.gif](https://idleontoolbox.com/monsters/frogBIG/walk.gif)
+- [death.gif](https://idleontoolbox.com/monsters/goblinG/death.gif)
+- [idle.gif](https://idleontoolbox.com/monsters/goblinG/idle.gif)
+- [static.png](https://idleontoolbox.com/monsters/goblinG/static.png)
+- [walk.gif](https://idleontoolbox.com/monsters/goblinG/walk.gif)
+- [static.png](https://idleontoolbox.com/monsters/mushG/static.png)
+- [death.gif](https://idleontoolbox.com/monsters/mushW/death.gif)
+- [idle.gif](https://idleontoolbox.com/monsters/mushW/idle.gif)
+- [static.png](https://idleontoolbox.com/monsters/mushW/static.png)
+- [walk.gif](https://idleontoolbox.com/monsters/mushW/walk.gif)
+- [death.gif](https://idleontoolbox.com/monsters/plank/death.gif)
+- [idle.gif](https://idleontoolbox.com/monsters/plank/idle.gif)
+- [static.png](https://idleontoolbox.com/monsters/plank/static.png)
+- [walk.gif](https://idleontoolbox.com/monsters/plank/walk.gif)
+- [death.gif](https://idleontoolbox.com/monsters/poopSmall/death.gif)
+- [idle.gif](https://idleontoolbox.com/monsters/poopSmall/idle.gif)
+- [static.png](https://idleontoolbox.com/monsters/poopSmall/static.png)
+- [walk.gif](https://idleontoolbox.com/monsters/poopSmall/walk.gif)
+- [death.gif](https://idleontoolbox.com/monsters/ratB/death.gif)
+- [idle.gif](https://idleontoolbox.com/monsters/ratB/idle.gif)
+- [static.png](https://idleontoolbox.com/monsters/ratB/static.png)
+- [walk.gif](https://idleontoolbox.com/monsters/ratB/walk.gif)
+- [death.gif](https://idleontoolbox.com/monsters/slimeG/death.gif)
+- [idle.gif](https://idleontoolbox.com/monsters/slimeG/idle.gif)
+- [static.png](https://idleontoolbox.com/monsters/slimeG/static.png)
+- [walk.gif](https://idleontoolbox.com/monsters/slimeG/walk.gif)
+- [death.gif](https://idleontoolbox.com/monsters/snakeG/death.gif)
+- [idle.gif](https://idleontoolbox.com/monsters/snakeG/idle.gif)
+- [static.png](https://idleontoolbox.com/monsters/snakeG/static.png)
+- [walk.gif](https://idleontoolbox.com/monsters/snakeG/walk.gif)
+
+## 3. Embedded classification sprites
+
+These sprites are embedded directly as base64 data in JavaScript constants rather than hosted as external image URLs.
+
+- None detected.
+
+## 4. Library classification sprites
+
+The following sprite URLs are assigned to the Library's classification/category records in `LIBRARY_CLASSIFICATIONS`.
+
+- [CardsA0.png](https://idleontoolbox.com/data/CardsA0.png)
+- [ConsoleChip0.png](https://idleontoolbox.com/data/ConsoleChip0.png)
+- [Copper.png](https://idleontoolbox.com/data/Copper.png)
+- [EquipmentShirts10.png](https://idleontoolbox.com/data/EquipmentShirts10.png)
+- [EquipmentStatues1.png](https://idleontoolbox.com/data/EquipmentStatues1.png)
+- [Fish1.png](https://idleontoolbox.com/data/Fish1.png)
+- [OakTree.png](https://idleontoolbox.com/data/OakTree.png)
+- [PremiumGem.png](https://idleontoolbox.com/data/PremiumGem.png)
+- [SmithingRecipes1.png](https://idleontoolbox.com/data/SmithingRecipes1.png)
+- [TalentBook1.png](https://idleontoolbox.com/data/TalentBook1.png)
+- [aVials1.png](https://idleontoolbox.com/data/aVials1.png)
+- [static.png](https://idleontoolbox.com/monsters/mushG/static.png)
+
+### Classification records
+
+- `{id:"class-star-talent",name:"Star Talents",sprite:"https://idleontoolbox.com/data/TalentBook1.png",description:"Talents in the Star Talent system.",members:["exp-converter","convert-better-darnit","attacks-on-simmer"]}`
+- `{id:"class-mining",name:"Mining",sprite:"https://idleontoolbox.com/data/Copper.png",description:"The Mining gathering skill and its related talents and mechanics.",members:["big-pick"]}`
+- `{id:"class-fishing",name:"Fishing",sprite:"https://idleontoolbox.com/data/Fish1.png",description:"The Fishing gathering skill and its related talents and mechanics.",members:["worming-undercover"]}`
+- `{id:"class-choppin",name:"Choppin'",sprite:"https://idleontoolbox.com/data/OakTree.png",description:"The Choppin' gathering skill and its related talents and mechanics.",members:["log-on-logs"]}`
+- `{id:"class-cards",name:"Cards",sprite:"https://idleontoolbox.com/data/CardsA0.png",description:"Cards provide bonuses when equipped. Some Lab chips double bonuses in specific card slots.",members:["sandy-pot-card","forest-fibre-card"]}`
+- `{id:"class-vials",name:"Vials",sprite:"https://idleontoolbox.com/data/aVials1.png",description:"Vials provide bonuses associated with collected resources and vial progression.",members:["thumb-pow"]}`
+- `{id:"class-vial-bonus",name:"Vial Bonus",sprite:"https://idleontoolbox.com/data/aVials1.png",description:"Bonuses and systems that increase the effects supplied by Vials.",members:["thumb-pow","vial-mastery","vial-overtune","my-1st-chemistry-set"]}`
+- `{id:"class-bundles",name:"Bundles",sprite:"https://idleontoolbox.com/data/PremiumGem.png",description:"Premium bundles containing grouped account or progression rewards.",members:["pot-of-gold-pack"]}`
+- `{id:"class-chip",name:"Chip",sprite:"https://idleontoolbox.com/data/ConsoleChip0.png",description:"Laboratory chips that provide effects while equipped in the Lab.",members:["omega-motherboard","omega-nanochip"]}`
+- `{id:"class-mobs",name:"Mobs",sprite:"https://idleontoolbox.com/monsters/mushG/static.png",description:"Monsters encountered throughout Idleon. The Green Mushroom represents the first mob.",members:["mob-crystal-carrot","mob-wood-mushroom","mob-carrotman","mob-slime","mob-baby-boa","mob-gigafrog","mob-poop","mob-rat","mob-wode-board","mob-glublin"]}`
+- `{id:"class-statues",name:"Statues",sprite:"https://idleontoolbox.com/data/EquipmentStatues1.png",description:"Statues collected from monster drops and used to provide account bonuses.",members:["statue-power","statue-speed","statue-mining","statue-feasty","statue-health","statue-lumberbob","statue-beholder","statue-bullseye"]}`
+- `{id:"class-equipment",name:"Equipment",sprite:"https://idleontoolbox.com/data/EquipmentShirts10.png",description:"Wearable equipment items, separate from the recipes that unlock them.",members:["equipment-fur-shirt"]}`
+- `{id:"class-recipe",name:"Recipe",sprite:"https://idleontoolbox.com/data/SmithingRecipes1.png",description:"Anvil recipes that unlock craftable items.",members:["drop-beginner-recipe-fur-shirt"]}`
+- `{id:"class-rare-drops",name:"Rare Drops",sprite:MOB_DROP_RARE_SPRITE,description:"Rare drops are additional drops rolled separately from a monster’s or boss’s base drop table. The number of rolls and possible drops depend on the enemy defeated.",members:["drop-beginner-recipe-copper-band","drop-white-headband","drop-give-up-on-life-pants","drop-anvil-zoomer-stamp","drop-cloudsound-follower","drop-power-statue","drop-average-strength-potion","drop-bottled-town-teleport","drop-tattered-cloth","drop-time-thingy","drop-health-statue","drop-beginner-recipe-steel-band","drop-tool-upgrade-stone-ii","drop-armor-upgrade-stone-i","drop-tool-upgrade-stone-i","drop-high-iq-lumber-stamp","drop-small-speed-potion","drop-book-stamp","drop-grass-leaf","drop-weapon-upgrade-stone-i","drop-small-strength-potion","drop-smart-dirt-stamp","drop-speed-statue","drop-feasty-statue","drop-beholder-statue","drop-mining-statue","drop-lumberbob-statue","drop-bullseye-statue","drop-small-life-potion","drop-small-mana-potion"]}`
+- `{id:"class-mega-rare-drops",name:"Super Rare Drops",sprite:MOB_DROP_SUPER_RARE_SPRITE,description:"Super Rare Drops are especially uncommon drops rolled separately from an enemy’s base drop table.",members:["drop-lucky-lad","drop-silver-pen","drop-special-talent-book-roll-da-dice-lv-100","drop-talent-point-reset-fragment","drop-special-talent-book-attacks-on-simmer-lv-50","drop-golden-nomwich","drop-mystery-upgrade-stone-i"]}`
+- `{"id":"class-base-drops","name":"Base Drops","sprite":"https://idleontoolbox.com/data/Coins5.png","description":"Items recorded in the base drop tables of the ten Blunder Hills mobs.","members":["drop-coins","drop-crystal-carrot-card","drop-crystallin","drop-special-talent-book-quest-chungus-lv-100","drop-red-frisbee","drop-woodular-circle","drop-wood-mushroom-card","drop-carrot-cube","drop-carrotman-card","drop-carrot-launcher","drop-slime-sludge","drop-slime-card","drop-beginner-recipe-goo-galoshes","drop-special-talent-book-bored-to-death-lv-100","drop-toxic-sludge","drop-beginner-recipe-dooble-goopi","drop-snake-skin","drop-baby-boa-card","drop-beginner-recipe-charred-pendant","drop-cheezy-pizza","drop-strange-rock","drop-longsword-stamp","drop-snakeskinventory-bag","drop-bullfrog-horn","drop-gigafrog-card","drop-battleaxe-stamp","drop-hot-dog","drop-average-life-potion","drop-kapow-stamp","drop-bronze-obol-of-pop","drop-corn-kernels","drop-poop-card","drop-golden-plop","drop-beginner-recipe-bandito-pantaloon","drop-corporatube-sub","drop-rats-tail","drop-rat-card","drop-employment-statistics","drop-instablab-follower","drop-plank","drop-wode-board-card","drop-beginner-recipe-bleached-designer-wode-patch-pants","drop-wood-board-bone","drop-planktop","drop-glublin-ear","drop-glublin-card","drop-helmet-upgrade-stone-i","drop-beginner-recipe-fur-shirt"]}`
+
+## 5. Other Idleon Toolbox item, talent, UI, and drop-table sprites
+
+These are additional unique `/data/` sprites referenced elsewhere in the site source, including talent icons, navigation/UI icons, Library item sprites, mob drop-table entries, target-level iconography, and supporting mechanics.
+
+- [CardsA10.png](https://idleontoolbox.com/data/CardsA10.png)
+- [CardsA11.png](https://idleontoolbox.com/data/CardsA11.png)
+- [CardsA14.png](https://idleontoolbox.com/data/CardsA14.png)
+- [CardsA16.png](https://idleontoolbox.com/data/CardsA16.png)
+- [CardsA4.png](https://idleontoolbox.com/data/CardsA4.png)
+- [CardsA5.png](https://idleontoolbox.com/data/CardsA5.png)
+- [CardsA6.png](https://idleontoolbox.com/data/CardsA6.png)
+- [CardsA7.png](https://idleontoolbox.com/data/CardsA7.png)
+- [CardsA8.png](https://idleontoolbox.com/data/CardsA8.png)
+- [CardsA9.png](https://idleontoolbox.com/data/CardsA9.png)
+- [CardsB1.png](https://idleontoolbox.com/data/CardsB1.png)
+- [CardsC7.png](https://idleontoolbox.com/data/CardsC7.png)
+- [Coins5.png](https://idleontoolbox.com/data/Coins5.png)
+- [ConTower1.png](https://idleontoolbox.com/data/ConTower1.png)
+- [ConsoleChip20.png](https://idleontoolbox.com/data/ConsoleChip20.png)
+- [ConsoleChip21.png](https://idleontoolbox.com/data/ConsoleChip21.png)
+- [CraftMat5.png](https://idleontoolbox.com/data/CraftMat5.png)
+- [EquipmentBows4.png](https://idleontoolbox.com/data/EquipmentBows4.png)
+- [EquipmentHats5.png](https://idleontoolbox.com/data/EquipmentHats5.png)
+- [EquipmentPants10.png](https://idleontoolbox.com/data/EquipmentPants10.png)
+- [EquipmentPants15.png](https://idleontoolbox.com/data/EquipmentPants15.png)
+- [EquipmentPants23.png](https://idleontoolbox.com/data/EquipmentPants23.png)
+- [EquipmentPendant34.png](https://idleontoolbox.com/data/EquipmentPendant34.png)
+- [EquipmentRings14.png](https://idleontoolbox.com/data/EquipmentRings14.png)
+- [EquipmentRings2.png](https://idleontoolbox.com/data/EquipmentRings2.png)
+- [EquipmentRings3.png](https://idleontoolbox.com/data/EquipmentRings3.png)
+- [EquipmentShirts19.png](https://idleontoolbox.com/data/EquipmentShirts19.png)
+- [EquipmentShirts21.png](https://idleontoolbox.com/data/EquipmentShirts21.png)
+- [EquipmentShoes7.png](https://idleontoolbox.com/data/EquipmentShoes7.png)
+- [EquipmentStatues14.png](https://idleontoolbox.com/data/EquipmentStatues14.png)
+- [EquipmentStatues15.png](https://idleontoolbox.com/data/EquipmentStatues15.png)
+- [EquipmentStatues2.png](https://idleontoolbox.com/data/EquipmentStatues2.png)
+- [EquipmentStatues3.png](https://idleontoolbox.com/data/EquipmentStatues3.png)
+- [EquipmentStatues4.png](https://idleontoolbox.com/data/EquipmentStatues4.png)
+- [EquipmentStatues5.png](https://idleontoolbox.com/data/EquipmentStatues5.png)
+- [EquipmentStatues7.png](https://idleontoolbox.com/data/EquipmentStatues7.png)
+- [FoodG4.png](https://idleontoolbox.com/data/FoodG4.png)
+- [FoodHealth2.png](https://idleontoolbox.com/data/FoodHealth2.png)
+- [FoodHealth3.png](https://idleontoolbox.com/data/FoodHealth3.png)
+- [FoodPotGr1.png](https://idleontoolbox.com/data/FoodPotGr1.png)
+- [FoodPotMana1.png](https://idleontoolbox.com/data/FoodPotMana1.png)
+- [FoodPotOr1.png](https://idleontoolbox.com/data/FoodPotOr1.png)
+- [FoodPotOr2.png](https://idleontoolbox.com/data/FoodPotOr2.png)
+- [FoodPotRe1.png](https://idleontoolbox.com/data/FoodPotRe1.png)
+- [FoodPotRe2.png](https://idleontoolbox.com/data/FoodPotRe2.png)
+- [Forest1.png](https://idleontoolbox.com/data/Forest1.png)
+- [Forest2.png](https://idleontoolbox.com/data/Forest2.png)
+- [Forest3.png](https://idleontoolbox.com/data/Forest3.png)
+- [InvBag100.png](https://idleontoolbox.com/data/InvBag100.png)
+- [Jungle1.png](https://idleontoolbox.com/data/Jungle1.png)
+- [Jungle2.png](https://idleontoolbox.com/data/Jungle2.png)
+- [Jungle3.png](https://idleontoolbox.com/data/Jungle3.png)
+- [LabBonus10.png](https://idleontoolbox.com/data/LabBonus10.png)
+- [Leaf1.png](https://idleontoolbox.com/data/Leaf1.png)
+- [ObolBronzePop.png](https://idleontoolbox.com/data/ObolBronzePop.png)
+- [OilBarrel2.png](https://idleontoolbox.com/data/OilBarrel2.png)
+- [Quest115.png](https://idleontoolbox.com/data/Quest115.png)
+- [Quest12.png](https://idleontoolbox.com/data/Quest12.png)
+- [Quest14.png](https://idleontoolbox.com/data/Quest14.png)
+- [Quest15.png](https://idleontoolbox.com/data/Quest15.png)
+- [Quest21.png](https://idleontoolbox.com/data/Quest21.png)
+- [Quest22.png](https://idleontoolbox.com/data/Quest22.png)
+- [Quest23.png](https://idleontoolbox.com/data/Quest23.png)
+- [Quest24.png](https://idleontoolbox.com/data/Quest24.png)
+- [Quest7.png](https://idleontoolbox.com/data/Quest7.png)
+- [ResetFrag.png](https://idleontoolbox.com/data/ResetFrag.png)
+- [Sewers1.png](https://idleontoolbox.com/data/Sewers1.png)
+- [Sewers1b.png](https://idleontoolbox.com/data/Sewers1b.png)
+- [Sewers2.png](https://idleontoolbox.com/data/Sewers2.png)
+- [SilverPen.png](https://idleontoolbox.com/data/SilverPen.png)
+- [SmithingHammerChisel.png](https://idleontoolbox.com/data/SmithingHammerChisel.png)
+- [StampA10.png](https://idleontoolbox.com/data/StampA10.png)
+- [StampA13.png](https://idleontoolbox.com/data/StampA13.png)
+- [StampA7.png](https://idleontoolbox.com/data/StampA7.png)
+- [StampA8.png](https://idleontoolbox.com/data/StampA8.png)
+- [StampB11.png](https://idleontoolbox.com/data/StampB11.png)
+- [StampB3.png](https://idleontoolbox.com/data/StampB3.png)
+- [StampB9.png](https://idleontoolbox.com/data/StampB9.png)
+- [StampC3.png](https://idleontoolbox.com/data/StampC3.png)
+- [StoneA1.png](https://idleontoolbox.com/data/StoneA1.png)
+- [StoneHelm1.png](https://idleontoolbox.com/data/StoneHelm1.png)
+- [StoneT1.png](https://idleontoolbox.com/data/StoneT1.png)
+- [StoneT2.png](https://idleontoolbox.com/data/StoneT2.png)
+- [StoneW1.png](https://idleontoolbox.com/data/StoneW1.png)
+- [StoneZ1.png](https://idleontoolbox.com/data/StoneZ1.png)
+- [Timecandy1.png](https://idleontoolbox.com/data/Timecandy1.png)
+- [Timecandy2.png](https://idleontoolbox.com/data/Timecandy2.png)
+- [Timecandy3.png](https://idleontoolbox.com/data/Timecandy3.png)
+- [Timecandy4.png](https://idleontoolbox.com/data/Timecandy4.png)
+- [Timecandy5.png](https://idleontoolbox.com/data/Timecandy5.png)
+- [Timecandy6.png](https://idleontoolbox.com/data/Timecandy6.png)
+- [TreeInterior1b.png](https://idleontoolbox.com/data/TreeInterior1b.png)
+- [Trophy2.png](https://idleontoolbox.com/data/Trophy2.png)
+- [UISkillIcon100.png](https://idleontoolbox.com/data/UISkillIcon100.png)
+- [UISkillIcon115.png](https://idleontoolbox.com/data/UISkillIcon115.png)
+- [UISkillIcon12.png](https://idleontoolbox.com/data/UISkillIcon12.png)
+- [UISkillIcon32.png](https://idleontoolbox.com/data/UISkillIcon32.png)
+- [UISkillIcon460.png](https://idleontoolbox.com/data/UISkillIcon460.png)
+- [UISkillIcon624.png](https://idleontoolbox.com/data/UISkillIcon624.png)
+- [UISkillIcon626.png](https://idleontoolbox.com/data/UISkillIcon626.png)
+- [UISkillIcon630.png](https://idleontoolbox.com/data/UISkillIcon630.png)
+- [VaultUpg4.png](https://idleontoolbox.com/data/VaultUpg4.png)
+- [VaultUpg42.png](https://idleontoolbox.com/data/VaultUpg42.png)
+- [bon_u.png](https://idleontoolbox.com/data/bon_u.png)
+- [rtt0.png](https://idleontoolbox.com/data/rtt0.png)
+
+## 6. URL reuse and classification rules
+
+- A sprite may serve more than one role. For example, an item sprite may appear in a Library entry and in a mob's drop table.
+- Classification sprites represent a category; they are not interchangeable with individual item sprites. The Cards category uses its dedicated Cards classification sprite, while individual card entries retain their own card sprites.
+- Mob sprites are grouped separately from item sprites because their static and animated assets use the `/monsters/` path.
+- When adding a new sprite, record its classification, display name, exact source URL, where it is used, and whether the asset has been visually verified.
+- Do not silently replace a verified URL with a search-result guess. Mark uncertain candidates as unverified until previewed.
+
+## 7. Not included
+
+The 15-denomination coin sprite set discussed during research is not added as a confirmed website asset set here. Only coin sprites already referenced in the current website source are included above. Additional coin-tier URLs should be added when their exact image files are verified and actually adopted by the site.
+
+---
+
+*Generated from a source scan of the current branch's `index.html`. Re-scan after future sprite additions so this registry remains synchronized.*
