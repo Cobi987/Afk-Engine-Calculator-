@@ -5,13 +5,11 @@
 <meta content="width=device-width,initial-scale=1" name="viewport"/>
 <title>Wood's Idleon AFK Engine · v0.0.1</title>
 <style>
-@font-face{font-family:'Pixel Game';src:url('fonts/Pixel%20Game.otf') format('opentype');font-style:normal;font-weight:700;font-display:swap}
-
 :root{--bg:#10141d;--panel:#191f2b;--panel2:#202838;--text:#edf2fa;--muted:#c8d4e8;--line:#344155;--accent:#8ed5ff;--good:#8ce0b1;--warn:#ffd27d;--bad:#ff9b9b}
-*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,rgba(8,18,31,.70),rgba(8,15,27,.88)),url('https://idleon.wiki/images/2/26/Background.png') center center/cover fixed;color:var(--text);font:700 16px/1.5 'Pixel Game',system-ui,-apple-system,'Segoe UI',sans-serif}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,rgba(8,18,31,.70),rgba(8,15,27,.88)),url('https://idleon.wiki/images/2/26/Background.png') center center/cover fixed;color:var(--text);font:700 16px/1.5 system-ui,-apple-system,'Segoe UI',sans-serif}
 .wrap{position:relative}
 .hero{background:linear-gradient(135deg,rgba(19,43,64,.94),rgba(17,27,43,.94));border:2px solid #8fb8d0;box-shadow:0 0 0 4px #101b2b,0 18px 50px #0009}
-.kicker,.hero h1,.card h2,.section-title,.pill{font-family:'Pixel Game',system-ui,-apple-system,'Segoe UI',sans-serif;font-weight:700}
+.kicker,.hero h1,.card h2,.section-title,.pill{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;font-weight:700}
 .kicker{font-size:9px;line-height:1.8}
 .hero h1{font-size:clamp(16px,2.6vw,25px);line-height:1.7}
 .hero p{font-size:22px}
@@ -19,12 +17,12 @@
 .card h2{font-size:12px;line-height:1.8}
 .section-title{font-size:13px;line-height:1.8}
 label{font-size:19px}
-input,select{font:700 16px 'Pixel Game',system-ui,-apple-system,'Segoe UI',sans-serif;border-radius:3px}
+input,select{font:700 16px system-ui,-apple-system,'Segoe UI',sans-serif;border-radius:3px}
 .pill{font-size:7px;line-height:1.8;border-radius:3px}
 .sub,.muted,.footer{font-size:17px}
 .result,.formula,.notice{border-radius:4px}
-.result .big{font-family:'Pixel Game',system-ui,-apple-system,'Segoe UI',sans-serif;font-weight:700;font-size:16px;line-height:1.8}
-button.action{font:700 14px 'Pixel Game',system-ui,-apple-system,'Segoe UI',sans-serif;line-height:2;border-radius:3px}
+.result .big{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;font-weight:700;font-size:16px;line-height:1.8}
+button.action{font:700 14px system-ui,-apple-system,'Segoe UI',sans-serif;line-height:2;border-radius:3px}
 .talent-heading{display:flex;align-items:center;gap:12px;margin-bottom:7px}
 .talent-icon{width:58px;height:58px;object-fit:contain;image-rendering:pixelated;border:2px solid #718da2;border-radius:5px;background:#0d1724;box-shadow:0 3px 0 #07101b}
 .panel-heading{display:flex;align-items:center;gap:10px}
@@ -44,8 +42,8 @@ button.action{background:#8ed5ff;color:#0b1722;border:0;border-radius:10px;paddi
 .validation table{width:100%;border-collapse:collapse;font-size:13px}.validation th,.validation td{text-align:right;padding:9px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}.validation th:first-child,.validation td:first-child{text-align:left}.validation input{min-width:90px;padding:7px}
 @media(max-width:760px){.grid{grid-template-columns:1fr}.row{grid-template-columns:1fr}.wrap{padding:16px 12px 40px}.hero{padding:19px}}
 .guide{margin-top:14px}
-.guide h2{font-family:'Pixel Game',system-ui,-apple-system,'Segoe UI',sans-serif;font-weight:700;font-size:11px;line-height:1.9}
-.guide h3{font-family:'Pixel Game',system-ui,-apple-system,'Segoe UI',sans-serif;font-weight:700;font-size:9px;line-height:1.9;color:#a9dcf6}
+.guide h2{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;font-weight:700;font-size:11px;line-height:1.9}
+.guide h3{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;font-weight:700;font-size:9px;line-height:1.9;color:#a9dcf6}
 .guide-step{padding:12px 14px;margin:10px 0;background:#111e2c;border-left:4px solid #83c7ed;border-radius:3px}
 .guide-step p{margin:6px 0}
 .guide .what{color:#b9c8d7;font-size:18px}
@@ -63,7 +61,7 @@ button.action{background:#8ed5ff;color:#0b1722;border:0;border-radius:10px;paddi
 .ocr-how[open] summary{margin-bottom:9px}
 .ocr-reference{display:block;width:100%;max-width:760px;height:auto;margin:10px auto;border:1px solid #526c83;border-radius:4px}
 .ocr-review{margin-top:16px;padding:14px;background:#101b29;border:1px solid #526c83;border-radius:4px}
-.ocr-review h3{font-family:'Pixel Game',system-ui,-apple-system,'Segoe UI',sans-serif;font-weight:700;font-size:10px;line-height:1.8;color:#a9dcf6}
+.ocr-review h3{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;font-weight:700;font-size:10px;line-height:1.8;color:#a9dcf6}
 /* v0.3.2 interaction polish */
 html{scroll-behavior:smooth}
 button,.pill,.card,.result,input,select,.guide-step,.talent-icon{transition:background-color .22s ease,border-color .22s ease,color .22s ease,box-shadow .24s ease,transform .24s ease,opacity .22s ease}
@@ -76,7 +74,7 @@ input:focus,select:focus{box-shadow:0 0 0 3px #8ed5ff25,0 0 18px #8ed5ff12}
 .ocr-review{animation:panelIn .28s ease both}
 .overlevel-field{position:relative;min-width:0}
 .overlevel-help{position:absolute;right:8px;top:37px;z-index:8}
-.overlevel-help>summary{list-style:none;display:grid;place-items:center;width:25px;height:25px;border:1px solid #65cfc5;border-radius:50%;background:#10232d;color:#8ce7dc;font:800 15px/1 'Pixel Game',system-ui,-apple-system,'Segoe UI',sans-serif;cursor:pointer;box-shadow:0 2px 7px #0008}
+.overlevel-help>summary{list-style:none;display:grid;place-items:center;width:25px;height:25px;border:1px solid #65cfc5;border-radius:50%;background:#10232d;color:#8ce7dc;font:800 15px/1 system-ui,-apple-system,'Segoe UI',sans-serif;cursor:pointer;box-shadow:0 2px 7px #0008}
 .overlevel-help>summary::-webkit-details-marker{display:none}
 .overlevel-help[open]>summary{background:#24534f;color:#fff}
 .overlevel-help-pop{position:absolute;right:0;top:32px;width:min(290px,75vw);padding:11px 13px;border:1px solid #65cfc5;border-radius:9px;background:#101d2a;color:#e3edf6;font-size:12px;font-weight:600;line-height:1.45;box-shadow:0 8px 24px #000b}
@@ -86,11 +84,11 @@ input:focus,select:focus{box-shadow:0 0 0 3px #8ed5ff25,0 0 18px #8ed5ff12}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
 /* AFK Engine homepage and talent carousel */
 .site-nav{position:sticky;top:0;z-index:100;background:rgba(8,11,20,.97);border-bottom:1px solid #263344;padding:10px;display:flex;gap:9px;justify-content:center}
-.site-nav button{font:700 14px 'Pixel Game',system-ui,-apple-system,'Segoe UI',sans-serif;color:#cbd5e4;background:#121a27;border:1px solid #344155;padding:12px 14px;border-radius:4px;cursor:pointer}
+.site-nav button{font:700 14px system-ui,-apple-system,'Segoe UI',sans-serif;color:#cbd5e4;background:#121a27;border:1px solid #344155;padding:12px 14px;border-radius:4px;cursor:pointer}
 .site-nav button.active{border-color:#58c7bd;color:#70ded0;box-shadow:0 0 14px #49c8bc33}
 #homeScreen{min-height:calc(100vh - 54px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:9vh 12px 45px;overflow:hidden;background:linear-gradient(180deg,rgba(5,10,19,.12) 0%,rgba(5,10,19,.2) 34%,rgba(5,10,19,.82) 100%),url('https://idleon.wiki/images/2/26/Background.png') center center/cover no-repeat fixed}
-.home-title{font:700 clamp(24px,4vw,36px) 'Pixel Game',system-ui,-apple-system,'Segoe UI',sans-serif;color:#e4e9f4;margin:0;text-shadow:0 3px #30394a}
-.home-tagline{font:700 clamp(16px,2.6vw,21px) 'Pixel Game',system-ui,-apple-system,'Segoe UI',sans-serif;color:#c5d0e4;margin:0 0 70px}
+.home-title{font:700 clamp(24px,4vw,36px) system-ui,-apple-system,'Segoe UI',sans-serif;color:#e4e9f4;margin:0;text-shadow:0 3px #30394a}
+.home-tagline{font:700 clamp(16px,2.6vw,21px) system-ui,-apple-system,'Segoe UI',sans-serif;color:#c5d0e4;margin:0 0 70px}
 .carousel-shell{width:min(100%,950px);position:relative;overflow:hidden;padding:18px 0 28px;touch-action:pan-y;user-select:none}
 .carousel-track{display:flex;align-items:center;gap:clamp(14px,4vw,48px);transition:transform .72s cubic-bezier(.22,.75,.18,1);will-change:transform;transform:translateZ(0);backface-visibility:hidden}
 .talent-slide{position:relative;flex:0 0 clamp(112px,24vw,220px);opacity:.48;transform:scale(.72);transition:transform .68s cubic-bezier(.22,.75,.18,1),opacity .68s ease;cursor:pointer;backface-visibility:hidden}
@@ -102,20 +100,20 @@ input:focus,select:focus{box-shadow:0 0 0 3px #8ed5ff25,0 0 18px #8ed5ff12}
 .talent-slide.active[data-talent="worm"] img{box-shadow:0 0 0 2px #ffb58a,0 0 18px 8px #e18a4aaa,0 0 48px 17px #b85a3288,0 9px 0 #0008}
 .talent-slide.active[data-talent="logs"] img{box-shadow:0 0 0 2px #d2b17b,0 0 18px 8px #a9783aaa,0 0 48px 17px #79502488,0 9px 0 #0008}
 .talent-slide.active[data-talent="aos"] img{box-shadow:0 0 0 2px #75c8ff,0 0 18px 8px #368bcaaa,0 0 48px 17px #23628b88,0 9px 0 #0008}
-.talent-slide .qmark{position:relative!important;top:auto!important;right:auto!important;display:block!important;width:38px;height:38px;margin:10px auto 0!important;flex:0 0 auto;border-radius:50%;border:2px solid #57c8c1;background:#0b1420;color:#6fe0d5;font:700 22px 'Pixel Game',system-ui,-apple-system,'Segoe UI',sans-serif;box-shadow:0 0 14px #48c8bf55;cursor:pointer;z-index:5}
-.talent-slide .talent-name{font:700 14px 'Pixel Game',system-ui,-apple-system,'Segoe UI',sans-serif;color:#cbd5e4;margin-top:22px;line-height:1.8}
-.talent-slide .talent-skill{font:700 13px 'Pixel Game',system-ui,-apple-system,'Segoe UI',sans-serif;color:#60c9bf;margin-top:8px}
+.talent-slide .qmark{position:relative!important;top:auto!important;right:auto!important;display:block!important;width:38px;height:38px;margin:10px auto 0!important;flex:0 0 auto;border-radius:50%;border:2px solid #57c8c1;background:#0b1420;color:#6fe0d5;font:700 22px system-ui,-apple-system,'Segoe UI',sans-serif;box-shadow:0 0 14px #48c8bf55;cursor:pointer;z-index:5}
+.talent-slide .talent-name{font:700 14px system-ui,-apple-system,'Segoe UI',sans-serif;color:#cbd5e4;margin-top:22px;line-height:1.8}
+.talent-slide .talent-skill{font:700 13px system-ui,-apple-system,'Segoe UI',sans-serif;color:#60c9bf;margin-top:8px}
 .carousel-controls{display:flex;align-items:center;gap:14px;margin-top:30px}
-.carousel-controls button{background:#101a27;color:#dbe4f0;border:1px solid #3b5364;border-radius:4px;padding:10px 18px;font:700 14px 'Pixel Game',system-ui,-apple-system,'Segoe UI',sans-serif;cursor:pointer;min-height:42px;touch-action:manipulation}.carousel-controls #carouselToggle{min-width:112px;border-color:#58a9a4;background:#142b34;color:#9ce9df}.carousel-controls #carouselToggle[aria-pressed="true"]{border-color:#c49b55;background:#302719;color:#ffe0a2}.carousel-controls button:focus-visible{outline:2px solid #8ed5ff;outline-offset:3px}
-.carousel-controls .play-state{font:700 14px 'Pixel Game',system-ui,-apple-system,'Segoe UI',sans-serif;color:#8794a7;min-width:92px}
+.carousel-controls button{background:#101a27;color:#dbe4f0;border:1px solid #3b5364;border-radius:4px;padding:10px 18px;font:700 14px system-ui,-apple-system,'Segoe UI',sans-serif;cursor:pointer;min-height:42px;touch-action:manipulation}.carousel-controls #carouselToggle{min-width:112px;border-color:#58a9a4;background:#142b34;color:#9ce9df}.carousel-controls #carouselToggle[aria-pressed="true"]{border-color:#c49b55;background:#302719;color:#ffe0a2}.carousel-controls button:focus-visible{outline:2px solid #8ed5ff;outline-offset:3px}
+.carousel-controls .play-state{font:700 14px system-ui,-apple-system,'Segoe UI',sans-serif;color:#8794a7;min-width:92px}
 #libraryView,#updatesView{display:none}
 #libraryView .hero{display:none}
 #didYouKnowModal{display:none;position:fixed;inset:0;z-index:300;background:#02050bd9;align-items:center;justify-content:center;padding:20px}
 #didYouKnowModal.open{display:flex}
 #didYouKnowModal .modal-card{width:min(620px,100%);background:#121b29;border:1px solid #4d7789;box-shadow:0 0 35px #000b,0 0 22px var(--glow);padding:24px;border-radius:8px;text-align:left}
-#didYouKnowModal h2{font:700 16px/1.5 'Pixel Game',system-ui,-apple-system,'Segoe UI',sans-serif;color:#e5edf7}
-#didYouKnowModal p{color:#b8c6d7;font:700 16px/1.5 'Pixel Game',system-ui,-apple-system,'Segoe UI',sans-serif}
-#didYouKnowModal button{background:#1d3446;color:#e8f5ff;border:1px solid #56859b;padding:10px 16px;cursor:pointer;font:700 14px 'Pixel Game',system-ui,-apple-system,'Segoe UI',sans-serif}
+#didYouKnowModal h2{font:700 16px/1.5 system-ui,-apple-system,'Segoe UI',sans-serif;color:#e5edf7}
+#didYouKnowModal p{color:#b8c6d7;font:700 16px/1.5 system-ui,-apple-system,'Segoe UI',sans-serif}
+#didYouKnowModal button{background:#1d3446;color:#e8f5ff;border:1px solid #56859b;padding:10px 16px;cursor:pointer;font:700 14px system-ui,-apple-system,'Segoe UI',sans-serif}
 #updatesView{max-width:900px;margin:40px auto;padding:20px}
 body.in-library #homeScreen,body.in-updates #homeScreen{display:none}
 body.in-library #libraryView,body.in-updates #updatesView{display:block}
@@ -123,7 +121,7 @@ body.in-library #libraryView,body.in-updates #updatesView{display:block}
 @media(prefers-reduced-motion:reduce){.carousel-track,.talent-slide{transition:none}}
 /* === Bidirectional Library and classification search === */
 .library-mode-row{display:flex;gap:6px;flex:0 0 auto}
-.library-mode-row button{border:1px solid var(--line);background:var(--panel2);color:var(--muted);padding:8px 10px;border-radius:9px;font:700 12px 'Pixel Game',system-ui,-apple-system,'Segoe UI',sans-serif;cursor:pointer}
+.library-mode-row button{border:1px solid var(--line);background:var(--panel2);color:var(--muted);padding:8px 10px;border-radius:9px;font:700 12px system-ui,-apple-system,'Segoe UI',sans-serif;cursor:pointer}
 .library-mode-row button.active{border-color:var(--accent);color:var(--accent);background:#20364a}
 .library-entry-heading{display:flex;align-items:center;gap:14px;margin:8px 0 18px}
 .library-entry-heading img{width:68px;height:68px;object-fit:contain;flex:0 0 68px;image-rendering:pixelated}
@@ -148,12 +146,12 @@ body.in-library #libraryView,body.in-updates #updatesView{display:block}
 .library-search-panel h2{margin:0 0 8px;font-size:16px;display:flex;align-items:center;gap:10px}
 .library-search-panel h2 img{width:36px;height:36px;image-rendering:pixelated;object-fit:contain}
 .library-search-row{display:flex;gap:8px;align-items:center}
-.library-search-row input{flex:1;padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:var(--panel2);color:var(--text);font-size:15px;font-family:'Pixel Game',system-ui,-apple-system,'Segoe UI',sans-serif;font-weight:700}
+.library-search-row input{flex:1;padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:var(--panel2);color:var(--text);font-size:15px;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;font-weight:700}
 .library-search-row input::placeholder{color:#8a9bb5}
 .library-alias-filter{display:flex;align-items:center;gap:7px;flex:0 0 100%;order:3;margin:2px 0 0 42px;color:var(--muted);font-size:12px;font-weight:650;white-space:nowrap}.library-mode-row{order:4}
 .library-alias-filter input{width:15px;height:15px;margin:0;accent-color:var(--accent)}
 .library-result mark{background:rgba(142,213,255,.25);color:var(--accent);padding:0 2px;border-radius:2px}
-.library-search-row button{padding:10px 14px;border-radius:8px;border:1px solid var(--line);background:var(--panel2);color:var(--text);cursor:pointer;font-family:'Pixel Game',system-ui,-apple-system,'Segoe UI',sans-serif;font-weight:700;font-size:15px}
+.library-search-row button{padding:10px 14px;border-radius:8px;border:1px solid var(--line);background:var(--panel2);color:var(--text);cursor:pointer;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;font-weight:700;font-size:15px}
 .library-search-row button:hover{border-color:var(--accent);color:var(--accent)}
 #librarySearchResults{margin-top:12px}
 .library-search-clear{padding:7px 10px!important;font-size:13px!important}
@@ -235,10 +233,10 @@ body.in-records #navRecords{opacity:1;border-color:var(--accent);color:var(--acc
 .records-header h2{margin:0;display:flex;align-items:center;gap:10px;font-size:20px}
 .records-header h2 img{width:40px;height:40px;image-rendering:pixelated;object-fit:contain}
 .records-actions{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
-.records-actions button,.rec-btn{padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:var(--panel2);color:var(--text);cursor:pointer;font-family:'Pixel Game',system-ui,-apple-system,'Segoe UI',sans-serif;font-weight:700;font-size:14px}
+.records-actions button,.rec-btn{padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:var(--panel2);color:var(--text);cursor:pointer;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;font-weight:700;font-size:14px}
 .records-actions button:hover,.rec-btn:hover{border-color:var(--accent)}
 .records-search-row{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
-.records-search-row input,.records-search-row select{padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--panel2);color:var(--text);font-family:'Pixel Game',system-ui,-apple-system,'Segoe UI',sans-serif;font-weight:700;font-size:14px}
+.records-search-row input,.records-search-row select{padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--panel2);color:var(--text);font-family:system-ui,-apple-system,'Segoe UI',sans-serif;font-weight:700;font-size:14px}
 .records-search-row input{flex:1;min-width:140px}
 .records-table-wrap{overflow:auto;max-height:60vh;border:1px solid var(--line);border-radius:10px}
 .records-table{width:100%;border-collapse:collapse;font-size:13px}
@@ -297,7 +295,7 @@ img.sprite-fallback{opacity:.85}
 .guide-tag.interpretation{background:#29334a;color:#b9caff}
 .library-guide-footnote{margin:12px 0 0;color:var(--muted);font-size:11px;line-height:1.5}
 /* Skill classification rows: sprite immediately beside the label. */
-.talent-classification{display:flex;align-items:center;justify-content:center;gap:5px;margin:13px auto 8px;color:#f0f4fa;font:700 14px 'Pixel Game',system-ui,-apple-system,'Segoe UI',sans-serif;letter-spacing:.02em;text-transform:uppercase;text-shadow:0 2px 4px #000}
+.talent-classification{display:flex;align-items:center;justify-content:center;gap:5px;margin:13px auto 8px;color:#f0f4fa;font:700 14px system-ui,-apple-system,'Segoe UI',sans-serif;letter-spacing:.02em;text-transform:uppercase;text-shadow:0 2px 4px #000}
 .talent-classification img{display:inline-block!important;width:25px!important;height:25px!important;max-width:25px!important;max-height:25px!important;min-width:0!important;min-height:0!important;object-fit:contain!important;image-rendering:pixelated;background:transparent!important;border:0!important;border-radius:0!important;padding:0!important;box-shadow:none!important;outline:0!important;filter:drop-shadow(0 1px 3px #000)}
 .talent-classification .class-dot{display:inline-block;color:#7adbd1;font-size:12px;line-height:1}
 .talent-result{align-items:center}
@@ -639,7 +637,7 @@ button:disabled{cursor:not-allowed!important}
 .records-graph-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
 .records-graph-title{font-size:16px;font-weight:800;color:#dcecff}
 .records-graph-controls,.records-graph-control-group{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.records-graph button,.records-graph label{font:700 12px 'Pixel Game',system-ui,-apple-system,'Segoe UI',sans-serif}
+.records-graph button,.records-graph label{font:700 12px system-ui,-apple-system,'Segoe UI',sans-serif}
 .records-graph button{background:#1c2b3d;color:#eaf3ff!important;border:1px solid #425a73;border-radius:6px;padding:7px 10px;cursor:pointer}
 .records-graph button:hover{border-color:#8ed5ff;background:#263b51}
 .records-graph button[aria-pressed="true"]{border-color:#8ed5ff;color:#9edcff!important;background:#20394d}
@@ -652,8 +650,8 @@ button:disabled{cursor:not-allowed!important}
 .rg-scroll::-webkit-scrollbar-thumb{background:#6686a5;border-radius:8px}
 .rg-scroll [data-svg-host]{width:max-content;min-width:100%}
 .rg-scroll svg{display:block;max-width:none;touch-action:pan-x pan-y;user-select:none}
-.rg-axis-label{fill:#aebed0;font:11px 'Pixel Game',system-ui,-apple-system,'Segoe UI',sans-serif}
-.rg-axis-title{fill:#d5e4f4;font:700 11px 'Pixel Game',system-ui,-apple-system,'Segoe UI',sans-serif}
+.rg-axis-label{fill:#aebed0;font:11px system-ui,-apple-system,'Segoe UI',sans-serif}
+.rg-axis-title{fill:#d5e4f4;font:700 11px system-ui,-apple-system,'Segoe UI',sans-serif}
 .rg-grid{stroke:#28394c;stroke-width:1;stroke-dasharray:3 5}
 .rg-baseline{stroke:#8ed5ff;stroke-width:1.7;stroke-dasharray:7 5;opacity:.9}
 .rg-series-line{fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;opacity:.94}
