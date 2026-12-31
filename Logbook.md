@@ -193,3 +193,10 @@ This log begins with the new graph implementation. It intentionally excludes all
 - Updated those conflicting rules to prioritize `Pixel Game Extrude` while retaining Arial/Helvetica fallbacks and the existing bold weight.
 - Kept the existing `@font-face` declaration and font asset path `fonts/Pixel%20Game%20Extrude.otf`.
 - This correction is intended to make the selected font apply across normal text as well as the previously targeted UI elements. Browser rendering and deployed-site behavior have not yet been independently verified.
+
+
+### Pixel Game Extrude font test rollback
+- Reverted the Pixel Game Extrude typography test after the user reported that the font rendered but made the text unreadable/nonsensical.
+- Removed its `@font-face` declaration and restored the original system-font stacks, global Arial override, and Ode to Idle Gaming overrides.
+- Kept both font files in `fonts/` for possible later inspection; no font assets were deleted or modified.
+- The test indicates the font can be applied by the browser, but its glyph mapping/character support is unsuitable for the site's text as currently rendered. No further diagnosis of the font file has been performed.
