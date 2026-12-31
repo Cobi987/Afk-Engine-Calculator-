@@ -104,3 +104,9 @@ This log begins with the new graph implementation. It intentionally excludes all
 - No snapshot data was deleted or rewritten. Existing stored resource labels are normalized at display time.
 - Verification: JavaScript syntax parsing and targeted source checks are recorded separately after the implementation. Browser interaction and visual testing are not claimed unless performed.
 - History playback is disabled when the dataset has no snapshots or no visible graphable metric series.
+
+### Shared graph baseline origin alignment
+- Changed Records graph series construction so every metric line begins at the exact same chart origin: the first snapshot's x-coordinate at the normalized baseline of 100.
+- Each metric still uses its own first valid recorded value as its normalization reference. When that metric's first valid observation occurs later in the dataset, the line begins at the shared origin and connects horizontally along 100 to the actual first-observation position. The recorded point remains at its real snapshot index; no snapshot data or timestamps are shifted.
+- The synthetic shared-origin anchor is used for line geometry only and is not added as a selectable snapshot marker or as an extra data record.
+- Verification: all five non-empty inline JavaScript blocks passed syntax parsing after this change. Browser rendering has not yet been visually tested.
