@@ -103,3 +103,4 @@ This log begins with the new graph implementation. It intentionally excludes all
 - Added a `Play History` control. It progressively reveals the historical graph from the earliest snapshot to the latest, follows the revealed portion horizontally, updates the selected snapshot details during playback, and supports pause, resume, and replay. Playback is stopped safely if graph settings cause a rerender. The SVG reveal clip uses user-space coordinates.
 - No snapshot data was deleted or rewritten. Existing stored resource labels are normalized at display time.
 - Verification: JavaScript syntax parsing and targeted source checks are recorded separately after the implementation. Browser interaction and visual testing are not claimed unless performed.
+- History playback is disabled when the dataset has no snapshots or no visible graphable metric series.
