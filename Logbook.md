@@ -75,3 +75,8 @@ This log begins with the new graph implementation. It intentionally excludes all
 - Connected the graph module to the Records controller's private dataset and renderer scope through a small bridge, so graph insertion runs after the existing Records UI is rendered.
 - Re-ran syntax validation after the integration change: all five inline JavaScript blocks parse successfully.
 - Browser interaction testing and deployed-site verification have not yet been performed.
+
+
+### Kills/hr sprite correction
+- Checked the earlier Records graph implementation in commit `216140335e75652f21b81ee2e9b2532006660378` and restored its exact Kills/hr sprite: https://idleon.guide/wp-content/uploads/Death-Note-Skull-1.png.webp
+- The new graph now uses the same Death Note Skull 1 image used by the previous graph, instead of the temporary skull glyph fallback.
