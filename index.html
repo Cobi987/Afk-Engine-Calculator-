@@ -5573,8 +5573,9 @@ function psUpdateInversePredictor(){
  const root=$('psInversePredictor');
  if(!root||!psLastComparison)return;
  const refRaw=$('psPredictReferenceLevel').value.trim(),refLevel=Number(refRaw);
- if(!/^\d+$/.test(refRaw)||!Number.isSafeInteger(refLevel)||refLevel<0){
-  $('psInverseResult').innerHTML='<span class="bad">Enter a valid whole-number reference invested level.</span>';
+ const passiveRaw=$('psPredictPassiveOverlevels').value.trim(),passive=Number(passiveRaw);
+ if(!/^\d+$/.test(refRaw)||!Number.isSafeInteger(refLevel)||refLevel<0||!/^\d+$/.test(passiveRaw)||!Number.isSafeInteger(passive)||passive<0){
+  $('psInverseResult').innerHTML='<span class="bad">Enter valid whole-number reference invested points and passive overlevels.</span>';
   $('psInverseGains').innerHTML='';return;
  }
  const d=psLastComparison, candidates=[];
@@ -5593,9 +5594,9 @@ function psUpdateInversePredictor(){
  const low=Math.min(...valid.map(x=>x.level)),high=Math.max(...valid.map(x=>x.level));
  const lo=Math.max(0,Math.floor(low)),hi=Math.max(0,Math.ceil(high));
  const rows=valid.map(x=>psMetric(x.label,x.level.toFixed(3)+' invested points ('+x.ratio.toFixed(9)+'×)')).join('');
- const invalidNote=invalid.length?'<div class="ps-result-note">One or more estimates fell outside the invertible V.0.2 range and were excluded from the interval.</div>':'';
+ const invalidNote=(invalid.length?'<div class="ps-result-note">One or more estimates fell outside the invertible V.0.2 range and were excluded from the interval.</div>':'')+(hi>124?'<div class="ps-result-note">Warning: this estimate extends beyond the highest currently documented Power Strike observation (PS124). Accuracy there is not established.</div>':'');
  $('psInverseResult').innerHTML=psMetric('Conservative estimated invested-level range',lo+'–'+hi)+rows+
-  psMetric('Estimated displayed talent-level range',lo+Math.floor(Number($('psPredictPassiveOverlevels').value||0))+'–'+hi+Math.floor(Number($('psPredictPassiveOverlevels').value||0)))+
+  psMetric('Estimated displayed talent-level range',(lo+passive)+'–'+(hi+passive))+
   '<div class="ps-result-note">The interval uses the lowest and highest valid individual estimates. It is not an average. Estimates from the same source are correlated and should not be treated as independent confirmation.</div>'+invalidNote;
  const base=d.base;
  const ratioLo=psV02Multiplier(lo)/psV02Multiplier(refLevel),ratioHi=psV02Multiplier(hi)/psV02Multiplier(refLevel);
@@ -5617,6 +5618,7 @@ function initPowerStrikeV02(){
 initPowerStrikeV02();
 
 function calculatePowerStrike(){
+ $('psInversePredictor').hidden=true;psLastComparison=null;
  const mode=document.querySelector('[data-ps-mode].active')?.dataset.psMode||'coins';
  if(mode==='coins'){
   if(!psValidateCoinInputs(['psCoinBase','psCoinCompare'])){$('psResult').innerHTML='<span class="bad">Invalid coin input!</span>';return;}
