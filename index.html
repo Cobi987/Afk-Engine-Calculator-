@@ -5153,9 +5153,9 @@ function renderDatasetChart(ds){
  ds.records.forEach(rec=>recordsMetricValues(rec).forEach(m=>{const key=[rec.talentId,rec.calculator,m.key].join('|');if(!map.has(key))map.set(key,{talentId:rec.talentId,talentName:rec.talentName,calculator:rec.calculator,metric:m.key,label:m.label});}));
  const series=[...map.values()],plotted=series.filter(s=>selected.includes(s.metric)).map(s=>{
   const rows=ds.records.filter(r=>r.talentId===s.talentId&&r.calculator===s.calculator).map(r=>({rec:r,m:recordsMetricValues(r).find(x=>x.key===s.metric)})).filter(x=>x.m&&Number.isFinite(x.rec.ts)).sort((x,y)=>x.rec.ts-y.rec.ts);
-  const designated=recordsBaselineFor(ds,s.talentId,s.calculator);
-  const designatedValue=designated?recordsMetricValues(designated).find(m=>m.key===s.metric)?.value:NaN;
-  const base=Number.isFinite(designatedValue)?designatedValue:rows[0]?.m.value;
+  // Each metric series is indexed against its own first recorded snapshot.
+  // Manual comparison baselines do not redefine the absolute graph origin.
+  const base=rows[0]?.m.value;
   return {...s,points:rows.map((x,i)=>({rec:x.rec,value:x.m.value,index:base===0?100:x.m.value/base*100,delta:i?x.m.value-rows[i-1].m.value:0,status:!i?'baseline':x.m.value>rows[i-1].m.value?'surplus':x.m.value<rows[i-1].m.value?'deficit':'unchanged'}))};
  }).filter(s=>s.points.length);
  const controls='<div class="records-chart-series-controls">'+RECORD_METRICS.map(([key,label])=>{const n=series.filter(s=>s.metric===key).length;return '<label>'+recordsMetricIcon(key,20)+'<input type="checkbox" data-series-type="'+key+'" '+(n&&selected.includes(key)?'checked':'')+' '+(!n?'disabled':'')+'/> '+label+' ('+n+')</label>';}).join('')+'</div><div class="records-chart-zoom" role="group" aria-label="Graph display mode"><span>Graph display:</span>'+[['compact','Compact'],['smart','Smart Expansion'],['detailed','Detailed']].map(([v,label])=>'<button type="button" data-chart-mode="'+v+'" class="'+(mode===v?'active':'')+'" aria-pressed="'+(mode===v)+'">'+label+'</button>').join('')+'</div>';
