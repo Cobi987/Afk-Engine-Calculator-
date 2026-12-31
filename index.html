@@ -5917,6 +5917,12 @@ function renderGraph(card,ds,records,defs){
    if(!Number.isFinite(value)){if(segment.length)segments.push(segment);segment=[];return;}
    const indexed=baseline!==0?value/baseline*100:(value===0?100:NaN);
    if(!Number.isFinite(indexed)){if(segment.length)segments.push(segment);segment=[];return;}
+   if(i===baselineItem.i){
+    // Every metric begins at the same shared chart origin (snapshot 1, baseline 100).
+    // Its first observed measurement remains at its true snapshot position.
+    const origin={i,x:marginL,yValue:100,value:baseline,baseline,first:true,rec:r,synthetic:true};
+    segment.push(origin);
+   }
    const point={i,x:marginL+i*step,yValue:indexed,value,baseline,first:i===baselineItem.i,rec:r};
    pts.push(point);segment.push(point);
   });
