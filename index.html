@@ -4729,7 +4729,7 @@ function mountTalentTools(id,host){
  ids.forEach(toolId=>{const node=$(toolId);if(node)host.appendChild(node);});
 }
 function stageTalentTools(){
- ['global','screenshotScanner','mining','fishing','chop'].forEach(id=>{
+ ['global','screenshotScanner','mining','fishing','chop','powerStrikeCalc'].forEach(id=>{
   const node=$(id);if(node&&node.parentNode!==talentToolStage)talentToolStage.appendChild(node);
  });
  const converter=$('librarySearchDetail')?.querySelector('.exp-converter-calculator');
