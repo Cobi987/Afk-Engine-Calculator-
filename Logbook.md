@@ -64,3 +64,8 @@ This log begins with the new graph implementation. It intentionally excludes all
 - GitHub accepted the graph implementation commit.
 - Automated syntax and runtime checks are still required after fetching the committed file.
 - No claim is made that the live browser UI or deployed site has been tested.
+
+### Implementation refinements
+- Corrected a JavaScript quoting issue in the Kills/hr fallback marker and verified that all five inline JavaScript blocks parse successfully.
+- Follow Graph now eases the horizontal viewport along with the new line segment; Auto Scroll remains a separate smooth jump toward the newest end after a snapshot is added.
+- Dataset re-renders preserve the current horizontal scroll position when Auto Scroll and Follow Graph are both OFF.
