@@ -5851,7 +5851,7 @@ function resourceSprite(rec){
  if(calc.includes('choppin'))return 'https://idleontoolbox.com/data/OakTree.png';
  return 'https://idleontoolbox.com/data/UISkillIcon12.png';
 }
-function metricSprite(key,rec){if(key==='resource')return resourceSprite(rec);if(key==='kills')return '';return ICONS[key]||'';}
+function metricSprite(key,rec){if(key==='resource')return resourceSprite(rec);if(key==='kills')return 'https://idleon.guide/wp-content/uploads/Death-Note-Skull-1.png.webp';return ICONS[key]||'';}
 function metricIcon(key,rec){
  const src=metricSprite(key,rec);
  return src?'<img src="'+src+'" alt="'+esc(metricLabel(key,rec))+'" loading="lazy" onerror="this.style.display=\'none\'"/>':'<span class="rg-fallback-icon" aria-hidden="true">💀</span>';
