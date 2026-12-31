@@ -14,7 +14,7 @@
 - Research-only coin candidates are excluded unless already referenced by the website.
 - A URL in source confirms it is referenced by the website, not that its remote image was independently revalidated in a browser.
 
-**External image inventory:** 159 unique URL references (116 Idleon Toolbox `/data/` assets, 41 mob image/animation URLs, 1 background URL).
+**External image inventory:** 159 unique URL references (117 Idleon Toolbox `/data/` assets, 41 mob image/animation URLs, 1 background URL).
 
 ## 1. Site background
 
@@ -213,6 +213,7 @@ Additional unique `/data/` sprites referenced elsewhere in the site source, incl
 - [UISkillIcon624.png](https://idleontoolbox.com/data/UISkillIcon624.png)
 - [UISkillIcon626.png](https://idleontoolbox.com/data/UISkillIcon626.png)
 - [UISkillIcon630.png](https://idleontoolbox.com/data/UISkillIcon630.png)
+- [UISkillIcon90.png](https://idleontoolbox.com/data/UISkillIcon90.png)
 - [VaultUpg4.png](https://idleontoolbox.com/data/VaultUpg4.png)
 - [VaultUpg42.png](https://idleontoolbox.com/data/VaultUpg42.png)
 - [bon_u.png](https://idleontoolbox.com/data/bon_u.png)
@@ -220,11 +221,7 @@ Additional unique `/data/` sprites referenced elsewhere in the site source, incl
 
 ## 6. Identified sprites for planned calculators
 
-These sprites have been identified for planned calculator work but are not yet confirmed as referenced by the current `index.html` source. They are kept separate from the currently-used asset inventory above.
-
-- **Power Strike** (Warrior talent): [UISkillIcon90.png](https://idleontoolbox.com/data/UISkillIcon90.png)
-  - Usage: Power Strike calculator talent icon.
-  - Status: Exact Idleon Toolbox asset URL identified; not yet confirmed in the website source.
+No additional planned calculator sprites are currently catalogued in this section. Power Strike has moved into the active website sprite inventory above.
 
 ## 7. Registry maintenance rules
 
