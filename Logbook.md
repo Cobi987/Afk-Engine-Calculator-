@@ -155,3 +155,12 @@ This log begins with the new graph implementation. It intentionally excludes all
 - Included shared base drops under every applicable source mob, including Special Talent Book: Bored To Death Lv 100 for Slime and Baby Boa, and Hot Dog for Gigafrog and Wode Board.
 - No drop-table classifications, drop records, sprite URLs, or mob-kill behavior were changed.
 - Verification: source assertions checked all ten restored drop lists and their separate Card drop references. Browser rendering and deployed-site behavior have not been tested.
+
+
+### Global Library General Info reference formatting
+- Standardized inline references throughout Library General Info so referenced entries display their own Library sprite beside a color-coded hyperlink to the intended Library entry. Sprite images are presentation elements and are not clickable; the adjacent text link performs navigation.
+- Removed raw, manually embedded sprite-image URLs from General Info descriptions and routed those references through the shared Library reference renderer.
+- Added dedicated inline sprite-and-link rendering for Branch A and Branch B formula references.
+- Updated Blunder Hills mob General Info to use each mob's complete description, so every listed Main base drop and Card drop is linked to its corresponding Library entry.
+- Applied a red link color to Red Frisbee to match its name. Existing item sprite assets remain sourced from their Library entries.
+- Verification: all 5 non-empty inline JavaScript blocks passed syntax parsing; all 14 raw inline image tags were removed from the General Info map. Browser visual testing and deployed-site verification have not been performed.
