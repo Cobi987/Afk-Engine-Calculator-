@@ -200,3 +200,9 @@ This log begins with the new graph implementation. It intentionally excludes all
 - Removed its `@font-face` declaration and restored the original system-font stacks, global Arial override, and Ode to Idle Gaming overrides.
 - Kept both font files in `fonts/` for possible later inspection; no font assets were deleted or modified.
 - The test indicates the font can be applied by the browser, but its glyph mapping/character support is unsuitable for the site's text as currently rendered. No further diagnosis of the font file has been performed.
+
+### Pixel Operator final cascade correction
+- Moved the final Pixel Operator override from the document head to the end of the body, after the page's later style blocks. The previous placement allowed subsequent body-level CSS, including button typography rules, to take precedence.
+- Kept the existing embedded Pixel Operator font file and its regular-weight declaration unchanged.
+- The final override is now at `index.html` lines 6531-6537; the earlier head-level override was removed.
+- No browser rendering or deployed-site verification has been performed yet.
