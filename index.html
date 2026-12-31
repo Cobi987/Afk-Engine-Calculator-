@@ -793,13 +793,13 @@ button:disabled{cursor:not-allowed!important}
 <p class="sub">Predict AFK outputs from raw invested Power Strike points and a measured reference reading. Passive overlevels are not included in the formula input. Numeric inputs accept Idleon suffixes (K, M, B, T, Q, QQ, QQQ); coin denomination inputs remain base-100.</p>
 <div class="row">
 <div><label for="psV02Level">Invested Power Strike points</label><input id="psV02Level" type="text" value="0" placeholder="e.g. 50K"/></div>
-<div><label for="psV02BaseCoins">Reference coins (Copper-equivalent total)</label><input id="psV02BaseCoins" type="text" inputmode="decimal" placeholder="e.g. 34.609426T"/></div>
+<div class="ps-coin-set" id="psV02BaseCoinSet"><h3>Reference coin reading</h3><div class="ps-coin-grid"><div class="ps-coin-row" data-ps-coin-row><img alt="" data-ps-coin-image hidden/><div><label for="psV02BaseCoinSetTier1">Coin tier 1</label><select id="psV02BaseCoinSetTier1" data-ps-coin-tier><option value="">Select tier</option><option value="1">Copper</option><option value="2">Silver</option><option value="3">Gold</option><option value="4">Platinum</option><option value="5">Dementia</option><option value="6">Void</option><option value="7">Lustre</option><option value="8">Starfire</option><option value="9">Dreadlo</option><option value="10">Godshard</option><option value="11">Sunder</option><option value="12">Tydal</option><option value="13">Marbiglass</option><option value="14">Orberal</option><option value="15">Eclipse</option></select></div><div><label for="psV02BaseCoinSetAmount1">Amount</label><input id="psV02BaseCoinSetAmount1" data-ps-coin-amount type="number" min="1" step="1" placeholder="e.g. 29"/></div></div><div class="ps-coin-row" data-ps-coin-row><img alt="" data-ps-coin-image hidden/><div><label for="psV02BaseCoinSetTier2">Coin tier 2</label><select id="psV02BaseCoinSetTier2" data-ps-coin-tier><option value="">Select tier</option><option value="1">Copper</option><option value="2">Silver</option><option value="3">Gold</option><option value="4">Platinum</option><option value="5">Dementia</option><option value="6">Void</option><option value="7">Lustre</option><option value="8">Starfire</option><option value="9">Dreadlo</option><option value="10">Godshard</option><option value="11">Sunder</option><option value="12">Tydal</option><option value="13">Marbiglass</option><option value="14">Orberal</option><option value="15">Eclipse</option></select></div><div><label for="psV02BaseCoinSetAmount2">Amount</label><input id="psV02BaseCoinSetAmount2" data-ps-coin-amount type="number" min="1" step="1" placeholder="e.g. 29"/></div></div><div class="ps-coin-row" data-ps-coin-row><img alt="" data-ps-coin-image hidden/><div><label for="psV02BaseCoinSetTier3">Coin tier 3</label><select id="psV02BaseCoinSetTier3" data-ps-coin-tier><option value="">Select tier</option><option value="1">Copper</option><option value="2">Silver</option><option value="3">Gold</option><option value="4">Platinum</option><option value="5">Dementia</option><option value="6">Void</option><option value="7">Lustre</option><option value="8">Starfire</option><option value="9">Dreadlo</option><option value="10">Godshard</option><option value="11">Sunder</option><option value="12">Tydal</option><option value="13">Marbiglass</option><option value="14">Orberal</option><option value="15">Eclipse</option></select></div><div><label for="psV02BaseCoinSetAmount3">Amount</label><input id="psV02BaseCoinSetAmount3" data-ps-coin-amount type="number" min="1" step="1" placeholder="e.g. 29"/></div></div><div class="ps-coin-row" data-ps-coin-row><img alt="" data-ps-coin-image hidden/><div><label for="psV02BaseCoinSetTier4">Coin tier 4</label><select id="psV02BaseCoinSetTier4" data-ps-coin-tier><option value="">Select tier</option><option value="1">Copper</option><option value="2">Silver</option><option value="3">Gold</option><option value="4">Platinum</option><option value="5">Dementia</option><option value="6">Void</option><option value="7">Lustre</option><option value="8">Starfire</option><option value="9">Dreadlo</option><option value="10">Godshard</option><option value="11">Sunder</option><option value="12">Tydal</option><option value="13">Marbiglass</option><option value="14">Orberal</option><option value="15">Eclipse</option></select></div><div><label for="psV02BaseCoinSetAmount4">Amount</label><input id="psV02BaseCoinSetAmount4" data-ps-coin-amount type="number" min="1" step="1" placeholder="e.g. 29"/></div>
 </div>
 <div class="row">
 <div><label for="psV02BaseKills">Reference Kills/hr</label><input id="psV02BaseKills" type="text" placeholder="e.g. 447883"/></div>
 <div><label for="psV02BaseExp">Reference Class EXP/hr</label><input id="psV02BaseExp" type="text" placeholder="e.g. 1130441"/></div>
 </div>
-<p class="muted">The reference readings should correspond to PS0 for direct baseline prediction. For a nonzero reference level, use the comparison-based V.06 calculator below. Coin input is the total value expressed in Copper units.</p>
+<p class="muted">The reference readings should correspond to PS0 for direct baseline prediction. For a nonzero reference level, use the comparison-based V.06 calculator below. Enter the reference coin denominations directly, from highest to lowest.</p>
 <div class="result" id="psV02Result"><span class="muted">Enter a level and reference outputs, then calculate.</span></div>
 <button class="action" id="psV02Calculate" type="button">Calculate with V.0.2</button>
 </div>
@@ -5555,14 +5555,14 @@ function calculatePowerStrikeV02(){
  const level=psParseWholeInput($('psV02Level').value);
  const kills=psParseRational($('psV02BaseKills').value);
  const exp=psParseRational($('psV02BaseExp').value);
- const coins=psParseRational($('psV02BaseCoins').value);
- if(level===null||level<0||!kills||!exp||!coins){
-  $('psV02Result').innerHTML='<span class="bad">Enter a whole-number invested level (0 or higher) and positive reference Kills/hr, Class EXP/hr, and Copper-equivalent coins.</span>';return;
+ const coinSet=psParseCoinSet('psV02BaseCoinSet');
+ if(level===null||level<0||!kills||!exp||coinSet.error){
+  $('psV02Result').innerHTML='<span class="bad">Enter a whole-number invested level (0 or higher) and positive reference Kills/hr, Class EXP/hr, and a valid reference coin reading.</span>';return;
  }
  const multiplier=psV02Multiplier(level);
  const predictedKills=psScaleRate(kills,BigInt(Math.round(multiplier*1e12)),1000000000000n);
  const predictedExp=psScaleRate(exp,BigInt(Math.round(multiplier*1e12)),1000000000000n);
- const baseCoin=(coins.n+(coins.d/2n))/coins.d;
+ const baseCoin=coinSet.total;
  const predictedCoin=(baseCoin*BigInt(Math.round(multiplier*1e12))+500000000000n)/1000000000000n;
  $('psV02Result').innerHTML=psMetric('V.0.2 multiplier',multiplier.toFixed(8)+'×')+
   psMetric('Predicted Kills/hr',psFormatRate(predictedKills))+
