@@ -80,3 +80,13 @@ This log begins with the new graph implementation. It intentionally excludes all
 ### Kills/hr sprite correction
 - Checked the earlier Records graph implementation in commit `216140335e75652f21b81ee2e9b2532006660378` and restored its exact Kills/hr sprite: https://idleon.guide/wp-content/uploads/Death-Note-Skull-1.png.webp
 - The new graph now uses the same Death Note Skull 1 image used by the previous graph, instead of the temporary skull glyph fallback.
+
+### Records graph data-series integrity correction
+- Fixed a metric-classification defect that could treat a generic `exp` field as Class EXP for incompatible calculator records and then connect those values in one apparent series.
+- Skill EXP is now restricted to Exp Converter snapshots and reads only their `exp` measurement. Exp Converter Class EXP reads only its explicit `classExp` field. Other calculator snapshots use their explicit `classExp` field when present, otherwise their calculator-specific `exp` field as Class EXP.
+- Split each metric into separate graph series by talent identity and calculator identity. Resource series are additionally separated by resource label. A line can no longer jump from one calculator/talent data type into another merely because both snapshots contain a field with the same name.
+- Each compatible series now establishes its own first-valid-snapshot baseline. The baseline is not shared across different calculator/talent series.
+- Within a compatible series, snapshots with a missing or invalid value now break the line into separate segments. The graph no longer removes missing points and bridges across them.
+- Actual saved values remain the plotted points. No synthetic intermediate values or smoothing were added, so real spikes, dips, fluctuations, and plateaus remain visible.
+- Updated legend visibility preferences to target each distinct metric series independently.
+- Verification after this correction: all five non-empty inline JavaScript blocks passed syntax parsing. Browser interaction testing and live deployment verification have not been performed.
