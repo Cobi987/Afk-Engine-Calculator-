@@ -5937,7 +5937,7 @@ function renderGraph(card,ds,records,defs){
  svg+='<text class="rg-axis-title" x="17" y="'+(top+plotHeight/2)+'" transform="rotate(-90 17 '+(top+plotHeight/2)+')" text-anchor="middle">Indexed value</text><text class="rg-axis-title" x="'+(marginL+plotWidth/2)+'" y="'+(height-10)+'" text-anchor="middle">Snapshot order</text>';
  records.forEach((r,i)=>{if(!prefs.gridX||records.length<28||i%Math.ceil(records.length/28)===0)svg+='<text class="rg-axis-label" x="'+x(i)+'" y="'+(bottom+18)+'" text-anchor="middle">'+(i+1)+'</text>';});
  const lastCount=lastCounts.get(ds.id),isNew=Number.isFinite(lastCount)&&records.length>lastCount;
- svg+='<defs><clipPath id="'+clipId+'"><rect data-history-reveal x="0" y="'+top+'" width="'+width+'" height="'+plotHeight+'"/></clipPath></defs><g clip-path="url(#'+clipId+')">';
+ svg+='<defs><clipPath clipPathUnits="userSpaceOnUse" id="'+clipId+'"><rect data-history-reveal x="0" y="'+top+'" width="'+width+'" height="'+plotHeight+'"/></clipPath></defs><g clip-path="url(#'+clipId+')">';
  series.forEach(s=>{
   s.segments.forEach(segment=>{
    if(segment.length<2)return;
