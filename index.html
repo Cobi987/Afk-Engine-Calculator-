@@ -5132,9 +5132,8 @@ function renderDatasetSnapshotSummary(ds){
 function recordsMetricValues(rec){
  const v=[];
  if(Number.isFinite(rec.resource))v.push({key:'resource',label:rec.resourceLabel||'Resource/hr',value:rec.resource});
- if(rec.talentId==='exp-converter'&&Number.isFinite(rec.exp))v.push({key:'skillExp',label:'Skill EXP/hr',value:rec.exp});
- const ce=Number.isFinite(rec.classExp)?rec.classExp:(rec.talentId!=='exp-converter'&&Number.isFinite(rec.exp)?rec.exp:NaN);
- if(Number.isFinite(ce))v.push({key:'classExp',label:'Class EXP/hr',value:ce});
+ if(Number.isFinite(rec.exp))v.push({key:'skillExp',label:'Skill EXP/hr',value:rec.exp});
+ if(Number.isFinite(rec.classExp))v.push({key:'classExp',label:'Class EXP/hr',value:rec.classExp});
  if(Number.isFinite(rec.kills))v.push({key:'kills',label:'Kills/hr',value:rec.kills});
  if(Number.isFinite(rec.coins))v.push({key:'coins',label:'Coins/hr',value:rec.coins});
  return v;
@@ -5155,9 +5154,9 @@ function renderDatasetChart(ds){
  }).filter(s=>s.points.length);
  const controls='<div class="records-chart-series-controls">'+RECORD_METRICS.map(([key,label])=>{const n=series.filter(s=>s.metric===key).length;return '<label><input type="checkbox" data-series-type="'+key+'" '+(n&&selected.includes(key)?'checked':'')+' '+(!n?'disabled':'')+'/> '+label+' ('+n+')</label>';}).join('')+'</div>';
  if(!plotted.length){host.innerHTML=controls+'<div class="records-empty"><strong>No chart data for selected types.</strong><p>Save snapshots containing supported measurements.</p></div>';detail.textContent='Select an available data type.';wire();return;}
- const all=plotted.flatMap(s=>s.points),W=Math.max(320,Math.floor(host.getBoundingClientRect().width)||900),H=300,L=62,R=18,T=18,B=42,max=Math.max(100,...all.map(p=>p.index)),high=max*1.08||1,first=Math.min(...all.map(p=>p.rec.ts)),last=Math.max(...all.map(p=>p.rec.ts)),span=last-first,iw=W-L-R,ih=H-T-B;
- const x=t=>span?L+(t-first)/span*iw:L+iw/2,y=v=>T+ih-v/high*ih;
- const grid=Array.from({length:5},(_,i)=>{const v=high*i/4,yy=y(v);return '<line x1="'+L+'" y1="'+yy+'" x2="'+(W-R)+'" y2="'+yy+'" stroke="currentColor" opacity=".16"/><text x="'+(L-8)+'" y="'+(yy+4)+'" text-anchor="end" fill="currentColor" font-size="10">'+v.toFixed(0)+'</text>';}).join('');
+ const all=plotted.flatMap(s=>s.points),W=Math.max(320,Math.floor(host.getBoundingClientRect().width)||900),H=300,L=5,R=38,T=18,B=42,max=Math.max(100,...all.map(p=>p.index)),high=max*1.08||1,first=Math.min(...all.map(p=>p.rec.ts)),last=Math.max(...all.map(p=>p.rec.ts)),span=last-first,iw=W-L-R,ih=H-T-B;
+ const x=t=>span?L+(t-first)/span*iw:L,y=v=>T+ih-v/high*ih;
+ const grid=Array.from({length:5},(_,i)=>{const v=high*i/4,yy=y(v);return '<line x1="'+L+'" y1="'+yy+'" x2="'+(W-R)+'" y2="'+yy+'" stroke="currentColor" opacity=".16"/><text x="'+(W-5)+'" y="'+(yy+4)+'" text-anchor="end" fill="currentColor" font-size="10">'+v.toFixed(0)+'</text>';}).join('');
  let svg='',flat=[],legend='';
  plotted.forEach((s,i)=>{const color=RECORD_COLORS[i%RECORD_COLORS.length],pts=s.points;legend+='<span class="records-chart-legend-item"><i class="records-chart-legend-swatch" style="background:'+color+'"></i>'+escapeHtml(s.talentName+' · '+s.calculator+' · '+s.label)+'</span>';if(pts.length>1)svg+='<polyline fill="none" stroke="'+color+'" stroke-width="2.5" stroke-linejoin="round" points="'+pts.map(p=>x(p.rec.ts).toFixed(2)+','+y(p.index).toFixed(2)).join(' ')+'"/>';pts.forEach(p=>{const i=flat.length;flat.push({s,p});const dot=p.status==='surplus'?'#36b56a':p.status==='deficit'?'#e05252':p.status==='unchanged'?'#9aa0aa':color;svg+='<circle tabindex="0" role="button" data-chart-point="'+i+'" cx="'+x(p.rec.ts).toFixed(2)+'" cy="'+y(p.index).toFixed(2)+'" r="5" fill="'+dot+'" stroke="'+color+'" stroke-width="1.5"><title>'+escapeHtml(s.talentName+' · '+s.calculator+' · '+s.label+' · '+formatNumRec(p.value)+' · '+p.status)+'</title></circle>';});});
  legend+='<span class="records-chart-legend-item">🟢 Surplus</span><span class="records-chart-legend-item">🔴 Deficit</span><span class="records-chart-legend-item">⚪ No change</span>';
