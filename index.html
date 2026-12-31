@@ -790,9 +790,9 @@ button:disabled{cursor:not-allowed!important}
 
 <div class="card" id="psV02ForwardCard" style="margin:14px 0">
 <h2>Power Strike · V.0.2 Forward Calculator <span class="pill">EXPERIMENTAL</span></h2>
-<p class="sub">Predict AFK outputs from raw invested Power Strike points and a measured reference reading. Passive overlevels are not included in the formula input.</p>
+<p class="sub">Predict AFK outputs from raw invested Power Strike points and a measured reference reading. Passive overlevels are not included in the formula input. Numeric inputs accept Idleon suffixes (K, M, B, T, Q, QQ, QQQ); coin denomination inputs remain base-100.</p>
 <div class="row">
-<div><label for="psV02Level">Invested Power Strike points</label><input id="psV02Level" type="number" min="0" step="1" value="0" placeholder="e.g. 50"/></div>
+<div><label for="psV02Level">Invested Power Strike points</label><input id="psV02Level" type="text" inputmode="decimal" value="0" placeholder="e.g. 50K"/></div>
 <div><label for="psV02BaseCoins">Reference coins (Copper-equivalent total)</label><input id="psV02BaseCoins" type="text" inputmode="decimal" placeholder="e.g. 34.609426T"/></div>
 </div>
 <div class="row">
@@ -853,10 +853,10 @@ button:disabled{cursor:not-allowed!important}
 <summary style="cursor:pointer;font-size:18px;font-weight:800;color:#a9dcf6">Power Strike level predictor · V.0.2</summary>
 <p class="sub">Estimate the comparison reading's invested Power Strike level from the observed AFK-output ratios. The reference level is context for the first reading; the target level is inferred, not entered.</p>
 <div class="row">
-<div><label for="psPredictReferenceLevel">Reference reading's invested PS points</label><input id="psPredictReferenceLevel" type="number" min="0" step="1" value="0"/></div>
-<div><label for="psPredictPassiveOverlevels">Passive overlevels</label><input id="psPredictPassiveOverlevels" type="number" min="0" step="1" value="0"/></div>
+<div><label for="psPredictReferenceLevel">Reference reading's invested PS points</label><input id="psPredictReferenceLevel" type="text" inputmode="decimal" value="0" placeholder="e.g. 50K"/></div>
+<div><label for="psPredictPassiveOverlevels">Passive overlevels</label><input id="psPredictPassiveOverlevels" type="text" inputmode="decimal" value="0" placeholder="e.g. 2K"/></div>
 </div>
-<p class="muted">The predictor estimates invested points. Passive overlevels are added only when showing the equivalent displayed level.</p>
+<p class="muted">The predictor estimates invested points. Passive overlevels are added only when showing the equivalent displayed level. Both level inputs accept Idleon suffixes and must resolve to whole numbers.</p>
 <div class="result" id="psInverseResult"><span class="muted">Calculate a V.06 comparison first.</span></div>
 <div class="result" id="psInverseGains"><span class="muted">Estimated AFK gains will appear here.</span></div>
 </details>
@@ -5453,6 +5453,13 @@ function psParseRational(raw){
  if(n<=0n)return null;
  return {n,d};
 }
+function psParseWholeInput(raw){
+ const parsed=psParseRational(raw);
+ if(!parsed||parsed.n%parsed.d!==0n)return null;
+ const value=parsed.n/parsed.d;
+ if(value>BigInt(Number.MAX_SAFE_INTEGER))return null;
+ return Number(value);
+}
 function psRatNumber(r){return r?Number(r.n)/Number(r.d):NaN;}
 function psFormatRate(r){
  const v=psRatNumber(r);
@@ -5545,12 +5552,11 @@ function psV02FormatCoinCopper(total){
  return psCoinMarkup(total);
 }
 function calculatePowerStrikeV02(){
- const levelRaw=$('psV02Level').value.trim();
- const level=Number(levelRaw);
+ const level=psParseWholeInput($('psV02Level').value);
  const kills=psParseRational($('psV02BaseKills').value);
  const exp=psParseRational($('psV02BaseExp').value);
  const coins=psParseRational($('psV02BaseCoins').value);
- if(!/^\d+$/.test(levelRaw)||!Number.isSafeInteger(level)||level<0||!kills||!exp||!coins){
+ if(level===null||level<0||!kills||!exp||!coins){
   $('psV02Result').innerHTML='<span class="bad">Enter a whole-number invested level (0 or higher) and positive reference Kills/hr, Class EXP/hr, and Copper-equivalent coins.</span>';return;
  }
  const multiplier=psV02Multiplier(level);
@@ -5572,9 +5578,9 @@ function psEstimateLevelFromRatio(ratio,referenceLevel){
 function psUpdateInversePredictor(){
  const root=$('psInversePredictor');
  if(!root||!psLastComparison)return;
- const refRaw=$('psPredictReferenceLevel').value.trim(),refLevel=Number(refRaw);
- const passiveRaw=$('psPredictPassiveOverlevels').value.trim(),passive=Number(passiveRaw);
- if(!/^\d+$/.test(refRaw)||!Number.isSafeInteger(refLevel)||refLevel<0||!/^\d+$/.test(passiveRaw)||!Number.isSafeInteger(passive)||passive<0){
+ const refLevel=psParseWholeInput($('psPredictReferenceLevel').value);
+ const passive=psParseWholeInput($('psPredictPassiveOverlevels').value);
+ if(refLevel===null||refLevel<0||passive===null||passive<0){
   $('psInverseResult').innerHTML='<span class="bad">Enter valid whole-number reference invested points and passive overlevels.</span>';
   $('psInverseGains').innerHTML='';return;
  }
