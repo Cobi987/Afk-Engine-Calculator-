@@ -304,19 +304,13 @@ body.in-records #navRecords{opacity:1;border-color:var(--accent);color:var(--acc
 .records-summary-empty{color:var(--muted);font-size:13px}
 .records-chart-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .records-chart-head h3{margin:0 0 4px}.records-chart-head p{margin:0}
-.records-chart-filters{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0}
-.records-chart-filters label{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:.85rem}
-.records-chart-filters input,.records-chart-filters select,.records-chart-head select{max-width:100%;min-width:0}
+.records-chart-head select{max-width:100%;min-width:0}
 .records-chart{width:100%;min-height:180px;overflow:hidden}.records-chart-scroll{width:100%;max-width:100%;overflow:hidden;overscroll-behavior-x:contain}.records-chart-scroll svg{display:block;max-width:100%;width:100%;height:auto;min-height:0;touch-action:pan-y}.records-chart-series-controls label{display:inline-flex;align-items:center;gap:5px}.records-metric-sprite{width:24px;height:24px;object-fit:contain;image-rendering:pixelated;vertical-align:middle;flex:0 0 auto}.records-chart-zoom{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:8px 0;color:var(--muted);font-size:12px}.records-chart-zoom button{padding:5px 10px;border:1px solid var(--border);border-radius:6px;background:var(--panel);color:var(--text);cursor:pointer}.records-chart-zoom button.active{border-color:var(--accent);color:var(--accent);font-weight:800}.records-chart-detail-metric{display:flex;align-items:center;gap:9px;margin-bottom:8px;font-size:1rem;color:var(--text)}
 .records-chart svg{display:block;width:100%;height:auto;min-height:220px;touch-action:pan-y}
 .records-chart-legend{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:0 0 8px;color:var(--muted);font-size:12px}
 .records-chart-legend-item{display:inline-flex;align-items:center;gap:7px}
-.records-chart-legend-line{display:inline-block;width:22px;height:0;border-top:3px solid #ef8f8f;border-radius:3px}
-.records-chart-legend-zero{display:inline-block;width:22px;height:0;border-top:2px dashed currentColor;opacity:.7}
-.records-chart .chart-point{cursor:pointer;stroke:var(--panel);stroke-width:2}
-.records-chart .chart-point:focus{outline:none;stroke:var(--accent);stroke-width:4}
 .records-chart-detail{margin-top:8px;padding:10px 12px;border-radius:9px;background:rgba(255,255,255,.045);color:var(--muted);font-size:.9rem;overflow-wrap:anywhere}
-@media(max-width:600px){.records-chart-panel{padding:10px}.records-chart-filters>*{flex:1 1 44%}.records-chart-filters label{flex-direction:column;align-items:flex-start}.records-chart-filters input{width:100%}.records-chart svg{min-height:150px}}
+@media(max-width:600px){.records-chart-panel{padding:10px}.records-chart svg{min-height:150px}}
 
 /* Research guide and sprite presentation */
 .talent-slide img{object-fit:contain;image-rendering:pixelated;background:transparent}
@@ -396,6 +390,8 @@ button.action:focus-visible{outline:3px solid #ffe18a;outline-offset:4px}
 .talent-calculator-host #powerStrikeCalc{grid-column:1/-1;width:100%;max-width:100%;min-width:0}.talent-calculator-host:has(#powerStrikeCalc){grid-template-columns:minmax(0,1fr)}
 .ps-guide{margin:0 0 14px}.ps-guide ol{margin:8px 0 4px;padding-left:22px;color:#d6e2ef}.ps-guide li{margin:5px 0}.ps-mode-tabs{display:flex;gap:9px;flex-wrap:wrap;margin:14px 0}.ps-mode-tabs button{flex:1 1 220px;border:1px solid #526c83;border-radius:9px;background:#182638;color:#dce9f5;padding:12px;font:700 14px system-ui;cursor:pointer}.ps-mode-tabs button.active{border-color:#8ed5ff;background:#25435b;color:#fff;box-shadow:0 0 0 2px #8ed5ff22}.ps-coin-set{margin-top:14px;padding:12px;border:1px solid #344155;border-radius:12px;background:#111a27}.ps-coin-set h3{font-size:14px;margin:0 0 8px;color:#a9dcf6}.ps-coin-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.ps-coin-row{display:grid;grid-template-columns:36px minmax(0,1fr) minmax(0,1fr);gap:7px;align-items:end;padding:8px;background:#172333;border:1px solid #2e4055;border-radius:8px;min-width:0}.ps-coin-row img{width:32px;height:32px;object-fit:contain;image-rendering:pixelated;align-self:center}.ps-coin-row img[hidden]{display:block;visibility:hidden}.ps-coin-row label{font-size:11px;margin:0 0 4px}.ps-coin-row select,.ps-coin-row input{padding:8px 7px;font-size:12px;min-width:0}.ps-coin-set .muted{margin-top:7px}.ps-coin-set [data-ps-coin-error]:empty{display:none}.ps-coin-chips{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.ps-coin-chip{display:inline-flex;align-items:center;gap:5px;padding:5px 8px;border:1px solid #40556c;border-radius:8px;background:#172333;font-size:13px}.ps-coin-chip img{width:24px;height:24px;object-fit:contain;image-rendering:pixelated}.ps-coin-guide-trigger{margin:0 0 10px}.ps-coin-dialog{width:min(720px,calc(100% - 28px));max-height:min(82vh,760px);padding:18px;border:3px solid #526c83;border-radius:5px;background:#111a27;color:#edf2fa;box-shadow:0 8px 0 #08121e,0 18px 55px #000b}.ps-coin-dialog::backdrop{background:#050a12cc;backdrop-filter:blur(3px)}.ps-coin-dialog-head{display:flex;align-items:center;justify-content:space-between;gap:12px}.ps-coin-dialog-head h2{margin:0;color:#a9dcf6;font-size:16px}.ps-coin-dialog .sub{margin:8px 0 14px}.ps-coin-sprite-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px}.ps-coin-sprite-item{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-width:0;min-height:88px;padding:8px 4px;border:2px solid #344d64;background:#172638;box-shadow:0 3px 0 #08121e;border-radius:3px;text-align:center;font-size:11px}.ps-coin-sprite-item img{width:42px;height:42px;object-fit:contain;image-rendering:pixelated}.ps-coin-sprite-item span{overflow-wrap:anywhere}@media(max-width:520px){.ps-coin-sprite-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.ps-coin-dialog{padding:12px}}.ps-result-note{margin-top:10px;padding:9px 11px;border-radius:8px;background:#172333;color:#c7d7e7;font-size:12px}.ps-metric-value{text-align:right;min-width:0}.ps-mode-panel[hidden],[data-ps-panel][hidden]{display:none!important}@media(max-width:760px){.ps-coin-grid{grid-template-columns:1fr}.ps-coin-row{grid-template-columns:32px minmax(0,1fr) minmax(0,1fr)}}
 .hotbar-option{display:flex;align-items:center;gap:8px;margin:9px 0;color:var(--muted);font-weight:700}.hotbar-option input{width:auto;min-width:16px;accent-color:var(--accent)}
+/* Shared yellow-button text treatment, kept inside the document head. */
+button,button *{color:#000!important}
 </style>
 <script>
 window.MathJax = {tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};
@@ -4807,7 +4803,7 @@ function openLibraryItem(id){
  }).join(''):'<p class="library-classification-note">No verified relationships are currently registered.</p>';
  const source=libraryWikiReference(t);
  const calculator=id==='exp-converter'&&!talentToolStage.querySelector('.exp-converter-calculator')?'<section class="library-section exp-converter-calculator"><h3>Exp Converter Calculator</h3><p>Enter your Skill EXP/hr and the displayed Class EXP conversion while Exp Converter is on your hotbar. The displayed conversion is Class EXP gained per 100 Skill EXP.</p><label for="expConverterSkillExp">Skill EXP/hr</label><div class="exp-converter-input-row"><input id="expConverterSkillExp" type="text" inputmode="decimal" autocomplete="off" placeholder="Enter Skill EXP/hr"><div class="exp-converter-suffix-buttons" aria-label="Skill EXP suffix"><button type="button" data-exp-suffix="K">K</button><button type="button" data-exp-suffix="M">M</button><button type="button" data-exp-suffix="B">B</button><button type="button" data-exp-suffix="T">T</button><button type="button" data-exp-suffix="Q">Q</button><button type="button" data-exp-suffix="QQ">QQ</button><button type="button" data-exp-suffix="QQQ">QQQ</button><button type="button" data-exp-custom-toggle aria-expanded="false">Custom</button></div><div class="exp-converter-custom hidden" data-exp-custom-wrap><label for="expConverterCustomMultiplier">Custom number</label><div class="exp-custom-input-wrap"><input id="expConverterCustomMultiplier" type="text" inputmode="decimal" autocomplete="off" placeholder="Enter a number"><button type="button" class="exp-custom-e-button" data-exp-exponent-open aria-label="Choose scientific exponent" aria-haspopup="dialog" aria-expanded="false">e</button></div><div class="exp-exponent-overlay hidden" data-exp-exponent-overlay><div class="exp-exponent-popup" role="dialog" aria-modal="true" aria-label="Choose scientific exponent"><div class="exp-exponent-popup-head"><strong>Choose exponent</strong><button type="button" data-exp-exponent-close aria-label="Close exponent selector">×</button></div><p>Select a power of ten from 1e1 to 1e41.</p><div class="exp-exponent-options" data-exp-exponent-options></div></div></div></div></div><label for="expConverterRate">Displayed Class EXP conversion (per 100 Skill EXP)</label><div class="exp-converter-input-row"><input id="expConverterRate" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 3,026"><div class="exp-converter-suffix-buttons" aria-label="Conversion suffix"><button type="button" data-conversion-suffix="K">K</button><button type="button" data-conversion-suffix="M">M</button></div></div><div class="result exp-converter-results"><div class="metric"><span>Class EXP per hour</span><strong data-exp-period="hour">—</strong></div><div class="metric"><span>Class EXP per day</span><strong data-exp-period="day">—</strong></div><div class="metric"><span>Class EXP per week</span><strong data-exp-period="week">—</strong></div><div class="metric"><span>Class EXP per month</span><strong data-exp-period="month">—</strong></div><div class="metric"><span>Class EXP per year</span><strong data-exp-period="year">—</strong></div></div><button type="button" class="action" data-exp-calculate>Calculate</button><div class="muted" data-exp-calculate-status aria-live="polite">Press Calculate to save the current Class EXP conversion as an Exp Converter snapshot in Records.</div><p class="muted">Month = 30 days. Year = 365 days. Skill EXP supports K, M, B, T, Q, QQ, and QQQ, plus a Custom scientific multiplier with selectable exponents from 1e1 to 1e41. Read the conversion value from the talent tooltip while Exp Converter is on your hotbar.</p></section>':'';
- detail.innerHTML='<article class="talent-detail-card"><button class="formula-back" id="talentBack">← Library</button><div class="library-entry-heading">'+libraryImage(t)+'<div><div class="library-entry-kicker">'+t.category+' · '+t.skill+'</div><h2>'+t.name+'</h2></div></div><section class="library-section"><h3>General Info</h3><p>'+libraryGeneralInfo(t)+'</p>'+mobDropTableHtml(t)+source+'</section>'+calculator+'<div class="talent-calculator-host" id="talentCalculatorHost"></div>'+(links.length?'<section class="library-section"><h3>Relevant Stuff</h3><div class="library-related-list">'+related+'</div></section>':'')+'</article>';
+ detail.innerHTML='<article class="talent-detail-card"><button class="formula-back" data-library-back>← Library</button><div class="library-entry-heading">'+libraryImage(t)+'<div><div class="library-entry-kicker">'+t.category+' · '+t.skill+'</div><h2>'+t.name+'</h2></div></div><section class="library-section"><h3>General Info</h3><p>'+libraryGeneralInfo(t)+'</p>'+mobDropTableHtml(t)+source+'</section>'+calculator+'<div class="talent-calculator-host" id="talentCalculatorHost"></div>'+(links.length?'<section class="library-section"><h3>Relevant Stuff</h3><div class="library-related-list">'+related+'</div></section>':'')+'</article>';
  const toolHost=$('talentCalculatorHost');
  if(toolHost)mountTalentTools(id,toolHost);
  if(id==='exp-converter'){
@@ -4816,7 +4812,7 @@ function openLibraryItem(id){
   else initExpConverterCalculator(detail);
  }
  if(toolHost&&['big-pick','worming-undercover','log-on-logs','exp-converter'].includes(id))toolHost.insertAdjacentHTML('beforeend',validationLabMarkup(t.name));
- $('talentBack').onclick=()=>{stageTalentTools();document.body.classList.remove('in-talent');detail.innerHTML='';$('navLibrary')?.click();};
+ detail.querySelector('[data-library-back]').onclick=()=>{stageTalentTools();document.body.classList.remove('in-talent');detail.innerHTML='';$('navLibrary')?.click();};
  detail.querySelectorAll('[data-related-id]').forEach(b=>b.addEventListener('click',()=>{
   const targetId=b.dataset.relatedId;
   if(libraryEntry(targetId))openLibraryItem(targetId);
@@ -4835,8 +4831,8 @@ function openLibraryClassification(id){
   const target=libraryEntry(r.targetId)||libraryClass(r.targetId);if(!target)return '';
   return '<button class="library-related-item" type="button" data-related-id="'+target.id+'">'+libraryImage(target)+'<span class="library-related-copy"><strong>'+target.name+'</strong><small>'+r.type+' · '+r.reason+'</small></span></button>';
  }).join(''):'<p class="library-classification-note">No verified cross-classification relationships are currently registered.</p>';
- detail.innerHTML='<article class="talent-detail-card"><button class="formula-back" id="talentBack">← Library</button><div class="library-entry-heading">'+libraryImage(c)+'<div><div class="library-entry-kicker">Classification</div><h2>'+c.name+'</h2></div></div><p>'+linkifyLibraryReferences(c.description,id)+'</p>'+libraryClassWikiReference(c)+'<section class="library-section"><h3>Entries</h3><div class="library-related-list">'+members.map(m=>'<button class="library-related-item" type="button" data-related-id="'+m.id+'">'+libraryImage(m)+'<span class="library-related-copy"><strong>'+m.name+'</strong><small>'+m.category+' · '+m.skill+'</small></span></button>').join('')+'</div></section>'+(links.length?'<section class="library-section"><h3>Relevant Stuff</h3><div class="library-related-list">'+related+'</div></section>':'')+'</article>';
- $('talentBack').onclick=()=>{stageTalentTools();document.body.classList.remove('in-talent');detail.innerHTML='';$('navLibrary')?.click();};
+ detail.innerHTML='<article class="talent-detail-card"><button class="formula-back" data-library-back>← Library</button><div class="library-entry-heading">'+libraryImage(c)+'<div><div class="library-entry-kicker">Classification</div><h2>'+c.name+'</h2></div></div><p>'+linkifyLibraryReferences(c.description,id)+'</p>'+libraryClassWikiReference(c)+'<section class="library-section"><h3>Entries</h3><div class="library-related-list">'+members.map(m=>'<button class="library-related-item" type="button" data-related-id="'+m.id+'">'+libraryImage(m)+'<span class="library-related-copy"><strong>'+m.name+'</strong><small>'+m.category+' · '+m.skill+'</small></span></button>').join('')+'</div></section>'+(links.length?'<section class="library-section"><h3>Relevant Stuff</h3><div class="library-related-list">'+related+'</div></section>':'')+'</article>';
+ detail.querySelector('[data-library-back]').onclick=()=>{stageTalentTools();document.body.classList.remove('in-talent');detail.innerHTML='';$('navLibrary')?.click();};
  detail.querySelectorAll('[data-related-id]').forEach(b=>b.addEventListener('click',()=>{
   const targetId=b.dataset.relatedId;
   if(libraryEntry(targetId))openLibraryItem(targetId);
@@ -5149,6 +5145,10 @@ function renderDatasetChart(ds){
  const chartRevision='five-metric-grouped-v2';
  const selected=(host.dataset.chartRevision===chartRevision&&host.dataset.selectedTypes!==undefined?host.dataset.selectedTypes:RECORD_METRICS.map(x=>x[0]).join(',')).split(',').filter(k=>RECORD_METRICS.some(x=>x[0]===k));
  const mode=['compact','smart','detailed'].includes(host.dataset.chartMode)?host.dataset.chartMode:'smart';
+ // One dataset-wide order keeps every metric series aligned to the same snapshots.
+ const timeline=ds.records.filter(r=>Number.isFinite(r.ts)).slice().sort((a,b)=>a.ts-b.ts||String(a.id).localeCompare(String(b.id)));
+ const snapshotOrder=new Map(timeline.map((rec,i)=>[rec.id,i]));
+ const lastTimelineIndex=Math.max(1,timeline.length-1);
  const map=new Map();
  ds.records.forEach(rec=>recordsMetricValues(rec).forEach(m=>{const key=[rec.talentId,rec.calculator,m.key].join('|');if(!map.has(key))map.set(key,{talentId:rec.talentId,talentName:rec.talentName,calculator:rec.calculator,metric:m.key,label:m.label});}));
  const series=[...map.values()],plotted=series.filter(s=>selected.includes(s.metric)).map(s=>{
@@ -5168,21 +5168,20 @@ function renderDatasetChart(ds){
  plotted.forEach(s=>{
   const color=RECORD_METRIC_COLORS[s.metric]||'#8c9aa8',pts=s.points;
   legend+='<span class="records-chart-legend-item">'+recordsMetricIcon(s.metric,20)+'<i class="records-chart-legend-swatch" style="background:'+color+'"></i>'+escapeHtml(s.talentName+' · '+s.calculator+' · '+s.label)+'</span>';
-  const pointXs=pts.map((p,i)=>L+(pts.length>1?i/(pts.length-1)*iw:0));
+  const pointXs=pts.map(p=>L+(snapshotOrder.get(p.rec.id)??0)/lastTimelineIndex*iw);
   svg+='<polyline fill="none" stroke="'+color+'" stroke-width="'+lineWidth+'" stroke-linejoin="round" stroke-linecap="round" points="'+pts.map((p,i)=>pointXs[i].toFixed(2)+','+y(p.index).toFixed(2)).join(' ')+'"/>';
   pts.forEach((p,i)=>rawPoints.push({s,p,x:pointXs[i],y:y(p.index),color}));
  });
- // Collapse coincident or near-coincident measurements into one selectable marker.
- // This preserves every metric line while making shared 1:1 scaling points inspectable.
+ // Group similar ratios only within the exact same saved snapshot.
+ // Close coordinates from different dates or calculators are never merged.
  const groups=[],groupYpx=Math.max(2,Math.abs(0.75/(high-low)*ih));
  rawPoints.sort((a,b)=>a.x-b.x||a.y-b.y).forEach(point=>{
-  let group=groups.find(g=>Math.abs(g.x-point.x)<=2&&Math.abs(g.y-point.y)<=groupYpx);
-  if(!group){group={x:point.x,y:point.y,items:[]};groups.push(group);}
+  let group=groups.find(g=>g.snapshotId===point.p.rec.id&&Math.abs(g.y-point.y)<=groupYpx);
+  if(!group){group={snapshotId:point.p.rec.id,x:point.x,y:point.y,items:[]};groups.push(group);}
   group.items.push(point);
   group.x=group.items.reduce((n,p)=>n+p.x,0)/group.items.length;
   group.y=group.items.reduce((n,p)=>n+p.y,0)/group.items.length;
  });
- const flat=groups;
  groups.forEach((g,i)=>{
   const uniqueMetrics=[...new Set(g.items.map(x=>x.s.metric))],colors=[...new Set(g.items.map(x=>x.color))],dot=g.items.some(x=>x.p.status==='surplus')?'#36b56a':g.items.some(x=>x.p.status==='deficit')?'#e05252':g.items.every(x=>x.p.status==='unchanged')?'#9aa0aa':colors[0]||'#8c9aa8';
   const title=g.items.map(x=>x.s.talentName+' · '+x.s.label+' · '+formatNumRec(x.p.value)).join(' | ');
@@ -5192,7 +5191,7 @@ function renderDatasetChart(ds){
  host.dataset.chartRevision=chartRevision;host.dataset.selectedTypes=selected.filter(k=>series.some(s=>s.metric===k)).join(',');host.dataset.chartMode=mode;
  host.innerHTML=controls+'<div class="records-chart-scroll"><div class="records-chart-legend">'+legend+'</div><svg style="width:100%;max-width:100%;height:auto" viewBox="0 0 '+W+' '+H+'" role="group" aria-label="Responsive indexed chart showing all selected metric series; overlapping points are grouped">'+grid+axes+svg+'</svg></div>';
  function show(i){
-  const group=flat[i];if(!group)return;
+  const group=groups[i];if(!group)return;
   const items=group.items.slice().sort((a,b)=>RECORD_METRICS.findIndex(x=>x[0]===a.s.metric)-RECORD_METRICS.findIndex(x=>x[0]===b.s.metric));
   const icons=[...new Map(items.map(x=>[x.s.metric,x.s])).values()].map(s=>'<span class="records-chart-detail-metric">'+recordsMetricIcon(s.metric,34)+'<strong>'+escapeHtml(s.label)+'</strong></span>').join('');
   const measurements=items.map(({s,p})=>'<div class="records-chart-detail-measurement"><div>'+recordsMetricIcon(s.metric,22)+' <strong>'+escapeHtml(s.label)+'</strong></div>'+recordsIdentityMarkup(s.talentId,s.talentName,s.calculator)+'<br>Value: <strong>'+formatNumRec(p.value)+'</strong><br>Change from previous comparable snapshot: <strong>'+(p.delta>0?'+':'')+formatNumRec(p.delta)+'</strong><br>Status: <strong>'+escapeHtml(p.status)+'</strong>'+(p.rec.hotbarEquipped!==undefined?'<br>Equipped on hotbar: <strong>'+(p.rec.hotbarEquipped?'Yes':'No')+'</strong>':'')+'<br>Index: '+p.index.toFixed(2)+'</div>').join('<hr style="border:0;border-top:1px solid var(--line);margin:9px 0"/>');
@@ -5252,8 +5251,7 @@ function renderRecordsUI(){
   root.querySelectorAll('[data-ds-action="delete"]').forEach(b=>b.onclick=e=>{e.preventDefault();e.stopPropagation();deleteRecordsDataset(b.dataset.dsid);});
   root.querySelectorAll('details.record-dataset').forEach(el=>el.addEventListener('toggle',()=>{if(el.open){const ds=recordsDatasets.find(item=>item.id===el.dataset.dsid);if(ds)requestAnimationFrame(()=>renderDatasetChart(ds));}}));
   recordsDatasets.forEach(ds=>{
-    $('recChartMetric-'+ds.id)?.addEventListener('change',()=>renderDatasetChart(ds));
-    renderDatasetSnapshotSummary(ds);renderDatasetChart(ds);renderDatasetTable(ds);
+     renderDatasetSnapshotSummary(ds);renderDatasetChart(ds);renderDatasetTable(ds);
   });
 }
 function exportRecordsBackup(){
@@ -5398,7 +5396,6 @@ $('ocrMode').dispatchEvent(new Event('change'));
    scrollX:window.scrollX||0,scrollY:window.scrollY||0,
    results:[...document.querySelectorAll('.result,[id$="Result"],[id$="Status"],#ocrDetails,#ocrStatus')].filter(el=>el.id).map(el=>[el.id,el.innerHTML]),
    openDatasets:[...document.querySelectorAll('details.record-dataset[open]')].map(el=>el.dataset.dsid),
-   chartMetrics:[...document.querySelectorAll('[id^="recChartMetric-"]')].map(el=>[el.id,el.value]),
    latestCalculatedSnapshot:latestCalculatedSnapshot?{...latestCalculatedSnapshot}:null
   };
   return state;
@@ -5444,13 +5441,11 @@ $('ocrMode').dispatchEvent(new Event('change'));
    applyControlValues(state);
    (state.details||[]).forEach(([id,open])=>{const el=$(id);if(el?.tagName==='DETAILS')el.open=!!open;});
    (state.hidden||[]).forEach(id=>{if(!['global','mining','fishing','chop','validate','breakpoints'].includes(id))$(id)?.classList.add('hidden');});
-   (state.chartMetrics||[]).forEach(([id,value])=>{const el=$(id);if(el)el.value=value;});
    if(typeof renderAll==='function')renderAll();
    (state.results||[]).forEach(([id,html])=>{const el=$(id);if(el)el.innerHTML=html;});
    if(typeof renderRecordsUI==='function'&&state.page==='records'){
     renderRecordsUI();
     (state.openDatasets||[]).forEach(id=>{const el=document.querySelector('details.record-dataset[data-dsid="'+CSS.escape(id)+'"]');if(el)el.open=true;});
-    (state.chartMetrics||[]).forEach(([id,value])=>{const el=$(id);if(el){el.value=value;el.dispatchEvent(new Event('change',{bubbles:true}));}});
    }
    setTimeout(()=>window.scrollTo(state.scrollX||0,state.scrollY||0),80);
   }catch(e){console.warn('Some refresh state could not be restored:',e);}
@@ -5919,7 +5914,3 @@ const D=String.raw`<h3>Coin conversion</h3>
 </script>
 
 </body></html>
-<style id="sharp-black-yellow-button-text">
-/* Keep all text inside the shared yellow button treatment crisp black. */
-button,button *{color:#000!important}
-</style>
