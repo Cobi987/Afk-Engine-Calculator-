@@ -94,3 +94,12 @@ This log begins with the new graph implementation. It intentionally excludes all
 ### Records dataset text-contrast correction
 - Removed the document-wide `button, button * { color: #000 !important }` rule, which forced black text across all buttons and button contents, including controls inside the dark Records datasets.
 - Replaced it with a Records-dataset-scoped readable text rule using the site's light text variable. This restores contrast for dataset controls without imposing black text on unrelated buttons throughout the site.
+
+### Records graph metric, contrast, horizontal scrolling, and history playback correction
+- Corrected graph metric mapping so every finite `rec.exp` value is Skill EXP/hr and uses the rainbow Skill EXP sprite (`https://idleontoolbox.com/data/XPskill.png`). Class EXP/hr now uses only the distinct `rec.classExp` field; generic EXP values from talent calculators are no longer misclassified as Class EXP.
+- Standardized resource metric presentation to `Resource/hr` rather than calculator-specific labels such as `ores/hr`. Updated the dataset table heading, first-versus-latest summary, post-baseline details, and graph legend/detail labels accordingly. Updated the dataset EXP column heading to `Skill EXP/hr`.
+- Strengthened readable text contrast for dataset table headers, values, differences, and classification labels, while retaining readable dataset action-button text.
+- Made the graph's SVG host expand to its full content width, exposed a horizontal scrollbar, and allowed horizontal touch panning. Removed the wheel handler that intercepted normal scrolling and converted every wheel gesture into horizontal zoom; the H+/H− controls remain available for zooming.
+- Added a `Play History` control. It progressively reveals the historical graph from the earliest snapshot to the latest, follows the revealed portion horizontally, updates the selected snapshot details during playback, and supports pause, resume, and replay. Playback is stopped safely if graph settings cause a rerender. The SVG reveal clip uses user-space coordinates.
+- No snapshot data was deleted or rewritten. Existing stored resource labels are normalized at display time.
+- Verification: JavaScript syntax parsing and targeted source checks are recorded separately after the implementation. Browser interaction and visual testing are not claimed unless performed.
