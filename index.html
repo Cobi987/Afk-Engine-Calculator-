@@ -384,6 +384,9 @@ button.action:active{
 }
 button.action:focus-visible{outline:3px solid #ffe18a;outline-offset:4px}
 @media(prefers-reduced-motion:reduce){button.action{transition:none}}
+
+/* Power Strike bidirectional coin calculator */
+.ps-guide{margin:0 0 14px}.ps-guide ol{margin:8px 0 4px;padding-left:22px;color:#d6e2ef}.ps-guide li{margin:5px 0}.ps-mode-tabs{display:flex;gap:9px;flex-wrap:wrap;margin:14px 0}.ps-mode-tabs button{flex:1 1 220px;border:1px solid #526c83;border-radius:9px;background:#182638;color:#dce9f5;padding:12px;font:700 14px system-ui;cursor:pointer}.ps-mode-tabs button.active{border-color:#8ed5ff;background:#25435b;color:#fff;box-shadow:0 0 0 2px #8ed5ff22}.ps-coin-set{margin-top:14px;padding:12px;border:1px solid #344155;border-radius:12px;background:#111a27}.ps-coin-set h3{font-size:14px;margin:0 0 8px;color:#a9dcf6}.ps-coin-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.ps-coin-row{display:grid;grid-template-columns:36px minmax(0,1fr) minmax(0,1fr);gap:7px;align-items:end;padding:8px;background:#172333;border:1px solid #2e4055;border-radius:8px;min-width:0}.ps-coin-row img{width:32px;height:32px;object-fit:contain;image-rendering:pixelated;align-self:center}.ps-coin-row img[hidden]{display:block;visibility:hidden}.ps-coin-row label{font-size:11px;margin:0 0 4px}.ps-coin-row select,.ps-coin-row input{padding:8px 7px;font-size:12px;min-width:0}.ps-coin-set .muted{margin-top:7px}.ps-coin-set [data-ps-coin-error]:empty{display:none}.ps-coin-chips{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.ps-coin-chip{display:inline-flex;align-items:center;gap:5px;padding:5px 8px;border:1px solid #40556c;border-radius:8px;background:#172333;font-size:13px}.ps-coin-chip img{width:24px;height:24px;object-fit:contain;image-rendering:pixelated}.ps-result-note{margin-top:10px;padding:9px 11px;border-radius:8px;background:#172333;color:#c7d7e7;font-size:12px}.ps-metric-value{text-align:right;min-width:0}.ps-mode-panel[hidden],[data-ps-panel][hidden]{display:none!important}@media(max-width:760px){.ps-coin-grid{grid-template-columns:1fr}.ps-coin-row{grid-template-columns:32px minmax(0,1fr) minmax(0,1fr)}}
 </style>
 <script>
 window.MathJax = {tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};
@@ -780,6 +783,34 @@ button:disabled{cursor:not-allowed!important}
 <div class="card baseline-target-wide"><h2>Baseline → Target</h2><p class="sub">Measured baseline results compared with the predicted target results.</p><div class="baseline-target-grid" id="lolComparison"></div></div>
 
 </section>
+<section class="calc" id="powerStrikeCalc">
+<h2 class="section-title panel-heading"><img alt="Power Strike talent icon" class="talent-icon" decoding="async" loading="lazy" src="https://idleontoolbox.com/data/UISkillIcon90.png"/>Warrior · Power Strike <span class="pill">EXPERIMENTAL V.06</span></h2>
+<div class="card ps-guide"><h2>Quick guide</h2><p class="sub">Use two AFK readings taken at different Power Strike levels, with the rest of your setup unchanged.</p><ol><li><b>Coins → Kills + EXP:</b> enter both coin readings and the starting kills/hr and EXP/hr.</li><li><b>Kills + EXP → Coins:</b> enter both kills/hr and EXP/hr readings, plus the starting coin reading.</li><li>Keep coin tiers in descending order. The calculator checks the order for you.</li></ol><p class="muted">No level prediction is required. This is an experimental ratio calculator, not an official V1 formula.</p></div>
+<div class="ps-mode-tabs" role="group" aria-label="Power Strike calculation mode"><button type="button" class="active" data-ps-mode="coins">Coins → Kills + EXP</button><button type="button" data-ps-mode="rates">Kills + EXP → Coins</button></div>
+<div class="grid">
+<div class="card">
+<div data-ps-panel="coins">
+<h2>Inputs</h2><p class="sub">Use the coin change to scale the starting AFK rates.</p>
+<div class="row"><div><label for="psBaseKills">Starting Kills/hr</label><input id="psBaseKills" type="text" inputmode="decimal" placeholder="e.g. 500K"/></div><div><label for="psBaseExp">Starting EXP/hr</label><input id="psBaseExp" type="text" inputmode="decimal" placeholder="e.g. 1.3M"/></div></div>
+<div class="ps-coin-set" id="psCoinBase"><h3>Starting coin reading</h3><div class="ps-coin-grid"><div class="ps-coin-row" data-ps-coin-row><img alt="" data-ps-coin-image hidden/><div><label for="psCoinBaseTier1">Coin tier 1</label><select id="psCoinBaseTier1" data-ps-coin-tier><option value="">Select tier</option><option value="1">Copper</option><option value="2">Silver</option><option value="3">Gold</option><option value="4">Platinum</option><option value="5">Dementia</option><option value="6">Void</option><option value="7">Lustre</option><option value="8">Starfire</option><option value="9">Dreadlo</option><option value="10">Godshard</option><option value="11">Sunder</option><option value="12">Tydal</option><option value="13">Marbiglass</option><option value="14">Orberal</option><option value="15">Eclipse</option></select></div><div><label for="psCoinBaseAmount1">Amount</label><input id="psCoinBaseAmount1" data-ps-coin-amount type="number" min="0" step="1" inputmode="numeric" placeholder="0"/></div></div><div class="ps-coin-row" data-ps-coin-row><img alt="" data-ps-coin-image hidden/><div><label for="psCoinBaseTier2">Coin tier 2</label><select id="psCoinBaseTier2" data-ps-coin-tier><option value="">Select tier</option><option value="1">Copper</option><option value="2">Silver</option><option value="3">Gold</option><option value="4">Platinum</option><option value="5">Dementia</option><option value="6">Void</option><option value="7">Lustre</option><option value="8">Starfire</option><option value="9">Dreadlo</option><option value="10">Godshard</option><option value="11">Sunder</option><option value="12">Tydal</option><option value="13">Marbiglass</option><option value="14">Orberal</option><option value="15">Eclipse</option></select></div><div><label for="psCoinBaseAmount2">Amount</label><input id="psCoinBaseAmount2" data-ps-coin-amount type="number" min="0" step="1" inputmode="numeric" placeholder="0"/></div></div><div class="ps-coin-row" data-ps-coin-row><img alt="" data-ps-coin-image hidden/><div><label for="psCoinBaseTier3">Coin tier 3</label><select id="psCoinBaseTier3" data-ps-coin-tier><option value="">Select tier</option><option value="1">Copper</option><option value="2">Silver</option><option value="3">Gold</option><option value="4">Platinum</option><option value="5">Dementia</option><option value="6">Void</option><option value="7">Lustre</option><option value="8">Starfire</option><option value="9">Dreadlo</option><option value="10">Godshard</option><option value="11">Sunder</option><option value="12">Tydal</option><option value="13">Marbiglass</option><option value="14">Orberal</option><option value="15">Eclipse</option></select></div><div><label for="psCoinBaseAmount3">Amount</label><input id="psCoinBaseAmount3" data-ps-coin-amount type="number" min="0" step="1" inputmode="numeric" placeholder="0"/></div></div><div class="ps-coin-row" data-ps-coin-row><img alt="" data-ps-coin-image hidden/><div><label for="psCoinBaseTier4">Coin tier 4</label><select id="psCoinBaseTier4" data-ps-coin-tier><option value="">Select tier</option><option value="1">Copper</option><option value="2">Silver</option><option value="3">Gold</option><option value="4">Platinum</option><option value="5">Dementia</option><option value="6">Void</option><option value="7">Lustre</option><option value="8">Starfire</option><option value="9">Dreadlo</option><option value="10">Godshard</option><option value="11">Sunder</option><option value="12">Tydal</option><option value="13">Marbiglass</option><option value="14">Orberal</option><option value="15">Eclipse</option></select></div><div><label for="psCoinBaseAmount4">Amount</label><input id="psCoinBaseAmount4" data-ps-coin-amount type="number" min="0" step="1" inputmode="numeric" placeholder="0"/></div></div></div><div class="muted">Enter the displayed denominations from highest to lowest. Leave unused slots blank.</div><div class="bad" data-ps-coin-error role="alert" aria-live="polite"></div></div>
+<div class="ps-coin-set" id="psCoinCompare"><h3>Comparison coin reading</h3><div class="ps-coin-grid"><div class="ps-coin-row" data-ps-coin-row><img alt="" data-ps-coin-image hidden/><div><label for="psCoinCompareTier1">Coin tier 1</label><select id="psCoinCompareTier1" data-ps-coin-tier><option value="">Select tier</option><option value="1">Copper</option><option value="2">Silver</option><option value="3">Gold</option><option value="4">Platinum</option><option value="5">Dementia</option><option value="6">Void</option><option value="7">Lustre</option><option value="8">Starfire</option><option value="9">Dreadlo</option><option value="10">Godshard</option><option value="11">Sunder</option><option value="12">Tydal</option><option value="13">Marbiglass</option><option value="14">Orberal</option><option value="15">Eclipse</option></select></div><div><label for="psCoinCompareAmount1">Amount</label><input id="psCoinCompareAmount1" data-ps-coin-amount type="number" min="0" step="1" inputmode="numeric" placeholder="0"/></div></div><div class="ps-coin-row" data-ps-coin-row><img alt="" data-ps-coin-image hidden/><div><label for="psCoinCompareTier2">Coin tier 2</label><select id="psCoinCompareTier2" data-ps-coin-tier><option value="">Select tier</option><option value="1">Copper</option><option value="2">Silver</option><option value="3">Gold</option><option value="4">Platinum</option><option value="5">Dementia</option><option value="6">Void</option><option value="7">Lustre</option><option value="8">Starfire</option><option value="9">Dreadlo</option><option value="10">Godshard</option><option value="11">Sunder</option><option value="12">Tydal</option><option value="13">Marbiglass</option><option value="14">Orberal</option><option value="15">Eclipse</option></select></div><div><label for="psCoinCompareAmount2">Amount</label><input id="psCoinCompareAmount2" data-ps-coin-amount type="number" min="0" step="1" inputmode="numeric" placeholder="0"/></div></div><div class="ps-coin-row" data-ps-coin-row><img alt="" data-ps-coin-image hidden/><div><label for="psCoinCompareTier3">Coin tier 3</label><select id="psCoinCompareTier3" data-ps-coin-tier><option value="">Select tier</option><option value="1">Copper</option><option value="2">Silver</option><option value="3">Gold</option><option value="4">Platinum</option><option value="5">Dementia</option><option value="6">Void</option><option value="7">Lustre</option><option value="8">Starfire</option><option value="9">Dreadlo</option><option value="10">Godshard</option><option value="11">Sunder</option><option value="12">Tydal</option><option value="13">Marbiglass</option><option value="14">Orberal</option><option value="15">Eclipse</option></select></div><div><label for="psCoinCompareAmount3">Amount</label><input id="psCoinCompareAmount3" data-ps-coin-amount type="number" min="0" step="1" inputmode="numeric" placeholder="0"/></div></div><div class="ps-coin-row" data-ps-coin-row><img alt="" data-ps-coin-image hidden/><div><label for="psCoinCompareTier4">Coin tier 4</label><select id="psCoinCompareTier4" data-ps-coin-tier><option value="">Select tier</option><option value="1">Copper</option><option value="2">Silver</option><option value="3">Gold</option><option value="4">Platinum</option><option value="5">Dementia</option><option value="6">Void</option><option value="7">Lustre</option><option value="8">Starfire</option><option value="9">Dreadlo</option><option value="10">Godshard</option><option value="11">Sunder</option><option value="12">Tydal</option><option value="13">Marbiglass</option><option value="14">Orberal</option><option value="15">Eclipse</option></select></div><div><label for="psCoinCompareAmount4">Amount</label><input id="psCoinCompareAmount4" data-ps-coin-amount type="number" min="0" step="1" inputmode="numeric" placeholder="0"/></div></div></div><div class="muted">Enter the displayed denominations from highest to lowest. Leave unused slots blank.</div><div class="bad" data-ps-coin-error role="alert" aria-live="polite"></div></div>
+</div>
+<div data-ps-panel="rates" hidden>
+<h2>Inputs</h2><p class="sub">Use the measured kills and EXP changes to estimate the coin change independently.</p>
+<div class="row"><div><label for="psRateBaseKills">Starting Kills/hr</label><input id="psRateBaseKills" type="text" inputmode="decimal" placeholder="e.g. 500K"/></div><div><label for="psRateCompareKills">Comparison Kills/hr</label><input id="psRateCompareKills" type="text" inputmode="decimal" placeholder="e.g. 504K"/></div></div>
+<div class="row"><div><label for="psRateBaseExp">Starting EXP/hr</label><input id="psRateBaseExp" type="text" inputmode="decimal" placeholder="e.g. 1.3M"/></div><div><label for="psRateCompareExp">Comparison EXP/hr</label><input id="psRateCompareExp" type="text" inputmode="decimal" placeholder="e.g. 1.31M"/></div></div>
+<div class="ps-coin-set" id="psRateCoinBase"><h3>Starting coin reading</h3><div class="ps-coin-grid"><div class="ps-coin-row" data-ps-coin-row><img alt="" data-ps-coin-image hidden/><div><label for="psRateCoinBaseTier1">Coin tier 1</label><select id="psRateCoinBaseTier1" data-ps-coin-tier><option value="">Select tier</option><option value="1">Copper</option><option value="2">Silver</option><option value="3">Gold</option><option value="4">Platinum</option><option value="5">Dementia</option><option value="6">Void</option><option value="7">Lustre</option><option value="8">Starfire</option><option value="9">Dreadlo</option><option value="10">Godshard</option><option value="11">Sunder</option><option value="12">Tydal</option><option value="13">Marbiglass</option><option value="14">Orberal</option><option value="15">Eclipse</option></select></div><div><label for="psRateCoinBaseAmount1">Amount</label><input id="psRateCoinBaseAmount1" data-ps-coin-amount type="number" min="0" step="1" inputmode="numeric" placeholder="0"/></div></div><div class="ps-coin-row" data-ps-coin-row><img alt="" data-ps-coin-image hidden/><div><label for="psRateCoinBaseTier2">Coin tier 2</label><select id="psRateCoinBaseTier2" data-ps-coin-tier><option value="">Select tier</option><option value="1">Copper</option><option value="2">Silver</option><option value="3">Gold</option><option value="4">Platinum</option><option value="5">Dementia</option><option value="6">Void</option><option value="7">Lustre</option><option value="8">Starfire</option><option value="9">Dreadlo</option><option value="10">Godshard</option><option value="11">Sunder</option><option value="12">Tydal</option><option value="13">Marbiglass</option><option value="14">Orberal</option><option value="15">Eclipse</option></select></div><div><label for="psRateCoinBaseAmount2">Amount</label><input id="psRateCoinBaseAmount2" data-ps-coin-amount type="number" min="0" step="1" inputmode="numeric" placeholder="0"/></div></div><div class="ps-coin-row" data-ps-coin-row><img alt="" data-ps-coin-image hidden/><div><label for="psRateCoinBaseTier3">Coin tier 3</label><select id="psRateCoinBaseTier3" data-ps-coin-tier><option value="">Select tier</option><option value="1">Copper</option><option value="2">Silver</option><option value="3">Gold</option><option value="4">Platinum</option><option value="5">Dementia</option><option value="6">Void</option><option value="7">Lustre</option><option value="8">Starfire</option><option value="9">Dreadlo</option><option value="10">Godshard</option><option value="11">Sunder</option><option value="12">Tydal</option><option value="13">Marbiglass</option><option value="14">Orberal</option><option value="15">Eclipse</option></select></div><div><label for="psRateCoinBaseAmount3">Amount</label><input id="psRateCoinBaseAmount3" data-ps-coin-amount type="number" min="0" step="1" inputmode="numeric" placeholder="0"/></div></div><div class="ps-coin-row" data-ps-coin-row><img alt="" data-ps-coin-image hidden/><div><label for="psRateCoinBaseTier4">Coin tier 4</label><select id="psRateCoinBaseTier4" data-ps-coin-tier><option value="">Select tier</option><option value="1">Copper</option><option value="2">Silver</option><option value="3">Gold</option><option value="4">Platinum</option><option value="5">Dementia</option><option value="6">Void</option><option value="7">Lustre</option><option value="8">Starfire</option><option value="9">Dreadlo</option><option value="10">Godshard</option><option value="11">Sunder</option><option value="12">Tydal</option><option value="13">Marbiglass</option><option value="14">Orberal</option><option value="15">Eclipse</option></select></div><div><label for="psRateCoinBaseAmount4">Amount</label><input id="psRateCoinBaseAmount4" data-ps-coin-amount type="number" min="0" step="1" inputmode="numeric" placeholder="0"/></div></div></div><div class="muted">Enter the displayed denominations from highest to lowest. Leave unused slots blank.</div><div class="bad" data-ps-coin-error role="alert" aria-live="polite"></div></div>
+</div>
+</div>
+<div class="card">
+<h2>Prediction</h2><p class="sub">V.06 coin-derived scaling · experimental</p>
+<div class="result" id="psResult"><span class="muted">Enter the readings, then calculate.</span></div>
+<button class="action" id="psCalculate" type="button">Calculate</button>
+<div class="muted" id="psStatus" aria-live="polite">The two reverse estimates are shown separately. They are not automatically averaged.</div>
+</div>
+</div>
+<div class="card baseline-target-wide"><h2>Starting reading → Comparison</h2><p class="sub">The comparison shows the measured ratio used by the calculator.</p><div class="baseline-target-grid" id="psComparison"><span class="muted">No calculation yet.</span></div></div>
+</section>
 <section class="calc" id="validate">
 <h2 class="section-title">Validation lab</h2>
 <div class="card validation">
@@ -809,7 +840,7 @@ button:disabled{cursor:not-allowed!important}
 <div class="footer">Wood's Idleon AFK Engine · Phase 7 mathematical models</div>
 </div></section>
 <div aria-modal="true" id="didYouKnowModal" role="dialog"><div class="modal-card"><h2 id="didTitle"></h2><p id="didBody"></p><button id="closeDid">CLOSE</button></div></div>
-<section id="formulaeView" aria-label="Formulae"><div class="formulae-landing" id="formulaeLanding"><button type="button" class="formula-branch-card" data-branch="A"><span class="formula-branch-title">BRANCH A FORMULA</span><span class="formula-branch-subtitle">Big Pick · Worming Undercover</span></button><button type="button" class="formula-branch-card" data-branch="B"><span class="formula-branch-title">BRANCH B FORMULA</span><span class="formula-branch-subtitle">Log On Logs</span></button><button type="button" class="formula-branch-card" data-branch="C"><span class="formula-branch-title">EXP CONVERSION FORMULA</span><span class="formula-branch-subtitle">Exp Converter</span></button><button type="button" class="formula-branch-card" data-branch="D"><span class="formula-branch-title">COINS</span><span class="formula-branch-subtitle">Coin conversion</span></button></div><article class="formula-detail hidden" id="formulaDetail"></article></section>
+<section id="formulaeView" aria-label="Formulae"><div class="formulae-landing" id="formulaeLanding"><button type="button" class="formula-branch-card" data-branch="A"><span class="formula-branch-title">BRANCH A FORMULA</span><span class="formula-branch-subtitle">Big Pick · Worming Undercover</span></button><button type="button" class="formula-branch-card" data-branch="B"><span class="formula-branch-title">BRANCH B FORMULA</span><span class="formula-branch-subtitle">Log On Logs</span></button><button type="button" class="formula-branch-card" data-branch="C"><span class="formula-branch-title">EXP CONVERSION FORMULA</span><span class="formula-branch-subtitle">Exp Converter</span></button><button type="button" class="formula-branch-card" data-branch="D"><span class="formula-branch-title">COINS</span><span class="formula-branch-subtitle">Coin conversion</span></button><button type="button" class="formula-branch-card" data-branch="PS"><span class="formula-branch-title">POWER STRIKE</span><span class="formula-branch-subtitle">Warrior · Experimental V.06</span></button></div><article class="formula-detail hidden" id="formulaDetail"></article></section>
 <section id="updatesView"><div class="card"><div class="kicker">Release history</div><h2 class="section-title">Update Notes · v0.0.1</h2><p>Initial release.</p></div></section>
 <section id="recordsView">
 <div class="records-header"><h2><img alt="Records" decoding="async" loading="lazy" onerror="this.onerror=null;this.src='https://idleontoolbox.com/data/UISkillIcon32.png';this.classList.add('sprite-fallback');" src="https://idleontoolbox.com/data/Quest115.png"/>Records</h2><span class="pill">Persistent AFK history</span></div>
@@ -1301,6 +1332,21 @@ const TALENT_DB = [
   keywords: ['choppin','chopping','logs','log drops','branch b','quantity','floor','plateau','resource drops'],
   formula: 'T = 14 + 1.86 × L_disp; Q_eff = floor(Q_base × (1+T/100)) when L_inv≥1 else floor(Q_base). Logs/hr = (Baseline Logs/hr / floor(Q_base)) × Q_eff. EXP unchanged. No AoS.',
   evidence: 'Experimentally validated Branch B model with integer plateaus',
+  related: []
+},
+{
+  id: 'power-strike',
+  name: 'Power Strike',
+  aliases: ['Power Strike','PowerStrike','PS'],
+  class: 'Warrior',
+  category: 'Combat',
+  skill: 'Combat',
+  sprite: 'https://idleontoolbox.com/data/UISkillIcon90.png',
+  description: 'Warrior attack talent investigated for its effect on AFK kills, EXP, and coin output.',
+  practical: 'Experimental V.06 bidirectional ratio model. Coin changes can estimate Kills/hr and EXP/hr; measured Kills/hr and EXP/hr changes can independently estimate coins. No level-only prediction is currently claimed.',
+  keywords: ['warrior','power strike','afk kills','kills per hour','exp','coins','coin scaling','v.06','experimental'],
+  formula: 'V.06: r_C = C_comparison/C_start; K_comparison ≈ K_start × r_C; EXP_comparison ≈ EXP_start × r_C. Reverse estimates: C_K = C_start × (K_comparison/K_start); C_EXP = C_start × (EXP_comparison/EXP_start).',
+  evidence: 'Experimental coin-derived scaling model; validation ongoing',
   related: []
 },
 {
@@ -4098,7 +4144,7 @@ function libraryFallbackSprite(item){
  return "https://idleontoolbox.com/data/UISkillIcon12.png";
 }
 function librarySprite(item){
- const individual={"big-pick":"https://idleontoolbox.com/data/UISkillIcon100.png","worming-undercover":"https://idleontoolbox.com/data/UISkillIcon115.png","log-on-logs":"https://idleontoolbox.com/data/UISkillIcon460.png","attacks-on-simmer":"https://idleontoolbox.com/data/UISkillIcon624.png","my-1st-chemistry-set":"https://idleontoolbox.com/data/LabBonus10.png"};
+ const individual={"power-strike":"https://idleontoolbox.com/data/UISkillIcon90.png","big-pick":"https://idleontoolbox.com/data/UISkillIcon100.png","worming-undercover":"https://idleontoolbox.com/data/UISkillIcon115.png","log-on-logs":"https://idleontoolbox.com/data/UISkillIcon460.png","attacks-on-simmer":"https://idleontoolbox.com/data/UISkillIcon624.png","my-1st-chemistry-set":"https://idleontoolbox.com/data/LabBonus10.png"};
  const raw=individual[item?.id]||item?.sprite||item?.imageSprite||"";
  return raw&&(raw.startsWith("data:image/")||/\.(png|jpe?g|gif|webp|svg)(?:[?#].*)?$/i.test(raw))?raw:libraryFallbackSprite(item);
 }
@@ -4671,12 +4717,13 @@ talentToolStage.id='talentToolStage';
 talentToolStage.hidden=true;
 talentToolStage.setAttribute('aria-hidden','true');
 document.body.appendChild(talentToolStage);
-['global','screenshotScanner','mining','fishing','chop'].forEach(id=>{
+['global','screenshotScanner','mining','fishing','chop','powerStrikeCalc'].forEach(id=>{
  const node=$(id);
  if(node)talentToolStage.appendChild(node);
 });
 function mountTalentTools(id,host){
- const ids=id==='big-pick'?['global','screenshotScanner','mining']:
+ const ids=id==='power-strike'?['powerStrikeCalc']:
+  id==='big-pick'?['global','screenshotScanner','mining']:
   id==='worming-undercover'?['global','screenshotScanner','fishing']:
   id==='log-on-logs'?['screenshotScanner','chop']:[];
  ids.forEach(toolId=>{const node=$(toolId);if(node)host.appendChild(node);});
@@ -5340,6 +5387,112 @@ $('ocrMode').dispatchEvent(new Event('change'));
       results.style.display='block';
     });
   }
+
+/* Power Strike V.06 bidirectional calculator */
+const PS_COIN_TIERS=["Copper","Silver","Gold","Platinum","Dementia","Void","Lustre","Starfire","Dreadlo","Godshard","Sunder","Tydal","Marbiglass","Orberal","Eclipse"];
+const PS_SUFFIX_POWER={k:3,m:6,b:9,t:12,q:15,qq:18,qqq:21};
+function psParseRational(raw){
+ const text=String(raw??'').trim().replace(/,/g,'').replace(/[\s\u00a0\u202f]/g,'');
+ const m=text.match(/^([+]?(?:\d+(?:\.\d*)?|\.\d+))(?:e([+-]?\d+))?(QQQ|QQ|Q|K|M|B|T)?$/i);
+ if(!m)return null;
+ const number=m[1],exp=Number(m[2]||0),suffix=(m[3]||'').toLowerCase();
+ const parts=number.split('.'),decimals=(parts[1]||'').length;
+ let n=BigInt(parts.join('')),d=10n**BigInt(decimals);
+ const power=exp+(PS_SUFFIX_POWER[suffix]||0);
+ if(power>0)n*=10n**BigInt(power);else if(power<0)d*=10n**BigInt(-power);
+ if(n<=0n)return null;
+ return {n,d};
+}
+function psRatNumber(r){return r?Number(r.n)/Number(r.d):NaN;}
+function psFormatRate(r){
+ const v=psRatNumber(r);
+ return Number.isFinite(v)?v.toLocaleString(undefined,{maximumFractionDigits:4}):'—';
+}
+function psParseCoinSet(prefix){
+ const root=$(prefix);if(!root)return {error:true};
+ const rows=[...root.querySelectorAll('[data-ps-coin-row]')];let last=16,total=0n,count=0;
+ for(const row of rows){
+  const tierRaw=row.querySelector('[data-ps-coin-tier]').value;
+  const amountRaw=row.querySelector('[data-ps-coin-amount]').value.trim();
+  if(!tierRaw&&!amountRaw)continue;
+  if(!tierRaw||!/^\d+$/.test(amountRaw))return {error:true};
+  const tier=Number(tierRaw),amount=BigInt(amountRaw);
+  if(tier>=last||tier<1||tier>15)return {error:true};
+  last=tier;count++;total+=amount*(100n**BigInt(tier-1));
+ }
+ if(!count||total<=0n)return {error:true};
+ return {total};
+}
+function psCoinMarkup(total){
+ let rem=total,items=[];
+ for(let tier=15;tier>=1;tier--){
+  const unit=100n**BigInt(tier-1),amount=rem/unit;
+  if(amount>0n){items.push('<span class="ps-coin-chip"><img alt="" src="https://idleontoolbox.com/data/Coins'+tier+'.png"/>'+amount.toLocaleString()+' '+PS_COIN_TIERS[tier-1]+'</span>');rem%=unit;}
+  if(items.length===4)break;
+ }
+ return '<div class="ps-coin-chips">'+items.join('')+'</div><div class="muted">Rounded to the nearest Copper for the estimate.</div>';
+}
+function psScaleCoin(baseCoin,topRate,bottomRate){
+ const n=baseCoin*topRate.n*bottomRate.d,d=topRate.d*bottomRate.n;
+ return (n+(d/2n))/d;
+}
+function psScaleRate(baseRate,topCoin,bottomCoin){return {n:baseRate.n*topCoin,d:baseRate.d*bottomCoin};}
+function psMetric(label,value){return '<div class="metric"><span>'+label+'</span><div class="ps-metric-value">'+value+'</div></div>';}
+function psSetMode(mode){
+ document.querySelectorAll('[data-ps-mode]').forEach(b=>b.classList.toggle('active',b.dataset.psMode===mode));
+ document.querySelectorAll('[data-ps-panel]').forEach(p=>p.hidden=p.dataset.psPanel!==mode);
+ $('psResult').innerHTML='<span class="muted">Enter the readings, then calculate.</span>';
+ $('psComparison').innerHTML='<span class="muted">No calculation yet.</span>';
+ $('psStatus').textContent='The two reverse estimates are shown separately. They are not automatically averaged.';
+}
+function psValidateCoinInputs(prefixes){
+ let valid=true;
+ prefixes.forEach(prefix=>{
+  const parsed=psParseCoinSet(prefix),root=$(prefix),error=root?.querySelector('[data-ps-coin-error]');
+  if(error)error.textContent=parsed.error?'Invalid coin input!':'';
+  if(parsed.error)valid=false;
+ });
+ return valid;
+}
+function calculatePowerStrike(){
+ const mode=document.querySelector('[data-ps-mode].active')?.dataset.psMode||'coins';
+ if(mode==='coins'){
+  if(!psValidateCoinInputs(['psCoinBase','psCoinCompare'])){$('psResult').innerHTML='<span class="bad">Invalid coin input!</span>';return;}
+  const baseCoin=psParseCoinSet('psCoinBase').total,compareCoin=psParseCoinSet('psCoinCompare').total;
+  const baseKills=psParseRational($('psBaseKills').value),baseExp=psParseRational($('psBaseExp').value);
+  if(!baseKills||!baseExp||baseCoin<=0n||compareCoin<=0n){$('psResult').innerHTML='<span class="bad">Enter positive starting Kills/hr, EXP/hr, and both coin readings.</span>';return;}
+  const kills=psScaleRate(baseKills,compareCoin,baseCoin),exp=psScaleRate(baseExp,compareCoin,baseCoin);
+  const ratio=Number(compareCoin)/Number(baseCoin);
+  $('psResult').innerHTML=psMetric('Coin-derived ratio',ratio.toFixed(9)+'×')+psMetric('Predicted Kills/hr',psFormatRate(kills))+psMetric('Predicted EXP/hr',psFormatRate(exp))+'<div class="ps-result-note">Both outputs use the same coin-derived ratio. These are estimates from the experimental V.06 relationship.</div>';
+  $('psComparison').innerHTML=psMetric('Starting coin value',psCoinMarkup(baseCoin))+psMetric('Comparison coin value',psCoinMarkup(compareCoin))+psMetric('Coin ratio',ratio.toFixed(9)+'×');
+  $('psStatus').textContent='Calculated from the two coin readings. Check that both readings use the same AFK conditions.';
+ }else{
+  if(!psValidateCoinInputs(['psRateCoinBase'])){$('psResult').innerHTML='<span class="bad">Invalid coin input!</span>';return;}
+  const baseCoin=psParseCoinSet('psRateCoinBase').total;
+  const bk=psParseRational($('psRateBaseKills').value),tk=psParseRational($('psRateCompareKills').value);
+  const be=psParseRational($('psRateBaseExp').value),te=psParseRational($('psRateCompareExp').value);
+  if(!bk||!tk||!be||!te||baseCoin<=0n){$('psResult').innerHTML='<span class="bad">Enter positive starting and comparison Kills/hr and EXP/hr, plus a starting coin reading.</span>';return;}
+  const fromKills=psScaleCoin(baseCoin,tk,bk),fromExp=psScaleCoin(baseCoin,te,be);
+  const rk=psRatNumber(tk)/psRatNumber(bk),re=psRatNumber(te)/psRatNumber(be);
+  const gap=Number.isFinite(rk)&&Number.isFinite(re)&&re!==0?Math.abs((rk-re)/re)*100:NaN;
+  $('psResult').innerHTML=psMetric('Kills ratio',rk.toFixed(9)+'×')+psMetric('EXP ratio',re.toFixed(9)+'×')+psMetric('Coin estimate from Kills',psCoinMarkup(fromKills))+psMetric('Coin estimate from EXP',psCoinMarkup(fromExp))+psMetric('Difference between estimates',Number.isFinite(gap)?gap.toFixed(6)+'%':'—')+'<div class="ps-result-note">The two estimates are intentionally kept separate. A difference may come from AFK display rounding or a mismatch between the readings. No automatic averaging or pass/fail threshold is applied.</div>';
+  $('psComparison').innerHTML=psMetric('Starting coin value',psCoinMarkup(baseCoin))+psMetric('Kills-derived coin estimate',psCoinMarkup(fromKills))+psMetric('EXP-derived coin estimate',psCoinMarkup(fromExp));
+  $('psStatus').textContent='Reverse calculation complete. Compare the two coin estimates rather than treating either as guaranteed exact.';
+ }
+}
+function initPowerStrikeCalculator(){
+ if(!$('powerStrikeCalc')||$('powerStrikeCalc').dataset.initialized==='1')return;
+ $('powerStrikeCalc').dataset.initialized='1';
+ document.querySelectorAll('[data-ps-mode]').forEach(b=>b.addEventListener('click',()=>psSetMode(b.dataset.psMode)));
+ document.querySelectorAll('[data-ps-coin-row]').forEach(row=>{
+  const select=row.querySelector('[data-ps-coin-tier]'),img=row.querySelector('[data-ps-coin-image]');
+  const update=()=>{const tier=Number(select.value||0);if(tier){img.src='https://idleontoolbox.com/data/Coins'+tier+'.png';img.hidden=false;}else{img.removeAttribute('src');img.hidden=true;}};
+  select.addEventListener('change',update);update();
+ });
+ $('psCalculate').addEventListener('click',calculatePowerStrike);
+}
+initPowerStrikeCalculator();
+
 })();
 </script><script>
 (function(){
@@ -5459,7 +5612,7 @@ const Bn=String.raw`<h3>Variable definitions</h3>
 <p><b>Example:</b> If the displayed conversion is 3,026, every 100 Skill EXP gives 3,026 Class EXP. The calculator applies this conversion to your hourly Skill EXP.</p>`;function landing(){ $('formulaeLanding').classList.remove('hidden');$('formulaDetail').classList.add('hidden');$('formulaDetail').innerHTML='';$('formulaDetail').dataset.currentFormulaBranch='';$('formulaDetail').dataset.currentFormulaMode='noob'; }
  function typesetMath(el){const run=()=>{if(!window.MathJax?.typesetPromise)return;try{window.MathJax.typesetClear?.([el]);window.MathJax.typesetPromise([el]).catch(err=>console.error('MathJax typesetting failed:',err));}catch(err){console.error('MathJax typesetting failed:',err);}};const mj=window.MathJax;if(mj?.startup?.promise){mj.startup.promise.then(run).catch(err=>console.error('MathJax startup failed:',err));}else if(mj?.typesetPromise){run();}else{window.addEventListener('load',()=>{const ready=window.MathJax;if(ready?.startup?.promise)ready.startup.promise.then(run).catch(err=>console.error('MathJax startup failed:',err));else run();},{once:true});}}
  function formula(branch,mode='noob'){const detail=$('formulaDetail');const isExp=branch==='C'||branch==='D';const content=branch==='A'?(mode==='noob'?A:An):branch==='B'?(mode==='noob'?B:Bn):branch==='D'?D:C;$('formulaeLanding').classList.add('hidden');detail.classList.remove('hidden');const title=branch==='A'?'Branch A Formula':branch==='B'?'Branch B Formula':branch==='D'?'Coins':'EXP Conversion Formulae';const kicker=branch==='A'?'Big Pick · Worming Undercover':branch==='B'?'Log On Logs · Choppin\'':branch==='D'?'Copper · Silver · Gold · Higher tiers':'Exp Converter · Cards · Vials · Chips';detail.dataset.currentFormulaBranch=branch;detail.dataset.currentFormulaMode=mode;detail.innerHTML=`<button class="formula-back" id="formulaBack">← Formulae</button><div class="formula-mode-row"><div><div class="kicker">${kicker}</div><h2>${title}</h2></div>${isExp?'':'<div class="formula-mode-toggle"><button data-mode="noob" class="'+(mode==='noob'?'active':'')+'">🐣 Noob mode</button><button data-mode="nerd" class="'+(mode==='nerd'?'active':'')+'">🤓 Nerd mode</button></div>'}</div>${content}`;$('formulaBack').onclick=landing;detail.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>formula(branch,b.dataset.mode));typesetMath(detail);}
- document.querySelectorAll('.formula-branch-card').forEach(b=>b.onclick=()=>formula(b.dataset.branch));
+ document.querySelectorAll('.formula-branch-card').forEach(b=>b.onclick=()=>b.dataset.branch==='PS'?openLibraryItem('power-strike'):formula(b.dataset.branch));
   function openTalent(id){openLibraryItem(id);}
  window.openFormulaBranch=function(branch){$('navFormulae')?.click();landing();formula(branch);};
  window.openTalentPage=openTalent;
