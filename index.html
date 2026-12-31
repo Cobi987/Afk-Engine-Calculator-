@@ -5029,7 +5029,8 @@ function recordsForCalculator(ds,talentId,calculator){
   return ds.records.filter(r=>r&&r.talentId===talentId&&(!calculator||r.calculator===calculator)).sort((a,b)=>a.ts-b.ts);
 }
 function recordsBaselineFor(ds,talentId,calculator){
-  return recordsForCalculator(ds,talentId,calculator)[0]||null;
+  const designated=ds.records.find(r=>r.id===ds.baselineId&&r.talentId===talentId&&r.calculator===calculator);
+  return designated||recordsForCalculator(ds,talentId,calculator)[0]||null;
 }
 function recordsPreviousFor(ds,rec){
   const history=recordsForCalculator(ds,rec.talentId,rec.calculator);
@@ -5147,7 +5148,9 @@ function renderDatasetChart(ds){
  ds.records.forEach(rec=>recordsMetricValues(rec).forEach(m=>{const key=[rec.talentId,rec.calculator,m.key].join('|');if(!map.has(key))map.set(key,{talentId:rec.talentId,talentName:rec.talentName,calculator:rec.calculator,metric:m.key,label:m.label});}));
  const series=[...map.values()],plotted=series.filter(s=>selected.includes(s.metric)).map(s=>{
   const rows=ds.records.filter(r=>r.talentId===s.talentId&&r.calculator===s.calculator).map(r=>({rec:r,m:recordsMetricValues(r).find(x=>x.key===s.metric)})).filter(x=>x.m&&Number.isFinite(x.rec.ts)).sort((x,y)=>x.rec.ts-y.rec.ts);
-  const base=rows[0]?.m.value;
+  const designated=recordsBaselineFor(ds,s.talentId,s.calculator);
+  const designatedValue=designated?recordsMetricValues(designated).find(m=>m.key===s.metric)?.value:NaN;
+  const base=Number.isFinite(designatedValue)?designatedValue:rows[0]?.m.value;
   return {...s,points:rows.map((x,i)=>({rec:x.rec,value:x.m.value,index:base===0?100:x.m.value/base*100,delta:i?x.m.value-rows[i-1].m.value:0,status:!i?'baseline':x.m.value>rows[i-1].m.value?'surplus':x.m.value<rows[i-1].m.value?'deficit':'unchanged'}))};
  }).filter(s=>s.points.length);
  const controls='<div class="records-chart-series-controls">'+RECORD_METRICS.map(([key,label])=>{const n=series.filter(s=>s.metric===key).length;return '<label><input type="checkbox" data-series-type="'+key+'" '+(n&&selected.includes(key)?'checked':'')+' '+(!n?'disabled':'')+'/> '+label+' ('+n+')</label>';}).join('')+'</div>';
