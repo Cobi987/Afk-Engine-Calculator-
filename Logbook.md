@@ -110,3 +110,10 @@ This log begins with the new graph implementation. It intentionally excludes all
 - Each metric still uses its own first valid recorded value as its normalization reference. When that metric's first valid observation occurs later in the dataset, the line begins at the shared origin and connects horizontally along 100 to the actual first-observation position. The recorded point remains at its real snapshot index; no snapshot data or timestamps are shifted.
 - The synthetic shared-origin anchor is used for line geometry only and is not added as a selectable snapshot marker or as an extra data record.
 - Verification: all five non-empty inline JavaScript blocks passed syntax parsing after this change. Browser rendering has not yet been visually tested.
+
+### Power Strike graph baseline correction
+- Power Strike metric series now preferentially normalize against the saved unequipped PS0 snapshot: raw invested points (inv) equal to 0 and hotbarEquipped explicitly false.
+- This prevents a later/higher-level Power Strike snapshot from becoming the normalization baseline when the unequipped PS0 reference is present in the same dataset and series. Other calculator/talent series retain their first-valid-snapshot baseline behavior.
+- The synthetic baseline geometry anchor is now inserted before chronological real points. This keeps line geometry correctly ordered even when the chosen PS0 reference is not the earliest timestamp; actual snapshots remain at their recorded positions and are the only selectable points.
+- If an unequipped PS0 snapshot is absent from that dataset/series, the graph safely falls back to its existing first-valid-snapshot baseline. No measurement is fabricated or inserted.
+- The user's recorded PS0 reference is 447,883 Kills/hr and 1,130,441 Class EXP/hr; the PS160 comparison is 762,727 Kills/hr and 1,925,099 Class EXP/hr (approximately +70.3% for both). These are reference observations, not hard-coded graph data.
