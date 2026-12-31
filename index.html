@@ -5904,7 +5904,7 @@ function renderGraph(card,ds,records,defs){
  legend.innerHTML='<button type="button" data-action="showAll">Show All</button><button type="button" data-action="hideAll">Hide All</button>'+defs.map(d=>'<button type="button" class="rg-legend-entry" data-metric="'+esc(d.id)+'" aria-pressed="'+(visible.includes(d)?'true':'false')+'">'+d.icon+'<span>'+esc(d.label)+'</span><i class="rg-line-swatch" style="background:'+d.color+'"></i></button>').join('');
  if(!visible.length){host.innerHTML='<div class="rg-empty"><strong>No metrics selected.</strong>Choose a metric from the legend to display its line.</div>';renderDetails(card,ds,records,selected.get(ds.id));return;}
  const viewport=Math.max(320,scroll.clientWidth||card.clientWidth||Math.max(320,window.innerWidth-64)),height=card.classList.contains('rg-fullscreen')?460:340;
- const step=88*prefs.hZoom,marginL=104,marginR=30,top=24,bottom=height-48;
+ const step=88*prefs.hZoom,marginL=124,marginR=30,top=24,bottom=height-48;
  const width=Math.max(viewport,marginL+Math.max(0,records.length-1)*step+marginR);
  const plotWidth=width-marginL-marginR,plotHeight=bottom-top;
  const series=visible.map(d=>{
@@ -5943,8 +5943,8 @@ function renderGraph(card,ds,records,defs){
  let min=all.length?Math.min(...all):90,max=all.length?Math.max(...all):110;
  if(min===max){const pad=Math.max(5,Math.abs(min)*.08);min-=pad;max+=pad;}
  let pad=(max-min)*.1;if(!Number.isFinite(pad)||pad===0)pad=5;min-=pad;max+=pad;
- const mid=(min+max)/2,range=(max-min)/prefs.vZoom;min=Math.max(0,mid-range/2);max=mid+range/2;if(max<=min)max=min+1;
- const y=v=>bottom-(v-min)/(max-min)*plotHeight,x=i=>marginL+i*step;
+ const mid=(min+max)/2,range=(max-min)/prefs.vZoom;let yMin=mid-range/2;const yMax=mid+range/2;yMin=Math.max(0,yMin);min=yMin;max=yMax;if(max<=min)max=min+1;
+ const y=v=>bottom-(v-yMin)/(max-yMin)*plotHeight,x=i=>marginL+i*step;
  const clipId='rg-history-clip-'+safeId(ds.id);
  let svg='<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Normalized progress line graph" width="'+width+'" height="'+height+'" viewBox="0 0 '+width+' '+height+'"><rect width="100%" height="100%" fill="transparent"/>';
  if(prefs.gridY)for(let i=0;i<5;i++){const v=min+(max-min)*i/4;svg+='<line class="rg-grid" x1="'+marginL+'" y1="'+y(v)+'" x2="'+(width-marginR)+'" y2="'+y(v)+'"/><text class="rg-axis-label" x="'+(marginL-10)+'" y="'+(y(v)+4)+'" text-anchor="end">'+v.toFixed(0)+'</text>';}
@@ -6009,7 +6009,7 @@ function toggleHistoryPlayback(card,ds,records){
  }
  const svg=card.querySelector('[data-svg-host] svg'),clip=svg?.querySelector('[data-history-reveal]'),scroll=card.querySelector('[data-scroll]');
  if(!svg||!clip||!scroll||!records.length)return;
- const width=Number(svg.getAttribute('width'))||scroll.scrollWidth,marginL=104,marginR=30;
+ const width=Number(svg.getAttribute('width'))||scroll.scrollWidth,marginL=124,marginR=30;
  const duration=Math.min(15000,Math.max(2400,records.length*420));
  const state={playing:true,elapsed:0,lastTime:performance.now(),raf:0,duration,lastIndex:-1,tick:null};
  const update=index=>{if(index===state.lastIndex)return;state.lastIndex=index;selected.set(id,index);renderDetails(card,ds,records,index);updateSelectedMarkers(svg,index);};
