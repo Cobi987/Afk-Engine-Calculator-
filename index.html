@@ -5457,7 +5457,7 @@ function psParseCoinSet(prefix){
   const amountRaw=row.querySelector('[data-ps-coin-amount]').value.trim();
   if(!tierRaw&&!amountRaw){ended=true;continue;}
   if(ended)return {error:true,reason:'order'};
-  if(!tierRaw||!/^\\d+$/.test(amountRaw)||BigInt(amountRaw)<=0n)return {error:true,reason:'missing'};
+  if(!tierRaw||!/^\d+$/.test(amountRaw)||BigInt(amountRaw)<=0n)return {error:true,reason:'missing'};
   const tier=Number(tierRaw),amount=BigInt(amountRaw);
   if(tier<1||tier>15||seen.has(tier)||(last!==null&&tier!==last-1))return {error:true,reason:seen.has(tier)?'duplicate':'order'};
   seen.add(tier);last=tier;count++;total+=amount*(100n**BigInt(tier-1));
