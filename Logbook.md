@@ -130,3 +130,11 @@ This log begins with the new graph implementation. It intentionally excludes all
 - Increased the chart's left plotting margin from 72px to 104px so Y-axis tick labels have additional room on narrow mobile viewports. Updated the history-playback viewport calculation to use the same plotting margin.
 - Preserved the existing graph layout and dynamic snapshot selection cards; no snapshot-selection card markup or layout was changed.
 - Verification: pending syntax checks and source review. Browser visual testing and deployed-site verification have not been performed.
+
+
+### Records graph Y-axis baseline and left-padding refinement
+- Made the custom SVG Y-axis lower bound explicit as `yMin` and enforce `yMin = Math.max(0, yMin)` after vertical zoom range calculation. The lower axis/gridline therefore cannot fall below zero.
+- Increased the chart left plot offset from 104px to 124px, an additional 20px, and updated history playback's matching plot offset.
+- Kept all Y-axis tick labels right-aligned with `text-anchor="end"`, so full tick values extend leftward from their anchor within the increased margin.
+- No graph layout structure or dynamic snapshot selection card markup was changed.
+- Verification: pending syntax checks and source review. Browser visual testing and deployed-site verification have not been performed.
