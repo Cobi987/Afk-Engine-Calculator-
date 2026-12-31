@@ -209,3 +209,10 @@ This log begins with the new graph implementation. It intentionally excludes all
 - **Earlier Pixel Operator rule — `index.html`, lines 367-371:** retains the earlier head-level font declaration. It is not relied upon as the final override.
 - **Final Pixel Operator override — `index.html`, lines 6146-6152:** applies Pixel Operator after the page's other styles.
 - **Verification:** checked the embedded font's TrueType signature and internal family name (Pixel Operator), confirmed the Base64 payload is now a single-line quoted CSS URL, and checked the final override's location. Actual browser rendering and deployed-site behavior have not yet been independently verified.
+
+### Mob Base Drops cleanup: exclude quest-only items
+- Removed six quest-only items from the ten Blunder Hills mobs' Base Drops data: Red Frisbee, Strange Rock, Corporatube Sub, Employment Statistics, Instablab Follower, and Wood Board Bone. These are quest materials/items rather than useful AFK Engine drop information.
+- **Mob General Info descriptions and practical summaries — `index.html`, lines 1955-1956, 2044-2045, 2100-2101, 2129-2130, and 2158-2159:** removed the corresponding quest-only items from Wood Mushroom, Baby Boa, Poop, Rat, and Wode Board. Each mob's Card drop reference remains intact.
+- **Base Drops Library group — `index.html`, line 4153:** removed the six matching item IDs from the Base Drops group membership.
+- **Mob drop tables — `index.html`, line 4567:** removed the six items from their mobs' Base Drops rows. Rare-drop groups, AFK-relevant drops, Coins, and the separate Library records for these items were left unchanged.
+- **Verification:** parsed the updated mob drop-table data and confirmed none of the six items remain in any mob's Base Drops group. Checked the Base Drops group membership and all ten mob descriptions/practical summaries. No JavaScript logic was changed. Browser interaction and deployed-site behavior have not been tested.
