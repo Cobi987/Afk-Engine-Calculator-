@@ -715,7 +715,7 @@ button:disabled{cursor:not-allowed!important}
 <nav class="site-nav"><button class="active" id="navHome">HOME</button><button id="navLibrary"><img alt="Library" class="nav-icon" decoding="async" loading="eager" onerror="this.onerror=null;this.src='https://idleontoolbox.com/data/UISkillIcon12.png';this.classList.add('sprite-fallback');" src="https://idleontoolbox.com/data/ConTower1.png"/>LIBRARY</button><button id="navRecords"><img alt="Records" class="nav-icon" onerror="this.onerror=null;this.src='https://idleontoolbox.com/data/UISkillIcon32.png';this.classList.add('sprite-fallback');" src="https://idleontoolbox.com/data/Quest115.png"/>RECORDS</button><button id="navFormulae"><img alt="Formulae" class="nav-icon" decoding="async" loading="eager" src="https://idleontoolbox.com/data/Quest14.png"/>FORMULAE</button><button id="navUpdates">UPDATE NOTES</button></nav>
 <section id="homeScreen">
 <section class="landing-hero" aria-label="Idleon AFK Playground introduction">
-<div class="landing-copy"><div class="landing-kicker">Idleon AFK Playground</div><h1 class="landing-title">Begin your AFK tracking journey today!</h1><p class="landing-subtitle">Predict, Sample, Improve!</p><a class="landing-cta" href="#calculatorWorkspace">LET'S GO!</a></div>
+<div class="landing-copy"><div class="landing-kicker">Idleon AFK Playground</div><h1 class="landing-title">Begin your AFK tracking journey today!</h1><p class="landing-subtitle">Predict, Sample, Improve!</p><a class="landing-cta" id="openSaveImport" href="#saveImportScreen" aria-controls="saveImportScreen">LET'S GO!</a></div>
 <img class="landing-mascot" src="https://idleontoolbox.com/monsters/slimeBz/idle.gif" alt="Glunko Supreme idle animation" decoding="async" fetchpriority="high" onerror="this.onerror=null;this.src='https://idleontoolbox.com/monsters/slimeBz/static.png';"/>
 </section><p class="landing-scroll-hint">Your tools and experiments are waiting below.</p>
 <h1 class="home-title">WOOD'S<br/>IDLEON AFK ENGINE</h1>
@@ -922,6 +922,28 @@ button:disabled{cursor:not-allowed!important}
 </section>
 <div class="footer">Wood's Idleon AFK Engine · Phase 7 mathematical models</div>
 </div></section>
+<section id="saveImportScreen" aria-label="Import Idleon save data">
+  <div class="save-import-card">
+    <button class="save-import-back" id="backToLanding" type="button">← BACK</button>
+    <div class="save-import-kicker">IDLEON AFK PLAYGROUND · PHASE 2</div>
+    <h1>Bring your Idleon data into the Playground</h1>
+    <p class="save-import-intro">Start with your player save JSON. You can upload the JSON file or paste its contents below.</p>
+    <div class="save-import-steps">
+      <div class="save-import-step"><span>1</span><div><strong>Get your save data</strong><p>Use your usual Idleon save-data export method and obtain the complete player JSON.</p></div></div>
+      <div class="save-import-step"><span>2</span><div><strong>Add the JSON here</strong><p>Choose the <code>.json</code> file, or paste the full JSON text into the box.</p></div></div>
+      <div class="save-import-step"><span>3</span><div><strong>Check its format</strong><p>Validate the JSON syntax before moving on to the data-reading phase.</p></div></div>
+    </div>
+    <label class="save-import-label" for="saveJsonFile">Upload JSON file</label>
+    <input id="saveJsonFile" class="save-import-file" type="file" accept=".json,application/json,text/plain"/>
+    <label class="save-import-label" for="saveJsonText">Or paste your player JSON</label>
+    <textarea id="saveJsonText" class="save-import-textarea" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="Paste the complete JSON object here..."></textarea>
+    <div class="save-import-actions">
+      <button id="validateSaveJson" class="save-import-primary" type="button">VALIDATE JSON</button>
+      <span id="saveJsonStatus" class="save-import-status" role="status" aria-live="polite">Your data stays in this page. Nothing is uploaded or saved.</span>
+    </div>
+    <p class="save-import-note">Phase 2 checks only the JSON syntax and top-level structure. It does not yet read character stats, interpret game fields, or run calculations.</p>
+  </div>
+</section>
 <div aria-modal="true" id="didYouKnowModal" role="dialog"><div class="modal-card"><h2 id="didTitle"></h2><p id="didBody"></p><button id="closeDid">CLOSE</button></div></div>
 <section id="formulaeView" aria-label="Formulae"><div class="formulae-landing" id="formulaeLanding"><button type="button" class="formula-branch-card" data-branch="A"><span class="formula-branch-title">BRANCH A FORMULA</span><span class="formula-branch-subtitle">Big Pick · Worming Undercover</span></button><button type="button" class="formula-branch-card" data-branch="B"><span class="formula-branch-title">BRANCH B FORMULA</span><span class="formula-branch-subtitle">Log On Logs</span></button><button type="button" class="formula-branch-card" data-branch="C"><span class="formula-branch-title">EXP CONVERSION FORMULA</span><span class="formula-branch-subtitle">Exp Converter</span></button><button type="button" class="formula-branch-card" data-branch="D"><span class="formula-branch-title">COINS</span><span class="formula-branch-subtitle">Coin conversion</span></button><button type="button" class="formula-branch-card" data-branch="PS"><span class="formula-branch-title">POWER STRIKE</span><span class="formula-branch-subtitle">Warrior · V.0.2 (In Progress)</span></button></div><article class="formula-detail hidden" id="formulaDetail"></article></section>
 <section id="updatesView"><div class="card"><div class="kicker">Release history</div><h2 class="section-title">Update Notes · v0.0.1</h2><p>Initial release.</p></div></section>
@@ -6156,6 +6178,32 @@ setTimeout(()=>{const render=bridge?.getRender?.();if(typeof render==='function'
 .landing-scroll-hint{width:min(100%,1080px);margin:22px auto 0;color:#d3deed;font-size:13px;text-align:center;text-shadow:0 2px 5px #000}
 #homeScreen>.home-title,#homeScreen>.home-tagline,#homeScreen>.carousel-shell,#homeScreen>.carousel-controls,#homeScreen>.home-library-instruction{display:none!important}
 @media(max-width:620px){#homeScreen{padding:20px 12px 36px}.landing-hero{grid-template-columns:minmax(0,1fr) minmax(90px,30%);gap:10px;padding:18px 14px;min-height:220px}.landing-title{font-size:clamp(23px,6vw,34px)}.landing-mascot{height:145px}.landing-cta{min-height:42px;padding:8px 15px;font-size:14px}}
+
+/* === Phase 2: save-data import transition === */
+#saveImportScreen{display:none;min-height:100vh;width:100%;padding:clamp(18px,4vh,42px) 14px 56px;align-items:flex-start;justify-content:center;background:linear-gradient(180deg,rgba(5,10,19,.22),rgba(5,10,19,.88)),url('https://idleontoolbox.com/etc/bg_2.png') center top/cover fixed;}
+body.show-save-import .site-nav{display:none!important}
+body.show-save-import #homeScreen{display:none!important}
+body.show-save-import #saveImportScreen{display:flex}
+.save-import-card{width:min(100%,820px);padding:clamp(18px,4vw,34px);background:linear-gradient(145deg,rgba(19,43,64,.97),rgba(12,22,36,.98));border:2px solid #8fb8d0;box-shadow:0 0 0 4px #101b2b,0 18px 50px #0009;color:#edf2fa}
+.save-import-back{border:1px solid #6386a2;background:#182b3d;color:#dceaf7;padding:9px 13px;font:700 14px system-ui;cursor:pointer}
+.save-import-kicker{margin-top:22px;color:#8ed5ff;font-size:12px;letter-spacing:.13em;font-weight:900}
+.save-import-card h1{margin:8px 0 10px;font-size:clamp(25px,5vw,39px);line-height:1.15;color:#f2f6fc}
+.save-import-intro{margin:0 0 22px;color:#c5d4e3;font-size:15px}
+.save-import-steps{display:grid;gap:10px;margin:18px 0 24px}
+.save-import-step{display:flex;gap:12px;align-items:flex-start;padding:12px;background:#111e2c;border:1px solid #344c63}
+.save-import-step>span{display:grid;place-items:center;flex:0 0 30px;height:30px;background:#24455d;border:1px solid #78b7d8;color:#eaf7ff;font-weight:900}
+.save-import-step strong{display:block;color:#edf5fc;font-size:14px}
+.save-import-step p{margin:3px 0 0;color:#b9c8d7;font-size:13px}
+.save-import-label{display:block;margin:14px 0 6px;color:#cfe0ef;font-size:13px;font-weight:800}
+.save-import-file{display:block;width:100%;padding:10px;background:#0c1724;border:1px solid #526b83;color:#dce8f3}
+.save-import-textarea{display:block;width:100%;min-height:190px;resize:vertical;padding:13px;background:#09131f;border:1px solid #526b83;color:#e5edf7;font:12px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace}
+.save-import-textarea::placeholder{color:#7e91a5}
+.save-import-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:14px}
+.save-import-primary{padding:11px 18px;border:2px solid #d7c18a;background:linear-gradient(180deg,#f1d995,#c99d50);color:#2b2112;font-weight:900;cursor:pointer}
+.save-import-status{flex:1 1 220px;color:#b9c8d7;font-size:12px}
+.save-import-status.is-good{color:#8ce0b1}.save-import-status.is-bad{color:#ffb0a8}
+.save-import-note{margin:18px 0 0;padding-top:14px;border-top:1px solid #344c63;color:#9fb2c5;font-size:12px;line-height:1.5}
+@media(max-width:560px){.save-import-actions{align-items:stretch}.save-import-primary{width:100%}.save-import-status{flex-basis:100%}}
 </style>
 <style id="afk-pixel-operator-final">
 html,
@@ -6164,4 +6212,59 @@ body *:not(i):not(svg):not(path):not(.icon):not([class*="icon-"]) {
   font-family: "Pixel Operator", sans-serif !important;
 }
 </style>
+
+<script id="save-import-phase-two">
+(function(){
+  const openButton=document.getElementById('openSaveImport');
+  const backButton=document.getElementById('backToLanding');
+  const fileInput=document.getElementById('saveJsonFile');
+  const textArea=document.getElementById('saveJsonText');
+  const validateButton=document.getElementById('validateSaveJson');
+  const status=document.getElementById('saveJsonStatus');
+  if(!openButton||!backButton||!fileInput||!textArea||!validateButton||!status)return;
+  function showImport(){
+    document.body.classList.add('show-save-import');
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+  function showLanding(){
+    document.body.classList.remove('show-save-import');
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+  openButton.addEventListener('click',function(event){event.preventDefault();showImport();});
+  backButton.addEventListener('click',showLanding);
+  fileInput.addEventListener('change',async function(){
+    const file=fileInput.files&&fileInput.files[0];
+    if(!file)return;
+    try{
+      textArea.value=await file.text();
+      status.textContent='Loaded "'+file.name+'". Select VALIDATE JSON to check its format.';
+      status.className='save-import-status';
+    }catch(error){
+      status.textContent='The selected file could not be read. Try pasting its contents instead.';
+      status.className='save-import-status is-bad';
+    }
+  });
+  validateButton.addEventListener('click',function(){
+    const raw=textArea.value.trim();
+    if(!raw){
+      status.textContent='Add a JSON file or paste your player JSON first.';
+      status.className='save-import-status is-bad';
+      return;
+    }
+    try{
+      const parsed=JSON.parse(raw);
+      if(!parsed||typeof parsed!=='object'||Array.isArray(parsed)){
+        throw new Error('The top-level JSON value must be an object.');
+      }
+      const count=Object.keys(parsed).length;
+      status.textContent='Valid JSON object. '+count+' top-level keys detected. Game data has not been interpreted yet.';
+      status.className='save-import-status is-good';
+    }catch(error){
+      status.textContent='JSON check failed: '+error.message;
+      status.className='save-import-status is-bad';
+    }
+  });
+})();
+</script>
+
 </body></html>
