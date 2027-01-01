@@ -6272,4 +6272,42 @@ body *:not(i):not(svg):not(path):not(.icon):not([class*="icon-"]) {
 })();
 </script>
 
+
+<style id="save-import-pixel-ui">
+/* Phase 2 visual refinement: pixel panels and controls. CSS only; import logic is unchanged. */
+#saveImportScreen{box-sizing:border-box;min-height:100svh;padding:clamp(22px,5vh,52px) 16px 64px;background:linear-gradient(180deg,rgba(4,11,22,.48),rgba(4,10,19,.88)),url('https://idleontoolbox.com/etc/bg_2.png') center top/cover fixed}
+.save-import-card{position:relative;isolation:isolate;width:min(100%,900px);padding:clamp(20px,4vw,38px);background:linear-gradient(135deg,rgba(24,48,69,.98),rgba(10,22,37,.985));border:3px solid #8fb8d0;box-shadow:0 0 0 3px #0a1422,0 0 0 6px rgba(116,166,198,.42),8px 10px 0 rgba(0,0,0,.48),0 24px 60px #000b}
+.save-import-card:before{content:"";position:absolute;z-index:-1;inset:8px;border:1px solid rgba(142,213,255,.2);pointer-events:none}
+.save-import-back,.save-import-primary{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 16px;border:2px solid #d0e3f0;border-radius:0;font:900 14px/1.2 "Pixel Operator",sans-serif;letter-spacing:.045em;text-decoration:none;cursor:pointer;transition:transform .12s steps(2,end),filter .12s linear,box-shadow .12s steps(2,end)}
+.save-import-back{color:#e7f5ff;background:#203b53;border-color:#80b6d3;box-shadow:3px 3px 0 #081421,5px 5px 0 #52748b}
+.save-import-back:hover{filter:brightness(1.2);transform:translate(-1px,-1px);box-shadow:4px 4px 0 #081421,6px 6px 0 #52748b}
+.save-import-back:active,.save-import-primary:active{transform:translate(3px,3px);box-shadow:0 0 0 #081421}
+.save-import-kicker{display:table;margin:28px 0 12px;padding:6px 10px;color:#a9e2ff;background:#10283d;border:1px solid #5c9cbe;box-shadow:3px 3px 0 #081421;font-size:12px;letter-spacing:.14em;font-weight:900}
+.save-import-card h1{max-width:720px;margin:12px 0;color:#f4f8ff;font-size:clamp(27px,5vw,43px);line-height:1.12;text-shadow:3px 3px 0 #19324a}
+.save-import-intro{max-width:720px;margin:0 0 26px;color:#d0deeb;font-size:15px;line-height:1.65}
+.save-import-steps{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:22px 0 30px}
+.save-import-step{min-width:0;min-height:126px;gap:12px;padding:14px;background:linear-gradient(145deg,#14283b,#0e1c2c);border:2px solid #45647d;box-shadow:4px 4px 0 #081421}
+.save-import-step>span{flex:0 0 34px;width:34px;height:34px;background:#28516b;border:2px solid #9bd8f5;box-shadow:2px 2px 0 #071421;color:#f0faff;font-size:16px}
+.save-import-step strong{font-size:14px;line-height:1.35;color:#f3f8ff}
+.save-import-step p{font-size:12px;line-height:1.55;color:#bdcddd}
+.save-import-label{margin:18px 0 8px;color:#e1edf7;font-size:14px;letter-spacing:.025em}
+.save-import-file{box-sizing:border-box;min-height:54px;padding:9px;background:#091522;border:2px solid #55748b;box-shadow:inset 2px 2px 0 #020912,3px 3px 0 #081421;color:#dceaf5;font:13px "Pixel Operator",sans-serif}
+.save-import-file::file-selector-button{margin-right:12px;padding:9px 12px;border:2px solid #9bcce5;border-radius:0;background:#24465f;color:#f1f8ff;font:900 12px "Pixel Operator",sans-serif;cursor:pointer}
+.save-import-file::file-selector-button:hover{background:#32617f}
+.save-import-textarea{box-sizing:border-box;min-height:220px;padding:15px;border:2px solid #55748b;border-radius:0;background:#07121e;box-shadow:inset 3px 3px 0 #020912,4px 4px 0 #081421;color:#e7f2fb;font:13px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace;tab-size:2}
+.save-import-textarea:focus{outline:2px solid #9bd8f5;outline-offset:3px;border-color:#9bd8f5}
+.save-import-textarea::placeholder{color:#8298ab}
+.save-import-actions{gap:16px;margin-top:20px}
+.save-import-primary{min-height:48px;padding:12px 20px;border:2px solid #ffe7a6;background:linear-gradient(180deg,#f6dda0,#c99a4d);color:#2a2114;box-shadow:3px 3px 0 #49371e,5px 5px 0 #081421;text-shadow:0 1px rgba(255,255,255,.45)}
+.save-import-primary:hover{filter:brightness(1.1);transform:translate(-1px,-1px);box-shadow:4px 4px 0 #49371e,6px 6px 0 #081421}
+.save-import-status{min-height:38px;display:flex;align-items:center;padding:8px 12px;background:#0d1b2a;border:1px solid #405c73;color:#c5d5e3;line-height:1.5}
+.save-import-status.is-good{color:#a7f0c5;border-color:#478d69;background:#10291f}
+.save-import-status.is-bad{color:#ffc0b8;border-color:#a85e57;background:#2b1719}
+.save-import-note{margin-top:24px;padding:14px 14px 0;border-top:2px dashed #47647b;color:#b3c3d2;font-size:12px;line-height:1.65}
+.save-import-back:focus-visible,.save-import-primary:focus-visible,.save-import-file:focus-visible{outline:2px solid #ffe7a6;outline-offset:4px}
+@media(max-width:720px){#saveImportScreen{background-attachment:scroll}.save-import-steps{grid-template-columns:1fr}.save-import-step{min-height:0}}
+@media(max-width:560px){#saveImportScreen{padding:18px 12px 44px}.save-import-card{padding:18px 16px 22px;box-shadow:0 0 0 3px #0a1422,0 0 0 5px rgba(116,166,198,.35),5px 7px 0 #0008}.save-import-kicker{margin-top:24px}.save-import-textarea{min-height:190px;font-size:12px}.save-import-actions{align-items:stretch}.save-import-primary{width:100%}.save-import-status{flex-basis:100%}}
+@media(prefers-reduced-motion:reduce){.save-import-back,.save-import-primary{transition:none}}
+</style>
+
 </body></html>
