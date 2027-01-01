@@ -6361,15 +6361,21 @@ body *:not(i):not(svg):not(path):not(.icon):not([class*="icon-"]) {
    catch(storageError){meta.storage='memory-only';window.IDLEON_ACCOUNT_META=meta;console.warn('Tab storage unavailable; account remains loaded in memory.',storageError);}
    showNotice(meta);window.dispatchEvent(new CustomEvent('idleon:account-loaded',{detail:meta}));
    status.textContent='Account imported successfully. Opening your Laboratory homepage...';status.className='save-import-status is-good';
-   await wait(250);overlay.hidden=true;document.body.classList.remove('account-importing','show-save-import');
-   history.replaceState(null,'',window.location.pathname+window.location.search);
-   const importScreen=document.getElementById('saveImportScreen');if(importScreen)importScreen.style.display='none';
-   const homeNav=document.getElementById('navHome');if(homeNav)homeNav.click();
-   document.body.classList.remove('show-save-import','in-library','in-records','in-updates','in-formulae','in-players');
-   const homeScreen=document.getElementById('homeScreen');if(homeScreen)homeScreen.hidden=false;
-   const playerView=document.getElementById('playerMenuView');if(playerView)playerView.hidden=true;
+   await wait(250);
+   overlay.hidden=true;
+   document.body.classList.remove('account-importing','show-save-import','in-library','in-records','in-updates','in-formulae','in-talent','in-players');
+   try{history.replaceState(null,'',window.location.pathname+window.location.search);}catch(navError){if(location.hash)location.hash='';}
+   const importScreen=document.getElementById('saveImportScreen');
+   if(importScreen){importScreen.hidden=true;importScreen.style.display='none';}
+   const homeScreen=document.getElementById('homeScreen');
+   if(homeScreen){homeScreen.hidden=false;homeScreen.style.removeProperty('display');}
+   ['libraryView','recordsView','updatesView','formulaeView','playerMenuView'].forEach(id=>{const view=document.getElementById(id);if(view)view.hidden=true;});
+   const homeNav=document.getElementById('navHome');
+   if(homeNav)homeNav.click();
+   document.body.classList.remove('show-save-import','in-library','in-records','in-updates','in-formulae','in-talent','in-players');
+   if(homeScreen){homeScreen.hidden=false;homeScreen.style.setProperty('display','flex','important');}
    document.querySelectorAll('.site-nav button').forEach(button=>button.classList.toggle('active',button.id==='navHome'));
-   window.scrollTo(0,0);
+   window.scrollTo({top:0,left:0,behavior:'instant'});
   }catch(error){
    overlay.hidden=true;document.body.classList.remove('account-importing');
    status.textContent='Import failed: '+error.message;status.className='save-import-status is-bad';
