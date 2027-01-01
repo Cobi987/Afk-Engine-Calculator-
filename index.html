@@ -6450,7 +6450,7 @@ body *:not(i):not(svg):not(path):not(.icon):not([class*="icon-"]) {
  const worldLabels={1:"Blunder Hills",2:"Yum-Yum Desert",3:"Frostbite Tundra",4:"Hyperion Nebula",5:"Smolderin' Plateau",6:"Spirit Valley",7:"Shimmering Deep"};
  const worldBackgrounds={};
  for(const [world,file] of Object.entries(data.worldFiles)) worldBackgrounds[world]="assets/world-backgrounds/"+file;
- const activityImages={FISHING:"https://idleontoolbox.com/data/Fish1.png",MINING:"https://idleontoolbox.com/data/Copper.png",CHOPPIN:"https://idleontoolbox.com/data/OakTree.png",COOKING:"https://idleontoolbox.com/data/FoodG4.png",Paying_Respect:"https://idleontoolbox.com/data/EquipmentStatues1.png"};
+ const activityImages={};
  const activityLabels={FIGHTING:"Attacking",FISHING:"Fishing",MINING:"Mining",CHOPPIN:"Chopping",COOKING:"Cooking",Paying_Respect:"Paying respects"};
  const emptyTargets=new Set(["","0","none","nothing","null","undefined","idle","zzz"]);
  const $=id=>document.getElementById(id);
