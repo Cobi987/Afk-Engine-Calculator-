@@ -1,0 +1,62 @@
+{
+  "source": "Morta1 / IdleonToolbox public/data/{backgroundId}bg.png",
+  "worlds": [
+    {
+      "world": 1,
+      "name": "Blunder Hills",
+      "backgroundId": 6,
+      "file": "blunder-hills.png",
+      "url": "https://idleontoolbox.com/data/6bg.png",
+      "visual": "Green hills and mountain range"
+    },
+    {
+      "world": 2,
+      "name": "Yum-Yum Desert",
+      "backgroundId": 9,
+      "file": "yum-yum-desert.png",
+      "url": "https://idleontoolbox.com/data/9bg.png",
+      "visual": "Open sandy desert"
+    },
+    {
+      "world": 3,
+      "name": "Frostbite Tundra",
+      "backgroundId": 16,
+      "file": "frostbite-tundra.png",
+      "url": "https://idleontoolbox.com/data/16bg.png",
+      "visual": "Snowy pines and frozen ground"
+    },
+    {
+      "world": 4,
+      "name": "Hyperion Nebula",
+      "backgroundId": 8,
+      "file": "hyperion-nebula.png",
+      "url": "https://idleontoolbox.com/data/8bg.png",
+      "visual": "Purple cosmic nebula"
+    },
+    {
+      "world": 5,
+      "name": "Smolderin' Plateau",
+      "backgroundId": 25,
+      "file": "smolderin-plateau.png",
+      "url": "https://idleontoolbox.com/data/25bg.png",
+      "visual": "Volcanic lava landscape"
+    },
+    {
+      "world": 6,
+      "name": "Spirit Valley",
+      "backgroundId": 27,
+      "file": "spirit-valley.png",
+      "url": "https://idleontoolbox.com/data/27bg.png",
+      "visual": "Lush green valley"
+    },
+    {
+      "world": 7,
+      "name": "Shimmering Deep",
+      "backgroundId": 32,
+      "file": "shimmering-deep.png",
+      "url": "https://idleontoolbox.com/data/32bg.png",
+      "visual": "Underwater seascape"
+    }
+  ],
+  "verification": "All seven selected source images were visually inspected from the Morta1 / IdleonToolbox public data assets. The previous W1, W2 and W4 IDs were incorrect and have been replaced."
+}
