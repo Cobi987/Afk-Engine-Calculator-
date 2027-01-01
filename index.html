@@ -6434,6 +6434,7 @@ body *:not(i):not(svg):not(path):not(.icon):not([class*="icon-"]) {
   for(const [world,range] of Object.entries(data.mapRanges))if(mapIndex>=range.min&&mapIndex<=range.max)return Number(world);
   return null;
  }
+ function escapeHtml(value){return String(value).replace(/[&<>"]/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[ch]));}
  function render(account){
   const grid=$("playerCharacterGrid"),empty=$("playerMenuEmpty"),summary=$("playerMenuSummary");
   if(!grid||!account)return;
@@ -6466,8 +6467,8 @@ body *:not(i):not(svg):not(path):not(.icon):not([class*="icon-"]) {
   grid.innerHTML=players.map(p=>{
    const worldLabel=p.world?"W"+p.world+" · "+worldLabels[p.world]:"World unknown";
    const background=worldBackgrounds[p.world]||"assets/world-backgrounds/blunder-hills.png";
-   const cutout=p.cutout?'<img class="player-character-cutout" src="assets/class-cutouts/'+p.cutout+'" alt="'+p.className+' cutout" loading="lazy">':'<div class="player-character-cutout-placeholder">Class artwork unavailable</div>';
-   const activitySprite=p.targetIsIdle?'<span class="player-activity-symbol">Zz</span>':p.spriteUrl?'<img src="'+p.spriteUrl+'" alt="" loading="lazy" onerror="this.outerHTML=\'<span class=&quot;player-activity-symbol&quot;>⚔</span>\'">':'<span class="player-activity-symbol">'+(p.activityLabel.startsWith("Attacking")?"⚔":p.activityLabel.startsWith("Mining")?"⛏":p.activityLabel.startsWith("Fishing")?"🎣":p.activityLabel.startsWith("Chopping")?"🪓":"✦")+'</span>';
+   const cutout=p.cutout?'<img class="player-character-cutout" src="assets/class-cutouts/'+p.cutout+'" alt="'+escapeHtml(p.className)+' cutout" loading="lazy">':'<div class="player-character-cutout-placeholder">Class artwork unavailable</div>';
+   const activitySprite=p.targetIsIdle?'<span class="player-activity-symbol">Zz</span>':p.spriteUrl?'<img src="'+p.spriteUrl+'" alt="" loading="lazy" onerror="this.outerHTML=\'⚔\'">':'<span class="player-activity-symbol">'+(p.activityLabel.startsWith("Attacking")?"⚔":p.activityLabel.startsWith("Mining")?"⛏":p.activityLabel.startsWith("Fishing")?"🎣":p.activityLabel.startsWith("Chopping")?"🪓":"✦")+'</span>';
    return '<article class="player-character-card" style="background-image:linear-gradient(90deg,rgba(5,12,23,.2),rgba(5,12,23,.05)),url(\''+background+'\')"><div class="player-character-copy"><div class="player-character-number">CHARACTER '+(p.index+1)+'</div><h2>'+worldLabel+'</h2><div class="player-character-class">'+p.className+'</div><div class="player-character-location">'+(Number.isFinite(p.mapIndex)?"Map "+p.mapIndex:"Map unknown")+'</div><div class="player-activity '+(p.targetIsIdle?"is-idle":"")+'">'+activitySprite+'<span>'+p.activityLabel+'</span></div></div>'+cutout+'</article>';
   }).join("");
  }
