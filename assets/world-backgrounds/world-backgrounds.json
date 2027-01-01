@@ -1,0 +1,54 @@
+{
+  "source": "Idleon Toolbox public/data/{id}bg.png",
+  "worlds": [
+    {
+      "world": 1,
+      "name": "Blunder Hills",
+      "backgroundId": 7,
+      "file": "blunder-hills.png",
+      "url": "https://idleontoolbox.com/data/7bg.png"
+    },
+    {
+      "world": 2,
+      "name": "Yum-Yum Desert",
+      "backgroundId": 10,
+      "file": "yum-yum-desert.png",
+      "url": "https://idleontoolbox.com/data/10bg.png"
+    },
+    {
+      "world": 3,
+      "name": "Frostbite Tundra",
+      "backgroundId": 16,
+      "file": "frostbite-tundra.png",
+      "url": "https://idleontoolbox.com/data/16bg.png"
+    },
+    {
+      "world": 4,
+      "name": "Hyperion Nebula",
+      "backgroundId": 9,
+      "file": "hyperion-nebula.png",
+      "url": "https://idleontoolbox.com/data/9bg.png"
+    },
+    {
+      "world": 5,
+      "name": "Smolderin' Plateau",
+      "backgroundId": 25,
+      "file": "smolderin-plateau.png",
+      "url": "https://idleontoolbox.com/data/25bg.png"
+    },
+    {
+      "world": 6,
+      "name": "Spirit Valley",
+      "backgroundId": 27,
+      "file": "spirit-valley.png",
+      "url": "https://idleontoolbox.com/data/27bg.png"
+    },
+    {
+      "world": 7,
+      "name": "Shimmering Deep",
+      "backgroundId": 32,
+      "file": "shimmering-deep.png",
+      "url": "https://idleontoolbox.com/data/32bg.png"
+    }
+  ]
+}
