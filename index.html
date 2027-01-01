@@ -710,12 +710,34 @@ button:disabled{cursor:not-allowed!important}
 
 </style>
 
+<style id="save-import-loading-ui">
+.account-loaded-notice{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:18px;padding:10px 12px;background:rgba(7,20,31,.82);border:1px solid #6eaa8a;color:#d9f5e5;font-size:12px;line-height:1.5;box-shadow:3px 3px 0 #071421}
+.account-loaded-notice[hidden]{display:none!important}.account-loaded-badge{padding:5px 8px;background:#183b2c;border:1px solid #69b78c;color:#a8f0c2;font-size:10px;font-weight:900;letter-spacing:.08em}
+.account-loaded-notice strong{color:#f0f7ff;overflow-wrap:anywhere}.account-loaded-separator{color:#8fa7ba}
+.save-import-loading{position:fixed;z-index:20000;inset:0;display:grid;place-items:center;padding:18px;background:rgba(3,8,15,.94);backdrop-filter:blur(5px)}
+.save-import-loading[hidden]{display:none!important}.save-import-loading-panel{width:min(100%,520px);padding:26px 22px 22px;text-align:center;background:linear-gradient(145deg,#1b3044,#0b1725);border:2px solid #83b9d8;box-shadow:0 0 0 4px #071421,0 0 34px #5aa6d655,8px 10px 0 #0009}
+.save-import-loading-kicker{color:#a9e2ff;font-size:11px;letter-spacing:.18em;font-weight:900}
+.glunko-loading-stage{position:relative;width:min(70vw,270px);height:min(70vw,270px);margin:18px auto 10px;display:grid;place-items:center}
+.glunko-orbit{position:absolute;inset:7%;border:1px dashed rgba(142,213,255,.55);border-radius:50%;animation:glunkoOrbitSpin 9s linear infinite;box-shadow:0 0 22px rgba(92,175,220,.13),inset 0 0 18px rgba(92,175,220,.08)}
+.glunko-orbit:before,.glunko-orbit:after{content:"";position:absolute;inset:12%;border:1px dotted rgba(255,210,125,.25);border-radius:50%}.glunko-orbit:after{inset:25%;border-color:rgba(142,213,255,.2)}
+.glunko-orbit-sprite{position:absolute;top:50%;left:50%;width:clamp(27px,8vw,43px);height:auto;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 2px 5px #000b);transform:translate(-50%,-50%) rotate(calc(var(--orbit-index)*45deg)) translateY(-103px) rotate(calc(var(--orbit-index)*-45deg))}
+.glunko-loading-center{position:relative;z-index:2;width:clamp(82px,25vw,112px);height:auto;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 0 12px #8ed5ff88);animation:glunkoCenterBob 1.8s ease-in-out infinite}
+.save-import-loading-panel h2{margin:7px 0 4px;color:#f1f7ff;font-size:clamp(20px,5vw,27px)}
+#saveImportLoadingLine{min-height:26px;margin:0 0 16px;color:#a9e2ff;font-size:15px;letter-spacing:.03em}
+.save-import-progress{height:9px;overflow:hidden;background:#07121d;border:1px solid #45657d;box-shadow:inset 0 2px 3px #0008}
+.save-import-progress span{display:block;width:0;height:100%;background:linear-gradient(90deg,#5c9fc9,#b7e6ff,#f2d18b);box-shadow:0 0 12px #8ed5ff88;transition:width .42s steps(6,end)}
+.save-import-loading-foot{margin-top:13px;color:#829bb0;font-size:9px;letter-spacing:.16em}
+@keyframes glunkoOrbitSpin{to{transform:rotate(360deg)}}@keyframes glunkoCenterBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+body.account-importing{overflow:hidden}
+@media(max-width:520px){.save-import-loading-panel{padding:20px 14px}.glunko-orbit-sprite{width:32px;transform:translate(-50%,-50%) rotate(calc(var(--orbit-index)*45deg)) translateY(-78px) rotate(calc(var(--orbit-index)*-45deg))}}
+@media(prefers-reduced-motion:reduce){.glunko-orbit,.glunko-loading-center{animation:none!important}.save-import-progress span{transition:none!important}}
+</style>
 </head>
 <body>
 <nav class="site-nav"><button class="active" id="navHome">HOME</button><button id="navLibrary"><img alt="Library" class="nav-icon" decoding="async" loading="eager" onerror="this.onerror=null;this.src='https://idleontoolbox.com/data/UISkillIcon12.png';this.classList.add('sprite-fallback');" src="https://idleontoolbox.com/data/ConTower1.png"/>LIBRARY</button><button id="navRecords"><img alt="Records" class="nav-icon" onerror="this.onerror=null;this.src='https://idleontoolbox.com/data/UISkillIcon32.png';this.classList.add('sprite-fallback');" src="https://idleontoolbox.com/data/Quest115.png"/>RECORDS</button><button id="navFormulae"><img alt="Formulae" class="nav-icon" decoding="async" loading="eager" src="https://idleontoolbox.com/data/Quest14.png"/>FORMULAE</button><button id="navUpdates">UPDATE NOTES</button></nav>
 <section id="homeScreen">
 <section class="landing-hero" aria-label="Idleon Laboratory introduction">
-<div class="landing-copy"><div class="landing-kicker">Idleon Laboratory</div><h1 class="landing-title">Begin your AFK tracking journey today!</h1><p class="landing-subtitle">Predict, Sample, Improve!</p><a class="landing-cta" id="openSaveImport" href="#saveImportScreen" aria-controls="saveImportScreen">LET'S GO!</a></div>
+<div class="landing-copy"><div class="landing-kicker">Idleon Laboratory</div><h1 class="landing-title">Begin your AFK tracking journey today!</h1><p class="landing-subtitle">Predict, Sample, Improve!</p><a class="landing-cta" id="openSaveImport" href="#saveImportScreen" aria-controls="saveImportScreen">LET'S GO!</a><div class="account-loaded-notice" id="accountLoadedNotice" hidden><span class="account-loaded-badge">ACCOUNT LOADED</span><span><strong id="accountLoadedName">Imported save</strong><span class="account-loaded-separator"> · </span><span id="accountLoadedKeys">0</span> top-level fields ready</span></div></div>
 <img class="landing-mascot" src="https://idleontoolbox.com/monsters/slimeBz/idle.gif" alt="Glunko Supreme idle animation" decoding="async" fetchpriority="high" onerror="this.onerror=null;this.src='https://idleontoolbox.com/monsters/slimeBz/static.png';"/>
 </section><p class="landing-scroll-hint">Your tools and experiments are waiting below.</p>
 <h1 class="home-title">WOOD'S<br/>IDLEON AFK ENGINE</h1>
@@ -931,19 +953,41 @@ button:disabled{cursor:not-allowed!important}
     <div class="save-import-steps">
       <div class="save-import-step"><span>1</span><div><strong>Get your save data</strong><p>Use your usual Idleon save-data export method and obtain the complete player JSON.</p></div></div>
       <div class="save-import-step"><span>2</span><div><strong>Add the JSON here</strong><p>Choose the <code>.json</code> file, or paste the full JSON text into the box.</p></div></div>
-      <div class="save-import-step"><span>3</span><div><strong>Check its format</strong><p>Validate the JSON syntax before moving on to the data-reading phase.</p></div></div>
+      <div class="save-import-step"><span>3</span><div><strong>Import your account</strong><p>Validate the JSON, then load your account into the Laboratory.</p></div></div>
     </div>
     <label class="save-import-label" for="saveJsonFile">Upload JSON file</label>
     <input id="saveJsonFile" class="save-import-file" type="file" accept=".json,application/json,text/plain"/>
     <label class="save-import-label" for="saveJsonText">Or paste your player JSON</label>
     <textarea id="saveJsonText" class="save-import-textarea" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="Paste the complete JSON object here..."></textarea>
     <div class="save-import-actions">
-      <button id="validateSaveJson" class="save-import-primary" type="button">VALIDATE JSON</button>
-      <span id="saveJsonStatus" class="save-import-status" role="status" aria-live="polite">Your data stays in this page. Nothing is uploaded or saved.</span>
+      <button id="validateSaveJson" class="save-import-primary" type="button">IMPORT ACCOUNT</button>
+      <span id="saveJsonStatus" class="save-import-status" role="status" aria-live="polite">Your data stays in this browser tab. Nothing is uploaded.</span>
     </div>
-    <p class="save-import-note">Phase 2 checks only the JSON syntax and top-level structure. It does not yet read character stats, interpret game fields, or run calculations.</p>
+    <p class="save-import-note">This basic import validates JSON syntax and retains the parsed account object for this browser tab. Game-specific field interpretation and calculations are not part of this step yet.</p>
   </div>
 </section>
+<div id="saveImportLoading" class="save-import-loading" hidden role="status" aria-live="polite" aria-label="Loading imported Idleon account">
+  <div class="save-import-loading-panel">
+    <div class="save-import-loading-kicker">IDLEON LABORATORY</div>
+    <div class="glunko-loading-stage" aria-hidden="true">
+      <div class="glunko-orbit">
+        <img class="glunko-orbit-sprite" style="--orbit-index:0" src="https://idleontoolbox.com/monsters/slimeBz/idle.gif" alt=""/>
+        <img class="glunko-orbit-sprite" style="--orbit-index:1" src="https://idleontoolbox.com/monsters/slimeBz/idle.gif" alt=""/>
+        <img class="glunko-orbit-sprite" style="--orbit-index:2" src="https://idleontoolbox.com/monsters/slimeBz/idle.gif" alt=""/>
+        <img class="glunko-orbit-sprite" style="--orbit-index:3" src="https://idleontoolbox.com/monsters/slimeBz/idle.gif" alt=""/>
+        <img class="glunko-orbit-sprite" style="--orbit-index:4" src="https://idleontoolbox.com/monsters/slimeBz/idle.gif" alt=""/>
+        <img class="glunko-orbit-sprite" style="--orbit-index:5" src="https://idleontoolbox.com/monsters/slimeBz/idle.gif" alt=""/>
+        <img class="glunko-orbit-sprite" style="--orbit-index:6" src="https://idleontoolbox.com/monsters/slimeBz/idle.gif" alt=""/>
+        <img class="glunko-orbit-sprite" style="--orbit-index:7" src="https://idleontoolbox.com/monsters/slimeBz/idle.gif" alt=""/>
+      </div>
+      <img class="glunko-loading-center" src="https://idleontoolbox.com/monsters/slimeBz/idle.gif" alt="Glunko Supreme"/>
+    </div>
+    <h2>Loading your account</h2>
+    <p id="saveImportLoadingLine">Reading JSON...</p>
+    <div class="save-import-progress" aria-hidden="true"><span id="saveImportProgress"></span></div>
+    <div class="save-import-loading-foot">PLEASE WAIT · PREPARING YOUR LAB</div>
+  </div>
+</div>
 <div aria-modal="true" id="didYouKnowModal" role="dialog"><div class="modal-card"><h2 id="didTitle"></h2><p id="didBody"></p><button id="closeDid">CLOSE</button></div></div>
 <section id="formulaeView" aria-label="Formulae"><div class="formulae-landing" id="formulaeLanding"><button type="button" class="formula-branch-card" data-branch="A"><span class="formula-branch-title">BRANCH A FORMULA</span><span class="formula-branch-subtitle">Big Pick · Worming Undercover</span></button><button type="button" class="formula-branch-card" data-branch="B"><span class="formula-branch-title">BRANCH B FORMULA</span><span class="formula-branch-subtitle">Log On Logs</span></button><button type="button" class="formula-branch-card" data-branch="C"><span class="formula-branch-title">EXP CONVERSION FORMULA</span><span class="formula-branch-subtitle">Exp Converter</span></button><button type="button" class="formula-branch-card" data-branch="D"><span class="formula-branch-title">COINS</span><span class="formula-branch-subtitle">Coin conversion</span></button><button type="button" class="formula-branch-card" data-branch="PS"><span class="formula-branch-title">POWER STRIKE</span><span class="formula-branch-subtitle">Warrior · V.0.2 (In Progress)</span></button></div><article class="formula-detail hidden" id="formulaDetail"></article></section>
 <section id="updatesView"><div class="card"><div class="kicker">Release history</div><h2 class="section-title">Update Notes · v0.0.1</h2><p>Initial release.</p></div></section>
@@ -6225,50 +6269,64 @@ body *:not(i):not(svg):not(path):not(.icon):not([class*="icon-"]) {
 }
 </style>
 
-<script id="save-import-phase-two">
+<script id="save-import-phase-three">
 (function(){
-  const openButton=document.getElementById('openSaveImport');
-  const backButton=document.getElementById('backToLanding');
-  const fileInput=document.getElementById('saveJsonFile');
-  const textArea=document.getElementById('saveJsonText');
-  const validateButton=document.getElementById('validateSaveJson');
-  const status=document.getElementById('saveJsonStatus');
-  if(!openButton||!backButton||!fileInput||!textArea||!validateButton||!status)return;
-  // Native hash links handle the transition; JavaScript only resets scroll position.
-  openButton.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
-  backButton.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
-  fileInput.addEventListener('change',async function(){
-    const file=fileInput.files&&fileInput.files[0];
-    if(!file)return;
-    try{
-      textArea.value=await file.text();
-      status.textContent='Loaded "'+file.name+'". Select VALIDATE JSON to check its format.';
-      status.className='save-import-status';
-    }catch(error){
-      status.textContent='The selected file could not be read. Try pasting its contents instead.';
-      status.className='save-import-status is-bad';
-    }
-  });
-  validateButton.addEventListener('click',function(){
-    const raw=textArea.value.trim();
-    if(!raw){
-      status.textContent='Add a JSON file or paste your player JSON first.';
-      status.className='save-import-status is-bad';
-      return;
-    }
-    try{
-      const parsed=JSON.parse(raw);
-      if(!parsed||typeof parsed!=='object'||Array.isArray(parsed)){
-        throw new Error('The top-level JSON value must be an object.');
-      }
-      const count=Object.keys(parsed).length;
-      status.textContent='Valid JSON object. '+count+' top-level keys detected. Game data has not been interpreted yet.';
-      status.className='save-import-status is-good';
-    }catch(error){
-      status.textContent='JSON check failed: '+error.message;
-      status.className='save-import-status is-bad';
-    }
-  });
+ const openButton=document.getElementById('openSaveImport'),backButton=document.getElementById('backToLanding');
+ const fileInput=document.getElementById('saveJsonFile'),textArea=document.getElementById('saveJsonText');
+ const importButton=document.getElementById('validateSaveJson'),status=document.getElementById('saveJsonStatus');
+ const overlay=document.getElementById('saveImportLoading'),loadingLine=document.getElementById('saveImportLoadingLine'),progress=document.getElementById('saveImportProgress');
+ const accountKey='idleonLaboratoryImportedAccount_v1',metaKey='idleonLaboratoryImportedAccountMeta_v1';
+ if(!openButton||!backButton||!fileInput||!textArea||!importButton||!status||!overlay)return;
+ function showNotice(meta){
+  const notice=document.getElementById('accountLoadedNotice');if(!notice)return;
+  document.getElementById('accountLoadedName').textContent=meta.sourceName||'Imported save';
+  document.getElementById('accountLoadedKeys').textContent=String(meta.topLevelKeys||0);notice.hidden=false;
+ }
+ function restoreAccount(){
+  try{
+   const raw=sessionStorage.getItem(accountKey);if(!raw)return;
+   const parsed=JSON.parse(raw);if(!parsed||typeof parsed!=='object'||Array.isArray(parsed))return;
+   let meta={};try{meta=JSON.parse(sessionStorage.getItem(metaKey)||'{}')||{};}catch(error){}
+   meta.sourceName=meta.sourceName||'Imported save';meta.topLevelKeys=Object.keys(parsed).length;
+   window.IDLEON_ACCOUNT=parsed;window.IDLEON_ACCOUNT_RAW=raw;window.IDLEON_ACCOUNT_META=meta;
+   showNotice(meta);window.dispatchEvent(new CustomEvent('idleon:account-loaded',{detail:meta}));
+  }catch(error){console.warn('Previous tab-session account could not be restored:',error);}
+ }
+ openButton.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
+ backButton.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
+ fileInput.addEventListener('change',async function(){
+  const file=fileInput.files&&fileInput.files[0];if(!file)return;
+  try{textArea.value=await file.text();status.textContent='Loaded "'+file.name+'". Select IMPORT ACCOUNT when ready.';status.className='save-import-status';}
+  catch(error){status.textContent='The selected file could not be read. Try pasting its contents instead.';status.className='save-import-status is-bad';}
+ });
+ function wait(ms){return new Promise(resolve=>setTimeout(resolve,ms));}
+ async function importAccount(){
+  const raw=textArea.value.trim();
+  if(!raw){status.textContent='Add a JSON file or paste your player JSON first.';status.className='save-import-status is-bad';return;}
+  importButton.disabled=true;overlay.hidden=false;document.body.classList.add('account-importing');
+  const steps=['Reading JSON...','Interpreting JSON...','Checking account structure...','Preparing account data...','Opening the laboratory...','Getting the job done...'];
+  try{
+   await new Promise(resolve=>requestAnimationFrame(resolve));
+   const parsed=JSON.parse(raw);
+   if(!parsed||typeof parsed!=='object'||Array.isArray(parsed))throw new Error('The top-level JSON value must be an object.');
+   const count=Object.keys(parsed).length;
+   for(let i=0;i<steps.length;i++){loadingLine.textContent=steps[i];progress.style.width=Math.round((i+1)/steps.length*100)+'%';await wait(560);}
+   const file=fileInput.files&&fileInput.files[0];
+   const meta={sourceName:file&&file.name?file.name:'Pasted JSON',topLevelKeys:count,importedAt:new Date().toISOString(),storage:'tab-session'};
+   window.IDLEON_ACCOUNT=parsed;window.IDLEON_ACCOUNT_RAW=raw;window.IDLEON_ACCOUNT_META=meta;
+   try{sessionStorage.setItem(accountKey,raw);sessionStorage.setItem(metaKey,JSON.stringify(meta));}
+   catch(storageError){meta.storage='memory-only';window.IDLEON_ACCOUNT_META=meta;console.warn('Tab storage unavailable; account remains loaded in memory.',storageError);}
+   showNotice(meta);window.dispatchEvent(new CustomEvent('idleon:account-loaded',{detail:meta}));
+   status.textContent='Account imported successfully. Opening your Laboratory homepage...';status.className='save-import-status is-good';
+   await wait(250);overlay.hidden=true;document.body.classList.remove('account-importing','show-save-import');
+   history.replaceState(null,'',window.location.pathname+window.location.search);
+   document.getElementById('navHome').click();window.scrollTo({top:0,behavior:'instant'});
+  }catch(error){
+   overlay.hidden=true;document.body.classList.remove('account-importing');
+   status.textContent='Import failed: '+error.message;status.className='save-import-status is-bad';
+  }finally{importButton.disabled=false;}
+ }
+ importButton.addEventListener('click',importAccount);restoreAccount();
 })();
 </script>
 
