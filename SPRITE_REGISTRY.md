@@ -287,3 +287,61 @@ The 15-denomination coin sprite family is documented under the Base Drops classi
 ---
 
 *Generated from a source scan of the current branch's `index.html`. Re-scan after future sprite additions to keep this registry synchronized.*
+
+
+## 10. Player Menu assets (testing branch)
+
+### Class cutouts
+
+These are user-added local assets in `assets/class-cutouts/`. The numeric key is the `CharacterClass_i` value used by the Player Menu. All 23 files are present in the testing-branch asset tree.
+
+| Character class | CharacterClass value | Local asset |
+|---|---:|---|
+| Beginner | 1 | `beginner.jpeg` |
+| Journeyman | 2 | `journeyman.jpeg` |
+| Maestro | 3 | `maestro_2.jpeg` |
+| Voidwalker | 4 | `voidwalker.jpeg` |
+| Warrior | 7 | `warrior_29.jpeg` |
+| Barbarian | 8 | `barbarian_4.jpeg` |
+| Squire | 9 | `squire.jpeg` |
+| Blood Berserker | 10 | `blood_berserker.jpeg` |
+| Divine Knight | 12 | `divine_knight.jpeg` |
+| Death Bringer | 14 | `death-bringer.png` |
+| Royal Guardian | 16 | `royal-guardian.png` |
+| Archer | 19 | `archer_1.jpeg` |
+| Bowman | 20 | `bowman_9.jpeg` |
+| Hunter | 21 | `hunter_60.jpeg` |
+| Siege Breaker | 22 | `siege_breaker.jpeg` |
+| Beast Master | 25 | `beast_master.jpeg` |
+| Wind Walker | 29 | `wind-walker.png` |
+| Mage | 31 | `mage_64.jpeg` |
+| Wizard | 32 | `wizard_09.jpeg` |
+| Shaman | 33 | `shaman_8.jpeg` |
+| Elemental Sorcerer | 34 | `elemental_sorcerer.jpeg` |
+| Bubonic Conjuror | 36 | `bubonic_conjuror.jpeg` |
+| Arcane Cultist | 40 | `arcane-cultist.png` |
+
+These local class images are user-provided assets, not assets authored by Morta1.
+
+### World backgrounds
+
+The testing branch contains these local copies. The source IDs and world assignments below come from the checked-in `assets/world-backgrounds/world-backgrounds.json` manifest, which identifies the Idleon Toolbox public data source. File presence and manifest mapping are confirmed; the visual contents of the uploaded copies have **not** yet been independently compared against the source images.
+
+| World | Background ID | Local file | Source |
+|---|---:|---|---|
+| Blunder Hills | 7 | `blunder-hills.png` | [7bg.png](https://idleontoolbox.com/data/7bg.png) |
+| Yum-Yum Desert | 10 | `yum-yum-desert.png` | [10bg.png](https://idleontoolbox.com/data/10bg.png) |
+| Frostbite Tundra | 16 | `frostbite-tundra.png` | [16bg.png](https://idleontoolbox.com/data/16bg.png) |
+| Hyperion Nebula | 9 | `hyperion-nebula.png` | [9bg.png](https://idleontoolbox.com/data/9bg.png) |
+| Smolderin' Plateau | 25 | `smolderin-plateau.png` | [25bg.png](https://idleontoolbox.com/data/25bg.png) |
+| Spirit Valley | 27 | `spirit-valley.png` | [27bg.png](https://idleontoolbox.com/data/27bg.png) |
+| Shimmering Deep | 32 | `shimmering-deep.png` | [32bg.png](https://idleontoolbox.com/data/32bg.png) |
+
+**Source attribution:** Background IDs and source URLs are recorded from the Idleon Toolbox data manifest. Credit Morta1 / [IdleonToolbox](https://github.com/Morta1/IdleonToolbox) for the extracted data source. The uploaded local image files themselves are not attributed as Morta1-authored without confirming their provenance.
+
+### Verified AFK target sprite
+
+- **Flintil** (`AFKtarget_i = "Ore2"`, target type `MINING`): [Ore2/static.png](https://idleontoolbox.com/monsters/Ore2/static.png)
+- The URL was confirmed from the Flintil Ore page's linked Flintil image on Idleon Toolbox. The Player Menu now resolves this sprite by the exact AFK target key before falling back to the generic activity icon.
+- Other mining, fishing, and chopping target-specific sprites remain unverified. The generic activity icons remain as fallbacks until each target's exact image is checked.
+
