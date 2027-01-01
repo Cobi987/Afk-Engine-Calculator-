@@ -50,3 +50,11 @@
 - Updated `SPRITE_REGISTRY.md` to record the corrected four-file content swap.
 - **Affected files:** the four PNGs above, `index.html`, `SPRITE_REGISTRY.md`, and this logbook.
 - **Verification:** Source payloads were confirmed as PNG base64 data before swapping. The Git tree and resulting commit will be checked after writing. No browser visual test has been performed.
+
+
+## 2027-01-02: Correct class cutout image assignments
+- **Status:** Implemented on `JSON-extract-LITE-test`; live deployment not changed.
+- **Affected files:** `assets/class-cutouts/barbarian.png`, `divine_knight.png`, `maestro.png`, and `beginner.png`.
+- **Correction:** Restored each file to the class artwork it actually contains. The previous contents were shifted: `maestro.png` contained Beginner, `divine_knight.png` contained Maestro, `beginner.png` contained Barbarian, and `barbarian.png` contained Divine Knight. Reassigned those existing source images to the matching filenames without altering the image artwork.
+- **Mapping after correction:** Beginner → `beginner.png`; Maestro → `maestro.png`; Barbarian → `barbarian.png`; Divine Knight → `divine_knight.png`.
+- **Verification:** File blob identities were checked against the four original image blobs and the class ID mapping in `index.html` (IDs 1, 3, 8, and 12 respectively). Browser visual verification remains pending.
