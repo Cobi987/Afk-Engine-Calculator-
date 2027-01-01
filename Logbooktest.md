@@ -27,3 +27,16 @@
 - The screen should be referred to as the **landing screen**, not as a "pre-homepage".
 - Proposed hero copy: **"Your Idleon progress, explored."** with the subtitle **"Calculate. Experiment. Discover."**
 - No site files have been changed as part of these design decisions.
+
+
+### 2027-01-01 | Initial landing-screen layout
+
+**Status:** Implemented on the testing branch; browser rendering and interaction have not yet been tested.
+
+- Added the first landing-screen hero panel to `index.html`, with the heading **"Your Idleon progress, explored."**, subtitle **"Calculate. Experiment. Discover."**, and a **LET'S GO!** link targeting the existing calculator workspace.
+- Placed the Glunko Supreme idle animation beside the hero copy. The image uses the candidate Toolbox URL `https://idleontoolbox.com/monsters/slimeBz/idle.gif`; a static-image fallback is provided if it fails to load. The GIF itself remains visually unverified.
+- Applied the selected Background 2 asset to the landing-screen background: `https://idleontoolbox.com/etc/bg_2.png`.
+- Hid the previous title, talent carousel, carousel controls, and old library instruction visually, while retaining their markup so existing carousel-related scripts are not disrupted in this initial pass.
+- Added responsive layout rules for narrower screens.
+- **Affected file:** `index.html`, landing-screen markup at lines 6151–6154 and landing-screen CSS at lines 6155–6163 (line numbers at this commit).
+- **Verification:** Source update confirmed on `JSON-extract-LITE-test`. No browser preview, responsive-device test, link test, or image-load test has been performed.
