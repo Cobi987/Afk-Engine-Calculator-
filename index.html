@@ -747,6 +747,10 @@ body.account-importing{overflow:hidden}
 .player-character-card:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(5,12,23,.9),rgba(5,12,23,.48) 60%,rgba(5,12,23,.08)),linear-gradient(0deg,rgba(3,8,16,.45),transparent 65%)}
 .player-character-copy{position:relative;z-index:2;padding:16px 15px;max-width:68%;text-shadow:0 2px 5px #000}
 .player-character-number{color:#9edcff;font-size:11px;font-weight:900;letter-spacing:.1em;text-transform:uppercase}
+.player-name-editor{display:block;margin-top:9px;color:#cfe0ef;font-size:11px;font-weight:800;letter-spacing:.02em}
+.player-name-editor input{display:block;width:100%;max-width:220px;margin-top:5px;padding:8px 9px;border:1px solid #7898b0;border-radius:0;background:#0b1724;color:#f2f7fc;font:700 13px "Pixel Operator",sans-serif;box-shadow:2px 2px 0 #050b12}
+.player-name-editor input::placeholder{color:#8197aa}
+.player-name-editor input:focus{outline:2px solid #9edcff;outline-offset:2px}
 .player-character-copy h2{font-size:23px;line-height:1.15;margin:4px 0}
 .player-character-class{color:#d7e5f3;font-size:13px;font-weight:800}
 .player-character-location{margin-top:10px;color:#c7d7e7;font-size:12px}
@@ -1059,6 +1063,7 @@ window.IDLEON_PLAYER_MENU_DATA = {"classNames":["0","Beginner","Journeyman","Mae
    <div class="player-menu-summary" id="playerMenuSummary">No account loaded</div>
   </header>
   <div class="player-menu-empty" id="playerMenuEmpty">Import your Idleon JSON to see your characters here.</div>
+  <div class="player-name-heading"><h2>Optional: Character names</h2><p>Choose any names that help you recognize your characters. This saves automatically, so you don't have to do it again!</p></div>
   <div class="player-character-grid" id="playerCharacterGrid"></div>
   <p class="player-menu-credit">Character-class and AFK-target metadata adapted from <a href="https://github.com/Morta1/IdleonToolbox" target="_blank" rel="noopener noreferrer">IdleonToolbox by Morta1</a>. Background and cutout assets are local project assets.</p>
  </div>
@@ -5842,8 +5847,9 @@ initPowerStrikeCalculator();
  const $=id=>document.getElementById(id);
  const navIds={home:'navHome',players:'navPlayers',library:'navLibrary',records:'navRecords',updates:'navUpdates',formulae:'navFormulae'};
  const pageScrollPositions={};
+ const savedPageKey="idleonLaboratoryLastPage_v1";
  function currentPage(){return document.body.classList.contains('in-players')?'players':document.body.classList.contains('in-records')?'records':document.body.classList.contains('in-updates')?'updates':document.body.classList.contains('in-formulae')?'formulae':document.body.classList.contains('in-library')?'library':'home';}
- function page(p){const previous=currentPage();pageScrollPositions[previous]={x:window.scrollX||0,y:window.scrollY||0};document.body.classList.remove('in-library','in-records','in-updates','in-formulae','in-talent','in-players');if(p==='library')document.body.classList.add('in-library');if(p==='records')document.body.classList.add('in-records');if(p==='updates')document.body.classList.add('in-updates');if(p==='formulae')document.body.classList.add('in-formulae');if(p==='players')document.body.classList.add('in-players');const home=$('homeScreen'),library=$('libraryView'),players=$('playerMenuView');if(home)home.hidden=p!=='home';if(library)library.hidden=p!=='library';if(players)players.hidden=p!=='players';document.querySelectorAll('.site-nav button').forEach(b=>b.classList.toggle('active',b.id===navIds[p]));if(p==='records'&&typeof renderRecordsUI==='function')renderRecordsUI();if(p==='players'&&typeof window.IDLEON_RENDER_PLAYER_MENU==='function')window.IDLEON_RENDER_PLAYER_MENU();const saved=pageScrollPositions[p]||{x:0,y:0};requestAnimationFrame(()=>window.scrollTo(saved.x,saved.y));}
+ function page(p){const previous=currentPage();pageScrollPositions[previous]={x:window.scrollX||0,y:window.scrollY||0};try{sessionStorage.setItem(savedPageKey,p);}catch(error){}document.body.classList.remove('in-library','in-records','in-updates','in-formulae','in-talent','in-players');if(p==='library')document.body.classList.add('in-library');if(p==='records')document.body.classList.add('in-records');if(p==='updates')document.body.classList.add('in-updates');if(p==='formulae')document.body.classList.add('in-formulae');if(p==='players')document.body.classList.add('in-players');const home=$('homeScreen'),library=$('libraryView'),players=$('playerMenuView');if(home)home.hidden=p!=='home';if(library)library.hidden=p!=='library';if(players)players.hidden=p!=='players';document.querySelectorAll('.site-nav button').forEach(b=>b.classList.toggle('active',b.id===navIds[p]));if(p==='records'&&typeof renderRecordsUI==='function')renderRecordsUI();if(p==='players'&&typeof window.IDLEON_RENDER_PLAYER_MENU==='function')window.IDLEON_RENDER_PLAYER_MENU();const saved=pageScrollPositions[p]||{x:0,y:0};requestAnimationFrame(()=>window.scrollTo(saved.x,saved.y));}
  $('navHome').onclick=()=>page('home');$('navPlayers').onclick=()=>page('players');$('navLibrary').onclick=()=>page('library');$('navRecords').onclick=()=>page('records');$('navUpdates').onclick=()=>page('updates');$('navFormulae').onclick=()=>{page('formulae');landing();};
  const A=String.raw`<h3>Before we start: a few simple words</h3>
 <p><b>A variable</b> is a letter or symbol that stands for a value. The value can change. Think of it as a labelled box that holds a number.</p>
@@ -5990,6 +5996,7 @@ const D=String.raw`<h3>Coin conversion</h3>
  // Result selection is handled by initLibrarySearch so long-press previews can suppress the follow-up click.
  // 
 window.__afkRecordsGraphBridge={getDatasets:()=>recordsDatasets,getRender:()=>renderRecordsUI,setRender:fn=>{renderRecordsUI=fn;}};
+try{const savedPage=sessionStorage.getItem(savedPageKey);if(savedPage&&navIds[savedPage]){page(savedPage);if(savedPage==='formulae')landing();}}catch(error){}
 })();
 </script>
 <script>
@@ -6326,6 +6333,7 @@ body *:not(i):not(svg):not(path):not(.icon):not([class*="icon-"]) {
  const importButton=document.getElementById('validateSaveJson'),status=document.getElementById('saveJsonStatus');
  const overlay=document.getElementById('saveImportLoading'),loadingLine=document.getElementById('saveImportLoadingLine'),progress=document.getElementById('saveImportProgress');
  const accountKey='idleonLaboratoryImportedAccount_v1',metaKey='idleonLaboratoryImportedAccountMeta_v1';
+ const screenKey='idleonLaboratoryScreen_v1',draftKey='idleonLaboratoryImportDraft_v1';
  if(!openButton||!backButton||!fileInput||!textArea||!importButton||!status||!overlay)return;
  function showNotice(meta){
   const notice=document.getElementById('accountLoadedNotice');
@@ -6349,6 +6357,9 @@ body *:not(i):not(svg):not(path):not(.icon):not([class*="icon-"]) {
    showNotice(meta);window.dispatchEvent(new CustomEvent('idleon:account-loaded',{detail:meta}));
   }catch(error){console.warn('Previous tab-session account could not be restored:',error);}
  }
+ function restoreImportScreen(){
+  try{if(sessionStorage.getItem(screenKey)!=='import')return;const screen=document.getElementById('saveImportScreen'),home=document.getElementById('homeScreen');if(screen){screen.hidden=false;screen.style.removeProperty('display');}if(home)home.hidden=true;document.body.classList.add('show-save-import');if(textArea)textArea.value=sessionStorage.getItem(draftKey)||'';}catch(error){console.warn('Previous page could not be restored:',error);}
+ }
  openButton.addEventListener('click',function(event){
   event.preventDefault();
   if(window.IDLEON_ACCOUNT&&typeof window.IDLEON_ACCOUNT==='object'){
@@ -6360,6 +6371,7 @@ body *:not(i):not(svg):not(path):not(.icon):not([class*="icon-"]) {
   }
   const screen=document.getElementById('saveImportScreen');
   const home=document.getElementById('homeScreen');
+  try{sessionStorage.setItem(screenKey,'import');}catch(navError){}
   document.body.classList.add('show-save-import');
   if(screen){screen.hidden=false;screen.style.removeProperty('display');}
   if(home)home.hidden=true;
@@ -6369,15 +6381,17 @@ body *:not(i):not(svg):not(path):not(.icon):not([class*="icon-"]) {
  backButton.addEventListener('click',function(event){
   event.preventDefault();
   const screen=document.getElementById('saveImportScreen'),home=document.getElementById('homeScreen');
+  try{sessionStorage.setItem(screenKey,'home');sessionStorage.removeItem(draftKey);}catch(navError){}
   document.body.classList.remove('show-save-import');
   if(screen){screen.hidden=true;screen.style.display='none';}
   if(home){home.hidden=false;home.style.removeProperty('display');}
   try{history.pushState({labPage:'home'},'',window.location.pathname+window.location.search);}catch(navError){}
   window.scrollTo({top:0,left:0,behavior:'instant'});
  });
+ textArea.addEventListener('input',function(){try{sessionStorage.setItem(draftKey,textArea.value);}catch(error){}});
  fileInput.addEventListener('change',async function(){
   const file=fileInput.files&&fileInput.files[0];if(!file)return;
-  try{textArea.value=await file.text();status.textContent='Loaded "'+file.name+'". Select IMPORT ACCOUNT when ready.';status.className='save-import-status';}
+  try{textArea.value=await file.text();try{sessionStorage.setItem(draftKey,textArea.value);}catch(storageError){}status.textContent='Loaded "'+file.name+'". Select IMPORT ACCOUNT when ready.';status.className='save-import-status';}
   catch(error){status.textContent='The selected file could not be read. Try pasting its contents instead.';status.className='save-import-status is-bad';}
  });
  function wait(ms){return new Promise(resolve=>setTimeout(resolve,ms));}
@@ -6401,6 +6415,7 @@ body *:not(i):not(svg):not(path):not(.icon):not([class*="icon-"]) {
    status.textContent='Account imported successfully. Opening your Laboratory homepage...';status.className='save-import-status is-good';
    await wait(100);
    overlay.hidden=true;
+   try{sessionStorage.setItem(screenKey,'app');sessionStorage.removeItem(draftKey);}catch(storageError){}
    document.body.classList.remove('account-importing','show-save-import','in-library','in-records','in-updates','in-formulae','in-talent','in-players');
    try{history.replaceState(null,'',window.location.pathname+window.location.search);}catch(navError){if(location.hash)location.hash='';}
    const importScreen=document.getElementById('saveImportScreen');
@@ -6419,7 +6434,7 @@ body *:not(i):not(svg):not(path):not(.icon):not([class*="icon-"]) {
    status.textContent='Import failed: '+error.message;status.className='save-import-status is-bad';
   }finally{importButton.disabled=false;}
  }
- importButton.addEventListener('click',importAccount);restoreAccount();
+ importButton.addEventListener('click',importAccount);restoreAccount();restoreImportScreen();
 })();
 </script>
 
@@ -6472,6 +6487,9 @@ body *:not(i):not(svg):not(path):not(.icon):not([class*="icon-"]) {
  const activityImages={};
  const activityLabels={FIGHTING:"Attacking",FISHING:"Fishing",MINING:"Mining",CHOPPIN:"Chopping",COOKING:"Cooking",Paying_Respect:"Paying respects"};
  const emptyTargets=new Set(["","0","none","nothing","null","undefined","idle","zzz"]);
+ const characterNamesKey="idleonLaboratoryCharacterNames_v1";
+ function readCharacterNames(){try{const value=JSON.parse(localStorage.getItem(characterNamesKey)||"{}");return value&&typeof value==="object"&&!Array.isArray(value)?value:{};}catch(error){return {};}}
+ function saveCharacterName(index,value){const names=readCharacterNames();if(value.trim())names[String(index)]=value.trim();else delete names[String(index)];try{localStorage.setItem(characterNamesKey,JSON.stringify(names));}catch(error){console.warn("Character name could not be saved in this browser.",error);}}
  const $=id=>document.getElementById(id);
  function worldFromMap(mapIndex){
   if(!Number.isFinite(mapIndex))return null;
@@ -6485,6 +6503,7 @@ body *:not(i):not(svg):not(path):not(.icon):not([class*="icon-"]) {
   if(!grid||!account)return;
   if(backgroundObserver){backgroundObserver.disconnect();backgroundObserver=null;}
   const indices=Object.keys(account).map(k=>/^CharacterClass_(\d+)$/.exec(k)).filter(Boolean).map(m=>Number(m[1])).sort((a,b)=>a-b);
+  const savedNames=readCharacterNames();
   const players=indices.map(i=>{
    const classIndex=Number(account["CharacterClass_"+i]);
    if(!Number.isInteger(classIndex)||classIndex<=0)return null;
@@ -6516,8 +6535,9 @@ body *:not(i):not(svg):not(path):not(.icon):not([class*="icon-"]) {
    const background=worldBackgrounds[p.world]||"assets/world-backgrounds/blunder-hills.png";
    const cutout=p.cutout?'<img class="player-character-cutout" src="assets/class-cutouts/'+p.cutout+'" alt="'+escapeHtml(p.className)+' cutout" loading="lazy">':'<div class="player-character-cutout-placeholder">Class artwork unavailable</div>';
    const activitySprite=p.targetIsIdle?'<span class="player-activity-symbol">Zz</span>':p.spriteUrl?'<img src="'+p.spriteUrl+'" alt="" loading="lazy" onerror="this.outerHTML=\'⚔\'">':'<span class="player-activity-symbol">'+(p.activityLabel.startsWith("Attacking")?"⚔":p.activityLabel.startsWith("Mining")?"⛏":p.activityLabel.startsWith("Fishing")?"🎣":p.activityLabel.startsWith("Chopping")?"🪓":"✦")+'</span>';
-   return '<article class="player-character-card" data-background="'+background+'"><div class="player-character-copy"><div class="player-character-number">CHARACTER '+(p.index+1)+'</div><h2>'+worldLabel+'</h2><div class="player-character-class">'+escapeHtml(p.className)+'</div><div class="player-character-location">'+(Number.isFinite(p.mapIndex)?"Map "+p.mapIndex:"Map unknown")+'</div><div class="player-activity '+(p.targetIsIdle?"is-idle":"")+'">'+activitySprite+'<span>'+escapeHtml(p.activityLabel)+'</span></div></div>'+cutout+'</article>';
+   return '<article class="player-character-card" data-background="'+background+'"><div class="player-character-copy"><div class="player-character-number">CHARACTER '+(p.index+1)+'</div><label class="player-name-editor">Display name<input type="text" maxlength="40" autocomplete="off" data-character-name="'+p.index+'" aria-label="Optional display name for character '+(p.index+1)+'" placeholder="Enter a name" value="'+escapeHtml(savedNames[String(p.index)]||"")+'"></label><h2>'+worldLabel+'</h2><div class="player-character-class">'+escapeHtml(p.className)+'</div><div class="player-character-location">'+(Number.isFinite(p.mapIndex)?"Map "+p.mapIndex:"Map unknown")+'</div><div class="player-activity '+(p.targetIsIdle?"is-idle":"")+'">'+activitySprite+'<span>'+escapeHtml(p.activityLabel)+'</span></div></div>'+cutout+'</article>';
   }).join("");
+  if(!grid.dataset.nameSavingBound){grid.addEventListener("input",event=>{const field=event.target.closest("[data-character-name]");if(field)saveCharacterName(field.dataset.characterName,field.value);});grid.dataset.nameSavingBound="true";}
   const cards=grid.querySelectorAll(".player-character-card");
   const applyBackground=card=>{
    if(card.dataset.backgroundApplied)return;
