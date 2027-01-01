@@ -325,6 +325,8 @@ The four pre-existing cutouts for Death Bringer, Royal Guardian, Wind Walker, an
 
 These local class images are user-provided assets, not assets authored by Morta1.
 
+**Four-file filename/content correction (2027-01-02):** The original artwork was stored under mismatched filenames. The four PNG contents were cycled so each filename now matches its pictured class: `barbarian.png` contains Barbarian artwork, `divine_knight.png` contains Divine Knight artwork, `maestro.png` contains Maestro artwork, and `beginner.png` contains Beginner artwork. The Player Menu `classCutouts` mapping in `index.html` was aligned to those canonical filenames (CharacterClass values 8, 12, 3, and 1 respectively). This corrects the file contents and runtime references together; it does not change the other class assets.
+
 ### Corrected world backgrounds
 
 All seven source images were visually inspected. The old W1, W2 and W4 IDs were wrong and have been replaced with matching visual assets.

@@ -40,3 +40,13 @@
 - Added responsive layout rules for narrower screens.
 - **Affected file:** `index.html`, landing-screen markup at lines 6151–6154 and landing-screen CSS at lines 6155–6163 (line numbers at this commit).
 - **Verification:** Source update confirmed on `JSON-extract-LITE-test`. No browser preview, responsive-device test, link test, or image-load test has been performed.
+### 2027-01-02 | Corrected four class cutout PNG contents
+
+**Status:** Implemented on the testing branch; image rendering has not yet been browser-tested.
+
+- Swapped the existing image contents in `assets/class-cutouts/barbarian.png`, `divine_knight.png`, `maestro.png`, and `beginner.png` so each filename now contains the artwork for its named class.
+- Applied the corresponding canonical `CharacterClass_i` mapping in `index.html`: Beginner (1) → `beginner.png`, Barbarian (8) → `barbarian.png`, Maestro (3) → `maestro.png`, and Divine Knight (12) → `divine_knight.png`.
+- Updated the Player Menu class cutout mapping only; no other class mapping was changed.
+- Updated `SPRITE_REGISTRY.md` to record the corrected four-file content swap.
+- **Affected files:** the four PNGs above, `index.html`, `SPRITE_REGISTRY.md`, and this logbook.
+- **Verification:** Source payloads were confirmed as PNG base64 data before swapping. The Git tree and resulting commit will be checked after writing. No browser visual test has been performed.
