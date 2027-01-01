@@ -293,39 +293,41 @@ The 15-denomination coin sprite family is documented under the Base Drops classi
 
 ### Class cutouts
 
-These are user-added local assets in `assets/class-cutouts/`. The numeric key is the `CharacterClass_i` value used by the Player Menu. All 23 files are present and registered.
+The 19 replacement cutouts below are user-provided assets. Their class names and `CharacterClass_i` IDs were cross-checked against Morta1 / [IdleonToolbox class promotion data](https://github.com/Morta1/IdleonToolbox/blob/main/data/website-data/classPromotions.json). The image-to-class assignments were matched by inspecting the uploaded artwork and the user's supplied class order.
 
 | Character class | CharacterClass value | Local asset |
 |---|---:|---|
-| Beginner | 1 | `beginner.jpeg` |
-| Journeyman | 2 | `journeyman.jpeg` |
-| Maestro | 3 | `maestro_2.jpeg` |
-| Voidwalker | 4 | `voidwalker.jpeg` |
-| Warrior | 7 | `warrior_29.jpeg` |
-| Barbarian | 8 | `barbarian_4.jpeg` |
-| Squire | 9 | `squire.jpeg` |
-| Blood Berserker | 10 | `blood_berserker.jpeg` |
-| Divine Knight | 12 | `divine_knight.jpeg` |
+| Warrior | 7 | `warrior.png` |
+| Archer | 19 | `archer.png` |
+| Mage | 31 | `mage.png` |
+| Beginner | 1 | `beginner.png` |
+| Journeyman | 2 | `journeyman.png` |
+| Barbarian | 8 | `barbarian.png` |
+| Squire | 9 | `squire.png` |
+| Hunter | 21 | `hunter.png` |
+| Bowman | 20 | `bowman.png` |
+| Shaman | 33 | `shaman.png` |
+| Wizard | 32 | `wizard.png` |
+| Maestro | 3 | `maestro.png` |
+| Siege Breaker | 22 | `siege_breaker.png` |
+| Blood Berserker | 10 | `blood_berserker.webp` |
+| Divine Knight | 12 | `divine_knight.png` |
+| Beast Master | 25 | `beast_master.png` |
+| Bubonic Conjuror | 36 | `bubonic_conjuror.png` |
+| Elemental Sorcerer | 34 | `elemental_sorcerer.png` |
+| Voidwalker | 4 | `voidwalker.png` |
 | Death Bringer | 14 | `death-bringer.png` |
 | Royal Guardian | 16 | `royal-guardian.png` |
-| Archer | 19 | `archer_1.jpeg` |
-| Bowman | 20 | `bowman_9.jpeg` |
-| Hunter | 21 | `hunter_60.jpeg` |
-| Siege Breaker | 22 | `siege_breaker.jpeg` |
-| Beast Master | 25 | `beast_master.jpeg` |
 | Wind Walker | 29 | `wind-walker.png` |
-| Mage | 31 | `mage_64.jpeg` |
-| Wizard | 32 | `wizard_09.jpeg` |
-| Shaman | 33 | `shaman_8.jpeg` |
-| Elemental Sorcerer | 34 | `elemental_sorcerer.jpeg` |
-| Bubonic Conjuror | 36 | `bubonic_conjuror.jpeg` |
 | Arcane Cultist | 40 | `arcane-cultist.png` |
+
+The four pre-existing cutouts for Death Bringer, Royal Guardian, Wind Walker, and Arcane Cultist were retained. The 19 older placeholder cutouts were removed after the Player Menu references were updated.
 
 These local class images are user-provided assets, not assets authored by Morta1.
 
 ### Corrected world backgrounds
 
-All seven source images were visually inspected. The old W1, W2 and W4 assignments were wrong: their selected images showed snowy mountains, forest, and desert respectively. They are now replaced with the matching visual assets.
+All seven source images were visually inspected. The old W1, W2 and W4 IDs were wrong and have been replaced with matching visual assets.
 
 | World | Correct background ID | Local file | Verified visual |
 |---|---:|---|---|
@@ -341,20 +343,21 @@ All seven source images were visually inspected. The old W1, W2 and W4 assignmen
 
 ### AFK target sprite registry
 
-The Player Menu now resolves the sprite by the exact `AFKtarget_i` key, rather than using one generic image for an entire activity type.
+The Player Menu resolves sprites by the exact `AFKtarget_i` key, rather than using one generic image for an entire activity type.
 
 - **425 of 434 target metadata entries** have an exact registered image.
-- **336** use the dedicated `public/afk_targets/{display-name}.png` assets.
-- **89** use the exact `public/monsters/{AFKtarget}/static.png` assets.
-- The remaining nine are Nightmare Amarok and the eight Legendary Chest entries, for which no matching file was found in the source asset tree.
-- All metadata entries for Mining (27), Chopping (18), Fishing (5), Catching (15), Cooking, Laboratory, Divinity, and Paying Respect (3) have matching target sprites.
-- Flintil (`AFKtarget_i = "Ore2"`) now resolves to `https://idleontoolbox.com/afk_targets/Flintil.png`, not Copper.
+- **336** use dedicated `public/afk_targets/{display-name}.png` assets.
+- **89** use exact `public/monsters/{AFKtarget}/static.png` assets.
+- Nine entries have no matching source image: Nightmare Amarok and the eight Legendary Chest entries.
+- Flintil (`AFKtarget_i = "Ore2"`) resolves to its own Flintil sprite, not Copper.
 
 The exact key-to-URL mappings are stored in `window.IDLEON_PLAYER_MENU_DATA.targetSpriteFiles` in `index.html`. These extracted sprite assets and target names are credited to Morta1 / [IdleonToolbox](https://github.com/Morta1/IdleonToolbox). This does not attribute the user's experiments or our derived UI logic to Morta1.
 
 ### Verification status
 
-- Class cutout filenames and all 23 local files: confirmed.
-- World background visuals and corrected IDs: visually inspected.
-- AFK target sprite paths: confirmed against the Morta1 repository tree.
+- The 19 new cutout files and their class assignments: visually inspected and cross-checked against the class IDs and promotion data.
+- Four existing advanced-class cutouts: preserved.
+- The 19 old cutout files: removed from this testing branch.
+- World background visuals: inspected.
+- AFK target sprite paths: checked against the Morta1 repository tree.
 - Live browser rendering: not yet tested.
