@@ -924,7 +924,7 @@ button:disabled{cursor:not-allowed!important}
 </div></section>
 <section id="saveImportScreen" aria-label="Import Idleon save data">
   <div class="save-import-card">
-    <button class="save-import-back" id="backToLanding" type="button">← BACK</button>
+    <a class="save-import-back" id="backToLanding" href="#homeScreen">← BACK</a>
     <div class="save-import-kicker">IDLEON AFK PLAYGROUND · PHASE 2</div>
     <h1>Bring your Idleon data into the Playground</h1>
     <p class="save-import-intro">Start with your player save JSON. You can upload the JSON file or paste its contents below.</p>
@@ -6181,6 +6181,9 @@ setTimeout(()=>{const render=bridge?.getRender?.();if(typeof render==='function'
 
 /* === Phase 2: save-data import transition === */
 #saveImportScreen{display:none;min-height:100vh;width:100%;padding:clamp(18px,4vh,42px) 14px 56px;align-items:flex-start;justify-content:center;background:linear-gradient(180deg,rgba(5,10,19,.22),rgba(5,10,19,.88)),url('https://idleontoolbox.com/etc/bg_2.png') center top/cover fixed;}
+/* Native hash navigation keeps the transition working even if JavaScript is delayed. */
+#saveImportScreen:target{display:flex}
+body:has(#saveImportScreen:target) #homeScreen{display:none!important}
 body.show-save-import .site-nav{display:none!important}
 body.show-save-import #homeScreen{display:none!important}
 body.show-save-import #saveImportScreen{display:flex}
@@ -6222,16 +6225,9 @@ body *:not(i):not(svg):not(path):not(.icon):not([class*="icon-"]) {
   const validateButton=document.getElementById('validateSaveJson');
   const status=document.getElementById('saveJsonStatus');
   if(!openButton||!backButton||!fileInput||!textArea||!validateButton||!status)return;
-  function showImport(){
-    document.body.classList.add('show-save-import');
-    window.scrollTo({top:0,behavior:'smooth'});
-  }
-  function showLanding(){
-    document.body.classList.remove('show-save-import');
-    window.scrollTo({top:0,behavior:'smooth'});
-  }
-  openButton.addEventListener('click',function(event){event.preventDefault();showImport();});
-  backButton.addEventListener('click',showLanding);
+  // Native hash links handle the transition; JavaScript only resets scroll position.
+  openButton.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
+  backButton.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
   fileInput.addEventListener('change',async function(){
     const file=fileInput.files&&fileInput.files[0];
     if(!file)return;
