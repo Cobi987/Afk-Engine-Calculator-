@@ -6365,13 +6365,15 @@ body *:not(i):not(svg):not(path):not(.icon):not([class*="icon-"]) {
  }
  function restoreAccount(){
   try{
-   const raw=sessionStorage.getItem(accountKey);if(!raw)return;
+   let raw=null,meta={};
+   try{raw=localStorage.getItem(accountKey);meta=JSON.parse(localStorage.getItem(metaKey)||'{}')||{};}catch(storageError){}
+   if(!raw){raw=sessionStorage.getItem(accountKey);try{meta=JSON.parse(sessionStorage.getItem(metaKey)||'{}')||{};}catch(error){}}
+   if(!raw)return;
    const parsed=JSON.parse(raw);if(!parsed||typeof parsed!=='object'||Array.isArray(parsed))return;
-   let meta={};try{meta=JSON.parse(sessionStorage.getItem(metaKey)||'{}')||{};}catch(error){}
-   meta.sourceName=meta.sourceName||'Imported save';meta.topLevelKeys=Object.keys(parsed).length;
+   meta.sourceName=meta.sourceName||'Imported save';meta.topLevelKeys=Object.keys(parsed).length;meta.storage='persistent';
    window.IDLEON_ACCOUNT=parsed;window.IDLEON_ACCOUNT_RAW=raw;window.IDLEON_ACCOUNT_META=meta;
    showNotice(meta);window.dispatchEvent(new CustomEvent('idleon:account-loaded',{detail:meta}));
-  }catch(error){console.warn('Previous tab-session account could not be restored:',error);}
+  }catch(error){console.warn('Previously saved account could not be restored:',error);}
  }
  function restoreImportScreen(){
   try{if(sessionStorage.getItem(screenKey)!=='import')return;const screen=document.getElementById('saveImportScreen'),home=document.getElementById('homeScreen');if(screen){screen.hidden=false;screen.style.removeProperty('display');}if(home)home.hidden=true;document.body.classList.add('show-save-import');if(textArea)textArea.value=sessionStorage.getItem(draftKey)||'';}catch(error){console.warn('Previous page could not be restored:',error);}
@@ -6423,10 +6425,19 @@ body *:not(i):not(svg):not(path):not(.icon):not([class*="icon-"]) {
    const count=Object.keys(parsed).length;
    for(let i=0;i<steps.length;i++){loadingLine.textContent=steps[i];progress.style.width=Math.round((i+1)/steps.length*100)+'%';await wait(120);}
    const file=fileInput.files&&fileInput.files[0];
-   const meta={sourceName:file&&file.name?file.name:'Pasted JSON',topLevelKeys:count,importedAt:new Date().toISOString(),storage:'tab-session'};
+   const meta={sourceName:file&&file.name?file.name:'Pasted JSON',topLevelKeys:count,importedAt:new Date().toISOString(),storage:'persistent'};
    window.IDLEON_ACCOUNT=parsed;window.IDLEON_ACCOUNT_RAW=raw;window.IDLEON_ACCOUNT_META=meta;
-   try{sessionStorage.setItem(accountKey,raw);sessionStorage.setItem(metaKey,JSON.stringify(meta));}
-   catch(storageError){meta.storage='memory-only';window.IDLEON_ACCOUNT_META=meta;console.warn('Tab storage unavailable; account remains loaded in memory.',storageError);}
+   try{
+    localStorage.setItem(accountKey,raw);
+    localStorage.setItem(metaKey,JSON.stringify(meta));
+    sessionStorage.setItem(accountKey,raw);
+    sessionStorage.setItem(metaKey,JSON.stringify(meta));
+   }catch(storageError){
+    try{sessionStorage.setItem(accountKey,raw);sessionStorage.setItem(metaKey,JSON.stringify({...meta,storage:'tab-session'}));meta.storage='tab-session';}
+    catch(sessionError){meta.storage='memory-only';console.warn('Account storage unavailable; account remains loaded only until this page closes.',sessionError);}
+    window.IDLEON_ACCOUNT_META=meta;
+    console.warn('Persistent account storage failed; using session storage if available.',storageError);
+   }
    showNotice(meta);window.dispatchEvent(new CustomEvent('idleon:account-loaded',{detail:meta}));
    status.textContent='Account imported successfully. Opening your Laboratory homepage...';status.className='save-import-status is-good';
    await wait(100);
