@@ -1,5 +1,19 @@
 # Sprite Classification Registry
 
+## Sprite finding method
+
+Use this workflow whenever searching for a new sprite:
+
+1. Go to any source **except Idleon Wiki**.
+2. Search for the specified sprite.
+3. Preview the candidate image(s).
+4. Open the image in an external browser.
+5. Share the image and copy its link.
+6. Paste all collected links here for review.
+
+Prefer the direct image/asset link, not just the webpage containing it. Do not treat a candidate as verified until the image has been previewed and its link checked. Record the source URL and verification status in this registry.
+
+
 **Repository:** `Cobi987/Afk-Engine-Calculator-`  
 **Branch:** `JSON-extract-LITE-test`  
 **Registry baseline:** copied from `calculator-v0.0.1-revision`  
