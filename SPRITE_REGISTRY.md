@@ -293,7 +293,7 @@ The 15-denomination coin sprite family is documented under the Base Drops classi
 
 ### Class cutouts
 
-These are user-added local assets in `assets/class-cutouts/`. The numeric key is the `CharacterClass_i` value used by the Player Menu. All 23 files are present in the testing-branch asset tree.
+These are user-added local assets in `assets/class-cutouts/`. The numeric key is the `CharacterClass_i` value used by the Player Menu. All 23 files are present and registered.
 
 | Character class | CharacterClass value | Local asset |
 |---|---:|---|
@@ -323,25 +323,38 @@ These are user-added local assets in `assets/class-cutouts/`. The numeric key is
 
 These local class images are user-provided assets, not assets authored by Morta1.
 
-### World backgrounds
+### Corrected world backgrounds
 
-The testing branch contains these local copies. The source IDs and world assignments below come from the checked-in `assets/world-backgrounds/world-backgrounds.json` manifest, which identifies the Idleon Toolbox public data source. File presence and manifest mapping are confirmed; the visual contents of the uploaded copies have **not** yet been independently compared against the source images.
+All seven source images were visually inspected. The old W1, W2 and W4 assignments were wrong: their selected images showed snowy mountains, forest, and desert respectively. They are now replaced with the matching visual assets.
 
-| World | Background ID | Local file | Source |
+| World | Correct background ID | Local file | Verified visual |
 |---|---:|---|---|
-| Blunder Hills | 7 | `blunder-hills.png` | [7bg.png](https://idleontoolbox.com/data/7bg.png) |
-| Yum-Yum Desert | 10 | `yum-yum-desert.png` | [10bg.png](https://idleontoolbox.com/data/10bg.png) |
-| Frostbite Tundra | 16 | `frostbite-tundra.png` | [16bg.png](https://idleontoolbox.com/data/16bg.png) |
-| Hyperion Nebula | 9 | `hyperion-nebula.png` | [9bg.png](https://idleontoolbox.com/data/9bg.png) |
-| Smolderin' Plateau | 25 | `smolderin-plateau.png` | [25bg.png](https://idleontoolbox.com/data/25bg.png) |
-| Spirit Valley | 27 | `spirit-valley.png` | [27bg.png](https://idleontoolbox.com/data/27bg.png) |
-| Shimmering Deep | 32 | `shimmering-deep.png` | [32bg.png](https://idleontoolbox.com/data/32bg.png) |
+| Blunder Hills | 6 | `blunder-hills.png` | Green hills and mountain range |
+| Yum-Yum Desert | 9 | `yum-yum-desert.png` | Sandy desert |
+| Frostbite Tundra | 16 | `frostbite-tundra.png` | Snowy pines and frozen ground |
+| Hyperion Nebula | 8 | `hyperion-nebula.png` | Purple cosmic nebula |
+| Smolderin' Plateau | 25 | `smolderin-plateau.png` | Volcanic lava landscape |
+| Spirit Valley | 27 | `spirit-valley.png` | Lush green valley |
+| Shimmering Deep | 32 | `shimmering-deep.png` | Underwater seascape |
 
-**Source attribution:** Background IDs and source URLs are recorded from the Idleon Toolbox data manifest. Credit Morta1 / [IdleonToolbox](https://github.com/Morta1/IdleonToolbox) for the extracted data source. The uploaded local image files themselves are not attributed as Morta1-authored without confirming their provenance.
+**Source attribution:** Background IDs and images are sourced from Morta1 / [IdleonToolbox](https://github.com/Morta1/IdleonToolbox). Source URLs are recorded in `assets/world-backgrounds/world-backgrounds.json`.
 
-### Verified AFK target sprite
+### AFK target sprite registry
 
-- **Flintil** (`AFKtarget_i = "Ore2"`, target type `MINING`): [Ore2/static.png](https://idleontoolbox.com/monsters/Ore2/static.png)
-- The URL was confirmed from the Flintil Ore page's linked Flintil image on Idleon Toolbox. The Player Menu now resolves this sprite by the exact AFK target key before falling back to the generic activity icon.
-- Other mining, fishing, and chopping target-specific sprites remain unverified. The generic activity icons remain as fallbacks until each target's exact image is checked.
+The Player Menu now resolves the sprite by the exact `AFKtarget_i` key, rather than using one generic image for an entire activity type.
 
+- **425 of 434 target metadata entries** have an exact registered image.
+- **336** use the dedicated `public/afk_targets/{display-name}.png` assets.
+- **89** use the exact `public/monsters/{AFKtarget}/static.png` assets.
+- The remaining nine are Nightmare Amarok and the eight Legendary Chest entries, for which no matching file was found in the source asset tree.
+- All metadata entries for Mining (27), Chopping (18), Fishing (5), Catching (15), Cooking, Laboratory, Divinity, and Paying Respect (3) have matching target sprites.
+- Flintil (`AFKtarget_i = "Ore2"`) now resolves to `https://idleontoolbox.com/afk_targets/Flintil.png`, not Copper.
+
+The exact key-to-URL mappings are stored in `window.IDLEON_PLAYER_MENU_DATA.targetSpriteFiles` in `index.html`. These extracted sprite assets and target names are credited to Morta1 / [IdleonToolbox](https://github.com/Morta1/IdleonToolbox). This does not attribute the user's experiments or our derived UI logic to Morta1.
+
+### Verification status
+
+- Class cutout filenames and all 23 local files: confirmed.
+- World background visuals and corrected IDs: visually inspected.
+- AFK target sprite paths: confirmed against the Morta1 repository tree.
+- Live browser rendering: not yet tested.
