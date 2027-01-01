@@ -4,6 +4,7 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width,initial-scale=1" name="viewport"/>
 <title>Idleon Laboratory</title>
+<style id="startup-page-gate">html:not(.app-startup-ready) body{visibility:hidden!important}</style>
 <style>
 :root{--bg:#10141d;--panel:#191f2b;--panel2:#202838;--text:#edf2fa;--muted:#c8d4e8;--line:#344155;--accent:#8ed5ff;--good:#8ce0b1;--warn:#ffd27d;--bad:#ff9b9b}
 *{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,rgba(8,18,31,.70),rgba(8,15,27,.88)),url('https://idleon.wiki/images/2/26/Background.png') center center/cover fixed;color:var(--text);font:700 16px/1.5 system-ui,-apple-system,'Segoe UI',sans-serif}
@@ -6007,8 +6008,8 @@ const D=String.raw`<h3>Coin conversion</h3>
  // Result selection is handled by initLibrarySearch so long-press previews can suppress the follow-up click.
  // 
 window.__afkRecordsGraphBridge={getDatasets:()=>recordsDatasets,getRender:()=>renderRecordsUI,setRender:fn=>{renderRecordsUI=fn;}};
-function restoreLastPage(){const savedPage=readSavedPage();if(savedPage&&navIds[savedPage]){page(savedPage);if(savedPage==='formulae')landing();}}
-try{restoreLastPage();window.addEventListener('load',()=>{restoreLastPage();setTimeout(restoreLastPage,250);},{once:true});window.addEventListener('pageshow',()=>restoreLastPage());}catch(error){}
+function restoreLastPage(){const savedPage=readSavedPage();page(savedPage&&navIds[savedPage]?savedPage:'home');if(savedPage==='formulae')landing();}
+try{restoreLastPage();document.documentElement.classList.add('app-startup-ready');window.addEventListener('load',()=>{restoreLastPage();},{once:true});window.addEventListener('pageshow',()=>restoreLastPage());}catch(error){document.documentElement.classList.add('app-startup-ready');}
 })();
 </script>
 <script>
