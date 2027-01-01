@@ -83,7 +83,13 @@ input:focus,select:focus{box-shadow:0 0 0 3px #8ed5ff25,0 0 18px #8ed5ff12}
 .talent-icon:hover{transform:translateY(-2px);filter:drop-shadow(0 4px 8px #0008)}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
 /* AFK Engine homepage and talent carousel */
-.site-nav{position:sticky;top:0;z-index:100;background:rgba(8,11,20,.97);border-bottom:1px solid #263344;padding:10px;display:flex;gap:9px;justify-content:center}
+.site-nav{position:sticky;top:0;z-index:100;background:rgba(8,11,20,.97);border-bottom:1px solid #263344;padding:8px 12px;display:flex;align-items:center;gap:9px;justify-content:center;min-height:58px;box-sizing:border-box}
+.site-nav .nav-account{margin-left:auto;display:flex;align-items:center;gap:8px;max-width:min(28vw,230px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.site-nav .nav-account[hidden]{display:none}
+.site-nav .nav-account-status{overflow:hidden;text-overflow:ellipsis}
+.site-nav #navPlayers{display:inline-flex;align-items:center;gap:7px}
+.site-nav #navPlayers img{width:25px;height:25px;object-fit:contain;image-rendering:pixelated;vertical-align:middle}
+@media(max-width:700px){.site-nav{justify-content:flex-start;overflow-x:auto;gap:6px;padding:7px}.site-nav button{flex:0 0 auto;padding:10px 11px;font-size:12px}.site-nav .nav-account{margin-left:auto;position:sticky;right:0;max-width:112px;background:#121a27}.site-nav .nav-account-status{display:none}}
 .site-nav button{font:700 14px system-ui,-apple-system,'Segoe UI',sans-serif;color:#cbd5e4;background:#121a27;border:1px solid #344155;padding:12px 14px;border-radius:4px;cursor:pointer}
 .site-nav button.active{border-color:#58c7bd;color:#70ded0;box-shadow:0 0 14px #49c8bc33}
 #homeScreen{min-height:calc(100vh - 54px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:9vh 12px 45px;overflow:hidden;background:linear-gradient(180deg,rgba(5,10,19,.12) 0%,rgba(5,10,19,.2) 34%,rgba(5,10,19,.82) 100%),url('https://idleon.wiki/images/2/26/Background.png') center center/cover no-repeat fixed}
@@ -780,7 +786,7 @@ window.IDLEON_PLAYER_MENU_DATA = {"classNames":["0","Beginner","Journeyman","Mae
 </script>
 </head>
 <body>
-<nav class="site-nav"><button class="active" id="navHome">HOME</button><button id="navPlayers">PLAYERS</button><button id="navLibrary"><img alt="Library" class="nav-icon" decoding="async" loading="eager" onerror="this.onerror=null;this.src='https://idleontoolbox.com/data/UISkillIcon12.png';this.classList.add('sprite-fallback');" src="https://idleontoolbox.com/data/ConTower1.png"/>LIBRARY</button><button id="navRecords"><img alt="Records" class="nav-icon" onerror="this.onerror=null;this.src='https://idleontoolbox.com/data/UISkillIcon32.png';this.classList.add('sprite-fallback');" src="https://idleontoolbox.com/data/Quest115.png"/>RECORDS</button><button id="navFormulae"><img alt="Formulae" class="nav-icon" decoding="async" loading="eager" src="https://idleontoolbox.com/data/Quest14.png"/>FORMULAE</button><button id="navUpdates">UPDATE NOTES</button></nav>
+<nav class="site-nav"><button class="active" id="navHome">HOME</button><button id="navPlayers"><img src="assets/class-cutouts/beginner.png" alt="" aria-hidden="true"/>PLAYERS</button><button class="nav-account" id="navAccount" type="button" hidden><span aria-hidden="true">◉</span><span class="nav-account-status" id="navAccountStatus">Account</span></button><button id="navLibrary"><img alt="Library" class="nav-icon" decoding="async" loading="eager" onerror="this.onerror=null;this.src='https://idleontoolbox.com/data/UISkillIcon12.png';this.classList.add('sprite-fallback');" src="https://idleontoolbox.com/data/ConTower1.png"/>LIBRARY</button><button id="navRecords"><img alt="Records" class="nav-icon" onerror="this.onerror=null;this.src='https://idleontoolbox.com/data/UISkillIcon32.png';this.classList.add('sprite-fallback');" src="https://idleontoolbox.com/data/Quest115.png"/>RECORDS</button><button id="navFormulae"><img alt="Formulae" class="nav-icon" decoding="async" loading="eager" src="https://idleontoolbox.com/data/Quest14.png"/>FORMULAE</button><button id="navUpdates">UPDATE NOTES</button></nav>
 <section id="homeScreen">
 <section class="landing-hero" aria-label="Idleon Laboratory introduction">
 <div class="landing-copy"><div class="landing-kicker">Idleon Laboratory</div><h1 class="landing-title">Begin your AFK tracking journey today!</h1><p class="landing-subtitle">Predict, Sample, Improve!</p><a class="landing-cta" id="openSaveImport" href="#saveImportScreen" aria-controls="saveImportScreen">LET'S GO!</a><div class="account-loaded-notice" id="accountLoadedNotice" hidden><span class="account-loaded-badge">ACCOUNT LOADED</span><span><strong id="accountLoadedName">Imported save</strong><span class="account-loaded-separator"> · </span><span id="accountLoadedKeys">0</span> top-level fields ready</span></div></div>
@@ -5854,7 +5860,7 @@ initPowerStrikeCalculator();
  function readSavedPage(){try{return sessionStorage.getItem(savedPageKey)||localStorage.getItem(savedPageKey)||"home";}catch(error){return "home";}}
  function writeSavedPage(value){try{sessionStorage.setItem(savedPageKey,value);localStorage.setItem(savedPageKey,value);}catch(error){try{sessionStorage.setItem(savedPageKey,value);}catch(innerError){}}}
  function currentPage(){return document.body.classList.contains('in-players')?'players':document.body.classList.contains('in-records')?'records':document.body.classList.contains('in-updates')?'updates':document.body.classList.contains('in-formulae')?'formulae':document.body.classList.contains('in-library')?'library':'home';}
- function page(p){const previous=currentPage();pageScrollPositions[previous]={x:window.scrollX||0,y:window.scrollY||0};writeSavedPage(p)document.body.classList.remove('in-library','in-records','in-updates','in-formulae','in-talent','in-players');if(p==='library')document.body.classList.add('in-library');if(p==='records')document.body.classList.add('in-records');if(p==='updates')document.body.classList.add('in-updates');if(p==='formulae')document.body.classList.add('in-formulae');if(p==='players')document.body.classList.add('in-players');const home=$('homeScreen'),library=$('libraryView'),players=$('playerMenuView');if(home)home.hidden=p!=='home';if(library)library.hidden=p!=='library';if(players)players.hidden=p!=='players';document.querySelectorAll('.site-nav button').forEach(b=>b.classList.toggle('active',b.id===navIds[p]));if(p==='records'&&typeof renderRecordsUI==='function')renderRecordsUI();if(p==='players'&&typeof window.IDLEON_RENDER_PLAYER_MENU==='function')window.IDLEON_RENDER_PLAYER_MENU();const saved=pageScrollPositions[p]||{x:0,y:0};requestAnimationFrame(()=>window.scrollTo(saved.x,saved.y));}
+ function page(p){const previous=currentPage();pageScrollPositions[previous]={x:window.scrollX||0,y:window.scrollY||0};writeSavedPage(p);document.body.classList.remove('in-library','in-records','in-updates','in-formulae','in-talent','in-players');if(p==='library')document.body.classList.add('in-library');if(p==='records')document.body.classList.add('in-records');if(p==='updates')document.body.classList.add('in-updates');if(p==='formulae')document.body.classList.add('in-formulae');if(p==='players')document.body.classList.add('in-players');const home=$('homeScreen'),library=$('libraryView'),players=$('playerMenuView');if(home)home.hidden=p!=='home';if(library)library.hidden=p!=='library';if(players)players.hidden=p!=='players';document.querySelectorAll('.site-nav button').forEach(b=>b.classList.toggle('active',b.id===navIds[p]));if(p==='records'&&typeof renderRecordsUI==='function')renderRecordsUI();if(p==='players'&&typeof window.IDLEON_RENDER_PLAYER_MENU==='function')window.IDLEON_RENDER_PLAYER_MENU();const saved=pageScrollPositions[p]||{x:0,y:0};requestAnimationFrame(()=>window.scrollTo(saved.x,saved.y));}
  $('navHome').onclick=()=>page('home');$('navPlayers').onclick=()=>page('players');$('navLibrary').onclick=()=>page('library');$('navRecords').onclick=()=>page('records');$('navUpdates').onclick=()=>page('updates');$('navFormulae').onclick=()=>{page('formulae');landing();};
  const A=String.raw`<h3>Before we start: a few simple words</h3>
 <p><b>A variable</b> is a letter or symbol that stands for a value. The value can change. Think of it as a labelled box that holds a number.</p>
@@ -6348,6 +6354,9 @@ body *:not(i):not(svg):not(path):not(.icon):not([class*="icon-"]) {
   if(name)name.textContent=meta.sourceName||'Imported save';
   if(keys)keys.textContent=String(meta.topLevelKeys||0);
   if(notice)notice.hidden=false;
+  const navAccount=document.getElementById('navAccount'),navAccountStatus=document.getElementById('navAccountStatus');
+  if(navAccount){navAccount.hidden=false;navAccount.title=meta.sourceName||'Imported account';}
+  if(navAccountStatus)navAccountStatus.textContent=meta.sourceName||'Imported account';
   openButton.textContent='LOAD ACCOUNT';
   openButton.href='#playerMenuView';
   openButton.setAttribute('aria-controls','playerMenuView');
@@ -6430,16 +6439,18 @@ body *:not(i):not(svg):not(path):not(.icon):not([class*="icon-"]) {
    if(homeScreen){homeScreen.hidden=false;homeScreen.style.removeProperty('display');}
    ['libraryView','recordsView','updatesView','formulaeView','playerMenuView'].forEach(id=>{const view=document.getElementById(id);if(view)view.hidden=true;});
    const homeNav=document.getElementById('navHome');
-   if(homeNav)homeNav.click();
-   document.body.classList.remove('show-save-import','in-library','in-records','in-updates','in-formulae','in-talent','in-players');
-   if(homeScreen){homeScreen.hidden=false;homeScreen.style.setProperty('display','flex','important');}
-   document.querySelectorAll('.site-nav button').forEach(button=>button.classList.toggle('active',button.id==='navHome'));
+   const playersNav=document.getElementById('navPlayers');
+   if(playersNav)playersNav.click();
+   document.body.classList.remove('show-save-import','in-library','in-records','in-updates','in-formulae','in-talent');
+   if(homeScreen){homeScreen.hidden=true;homeScreen.style.removeProperty('display');}
+   document.querySelectorAll('.site-nav button').forEach(button=>button.classList.toggle('active',button.id==='navPlayers'));
    window.scrollTo({top:0,left:0,behavior:'instant'});
   }catch(error){
    overlay.hidden=true;document.body.classList.remove('account-importing');
    status.textContent='Import failed: '+error.message;status.className='save-import-status is-bad';
   }finally{importButton.disabled=false;}
  }
+ const navAccount=document.getElementById('navAccount');if(navAccount)navAccount.addEventListener('click',()=>{const notice=document.getElementById('accountLoadedNotice');if(notice)notice.hidden=false;});
  importButton.addEventListener('click',importAccount);restoreAccount();restoreImportScreen();
 })();
 </script>
