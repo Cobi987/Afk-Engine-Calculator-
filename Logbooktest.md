@@ -58,3 +58,15 @@
 - **Correction:** Restored each file to the class artwork it actually contains. The previous contents were shifted: `maestro.png` contained Beginner, `divine_knight.png` contained Maestro, `beginner.png` contained Barbarian, and `barbarian.png` contained Divine Knight. Reassigned those existing source images to the matching filenames without altering the image artwork.
 - **Mapping after correction:** Beginner → `beginner.png`; Maestro → `maestro.png`; Barbarian → `barbarian.png`; Divine Knight → `divine_knight.png`.
 - **Verification:** File blob identities were checked against the four original image blobs and the class ID mapping in `index.html` (IDs 1, 3, 8, and 12 respectively). Browser visual verification remains pending.
+
+
+### 2027-01-02 | Restore revision navigation alongside the JSON Player Menu
+
+**Status:** Existing revision sections and JSON account flow retained; Player Menu navigation label updated. Browser verification pending.
+
+- Compared `index.html` on `calculator-v0.0.1-revision` with the testing branch. The testing file already contains the revision's HOME, LIBRARY, RECORDS, FORMULAE, and UPDATE NOTES navigation and calculator content, alongside the JSON account importer and character-card Player Menu. No wholesale file replacement or branch merge was needed.
+- Kept the testing-only JSON importer, account state, Player Menu view, and character cards intact.
+- Renamed the existing `PLAYERS` navigation button to **PLAYER MENU**, preserving the `navPlayers` ID used by the account-loading flow and retaining `assets/class-cutouts/beginner.png` as its icon. Added an accessible button label.
+- The existing LOAD ACCOUNT behavior remains: with an imported account loaded, it opens the Player Menu view. The Player Menu tab also remains directly accessible in the navigation.
+- **Affected file:** `index.html` (navigation markup); `Logbooktest.md`.
+- **Verification:** Compared both branch versions and confirmed the revision sections already exist in the testing file. Confirmed the existing account-loading handler targets `navPlayers`. Source update committed. No browser interaction, mobile layout, or sprite rendering test has been performed. Revision branch, main branch, and live deployment were not modified.
