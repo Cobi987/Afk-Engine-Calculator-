@@ -890,6 +890,22 @@ body.in-players .site-nav{display:none!important}
 @media(max-width:520px){.player-menu-toolbar{gap:7px;margin-bottom:12px;padding:5px 0}.player-menu-return{font-size:10px;padding:8px 10px;min-height:40px}.player-menu-settings>summary{min-height:40px;width:42px}}
 </style>
 
+
+<style id="semi-automatic-confirmation-style">
+#semiAutoConfirmOverlay{position:fixed;inset:0;z-index:20000;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(2,7,14,.82);backdrop-filter:blur(5px)}
+#semiAutoConfirmOverlay.open{display:flex}
+#semiAutoConfirmOverlay .sac-card{width:min(480px,100%);padding:22px;background:linear-gradient(145deg,#1c2b3d,#101925);border:2px solid #79bddd;box-shadow:0 12px 45px #000b,5px 5px 0 #07101a;color:#edf5ff}
+#semiAutoConfirmOverlay h2{margin:0 0 8px;font-size:20px;color:#bce8ff}
+#semiAutoConfirmOverlay p{margin:8px 0 14px;color:#c8d7e6;font-size:14px;line-height:1.55}
+#semiAutoConfirmOverlay .sac-count{font-size:30px;font-weight:900;text-align:center;color:#ffe0a0;font-variant-numeric:tabular-nums;margin:14px 0}
+#semiAutoConfirmOverlay .sac-actions{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+#semiAutoConfirmOverlay button{min-height:42px;padding:9px 15px;border:1px solid #68849a;background:#26384b;color:#eef7ff;font:800 13px system-ui;cursor:pointer}
+#semiAutoConfirmOverlay button:disabled{opacity:.45;cursor:not-allowed}
+#semiAutoConfirmOverlay button.sac-confirm{background:#8ed5ff;color:#102033;border-color:#bdeaff}
+#semiAutoConfirmOverlay button:focus-visible{outline:3px solid #ffe0a0;outline-offset:3px}
+@media(max-width:520px){#semiAutoConfirmOverlay .sac-card{padding:18px}#semiAutoConfirmOverlay .sac-actions{display:grid;grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){#semiAutoConfirmOverlay{backdrop-filter:none}}
+</style>
 </head>
 <body>
 <nav class="site-nav" aria-label="Main navigation"><button type="button" class="active" id="navHome">HOME</button><button type="button" id="navLibrary"><img alt="Library" class="nav-icon" decoding="async" loading="eager" onerror="this.onerror=null;this.src='https://idleontoolbox.com/data/UISkillIcon12.png';this.classList.add('sprite-fallback');" src="https://idleontoolbox.com/data/ConTower1.png"/>LIBRARY</button><button type="button" id="navRecords"><img alt="Records" class="nav-icon" onerror="this.onerror=null;this.src='https://idleontoolbox.com/data/UISkillIcon32.png';this.classList.add('sprite-fallback');" src="https://idleontoolbox.com/data/Quest115.png"/>RECORDS</button><button type="button" id="navFormulae"><img alt="Formulae" class="nav-icon" decoding="async" loading="eager" src="https://idleontoolbox.com/data/Quest14.png"/>FORMULAE</button><button type="button" id="navUpdates">UPDATE NOTES</button><button type="button" id="navPlayers" aria-label="Open Player Menu"><img src="assets/class-cutouts/beginner.png" alt="" aria-hidden="true"/>PLAYER MENU</button></nav>
@@ -1218,6 +1234,7 @@ body.in-players .site-nav{display:none!important}
    <div class="player-menu-settings-panel" role="menu" aria-label="Player Menu settings">
     <button type="button" id="playerMenuReimport" role="menuitem">Re-import static JSON file</button>
     <button type="button" id="playerMenuCopyJson" role="menuitem">Copy JSON data</button>
+    <button type="button" id="semiAutoConfirmationToggle" role="menuitem">Disable semi automatic confirmation</button>
     <button type="button" id="playerMenuDownloadJson" role="menuitem">Download JSON file</button>
     <div class="player-menu-setting-planned" aria-disabled="true"><span>Re-upload live account</span><small>COMING SOON</small></div>
    </div>
@@ -6905,6 +6922,53 @@ body *:not(i):not(svg):not(path):not(.icon):not([class*="icon-"]) {
  window.addEventListener("idleon:account-loaded",event=>render(window.IDLEON_ACCOUNT||event.detail?.account));
  if(window.IDLEON_ACCOUNT)render(window.IDLEON_ACCOUNT);
  window.IDLEON_RENDER_PLAYER_MENU=()=>render(window.IDLEON_ACCOUNT);
+})();
+</script>
+
+<script id="semi-automatic-confirmation-system">
+(function(){
+ const KEY='idleonLaboratorySemiAutomaticConfirmation_v1';
+ let enabled=true;
+ try{enabled=localStorage.getItem(KEY)!=='disabled';}catch(error){}
+ const overlay=document.createElement('div');
+ overlay.id='semiAutoConfirmOverlay';
+ overlay.setAttribute('role','dialog');overlay.setAttribute('aria-modal','true');overlay.setAttribute('aria-labelledby','sacTitle');
+ overlay.innerHTML='<div class="sac-card"><h2 id="sacTitle">Confirm important action</h2><p id="sacMessage"></p><div class="sac-count" id="sacCountdown" aria-live="polite">2.5</div><div class="sac-actions"><button type="button" id="sacCancel">Cancel</button><button type="button" class="sac-confirm" id="sacConfirm" disabled>Confirm</button></div></div>';
+ document.body.appendChild(overlay);
+ const title=overlay.querySelector('#sacTitle'),message=overlay.querySelector('#sacMessage'),count=overlay.querySelector('#sacCountdown'),confirmButton=overlay.querySelector('#sacConfirm'),cancelButton=overlay.querySelector('#sacCancel'),toggle=document.getElementById('semiAutoConfirmationToggle');
+ let pending=null,started=0,frame=0;
+ const protectedSelectors=[
+  '#importButton','#playerMenuReimport','#recImportBackup','#recSetBaseline','#recDeleteSelected','#recClearAll',
+  '[data-ds-action="delete"]','.rec-del-one','[data-clear-recent-searches]','[data-action="resetPrefs"]'
+ ];
+ function refreshToggle(){if(toggle)toggle.textContent=enabled?'Disable semi automatic confirmation':'Enable semi automatic confirmation';}
+ function close(){if(frame)cancelAnimationFrame(frame);frame=0;pending=null;overlay.classList.remove('open');confirmButton.disabled=true;}
+ function tick(){if(!pending)return;const remaining=Math.max(0,2500-(performance.now()-started));count.textContent=(remaining/1000).toFixed(1)+'s';if(remaining<=0){confirmButton.disabled=false;count.textContent='Ready';return;}frame=requestAnimationFrame(tick);}
+ function run(action){close();if(!action)return;const target=action.target; if(target&&target.isConnected){target.click();}}
+ function ask(actionTitle,actionMessage,action){pending=action;title.textContent=actionTitle;message.textContent=actionMessage;confirmButton.disabled=true;count.textContent='2.5s';overlay.classList.add('open');started=performance.now();tick();cancelButton.focus();}
+ cancelButton.addEventListener('click',close);
+ confirmButton.addEventListener('click',()=>{if(confirmButton.disabled||!pending)return;const action=pending;close();if(action.kind==='disable'){if(window.confirm('Are you sure? Important actions will no longer require the 2.5-second countdown.')){enabled=false;try{localStorage.setItem(KEY,'disabled');}catch(error){}refreshToggle();}return;}if(action.target&&action.target.isConnected){action.target.dataset.sacApproved='true';action.target.click();delete action.target.dataset.sacApproved;}});
+ overlay.addEventListener('click',e=>{if(e.target===overlay)close();});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&overlay.classList.contains('open'))close();});
+ document.addEventListener('click',e=>{
+  const target=e.target.closest('button,[role="menuitem"]');if(!target)return;
+  if(target===toggle){e.preventDefault();e.stopImmediatePropagation();if(enabled){ask('Disable semi automatic confirmation?','Important actions will no longer require the 2.5-second countdown. You will still receive existing destructive-action confirmations.',{kind:'disable'});}else{enabled=true;try{localStorage.removeItem(KEY);}catch(error){}refreshToggle();}return;}
+  if(target.dataset.sacApproved==='true')return;
+  if(!protectedSelectors.some(selector=>target.matches(selector)))return;
+  if(!enabled)return;
+  e.preventDefault();e.stopImmediatePropagation();
+  const descriptions={
+   importButton:['Import account data','This will load the supplied JSON and replace the currently active account data.'],
+   playerMenuReimport:['Re-import static JSON','This opens the import screen so you can choose and load another account JSON file.'],
+   recImportBackup:['Import Records backup','This lets you choose a backup that can replace all current Records datasets.'],
+   recSetBaseline:['Change Records baseline','This will change which saved snapshot is used as the comparison baseline.'],
+   recDeleteSelected:['Delete selected snapshots','The selected snapshots will be permanently removed from this Records dataset.'],
+   recClearAll:['Clear current dataset','All snapshots in the selected Records dataset will be removed.'],
+  };
+  const info=descriptions[target.id]|| (target.matches('[data-ds-action="delete"]')?['Delete Records dataset','This dataset and all snapshots stored inside it will be deleted.']:target.matches('.rec-del-one')?['Delete snapshot','This saved snapshot will be removed from Records.']:target.matches('[data-clear-recent-searches]')?['Clear recent search history','Your saved recent Library search terms will be cleared.']:['Reset graph preferences','Your graph display preferences will return to their defaults.']);
+  ask(info[0],info[1],{kind:'action',target});
+ },true);
+ refreshToggle();
 })();
 </script>
 </body></html>
