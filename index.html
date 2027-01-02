@@ -6381,9 +6381,15 @@ body *:not(i):not(svg):not(path):not(.icon):not([class*="icon-"]) {
  openButton.addEventListener('click',function(event){
   event.preventDefault();
   if(window.IDLEON_ACCOUNT&&typeof window.IDLEON_ACCOUNT==='object'){
-   const navPlayers=document.getElementById('navPlayers');
-   if(navPlayers)navPlayers.click();
-   else{const home=document.getElementById('homeScreen'),players=document.getElementById('playerMenuView');if(home)home.hidden=true;if(players)players.hidden=false;document.body.classList.add('in-players');}
+   const navHome=document.getElementById('navHome');
+   if(navHome)navHome.click();
+   else{
+    const home=document.getElementById('homeScreen');
+    const players=document.getElementById('playerMenuView');
+    if(players)players.hidden=true;
+    if(home)home.hidden=false;
+    document.body.classList.remove('in-players');
+   }
    window.scrollTo({top:0,left:0,behavior:'instant'});
    return;
   }
@@ -6451,11 +6457,11 @@ body *:not(i):not(svg):not(path):not(.icon):not([class*="icon-"]) {
    if(homeScreen){homeScreen.hidden=false;homeScreen.style.removeProperty('display');}
    ['libraryView','recordsView','updatesView','formulaeView','playerMenuView'].forEach(id=>{const view=document.getElementById(id);if(view)view.hidden=true;});
    const homeNav=document.getElementById('navHome');
-   const playersNav=document.getElementById('navPlayers');
-   if(playersNav)playersNav.click();
-   document.body.classList.remove('show-save-import','in-library','in-records','in-updates','in-formulae','in-talent');
-   if(homeScreen){homeScreen.hidden=true;homeScreen.style.removeProperty('display');}
-   document.querySelectorAll('.site-nav button').forEach(button=>button.classList.toggle('active',button.id==='navPlayers'));
+   document.body.classList.remove('show-save-import','in-players','in-library','in-records','in-updates','in-formulae','in-talent');
+   ['libraryView','recordsView','updatesView','formulaeView','playerMenuView'].forEach(id=>{const view=document.getElementById(id);if(view)view.hidden=true;});
+   if(homeScreen){homeScreen.hidden=false;homeScreen.style.removeProperty('display');}
+   if(homeNav)homeNav.click();
+   else document.querySelectorAll('.site-nav button').forEach(button=>button.classList.toggle('active',button.id==='navHome'));
    window.scrollTo({top:0,left:0,behavior:'instant'});
   }catch(error){
    overlay.hidden=true;document.body.classList.remove('account-importing');
