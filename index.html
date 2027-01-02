@@ -6562,7 +6562,7 @@ body *:not(i):not(svg):not(path):not(.icon):not([class*="icon-"]) {
    if(!raw)return;
    const parsed=JSON.parse(raw);if(!parsed||typeof parsed!=='object'||Array.isArray(parsed))return;
    meta.sourceName=meta.sourceName||'Imported save';meta.topLevelKeys=Object.keys(parsed).length;meta.storage='persistent';
-   window.IDLEON_ACCOUNT=parsed;window.IDLEON_ACCOUNT_RAW=raw;window.IDLEON_ACCOUNT_META=meta;
+   window.IDLEON_ACCOUNT=normalizeIdleonAccount(parsed);window.IDLEON_ACCOUNT_RAW=raw;window.IDLEON_ACCOUNT_META=meta;
    showNotice(meta);window.dispatchEvent(new CustomEvent('idleon:account-loaded',{detail:meta}));
   }catch(error){console.warn('Previously saved account could not be restored:',error);}
  }
@@ -6630,6 +6630,14 @@ body *:not(i):not(svg):not(path):not(.icon):not([class*="icon-"]) {
   try{textArea.value=await file.text();try{sessionStorage.setItem(draftKey,textArea.value);}catch(storageError){}status.textContent='Loaded "'+file.name+'". Select IMPORT ACCOUNT when ready.';status.className='save-import-status';}
   catch(error){status.textContent='The selected file could not be read. Try pasting its contents instead.';status.className='save-import-status is-bad';}
  });
+ function normalizeIdleonAccount(parsed){
+  if(parsed&&parsed.data&&typeof parsed.data==='object'&&!Array.isArray(parsed.data)){
+   const data={...parsed.data};
+   if(Array.isArray(parsed.charNames))data.charNames=parsed.charNames;
+   return data;
+  }
+  return parsed;
+ }
  function wait(ms){return new Promise(resolve=>setTimeout(resolve,ms));}
  async function importAccount(){
   const raw=textArea.value.trim();
@@ -6644,7 +6652,7 @@ body *:not(i):not(svg):not(path):not(.icon):not([class*="icon-"]) {
    for(let i=0;i<steps.length;i++){loadingLine.textContent=steps[i];progress.style.width=Math.round((i+1)/steps.length*100)+'%';await wait(120);}
    const file=fileInput.files&&fileInput.files[0];
    const meta={sourceName:file&&file.name?file.name:'Pasted JSON',topLevelKeys:count,importedAt:new Date().toISOString(),storage:'persistent'};
-   window.IDLEON_ACCOUNT=parsed;window.IDLEON_ACCOUNT_RAW=raw;window.IDLEON_ACCOUNT_META=meta;
+   window.IDLEON_ACCOUNT=normalizeIdleonAccount(parsed);window.IDLEON_ACCOUNT_RAW=raw;window.IDLEON_ACCOUNT_META=meta;
    try{
     localStorage.setItem(accountKey,raw);
     localStorage.setItem(metaKey,JSON.stringify(meta));
@@ -6759,9 +6767,6 @@ body *:not(i):not(svg):not(path):not(.icon):not([class*="icon-"]) {
  const activityImages={};
  const activityLabels={FIGHTING:"Attacking",FISHING:"Fishing",MINING:"Mining",CHOPPIN:"Chopping",COOKING:"Cooking",Paying_Respect:"Paying respects"};
  const emptyTargets=new Set(["","0","none","nothing","null","undefined","idle","zzz"]);
- const characterNamesKey="idleonLaboratoryCharacterNames_v1";
- function readCharacterNames(){try{const value=JSON.parse(localStorage.getItem(characterNamesKey)||"{}");return value&&typeof value==="object"&&!Array.isArray(value)?value:{};}catch(error){return {};}}
- function saveCharacterName(index,value){const names=readCharacterNames();if(value.trim())names[String(index)]=value.trim();else delete names[String(index)];try{localStorage.setItem(characterNamesKey,JSON.stringify(names));}catch(error){console.warn("Character name could not be saved in this browser.",error);}}
  const $=id=>document.getElementById(id);
  function worldFromMap(mapIndex){
   if(!Number.isFinite(mapIndex))return null;
@@ -6774,8 +6779,9 @@ body *:not(i):not(svg):not(path):not(.icon):not([class*="icon-"]) {
   const grid=$("playerCharacterGrid"),empty=$("playerMenuEmpty"),summary=$("playerMenuSummary"),nameHeading=$("playerNameHeading");
   if(!grid||!account)return;
   if(backgroundObserver){backgroundObserver.disconnect();backgroundObserver=null;}
-  const indices=Object.keys(account).map(k=>/^CharacterClass_(\d+)$/.exec(k)).filter(Boolean).map(m=>Number(m[1])).sort((a,b)=>a-b);
-  const savedNames=readCharacterNames();
+  const names=Array.isArray(account.charNames)?account.charNames:[];
+  const classIndices=Object.keys(account).map(k=>/^CharacterClass_(\d+)$/.exec(k)).filter(Boolean).map(m=>Number(m[1]));
+  const indices=(names.length?names.map((_,i)=>i):classIndices).sort((a,b)=>a-b);
   const players=indices.map(i=>{
    const classIndex=Number(account["CharacterClass_"+i]);
    if(!Number.isInteger(classIndex)||classIndex<=0)return null;
@@ -6797,7 +6803,8 @@ body *:not(i):not(svg):not(path):not(.icon):not([class*="icon-"]) {
     if(registeredSprite)spriteUrl=registeredSprite;
     else if(type&&activityImages[type])spriteUrl=activityImages[type];
    }
-   return {index:i,classIndex,className:className.replace(/_/g," "),cutout,target,targetName,activityLabel,spriteUrl,targetIsIdle,world,mapIndex};
+   const characterName=String(names[i]??("Character "+(i+1)));
+   return {index:i,characterName,classIndex,className:className.replace(/_/g," "),cutout,target,targetName,activityLabel,spriteUrl,targetIsIdle,world,mapIndex};
   }).filter(Boolean);
   summary.textContent=players.length+" character"+(players.length===1?"":"s")+" loaded";
   empty.hidden=players.length>0;
@@ -6808,9 +6815,8 @@ body *:not(i):not(svg):not(path):not(.icon):not([class*="icon-"]) {
    const background=worldBackgrounds[p.world]||"assets/world-backgrounds/blunder-hills.png";
    const cutout=p.cutout?'<img class="player-character-cutout" src="assets/class-cutouts/'+p.cutout+'" alt="'+escapeHtml(p.className)+' cutout" loading="lazy">':'<div class="player-character-cutout-placeholder">Class artwork unavailable</div>';
    const activitySprite=p.targetIsIdle?'<span class="player-activity-symbol">Zz</span>':p.spriteUrl?'<img src="'+p.spriteUrl+'" alt="" loading="lazy" onerror="this.outerHTML=\'⚔\'">':'<span class="player-activity-symbol">'+(p.activityLabel.startsWith("Attacking")?"⚔":p.activityLabel.startsWith("Mining")?"⛏":p.activityLabel.startsWith("Fishing")?"🎣":p.activityLabel.startsWith("Chopping")?"🪓":"✦")+'</span>';
-   return '<article class="player-character-card" data-background="'+background+'"><div class="player-character-copy"><div class="player-character-number">CHARACTER '+(p.index+1)+'</div><label class="player-name-editor">Display name<input type="text" maxlength="40" autocomplete="off" data-character-name="'+p.index+'" aria-label="Optional display name for character '+(p.index+1)+'" placeholder="Enter a name" value="'+escapeHtml(savedNames[String(p.index)]||"")+'"></label><h2>'+worldLabel+'</h2><div class="player-character-class">'+escapeHtml(p.className)+'</div><div class="player-character-location">'+(Number.isFinite(p.mapIndex)?"Map "+p.mapIndex:"Map unknown")+'</div><div class="player-activity '+(p.targetIsIdle?"is-idle":"")+'">'+activitySprite+'<span>'+escapeHtml(p.activityLabel)+'</span></div></div>'+cutout+'</article>';
+   return '<article class="player-character-card" data-background="'+background+'"><div class="player-character-copy"><div class="player-character-number">CHARACTER '+(p.index+1)+' · '+escapeHtml(p.characterName)+'</div><h2>'+worldLabel+'</h2><div class="player-character-class">'+escapeHtml(p.className)+'</div><div class="player-character-location">'+(Number.isFinite(p.mapIndex)?"Map "+p.mapIndex:"Map unknown")+'</div><div class="player-activity '+(p.targetIsIdle?"is-idle":"")+'">'+activitySprite+'<span>'+escapeHtml(p.activityLabel)+'</span></div></div>'+cutout+'</article>';
   }).join("");
-  if(!grid.dataset.nameSavingBound){grid.addEventListener("input",event=>{const field=event.target.closest("[data-character-name]");if(field)saveCharacterName(field.dataset.characterName,field.value);});grid.dataset.nameSavingBound="true";}
   const cards=grid.querySelectorAll(".player-character-card");
   const applyBackground=card=>{
    if(card.dataset.backgroundApplied)return;
