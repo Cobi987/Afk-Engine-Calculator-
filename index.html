@@ -85,12 +85,12 @@ input:focus,select:focus{box-shadow:0 0 0 3px #8ed5ff25,0 0 18px #8ed5ff12}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
 /* AFK Engine homepage and talent carousel */
 .site-nav{position:sticky;top:0;z-index:100;background:rgba(8,11,20,.97);border-bottom:1px solid #263344;padding:8px 12px;display:flex;align-items:center;gap:9px;justify-content:center;min-height:58px;box-sizing:border-box}
-.site-nav .nav-account{margin-left:auto;display:flex;align-items:center;gap:8px;max-width:min(28vw,230px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.site-nav .nav-account[hidden]{display:none}
-.site-nav .nav-account-status{overflow:hidden;text-overflow:ellipsis}
+
+
+
 .site-nav #navPlayers{display:inline-flex;align-items:center;gap:7px}
 .site-nav #navPlayers img{width:25px;height:25px;object-fit:contain;image-rendering:pixelated;vertical-align:middle}
-@media(max-width:700px){.site-nav{justify-content:flex-start;overflow-x:auto;gap:6px;padding:7px}.site-nav button{flex:0 0 auto;padding:10px 11px;font-size:12px}.site-nav .nav-account{margin-left:auto;position:sticky;right:0;max-width:112px;background:#121a27}.site-nav .nav-account-status{display:none}}
+@media(max-width:700px){.site-nav{justify-content:flex-start;overflow-x:auto;gap:6px;padding:7px}.site-nav button{flex:0 0 auto;padding:10px 11px;font-size:12px}}
 .site-nav button{font:700 14px system-ui,-apple-system,'Segoe UI',sans-serif;color:#cbd5e4;background:#121a27;border:1px solid #344155;padding:12px 14px;border-radius:4px;cursor:pointer}
 .site-nav button.active{border-color:#58c7bd;color:#70ded0;box-shadow:0 0 14px #49c8bc33}
 #homeScreen{min-height:calc(100vh - 54px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:9vh 12px 45px;overflow:hidden;background:linear-gradient(180deg,rgba(5,10,19,.12) 0%,rgba(5,10,19,.2) 34%,rgba(5,10,19,.82) 100%),url('https://idleon.wiki/images/2/26/Background.png') center center/cover no-repeat fixed}
@@ -794,8 +794,8 @@ window.IDLEON_PLAYER_MENU_DATA = {"classNames":["0","Beginner","Journeyman","Mae
  .site-nav{position:sticky;top:0;min-height:42px;height:auto;justify-content:flex-start;gap:5px;padding:4px 7px;overflow-x:auto;overflow-y:hidden;flex-wrap:nowrap;scrollbar-width:thin}
  .site-nav button{flex:0 0 auto;white-space:nowrap;padding:7px 10px;font-size:11px}
  .site-nav #navPlayers img{width:21px;height:21px}
- .site-nav .nav-account{position:sticky;right:0;margin-left:auto;flex:0 0 auto;max-width:120px;padding:7px 9px;background:#121a27}
- .site-nav .nav-account-status{display:block;max-width:75px;overflow:hidden;text-overflow:ellipsis}
+ 
+ 
  .wrap{max-width:1240px;padding:12px 16px 28px}
  .hero{padding:14px 18px}
  .hero h1{font-size:clamp(22px,3vw,32px)}
@@ -876,9 +876,27 @@ window.IDLEON_PLAYER_MENU_DATA = {"classNames":["0","Beginner","Journeyman","Mae
 }
 </style>
 
+<style id="player-menu-toolbar-styles">
+/* Player Menu has its own compact toolbar instead of the main navigation. */
+body.in-players .site-nav{display:none!important}
+.player-menu-toolbar{position:sticky;top:0;z-index:120;display:flex;justify-content:flex-end;align-items:center;gap:10px;width:100%;max-width:1240px;margin:0 auto 18px;padding:8px 0;background:linear-gradient(180deg,rgba(7,15,26,.96),rgba(7,15,26,.72));}
+.player-menu-return,.player-menu-settings>summary{min-height:42px;display:flex;align-items:center;justify-content:center;border:1px solid #6c91aa;background:#142b40;color:#e8f5ff;padding:9px 14px;font:800 12px/1.2 system-ui,-apple-system,'Segoe UI',sans-serif;letter-spacing:.04em;cursor:pointer;list-style:none;box-shadow:3px 3px 0 #050b12}
+.player-menu-return:hover,.player-menu-settings>summary:hover{background:#1d405a;border-color:#9edcff}
+.player-menu-settings{position:relative}
+.player-menu-settings>summary{width:44px;padding:8px;font-size:22px;letter-spacing:0}
+.player-menu-settings>summary::-webkit-details-marker{display:none}
+.player-menu-settings-panel{position:absolute;right:0;top:calc(100% + 9px);z-index:150;width:min(280px,calc(100vw - 28px));padding:8px;background:#101e2d;border:1px solid #6387a1;box-shadow:0 10px 28px #000b}
+.player-menu-settings-panel button,.player-menu-setting-planned{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:12px 10px;border:0;background:transparent;color:#e8f3fc;text-align:left;font:700 13px/1.35 system-ui,-apple-system,'Segoe UI',sans-serif}
+.player-menu-settings-panel button{cursor:pointer}
+.player-menu-settings-panel button:hover{background:#20384e;color:#a9e2ff}
+.player-menu-setting-planned{color:#8193a5;cursor:not-allowed}
+.player-menu-setting-planned small{flex:0 0 auto;color:#d2b77d;font-size:9px;letter-spacing:.08em}
+@media(max-width:520px){.player-menu-toolbar{gap:7px;margin-bottom:12px;padding:5px 0}.player-menu-return{font-size:10px;padding:8px 10px;min-height:40px}.player-menu-settings>summary{min-height:40px;width:42px}}
+</style>
+
 </head>
 <body>
-<nav class="site-nav" aria-label="Main navigation"><button type="button" class="active" id="navHome">HOME</button><button type="button" id="navLibrary"><img alt="Library" class="nav-icon" decoding="async" loading="eager" onerror="this.onerror=null;this.src='https://idleontoolbox.com/data/UISkillIcon12.png';this.classList.add('sprite-fallback');" src="https://idleontoolbox.com/data/ConTower1.png"/>LIBRARY</button><button type="button" id="navRecords"><img alt="Records" class="nav-icon" onerror="this.onerror=null;this.src='https://idleontoolbox.com/data/UISkillIcon32.png';this.classList.add('sprite-fallback');" src="https://idleontoolbox.com/data/Quest115.png"/>RECORDS</button><button type="button" id="navFormulae"><img alt="Formulae" class="nav-icon" decoding="async" loading="eager" src="https://idleontoolbox.com/data/Quest14.png"/>FORMULAE</button><button type="button" id="navUpdates">UPDATE NOTES</button><button type="button" id="navPlayers" aria-label="Open Player Menu"><img src="assets/class-cutouts/beginner.png" alt="" aria-hidden="true"/>PLAYER MENU</button><button type="button" class="nav-account" id="navAccount" hidden><span aria-hidden="true">◉</span><span class="nav-account-status" id="navAccountStatus">Account</span></button></nav>
+<nav class="site-nav" aria-label="Main navigation"><button type="button" class="active" id="navHome">HOME</button><button type="button" id="navLibrary"><img alt="Library" class="nav-icon" decoding="async" loading="eager" onerror="this.onerror=null;this.src='https://idleontoolbox.com/data/UISkillIcon12.png';this.classList.add('sprite-fallback');" src="https://idleontoolbox.com/data/ConTower1.png"/>LIBRARY</button><button type="button" id="navRecords"><img alt="Records" class="nav-icon" onerror="this.onerror=null;this.src='https://idleontoolbox.com/data/UISkillIcon32.png';this.classList.add('sprite-fallback');" src="https://idleontoolbox.com/data/Quest115.png"/>RECORDS</button><button type="button" id="navFormulae"><img alt="Formulae" class="nav-icon" decoding="async" loading="eager" src="https://idleontoolbox.com/data/Quest14.png"/>FORMULAE</button><button type="button" id="navUpdates">UPDATE NOTES</button><button type="button" id="navPlayers" aria-label="Open Player Menu"><img src="assets/class-cutouts/beginner.png" alt="" aria-hidden="true"/>PLAYER MENU</button></nav>
 <section id="landingScreen" aria-label="IdleOn Laboratory landing page">
 <section class="landing-hero" aria-label="IdleOn Laboratory introduction">
 <div class="landing-copy"><div class="landing-kicker">IdleOn Laboratory</div><h1 class="landing-title">Begin your AFK tracking journey today!</h1><p class="landing-subtitle">Predict, Sample, Improve!</p><a class="landing-cta" id="openSaveImport" href="#saveImportScreen" aria-controls="saveImportScreen">LET'S GO!</a><div class="account-loaded-notice" id="accountLoadedNotice" hidden><span class="account-loaded-badge">ACCOUNT LOADED</span><span><strong id="accountLoadedName">Imported save</strong><span class="account-loaded-separator"> · </span><span id="accountLoadedKeys">0</span> top-level fields ready</span></div></div>
@@ -1160,6 +1178,16 @@ window.IDLEON_PLAYER_MENU_DATA = {"classNames":["0","Beginner","Journeyman","Mae
 <input aria-label="Search what's available..." autocomplete="off" id="librarySearchInput" placeholder="Search entries..." type="search"/><button type="button" class="library-search-clear" id="librarySearchClear" aria-label="Clear search" title="Clear search">Clear</button>
 </div><label class="library-alias-filter"><input id="libraryExcludeAliases" type="checkbox"/> Exclude aliases</label><div class="library-mode-row" role="group" aria-label="Library search mode"><button type="button" class="active" id="libraryEntriesMode">Entries</button><button type="button" id="libraryClassesMode">Classifications</button></div></div><div id="librarySearchRecent" aria-label="Recent searches"></div></div><div id="librarySearchResults"></div><div id="librarySearchDetail"></div><div id="librarySearchPreview" class="library-search-preview" hidden></div></div><!-- libraryView -->
 <section id="playerMenuView" hidden aria-label="Player Menu">
+ <div class="player-menu-toolbar">
+  <button type="button" class="player-menu-return" id="playerMenuReturn">RETURN TO MAIN MENU</button>
+  <details class="player-menu-settings" id="playerMenuSettings">
+   <summary aria-label="Open Player Menu settings" title="Settings"><span aria-hidden="true">☰</span></summary>
+   <div class="player-menu-settings-panel" role="menu" aria-label="Player Menu settings">
+    <button type="button" id="playerMenuReimport" role="menuitem">Re-import static JSON file</button>
+    <div class="player-menu-setting-planned" aria-disabled="true"><span>Re-upload live account</span><small>COMING SOON</small></div>
+   </div>
+  </details>
+ </div>
  <div class="player-menu-shell">
   <header class="player-menu-heading">
    <div><p class="kicker">ACCOUNT OVERVIEW</p><h1>Player Menu</h1><p>Your characters, worlds, and current AFK activities.</p></div>
@@ -5957,6 +5985,20 @@ initPowerStrikeCalculator();
  function page(p,options={}){const views={landing:'landingScreen',home:'homeScreen',library:'libraryView',records:'recordsView',formulae:'formulaeView',updates:'updatesView',players:'playerMenuView'};if(!Object.prototype.hasOwnProperty.call(views,p))p='home';if(p==='players'&&(!window.IDLEON_ACCOUNT||typeof window.IDLEON_ACCOUNT!=='object'||Array.isArray(window.IDLEON_ACCOUNT)))p='home';const previous=currentPage();if(options.rememberScroll!==false)pageScrollPositions[previous]={x:window.scrollX||0,y:window.scrollY||0};writeSavedPage(p);document.body.classList.remove('in-landing','in-library','in-records','in-updates','in-formulae','in-talent','in-players','show-save-import');if(p==='landing')document.body.classList.add('in-landing');if(p==='library')document.body.classList.add('in-library');if(p==='records')document.body.classList.add('in-records');if(p==='updates')document.body.classList.add('in-updates');if(p==='formulae')document.body.classList.add('in-formulae');if(p==='players')document.body.classList.add('in-players');Object.entries(views).forEach(([key,id])=>{const view=$(id);if(view)view.hidden=key!==p;});const imp=$('saveImportScreen');if(imp){imp.hidden=true;imp.style.display='none';}document.querySelectorAll('.site-nav button').forEach(b=>b.classList.toggle('active',b.id===navIds[p]));if(p==='records'&&typeof renderRecordsUI==='function')renderRecordsUI();if(p==='players'&&typeof window.IDLEON_RENDER_PLAYER_MENU==='function')window.IDLEON_RENDER_PLAYER_MENU();const saved=options.top===true?{x:0,y:0}:(pageScrollPositions[p]||{x:0,y:0});requestAnimationFrame(()=>window.scrollTo(saved.x,saved.y));}
  window.IDLEON_NAVIGATE=page;
  $('navHome').onclick=()=>page('home');$('navPlayers').onclick=()=>page('players');$('navLibrary').onclick=()=>page('library');$('navRecords').onclick=()=>page('records');$('navUpdates').onclick=()=>page('updates');$('navFormulae').onclick=()=>{page('formulae');landing();};
+ $('playerMenuReturn').onclick=()=>page('home',{rememberScroll:false,top:true});
+ $('playerMenuReimport').onclick=()=>{
+  const screen=$('saveImportScreen'),home=$('homeScreen'),landingScreen=$('landingScreen');
+  if(!screen)return;
+  try{sessionStorage.setItem('idleonLaboratoryScreen_v1','import');}catch(error){}
+  if(landingScreen)landingScreen.hidden=true;
+  if(home)home.hidden=true;
+  document.body.classList.remove('in-landing','in-library','in-records','in-updates','in-formulae','in-talent','in-players');
+  document.body.classList.add('show-save-import');
+  screen.hidden=false;screen.style.removeProperty('display');
+  try{history.pushState({labPage:'import'},'', '#saveImportScreen');}catch(error){}
+  $('playerMenuSettings')?.removeAttribute('open');
+  window.scrollTo({top:0,left:0,behavior:'instant'});
+ };
  function restoreLastPage(){const savedPage=readSavedPage();let destination=savedPage==='players'?'home':(savedPage==='landing'||(savedPage&&Object.prototype.hasOwnProperty.call(navIds,savedPage))?savedPage:'landing');try{const navigationVersionKey='idleonLaboratoryNavigation_v2';if(!localStorage.getItem(navigationVersionKey)){if(savedPage==='home')destination='landing';localStorage.setItem(navigationVersionKey,'1');}}catch(error){}page(destination,{rememberScroll:false,top:true});if(destination==='formulae')landing();}
  window.IDLEON_FINISH_STARTUP=function(){try{if(sessionStorage.getItem('idleonLaboratoryScreen_v1')!=='import')restoreLastPage();}catch(error){console.error('Page restoration failed:',error);}finally{document.documentElement.classList.add('app-startup-ready');}};
  const A=String.raw`<h3>Before we start: a few simple words</h3>
@@ -6450,9 +6492,6 @@ body *:not(i):not(svg):not(path):not(.icon):not([class*="icon-"]) {
   if(name)name.textContent=meta.sourceName||'Imported save';
   if(keys)keys.textContent=String(meta.topLevelKeys||0);
   if(notice)notice.hidden=false;
-  const navAccount=document.getElementById('navAccount'),navAccountStatus=document.getElementById('navAccountStatus');
-  if(navAccount){navAccount.hidden=false;navAccount.title=meta.sourceName||'Imported account';}
-  if(navAccountStatus)navAccountStatus.textContent=meta.sourceName||'Imported account';
   openButton.textContent='LOAD ACCOUNT';
   openButton.href='#homeScreen';
   openButton.setAttribute('aria-controls','homeScreen');
@@ -6566,7 +6605,6 @@ body *:not(i):not(svg):not(path):not(.icon):not([class*="icon-"]) {
    status.textContent='Import failed: '+error.message;status.className='save-import-status is-bad';
   }finally{importButton.disabled=false;}
  }
- const navAccount=document.getElementById('navAccount');if(navAccount)navAccount.addEventListener('click',()=>{const notice=document.getElementById('accountLoadedNotice');if(notice)notice.hidden=false;});
  importButton.addEventListener('click',importAccount);restoreAccount();restoreImportScreen();if(typeof window.IDLEON_FINISH_STARTUP==='function')window.IDLEON_FINISH_STARTUP();else document.documentElement.classList.add('app-startup-ready');
 })();
 </script>
