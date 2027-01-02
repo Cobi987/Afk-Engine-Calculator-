@@ -602,3 +602,34 @@
 ### Logbook register creation
 
 - [`807ca295f5`](https://github.com/Cobi987/Afk-Engine-Calculator-/commit/807ca295f5251b4ecfe96286b34fa7f119ad7cd7) · Create the complete testing-branch commit history register (the preceding 479 commits are indexed above; this entry records the register-creation commit without duplicating any indexed SHA).
+
+## 2027-01-03 · Character Page: initial UI build
+
+### Scope
+Started the dedicated Character Page flow from the Player Menu character cards.
+
+### Implemented
+- Character cards are keyboard-accessible and open a dedicated Character Page.
+- The Player Menu toolbar remains visible while viewing a character.
+- Added a character header with the selected character's name, class cutout, world, map, and AFK activity.
+- Added the character block navigation with the initial **Basic Stats** section.
+- Added responsive combat-stat and attribute tile layouts.
+- Added restrained entrance, hover, and panel transitions, with reduced-motion preferences respected.
+- Added a return-to-characters action.
+- Opening the JSON breakdown while on a Character Page now closes the character view cleanly.
+
+### Data and accuracy status
+- The Basic Stats layout is present, but stat values are **not yet connected**.
+- No raw JSON field guesses or fabricated sample values were added.
+- Damage is intended to display the exact minimum-to-maximum range as minimum~maximum; the verified source mapping and calculation still need to be integrated.
+- Sprite research remains out of scope for this stage.
+
+### Verification
+- Re-fetched the updated index.html from JSON-extract-LITE-test.
+- JavaScript syntax checks passed for the modified Player Menu and JSON breakdown scripts.
+- Confirmed the Character Page markup, accessible card activation, back control, reduced-motion styling, and JSON-navigation handoff are present.
+- No live-browser interaction test was performed.
+
+### Commits
+- [9a04f549d3](https://github.com/Cobi987/Afk-Engine-Calculator-/commit/9a04f549d30cdb06d70c4295b765720bb16e2d83) · Add responsive character detail page and Basic Stats layout
+- [613b49110d](https://github.com/Cobi987/Afk-Engine-Calculator-/commit/613b49110da4c26b7615cfd1dbc30bd8c7596363) · Coordinate character page and JSON breakdown navigation
