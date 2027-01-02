@@ -752,7 +752,7 @@ body.account-importing{overflow:hidden}
 .player-character-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:16px}
 .player-character-card{position:relative;isolation:isolate;overflow:hidden;min-height:270px;border:2px solid #6f8da5;background-color:#111b29;background-position:center;background-size:cover;box-shadow:0 7px 0 #07101b,0 14px 28px #0007}
 .player-character-card:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(5,12,23,.9),rgba(5,12,23,.48) 60%,rgba(5,12,23,.08)),linear-gradient(0deg,rgba(3,8,16,.45),transparent 65%)}
-.player-character-copy{position:relative;z-index:2;padding:16px 15px;max-width:68%;text-shadow:0 2px 5px #000}
+.player-character-copy{position:relative;z-index:2;padding:16px 15px;max-width:64%;text-shadow:0 2px 5px #000}
 .player-character-number{color:#9edcff;font-size:11px;font-weight:900;letter-spacing:.1em;text-transform:uppercase}
 .player-name-heading{margin:18px 0 12px;padding:12px 14px;border:1px solid #3d596f;background:linear-gradient(135deg,#14283b,#101c2a)}
 .player-name-heading h2{margin:0 0 4px;color:#d9efff;font-size:16px}
@@ -768,7 +768,7 @@ body.account-importing{overflow:hidden}
 .player-activity img{width:38px;height:38px;object-fit:contain;image-rendering:pixelated;flex:0 0 38px;padding:2px;background:#07111d;border:2px solid #5d7f98;box-shadow:2px 2px 0 #03080e}
 .player-activity-symbol{display:grid;place-items:center;width:38px;height:38px;flex:0 0 38px;background:#263b50;border:2px solid #91bad6;box-shadow:2px 2px 0 #03080e;font-size:25px}
 .player-activity.is-idle{color:#d7e2ed;border-color:#63778b}
-.player-character-cutout{position:absolute;z-index:3;right:0;bottom:0;width:clamp(150px,48%,220px);height:100%;max-height:none;object-fit:contain;object-position:right bottom;transform:scale(1.08);transform-origin:right bottom;pointer-events:none;filter:drop-shadow(0 4px 8px #000b)}
+.player-character-cutout{position:absolute;z-index:1;right:8px;bottom:0;width:clamp(110px,34%,165px);height:82%;max-height:none;object-fit:contain;object-position:right bottom;transform:none;transform-origin:right bottom;pointer-events:none;filter:drop-shadow(0 4px 8px #000b)}
 .player-character-cutout-placeholder{position:absolute;right:14px;bottom:14px;color:#d2deea;background:#0c1725bd;border:1px solid #61778b;padding:8px 10px;font-size:11px}
 .player-menu-empty{padding:28px;text-align:center;border:1px dashed #5b7187;background:#101c2b;color:#c6d5e4}
 .player-menu-credit{margin:22px 0 0;color:#8fa5b9;font-size:11px}
@@ -841,7 +841,7 @@ window.IDLEON_PLAYER_MENU_DATA = {"classNames":["0","Beginner","Journeyman","Mae
  .player-character-location{margin-top:5px;font-size:11px}
  .player-activity{min-height:40px;margin-top:8px;padding:4px 7px;font-size:10px;gap:6px}
  .player-activity img,.player-activity-symbol{width:30px;height:30px;flex-basis:30px}
- .player-character-cutout{width:clamp(120px,42%,180px);height:100%;object-position:right bottom}
+ .player-character-copy{max-width:64%}.player-character-cutout{width:clamp(100px,32%,145px);height:78%;object-position:right bottom}
  .player-menu-credit{margin-top:12px}
  #libraryView,#recordsView,#formulaeView,#updatesView{min-width:0}
  #libraryView .library-related-list{grid-template-columns:repeat(2,minmax(0,1fr))}
