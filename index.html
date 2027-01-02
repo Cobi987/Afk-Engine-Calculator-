@@ -6009,14 +6009,26 @@ initPowerStrikeCalculator();
   const raw=typeof window.IDLEON_ACCOUNT_RAW==='string'?window.IDLEON_ACCOUNT_RAW:(window.IDLEON_ACCOUNT?JSON.stringify(window.IDLEON_ACCOUNT):'');
   if(!raw){button.textContent='No JSON data loaded';setTimeout(()=>button.textContent='Copy JSON data',2200);return;}
   try{
-   if(!navigator.clipboard||typeof navigator.clipboard.writeText!=='function')throw new Error('Clipboard access is unavailable.');
    const formatted=JSON.stringify(JSON.parse(raw),null,2);
-   await navigator.clipboard.writeText(formatted);
-   button.textContent='Formatted JSON copied';
+   if(navigator.clipboard&&typeof navigator.clipboard.write==='function'&&typeof ClipboardItem!=='undefined'){
+    const blob=new Blob([formatted],{type:'text/plain'});
+    await navigator.clipboard.write([new ClipboardItem({'text/plain':blob})]);
+   }else if(navigator.clipboard&&typeof navigator.clipboard.writeText==='function'){
+    await navigator.clipboard.writeText(formatted);
+   }else{
+    const fallback=document.createElement('textarea');
+    fallback.value=formatted;fallback.setAttribute('readonly','');
+    fallback.style.position='fixed';fallback.style.opacity='0';fallback.style.left='-9999px';
+    document.body.appendChild(fallback);fallback.focus();fallback.select();fallback.setSelectionRange(0,formatted.length);
+    const copied=document.execCommand('copy');fallback.remove();
+    if(!copied)throw new Error('Clipboard copy was rejected.');
+   }
+   button.textContent='Full JSON copied ('+formatted.length.toLocaleString()+' characters)';
   }catch(error){
-   button.textContent='Copy unavailable';
+   button.textContent='Copy failed; clipboard unavailable';
+   console.error('Full JSON clipboard copy failed:',error);
   }
-  setTimeout(()=>{button.textContent='Copy JSON data';},2200);
+  setTimeout(()=>{button.textContent='Copy JSON data';},3000);
  };
  function restoreLastPage(){const savedPage=readSavedPage();let destination=savedPage==='players'?'home':(savedPage==='landing'||(savedPage&&Object.prototype.hasOwnProperty.call(navIds,savedPage))?savedPage:'landing');try{const navigationVersionKey='idleonLaboratoryNavigation_v2';if(!localStorage.getItem(navigationVersionKey)){if(savedPage==='home')destination='landing';localStorage.setItem(navigationVersionKey,'1');}}catch(error){}page(destination,{rememberScroll:false,top:true});if(destination==='formulae')landing();}
  window.IDLEON_FINISH_STARTUP=function(){try{if(sessionStorage.getItem('idleonLaboratoryScreen_v1')!=='import')restoreLastPage();}catch(error){console.error('Page restoration failed:',error);}finally{document.documentElement.classList.add('app-startup-ready');}};
