@@ -1188,6 +1188,7 @@ body.in-players .site-nav{display:none!important}
    <summary aria-label="Open Player Menu settings" title="Settings"><span aria-hidden="true">☰</span></summary>
    <div class="player-menu-settings-panel" role="menu" aria-label="Player Menu settings">
     <button type="button" id="playerMenuReimport" role="menuitem">Re-import static JSON file</button>
+    <button type="button" id="playerMenuCopyJson" role="menuitem">Copy JSON data</button>
     <div class="player-menu-setting-planned" aria-disabled="true"><span>Re-upload live account</span><small>COMING SOON</small></div>
    </div>
   </details>
@@ -6000,7 +6001,20 @@ initPowerStrikeCalculator();
   document.body.classList.add('show-save-import');
   screen.hidden=false;screen.style.removeProperty('display');
   try{history.pushState({labPage:'import'},'', '#saveImportScreen');}catch(error){}
-  $('playerMenuSettings')?.removeAttribute('open');
+  $('playerMenuSetti $('playerMenuCopyJson').onclick=async()=>{
+  const button=$('playerMenuCopyJson');
+  const raw=typeof window.IDLEON_ACCOUNT_RAW==='string'?window.IDLEON_ACCOUNT_RAW:(window.IDLEON_ACCOUNT?JSON.stringify(window.IDLEON_ACCOUNT):'');
+  if(!raw){button.textContent='No JSON data loaded';setTimeout(()=>button.textContent='Copy JSON data',2200);return;}
+  try{
+   if(!navigator.clipboard||typeof navigator.clipboard.writeText!=='function')throw new Error('Clipboard access is unavailable.');
+   await navigator.clipboard.writeText(raw);
+   button.textContent='JSON copied';
+  }catch(error){
+   button.textContent='Copy unavailable';
+  }
+  setTimeout(()=>{button.textContent='Copy JSON data';},2200);
+ };
+ngs')?.removeAttribute('open');
   window.scrollTo({top:0,left:0,behavior:'instant'});
  };
  function restoreLastPage(){const savedPage=readSavedPage();let destination=savedPage==='players'?'home':(savedPage==='landing'||(savedPage&&Object.prototype.hasOwnProperty.call(navIds,savedPage))?savedPage:'landing');try{const navigationVersionKey='idleonLaboratoryNavigation_v2';if(!localStorage.getItem(navigationVersionKey)){if(savedPage==='home')destination='landing';localStorage.setItem(navigationVersionKey,'1');}}catch(error){}page(destination,{rememberScroll:false,top:true});if(destination==='formulae')landing();}
