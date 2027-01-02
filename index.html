@@ -6010,8 +6010,9 @@ initPowerStrikeCalculator();
   if(!raw){button.textContent='No JSON data loaded';setTimeout(()=>button.textContent='Copy JSON data',2200);return;}
   try{
    if(!navigator.clipboard||typeof navigator.clipboard.writeText!=='function')throw new Error('Clipboard access is unavailable.');
-   await navigator.clipboard.writeText(raw);
-   button.textContent='JSON copied';
+   const formatted=JSON.stringify(JSON.parse(raw),null,2);
+   await navigator.clipboard.writeText(formatted);
+   button.textContent='Formatted JSON copied';
   }catch(error){
    button.textContent='Copy unavailable';
   }
