@@ -81,3 +81,15 @@
 - The imported account remains available, the account-loaded notice is retained, and users can open the Player Menu independently through its navigation tab.
 - **Affected file:** `index.html` (account-loaded CTA handler and successful import completion navigation).
 - **Verification:** Confirmed both old Player Menu auto-navigation paths were replaced in source. Browser testing of import, reload/restore, and navigation remains pending. Revision branch, main branch, and live deployment were not modified.
+
+
+### 2027-01-02 | Rebuild page order, navigation, and startup redirection
+
+**Status:** Implemented on `JSON-extract-LITE-test`; source-level checks completed; browser interaction testing remains pending.
+
+- Restored the original revision branch's navigation sequence: **HOME → LIBRARY → RECORDS → FORMULAE → UPDATE NOTES**, then appended **PLAYER MENU** as a separate testing-branch destination. The Beginner sprite remains the Player Menu icon.
+- Reworked the page controller so all six destinations are managed by one navigation function. It updates the active tab, page visibility, body route classes, and saved page state together.
+- Fixed startup ordering: the site now restores the saved account before restoring the last selected page. Removed the duplicate `load` / `pageshow` restoration path that could override a deliberate redirect.
+- The Player Menu route remains gated on a valid loaded account. Import completion routes through the HOME navigation handler, which records HOME as the current page; LOAD ACCOUNT uses the same HOME navigation handler when an account is already loaded.
+- **Affected file:** `index.html` (navigation markup, page controller, startup restoration timing).
+- **Verification:** Re-fetched the updated source and checked navigation order, six-page visibility mapping, central navigation exposure, startup-after-account-restore ordering, and removal of duplicate browser lifecycle restoration. No real browser/device interaction test has been performed, so runtime behavior is not yet marked verified. `main`, `calculator-v0.0.1-revision`, and the live deployment were not changed.
