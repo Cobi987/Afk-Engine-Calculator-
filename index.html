@@ -6999,19 +6999,59 @@ body *:not(i):not(svg):not(path):not(.icon):not([class*="icon-"]) {
  }
 
  function formatPageText(value){return escapeHtml(value??"Unknown");}
- function statTile(label){
-  return '<article class="character-stat-tile"><div class="character-stat-label">'+label+'</div><div class="character-stat-value">—</div><div class="character-stat-note">Not yet mapped</div></article>';
+ function parseSaveArray(value){
+  if(Array.isArray(value))return value;
+  if(typeof value!=="string"||!value.trim())return null;
+  try{const parsed=JSON.parse(value);return Array.isArray(parsed)?parsed:null;}catch(error){return null;}
+ }
+ function parseCharacterBasicStats(account,index){
+  if(!account||typeof account!=="object")return null;
+  const statKey="PVStatList_"+index,levelKey="Lv0_"+index;
+  const statList=parseSaveArray(account[statKey]),levels=parseSaveArray(account[levelKey]);
+  const numberAt=(array,position)=>{
+   if(!array||array[position]===undefined||array[position]===null||array[position]==="")return null;
+   const number=Number(array[position]);
+   return Number.isFinite(number)?number:null;
+  };
+  return {
+   attributes:{STR:numberAt(statList,0),AGI:numberAt(statList,1),WIS:numberAt(statList,2),LUK:numberAt(statList,3)},
+   level:numberAt(levels,0),
+   parsedFields:[...(statList?[statKey]:[]),...(levels?[levelKey]:[])],
+   hasAttributeData:!!statList&&[0,1,2,3].every(position=>numberAt(statList,position)!==null)
+  };
+ }
+ function formatStatValue(value){
+  return value===null||value===undefined?"—":Number(value).toLocaleString("en-US",{maximumFractionDigits:2});
+ }
+ function statTile(label,value,note){
+  return '<article class="character-stat-tile"><div class="character-stat-label">'+label+'</div><div class="character-stat-value">'+formatStatValue(value)+'</div><div class="character-stat-note">'+note+'</div></article>';
  }
  function openCharacter(index){
   const player=renderedPlayers.find(item=>item.index===index);
   if(!player)return;
   const view=$("playerMenuCharacterView"),overview=$("playerMenuOverviewShell"),hero=$("characterPageHero");
   if(!view||!overview||!hero)return;
+  const parsedStats=parseCharacterBasicStats(window.IDLEON_ACCOUNT,index);
   const worldLabel=player.world?"W"+player.world+" · "+(worldLabels[player.world]||"World "+player.world):"World unknown";
   const cutout=player.cutout?'<img class="character-page-portrait" src="assets/class-cutouts/'+encodeURIComponent(player.cutout)+'" alt="'+formatPageText(player.className)+'">':'<div class="character-page-portrait-placeholder" aria-hidden="true">?</div>';
-  hero.innerHTML=cutout+'<div class="character-page-heading"><p class="character-page-eyebrow">CHARACTER '+(player.index+1)+'</p><h1>'+formatPageText(player.characterName)+'</h1><p class="character-page-class">'+formatPageText(player.className)+'</p><div class="character-page-meta"><span class="character-page-chip">'+formatPageText(worldLabel)+'</span><span class="character-page-chip">'+(Number.isFinite(player.mapIndex)?"Map "+player.mapIndex:"Map unknown")+'</span></div><p class="character-page-activity">'+formatPageText(player.activityLabel)+'</p></div>';
-  $("characterCombatStats").innerHTML=["Damage","Max HP","Max MP","Defence","Accuracy","Weapon Power","Critical Chance","Critical Damage","Movement Speed"].map(statTile).join("");
-  $("characterAttributeStats").innerHTML=["STR","AGI","WIS","LUK"].map(statTile).join("");
+  hero.innerHTML=cutout+'<div class="character-page-heading"><p class="character-page-eyebrow">CHARACTER '+(player.index+1)+'</p><h1>'+formatPageText(player.characterName)+'</h1><p class="character-page-class">'+formatPageText(player.className)+'</p><div class="character-page-meta"><span class="character-page-chip">'+formatPageText(worldLabel)+'</span><span class="character-page-chip">'+(Number.isFinite(player.mapIndex)?"Map "+player.mapIndex:"Map unknown")+'</span><span class="character-page-chip">'+(parsedStats?.level!==null&&parsedStats?.level!==undefined?"Level "+formatStatValue(parsedStats.level):"Level unknown")+'</span></div><p class="character-page-activity">'+formatPageText(player.activityLabel)+'</p></div>';
+  const combatStats=[
+   ["Damage",null,"Requires the damage calculation engine"],
+   ["Max HP",null,"Calculated from character and account bonuses"],
+   ["Max MP",null,"Calculated from character and account bonuses"],
+   ["Defence",null,"Calculated from character and account bonuses"],
+   ["Accuracy",null,"Calculated from character and account bonuses"],
+   ["Weapon Power",null,"Calculated from character and account bonuses"],
+   ["Critical Chance",null,"Calculated from character and account bonuses"],
+   ["Critical Damage",null,"Calculated from character and account bonuses"],
+   ["Movement Speed",null,"Calculated from character and account bonuses"]
+  ];
+  $("characterCombatStats").innerHTML=combatStats.map(([label,value,note])=>statTile(label,value,note)).join("");
+  const attributes=parsedStats?.attributes||{};
+  $("characterAttributeStats").innerHTML=["STR","AGI","WIS","LUK"].map(label=>statTile(label,attributes[label],"Parsed from PVStatList_"+index)).join("");
+  $("characterStatsPending").textContent=parsedStats?.hasAttributeData
+   ?"Character level and all four base attributes were parsed from the imported save. Combat values are calculated stats, not stored final values, so they remain blank until the full formula parser is connected."
+   :"The imported save does not contain a complete PVStatList for this character. Base attributes are shown as unavailable rather than guessed. Combat values also require the full formula parser.";
   overview.hidden=true;
   view.hidden=false;
   view.dataset.characterIndex=String(index);
