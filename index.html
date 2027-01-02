@@ -1114,6 +1114,7 @@ body.in-players .site-nav{display:none!important}
     <div class="save-import-kicker">IDLEON LABORATORY · PHASE 2</div>
     <h1>Bring your Idleon data into the Lab</h1>
     <p class="save-import-intro">Start with your player save JSON. You can upload the JSON file or paste its contents below.</p>
+    <a class="save-import-toolbox-link" href="https://idleontoolbox.com/" target="_blank" rel="noopener noreferrer">OPEN IDLEON TOOLBOX <span aria-hidden="true">↗</span></a>
     <div class="save-import-steps">
       <div class="save-import-step"><span>1</span><div><strong>Get your save data</strong><p>Use your usual Idleon save-data export method and obtain the complete player JSON.</p></div></div>
       <div class="save-import-step"><span>2</span><div><strong>Add the JSON here</strong><p>Choose the <code>.json</code> file, or paste the full JSON text into the box.</p></div></div>
@@ -6672,6 +6673,32 @@ body *:not(i):not(svg):not(path):not(.icon):not([class*="icon-"]) {
 @media(max-width:720px){#saveImportScreen{background-attachment:scroll}.save-import-steps{grid-template-columns:1fr}.save-import-step{min-height:0}}
 @media(max-width:560px){#saveImportScreen{padding:18px 12px 44px}.save-import-card{padding:18px 16px 22px;box-shadow:0 0 0 3px #0a1422,0 0 0 5px rgba(116,166,198,.35),5px 7px 0 #0008}.save-import-kicker{margin-top:24px}.save-import-textarea{min-height:190px;font-size:12px}.save-import-actions{align-items:stretch}.save-import-primary{width:100%}.save-import-status{flex-basis:100%}}
 @media(prefers-reduced-motion:reduce){.save-import-back,.save-import-primary{transition:none}}
+/* Mobile-first import controls and direct Toolbox shortcut. */
+.save-import-toolbox-link{display:flex;align-items:center;justify-content:center;gap:8px;width:fit-content;max-width:100%;min-height:44px;margin:0 0 18px;padding:10px 15px;border:2px solid #8fc9e8;background:linear-gradient(180deg,#214b68,#15344c);color:#eff9ff;text-decoration:none;text-align:center;font-size:12px;font-weight:900;letter-spacing:.04em;box-shadow:3px 3px 0 #071421;transition:filter .15s ease,transform .15s ease}
+.save-import-toolbox-link:hover{filter:brightness(1.15);transform:translateY(-1px)}
+.save-import-clipboard{min-height:44px;padding:10px 14px}
+.save-import-file{box-sizing:border-box;max-width:100%;min-height:44px}
+.save-import-textarea{box-sizing:border-box;width:100%;max-width:100%;min-height:clamp(190px,32vh,320px);font-size:14px;line-height:1.45;overflow-wrap:anywhere}
+@media(max-width:560px){
+ #saveImportScreen{padding:12px 10px 32px}
+ .save-import-card{width:100%;box-sizing:border-box;padding:16px 13px 20px}
+ .save-import-card h1{font-size:clamp(21px,6vw,27px);line-height:1.2;overflow-wrap:anywhere}
+ .save-import-intro{font-size:13px;line-height:1.5}
+ .save-import-toolbox-link{width:100%;box-sizing:border-box;margin:0 0 16px}
+ .save-import-steps{grid-template-columns:minmax(0,1fr);gap:8px;margin:14px 0 18px}
+ .save-import-step{min-width:0;box-sizing:border-box;padding:11px;gap:9px}
+ .save-import-step>div{min-width:0}
+ .save-import-step p{font-size:12px;line-height:1.45}
+ .save-import-clipboard-row{display:flex;flex-direction:column;align-items:stretch;gap:5px}
+ .save-import-clipboard-row .save-import-label{margin:0}
+ .save-import-clipboard{width:100%;margin:0 0 8px}
+ .save-import-textarea{min-height:clamp(180px,34vh,280px);font-size:13px}
+ .save-import-actions{display:flex;flex-direction:column;align-items:stretch;gap:10px}
+ .save-import-primary{width:100%;min-height:48px}
+ .save-import-status{flex:1 1 auto;min-width:0;line-height:1.45}
+ .save-import-note{font-size:11px;line-height:1.5;overflow-wrap:anywhere}
+}
+
 </style>
 
 
