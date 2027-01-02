@@ -6938,8 +6938,8 @@ body *:not(i):not(svg):not(path):not(.icon):not([class*="icon-"]) {
  const title=overlay.querySelector('#sacTitle'),message=overlay.querySelector('#sacMessage'),count=overlay.querySelector('#sacCountdown'),confirmButton=overlay.querySelector('#sacConfirm'),cancelButton=overlay.querySelector('#sacCancel'),toggle=document.getElementById('semiAutoConfirmationToggle');
  let pending=null,started=0,frame=0;
  const protectedSelectors=[
-  '#importButton','#playerMenuReimport','#recImportBackup','#recSetBaseline','#recDeleteSelected','#recClearAll',
-  '[data-ds-action="delete"]','.rec-del-one','[data-clear-recent-searches]','[data-action="resetPrefs"]'
+  '#validateSaveJson','#playerMenuReimport','#recImportBackup','#recSetBaseline','#recDeleteSelected','#recClearAll','#recSaveManual','#recNewDataset',
+  '[data-ds-action="delete"]','[data-ds-action="rename"]','.rec-del-one','[data-clear-recent-searches]','[data-action="resetPrefs"]'
  ];
  function refreshToggle(){if(toggle)toggle.textContent=enabled?'Disable semi automatic confirmation':'Enable semi automatic confirmation';}
  function close(){if(frame)cancelAnimationFrame(frame);frame=0;pending=null;overlay.classList.remove('open');confirmButton.disabled=true;}
@@ -6958,10 +6958,12 @@ body *:not(i):not(svg):not(path):not(.icon):not([class*="icon-"]) {
   if(!enabled)return;
   e.preventDefault();e.stopImmediatePropagation();
   const descriptions={
-   importButton:['Import account data','This will load the supplied JSON and replace the currently active account data.'],
+   validateSaveJson:['Import account data','This will load the supplied JSON and replace the currently active account data.'],
    playerMenuReimport:['Re-import static JSON','This opens the import screen so you can choose and load another account JSON file.'],
    recImportBackup:['Import Records backup','This lets you choose a backup that can replace all current Records datasets.'],
    recSetBaseline:['Change Records baseline','This will change which saved snapshot is used as the comparison baseline.'],
+   recSaveManual:['Save Records snapshot','This will add the current calculator results to your persistent Records history.'],
+   recNewDataset:['Create Records dataset','This will add a new persistent Records dataset.'],
    recDeleteSelected:['Delete selected snapshots','The selected snapshots will be permanently removed from this Records dataset.'],
    recClearAll:['Clear current dataset','All snapshots in the selected Records dataset will be removed.'],
   };
