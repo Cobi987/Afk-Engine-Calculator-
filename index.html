@@ -7130,7 +7130,8 @@ body *:not(i):not(svg):not(path):not(.icon):not([class*="icon-"]) {
    const unknownBlock=unknown.length?'<details class="json-breakdown-skill-character"><summary>Unmapped QuestComplete keys · '+unknown.length+'</summary><div class="json-breakdown-section-content"><ul class="json-breakdown-list">'+unknown.map(item=>'<li>'+esc(item.key)+': '+esc(display(item.value))+'</li>').join('')+'</ul></div></details>':'';
    return '<details class="json-breakdown-skill-character"><summary>Index '+index+': '+esc(characterName)+' · '+completed+'/'+total+' completed</summary><div class="json-breakdown-section-content">'+overview+(worldSections.length?worldSections.join(''):'<p class="json-breakdown-empty">No catalogued quest entries were found.</p>')+unknownBlock+exactJson(field,questData)+'</div></details>';
   });
-  const rawFields=subset(source,key=>/^QuestComplete_\d+$/.test(key));
+  const rawFields={};
+  characterKeys.forEach(field=>{rawFields[field]=parseJsonObject(source[field])??source[field];});
   return '<details class="json-breakdown-section"><summary>Quests</summary><div class="json-breakdown-section-content">'+characterDetails.join('')+exactJson('All QuestComplete fields',rawFields)+'<p class="json-breakdown-skill-credit">Quest names, NPC groupings, and the reopened-quest exception are adapted from <a href="https://github.com/Morta1/IdleonToolbox/tree/e8b4ba065ad80d3f05bc96371edf7353e6a5d052" target="_blank" rel="noopener noreferrer">Morta1/IdleonToolbox</a>. Raw QuestComplete values are preserved alongside parser-derived labels. Unmapped keys are shown separately.</p></div></details>';
  }
  function render(){
