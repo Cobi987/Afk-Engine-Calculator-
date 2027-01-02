@@ -6950,6 +6950,12 @@ body *:not(i):not(svg):not(path):not(.icon):not([class*="icon-"]) {
 .json-breakdown-section h2{margin:0 0 10px;color:#bce8ff;font-size:17px}
 .json-breakdown-list{margin:0;padding-left:20px;color:#e5edf7;font-size:13px;line-height:1.65;overflow-wrap:anywhere}
 .json-breakdown-list li+li{margin-top:5px}
+.json-breakdown-skills{grid-column:1/-1}
+.json-breakdown-skill-character{padding:10px 0;border-top:1px solid #344c63}
+.json-breakdown-skill-character:first-of-type{border-top:0;padding-top:0}
+.json-breakdown-skill-character h3{margin:0 0 8px;color:#e3f2ff;font-size:14px}
+.json-breakdown-skill-credit{margin:14px 0 0;color:#aebdca;font-size:11px;line-height:1.5}
+.json-breakdown-skill-credit a{color:#8ed5ff}
 .json-breakdown-empty{color:#aebdca;font-size:13px}
 .json-breakdown-note{margin:18px 0 0;padding-top:12px;border-top:1px solid #344c63}
 @media(max-width:620px){.json-breakdown-sections{grid-template-columns:minmax(0,1fr)}.json-breakdown-card{padding:15px}.json-breakdown-section{padding:12px}}
@@ -6963,6 +6969,34 @@ body *:not(i):not(svg):not(path):not(.icon):not([class*="icon-"]) {
  if(!button||!back||!view||!shell||!summary||!sections)return;
  const esc=value=>String(value).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
  const display=value=>value===undefined||value===null||String(value).trim()===''?'Unknown':String(value);
+ const skillNames={1:'Mining',2:'Smithing',3:'Chopping',4:'Fishing',5:'Alchemy',6:'Catching',7:'Trapping',8:'Construction',9:'Worship',10:'Cooking',11:'Breeding',12:'Laboratory',13:'Sailing',14:'Divinity',15:'Gaming',16:'Farming',17:'Sneaking',18:'Summoning',19:'Spelunking',20:'Research'};
+ function saveArray(value){
+  if(Array.isArray(value))return value;
+  if(typeof value!=='string'||!value.trim())return null;
+  try{const parsed=JSON.parse(value);return Array.isArray(parsed)?parsed:null;}catch(error){return null;}
+ }
+ function formatSaveNumber(value){
+  const number=Number(value);
+  return Number.isFinite(number)?number.toLocaleString('en-US',{maximumFractionDigits:2}):'Unknown';
+ }
+ function skillSection(indices,names,account){
+  const characters=indices.map(i=>{
+   const levels=saveArray(account['Lv0_'+i]);
+   const exp=saveArray(account['Exp0_'+i]);
+   const expReq=saveArray(account['ExpReq0_'+i]);
+   const entries=Object.entries(skillNames).map(([rawIndex,name])=>{
+    const index=Number(rawIndex),rawLevel=levels?.[index];
+    const level=rawLevel===-1||rawLevel==='-1'?0:rawLevel;
+    const levelText=display(level);
+    const expText=exp?.[index]===undefined?'Unknown':formatSaveNumber(exp[index]);
+    const requiredText=expReq?.[index]===undefined?'Unknown':formatSaveNumber(expReq[index]);
+    return '<li><strong>'+esc(name)+'</strong>: Level '+esc(levelText)+' · EXP '+esc(expText)+' / '+esc(requiredText)+'</li>';
+   });
+   const characterName=display(names[i]??('Character '+(i+1)));
+   return '<div class="json-breakdown-skill-character"><h3>Index '+i+': '+esc(characterName)+'</h3><ul class="json-breakdown-list">'+entries.join('')+'</ul></div>';
+  }).filter((_,position)=>indices[position]!==undefined);
+  return '<article class="json-breakdown-section json-breakdown-skills"><h2>Character skills</h2>'+(characters.length?characters.join(''):'<p class="json-breakdown-empty">No character skill arrays were found.</p>')+'<p class="json-breakdown-skill-credit">Skill names and indexed mappings adapted from <a href="https://github.com/Morta1/IdleonToolbox" target="_blank" rel="noopener noreferrer">Morta1/IdleonToolbox</a>.</p></article>';
+ }
  function section(title,items){
   const list=items.length?'<ul class="json-breakdown-list">'+items.map(item=>'<li>'+esc(item)+'</li>').join('')+'</ul>':'<p class="json-breakdown-empty">No recognized values available.</p>';
   return '<article class="json-breakdown-section"><h2>'+esc(title)+'</h2>'+list+'</article>';
@@ -7004,7 +7038,7 @@ body *:not(i):not(svg):not(path):not(.icon):not([class*="icon-"]) {
   let parsedTopLevel=Object.keys(account).length;
   try{if(raw){const parsed=JSON.parse(raw);parsedTopLevel=Object.keys(parsed).length;}}catch(error){}
   summary.textContent='Recognized account fields: '+parsedTopLevel+' top-level keys · '+indices.length+' character index'+(indices.length===1?'':'es')+'. Character indices below follow the original JSON index order, beginning at 0.';
-  sections.innerHTML=section('Your character usernames',characterNames)+section('Where your characters are AFKing',afkLocations)+section('Character classes',classes)+section('Current map indices',maps);
+  sections.innerHTML=section('Your character usernames',characterNames)+section('Where your characters are AFKing',afkLocations)+section('Character classes',classes)+section('Current map indices',maps)+skillSection(indices,names,account);
  }
  button.addEventListener('click',()=>{
   settings?.removeAttribute('open');
