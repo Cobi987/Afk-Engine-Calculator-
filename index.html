@@ -7067,12 +7067,33 @@ body *:not(i):not(svg):not(path):not(.icon):not([class*="icon-"]) {
   });
   const keys=Object.keys(source).length;
   summary.textContent='Recognized account fields: '+keys+' top-level keys · '+indices.length+' character index'+(indices.length===1?'':'es')+'. Expand a category or character to inspect its details and original JSON.';
+ function parseJsonArray(value){
+  if(Array.isArray(value))return value;
+  if(typeof value!=='string'||!value.trim())return null;
+  try{const parsed=JSON.parse(value);return Array.isArray(parsed)?parsed:null;}catch(error){return null;}
+ }
+ function achievementSection(source){
+  const regular=parseJsonArray(source.AchieveReg);
+  const steam=parseJsonArray(source.SteamAchieve);
+  if(!regular&&!steam)return section('Achievements',['No recognized achievement arrays were found.'],{});
+  const completed=regular?regular.reduce((count,value)=>count+(value===-1?1:0),0):0;
+  const entries=regular?regular.map((value,index)=>'Achievement index '+index+': '+(value===-1?'Completed':'Not marked complete · raw value '+display(value))):[];
+  const steamEntries=steam?steam.map((value,index)=>'Steam achievement index '+index+': '+display(value)):[];
+  const summaryItems=[
+   regular?'Game achievements: '+completed+' completed out of '+regular.length+' stored entries':'Game achievement array: Unknown',
+   steam?'Steam achievement entries: '+steam.length:'Steam achievement array: Unknown'
+  ];
+  const list=entries.length?'<ul class="json-breakdown-list">'+entries.map(item=>'<li>'+esc(item)+'</li>').join('')+'</ul>':'<p class="json-breakdown-empty">No game achievement entries were found.</p>';
+  const steamList=steamEntries.length?'<ul class="json-breakdown-list">'+steamEntries.map(item=>'<li>'+esc(item)+'</li>').join('')+'</ul>':'<p class="json-breakdown-empty">No Steam achievement entries were found.</p>';
+  return '<details class="json-breakdown-section"><summary>Achievements</summary><div class="json-breakdown-section-content"><ul class="json-breakdown-list">'+summaryItems.map(item=>'<li>'+esc(item)+'</li>').join('')+'</ul><details class="json-breakdown-skill-character"><summary>Game achievement entries</summary><div class="json-breakdown-section-content">'+list+'</div></details><details class="json-breakdown-skill-character"><summary>Steam achievement entries</summary><div class="json-breakdown-section-content">'+steamList+'</div></details>'+exactJson('Achievements',subset(source,key=>key==='AchieveReg'||key==='SteamAchieve'))+'<p class="json-breakdown-skill-credit">Completion detection follows Morta1/IdleonToolbox: AchieveReg entries equal to -1 are marked complete. Other values are shown without guessing their target or achievement name. Steam values are displayed separately, not treated as game completion.</p></div></details>';
+ }
   sections.innerHTML=
    section('Your character usernames',characterNames,subset(source,key=>key==='charNames'))+
    section('Where your characters are AFKing',afkLocations,subset(source,key=>/^AFKtarget_\d+$/.test(key)))+
    section('Character classes',classes,subset(source,key=>/^CharacterClass_\d+$/.test(key)))+
    section('Current map indices',maps,subset(source,key=>/^CurrentMap_\d+$/.test(key)))+
-   skillSection(indices,names,account,source);
+   skillSection(indices,names,account,source)+
+   achievementSection(source);
  }
  button.addEventListener('click',()=>{
   settings?.removeAttribute('open');
