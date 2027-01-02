@@ -93,3 +93,6 @@
 - The Player Menu route remains gated on a valid loaded account. Import completion routes through the HOME navigation handler, which records HOME as the current page; LOAD ACCOUNT uses the same HOME navigation handler when an account is already loaded.
 - **Affected file:** `index.html` (navigation markup, page controller, startup restoration timing).
 - **Verification:** Re-fetched the updated source and checked navigation order, six-page visibility mapping, central navigation exposure, startup-after-account-restore ordering, and removal of duplicate browser lifecycle restoration. No real browser/device interaction test has been performed, so runtime behavior is not yet marked verified. `main`, `calculator-v0.0.1-revision`, and the live deployment were not changed.
+
+- **Startup edge case:** If the user refreshes while the JSON import screen is open, startup restoration now preserves that import screen and draft instead of replacing it with the previously saved app page.
+- **Latest source verification:** Re-fetched `index.html` after the final adjustment. Confirmed one page-restore definition, no competing `load` / `pageshow` restore listener, account restoration before page restoration, import-screen preservation, and the intended six-page navigation order.
