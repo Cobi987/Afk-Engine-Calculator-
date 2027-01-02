@@ -7010,7 +7010,7 @@ body *:not(i):not(svg):not(path):not(.icon):not([class*="icon-"]) {
   const data=window.IDLEON_PLAYER_MENU_DATA||{};
   const names=Array.isArray(account.charNames)?account.charNames:[];
   const indexSet=new Set(names.map((_,i)=>i));
-  Object.keys(account).forEach(key=>{const match=/^(?:CharacterClass|AFKtarget|CurrentMap)_(\d+)$/.exec(key);if(match)indexSet.add(Number(match[1]));});
+  Object.keys(account).forEach(key=>{const match=/^(?:CharacterClass|AFKtarget|CurrentMap|Lv0|Exp0|ExpReq0)_(\d+)$/.exec(key);if(match)indexSet.add(Number(match[1]));});
   const indices=[...indexSet].sort((a,b)=>a-b);
   const characterNames=indices.map(i=>'Index '+i+': '+display(names[i]??('Character '+(i+1))));
   const afkLocations=indices.map(i=>{
