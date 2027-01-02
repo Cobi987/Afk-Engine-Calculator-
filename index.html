@@ -1111,6 +1111,25 @@ body.in-players .site-nav{display:none!important}
     <h1>Bring your Idleon data into the Lab</h1>
     <p class="save-import-intro">Start with your player save JSON. You can upload the JSON file or paste its contents below.</p>
     <a class="save-import-toolbox-link" href="https://idleontoolbox.com/" target="_blank" rel="noopener noreferrer">OPEN IDLEON TOOLBOX <span aria-hidden="true">↗</span></a>
+    <section class="save-import-steps" aria-label="Optional Vivaldi direct transfer" style="margin-top:18px">
+      <div class="save-import-step"><span>↗</span><div><strong>Optional: Vivaldi direct transfer</strong><p>Prefer the simple Chrome + clipboard method? Keep using the upload or paste options below. This optional browser extension is for users who want to transfer the JSON directly between the two open tabs.</p></div></div>
+      <div class="save-import-step"><span>1</span><div><strong>Download and install the extension</strong><p><a href="assets/idleon-laboratory-android-transfer-v0.4.zip" download>Download IdleOn Laboratory Local Transfer v0.4 (ZIP)</a>. Extract the ZIP, open Vivaldi's Extensions page, enable Developer mode, choose “Load unpacked”, and select the extracted extension folder containing <code>manifest.json</code>.</p></div></div>
+      <div class="save-import-step"><span>2</span><div><strong>Transfer your save</strong><p>Open IdleOn Toolbox and IdleOn Laboratory in separate tabs. Return to the Toolbox tab, open the extension, and press its transfer button. Wait for the verification result.</p></div></div>
+      <div class="save-import-step"><span>3</span><div><strong>Review, then import manually</strong><p>Return to this page and check that the JSON has appeared in the text box. The extension does not press “IMPORT ACCOUNT”. You decide whether to continue by pressing that button yourself.</p></div></div>
+    </section>
+    <details class="save-import-note" style="margin:14px 0;padding:12px;border:1px solid currentColor;border-radius:8px">
+      <summary><strong>Privacy, permissions and security notes</strong></summary>
+      <p>The extension is designed to transfer data locally between the two browser tabs. It reads the original <code>sessionStorage.rawJson</code> value from the IdleOn Toolbox tab after you activate the transfer, then sends it through browser extension messaging to the IdleOn Laboratory tab and fills the JSON text box.</p>
+      <ul>
+        <li><strong>No external JSON upload:</strong> the extension code does not use network requests to send your save to a server.</li>
+        <li><strong>No automatic account import:</strong> it only fills the text box. You must review the result and press “IMPORT ACCOUNT” yourself.</li>
+        <li><strong>Integrity checks:</strong> it checks that the data parses as JSON and verifies the character count and SHA-256 fingerprint after transfer.</li>
+        <li><strong>Permissions:</strong> it requests the browser <code>tabs</code> permission to identify the two open tabs, plus access to the specified IdleOn Toolbox and IdleOn Laboratory website domains so its content scripts can read and fill the relevant page.</li>
+        <li><strong>Data handling:</strong> the account JSON is present in both page contexts during transfer. The extension does not intentionally save it to extension storage.</li>
+        <li><strong>Security status:</strong> this is a test extension, not an independently audited or browser-store-reviewed release. Only install it if you are comfortable loading an unpacked extension and reviewing its permissions. You can remove it from the browser's Extensions page at any time.</li>
+      </ul>
+      <p>If you do not want to install an extension, use the existing clipboard, file-upload, or paste options instead.</p>
+    </details>
     <div class="save-import-steps">
       <div class="save-import-step"><span>1</span><div><strong>Get your save data</strong><p>Use your usual Idleon save-data export method and obtain the complete player JSON.</p></div></div>
       <div class="save-import-step"><span>2</span><div><strong>Add the JSON here</strong><p>Choose the <code>.json</code> file, or paste the full JSON text into the box.</p></div></div>
