@@ -1189,6 +1189,7 @@ body.in-players .site-nav{display:none!important}
    <div class="player-menu-settings-panel" role="menu" aria-label="Player Menu settings">
     <button type="button" id="playerMenuReimport" role="menuitem">Re-import static JSON file</button>
     <button type="button" id="playerMenuCopyJson" role="menuitem">Copy JSON data</button>
+    <button type="button" id="playerMenuDownloadJson" role="menuitem">Download JSON file</button>
     <div class="player-menu-setting-planned" aria-disabled="true"><span>Re-upload live account</span><small>COMING SOON</small></div>
    </div>
   </details>
@@ -6003,6 +6004,25 @@ initPowerStrikeCalculator();
   try{history.pushState({labPage:'import'},'', '#saveImportScreen');}catch(error){}
   $('playerMenuSettings')?.removeAttribute('open');
   window.scrollTo({top:0,left:0,behavior:'instant'});
+ };
+ $('playerMenuDownloadJson').onclick=()=>{
+  const button=$('playerMenuDownloadJson');
+  const raw=typeof window.IDLEON_ACCOUNT_RAW==='string'?window.IDLEON_ACCOUNT_RAW:(window.IDLEON_ACCOUNT?JSON.stringify(window.IDLEON_ACCOUNT):'');
+  if(!raw){button.textContent='No JSON data loaded';setTimeout(()=>button.textContent='Download JSON file',2200);return;}
+  try{
+   const formatted=JSON.stringify(JSON.parse(raw),null,2);
+   const blob=new Blob([formatted],{type:'application/json;charset=utf-8'});
+   const url=URL.createObjectURL(blob);
+   const link=document.createElement('a');
+   link.href=url;link.download='My-JSON-Data.json';
+   document.body.appendChild(link);link.click();link.remove();
+   setTimeout(()=>URL.revokeObjectURL(url),1000);
+   button.textContent='JSON download started';
+  }catch(error){
+   button.textContent='Download failed; invalid JSON';
+   console.error('Player JSON download failed:',error);
+  }
+  setTimeout(()=>{button.textContent='Download JSON file';},3000);
  };
  $('playerMenuCopyJson').onclick=async()=>{
   const button=$('playerMenuCopyJson');
