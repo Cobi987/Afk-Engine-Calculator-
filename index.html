@@ -815,6 +815,8 @@ body.account-importing{overflow:hidden}
 .character-stat-value{margin-top:7px;color:#f1f6fc;font-size:clamp(17px,2.6vw,22px);font-weight:900;line-height:1.15;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 .character-stat-note{margin-top:5px;color:#718ba2;font-size:9px;line-height:1.35}
 .character-stats-pending{margin:14px 0 0;padding:11px 12px;border:1px dashed #49647a;border-radius:9px;background:#101d2a;color:#a9bdce;font-size:11px;line-height:1.5}
+.character-stats-credit{margin:9px 2px 0;color:#7892a8;font-size:10px;line-height:1.45}
+.character-stats-credit a{color:#91cbed;text-decoration:underline;text-underline-offset:2px}
 .player-character-card{cursor:pointer;transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}
 .player-character-card:hover{transform:translateY(-3px);border-color:#91c5e2;box-shadow:0 10px 24px #0008}
 @media(max-width:760px){.character-stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.character-page-hero{min-height:135px}.character-page-activity{font-size:11px}}
@@ -1318,6 +1320,7 @@ body.in-players .site-nav{display:none!important}
     <div class="character-stats-group"><h3>Combat</h3><div class="character-stats-grid" id="characterCombatStats"></div></div>
     <div class="character-stats-group"><h3>Attributes</h3><div class="character-stats-grid" id="characterAttributeStats"></div></div>
     <p class="character-stats-pending" id="characterStatsPending">The page layout is ready. Stat values will appear here once their save-data mappings and calculations are verified. No values are being guessed.</p>
+    <p class="character-stats-credit">Character save-field mappings adapted from <a href="https://github.com/Morta1/IdleonToolbox" target="_blank" rel="noopener noreferrer">Morta1/IdleonToolbox</a>. Derived combat calculations are still being integrated.</p>
    </section>
   </section>
  </section>
