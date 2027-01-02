@@ -1234,13 +1234,25 @@ body.in-players .site-nav{display:none!important}
    <div class="player-menu-settings-panel" role="menu" aria-label="Player Menu settings">
     <button type="button" id="playerMenuReimport" role="menuitem">Re-import static JSON file</button>
     <button type="button" id="playerMenuCopyJson" role="menuitem">Copy JSON data</button>
+    <button type="button" id="playerMenuShowJson" role="menuitem">Show me my JSON data</button>
     <button type="button" id="semiAutoConfirmationToggle" role="menuitem">Disable semi automatic confirmation</button>
     <button type="button" id="playerMenuDownloadJson" role="menuitem">Download JSON file</button>
     <div class="player-menu-setting-planned" aria-disabled="true"><span>Re-upload live account</span><small>COMING SOON</small></div>
    </div>
   </details>
  </div>
- <div class="player-menu-shell">
+ <section class="json-breakdown-view" id="jsonBreakdownView" hidden aria-label="JSON data breakdown">
+  <div class="json-breakdown-card">
+   <button type="button" class="player-menu-return" id="jsonBreakdownBack">← BACK TO PLAYER MENU</button>
+   <p class="json-breakdown-kicker">IDLEON LABORATORY · JSON INTERPRETATION</p>
+   <h1>Here is your JSON data</h1>
+   <p class="json-breakdown-intro">This overview reads recognized fields from your imported account. Your original JSON remains unchanged. Values that cannot be identified are labelled as unknown rather than guessed.</p>
+   <div class="json-breakdown-summary" id="jsonBreakdownSummary" aria-live="polite"></div>
+   <div class="json-breakdown-sections" id="jsonBreakdownSections"></div>
+   <p class="json-breakdown-note">This is an initial structured overview. More account fields, skills and progression details can be added as their JSON mappings are verified.</p>
+  </div>
+ </section>
+ <div class="player-menu-shell" id="playerMenuOverviewShell">
   <header class="player-menu-heading">
    <div><p class="kicker">ACCOUNT OVERVIEW</p><h1>Player Menu</h1><p>Your characters, worlds, and current AFK activities.</p></div>
    <div class="player-menu-summary" id="playerMenuSummary">No account loaded</div>
@@ -6925,6 +6937,84 @@ body *:not(i):not(svg):not(path):not(.icon):not([class*="icon-"]) {
 })();
 </script>
 
+
+<style id="json-breakdown-view-style">
+.json-breakdown-view{width:min(100%,1120px);margin:0 auto;padding:0 0 32px;color:#edf5ff}
+.json-breakdown-card{padding:clamp(16px,3vw,28px);background:linear-gradient(145deg,rgba(19,43,64,.97),rgba(12,22,36,.98));border:2px solid #8fb8d0;box-shadow:0 0 0 3px #101b2b,0 16px 40px #0008}
+.json-breakdown-kicker{margin:22px 0 8px;color:#8ed5ff;font-size:11px;font-weight:900;letter-spacing:.13em}
+.json-breakdown-card h1{margin:0 0 8px;color:#f2f6fc;font-size:clamp(24px,4vw,36px)}
+.json-breakdown-intro,.json-breakdown-note{color:#c5d4e3;font-size:13px;line-height:1.6}
+.json-breakdown-summary{margin:18px 0;padding:13px;background:#10283a;border:1px solid #52748b;color:#e7f5ff;font-size:13px;line-height:1.6}
+.json-breakdown-sections{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.json-breakdown-section{min-width:0;padding:14px;background:linear-gradient(145deg,#14283b,#0e1c2c);border:1px solid #45647d}
+.json-breakdown-section h2{margin:0 0 10px;color:#bce8ff;font-size:17px}
+.json-breakdown-list{margin:0;padding-left:20px;color:#e5edf7;font-size:13px;line-height:1.65;overflow-wrap:anywhere}
+.json-breakdown-list li+li{margin-top:5px}
+.json-breakdown-empty{color:#aebdca;font-size:13px}
+.json-breakdown-note{margin:18px 0 0;padding-top:12px;border-top:1px solid #344c63}
+@media(max-width:620px){.json-breakdown-sections{grid-template-columns:minmax(0,1fr)}.json-breakdown-card{padding:15px}.json-breakdown-section{padding:12px}}
+</style>
+
+<script id="json-breakdown-phase-three">
+(function(){
+ const $=id=>document.getElementById(id);
+ const button=$('playerMenuShowJson'),back=$('jsonBreakdownBack'),view=$('jsonBreakdownView'),shell=$('playerMenuOverviewShell'),settings=$('playerMenuSettings');
+ const summary=$('jsonBreakdownSummary'),sections=$('jsonBreakdownSections');
+ if(!button||!back||!view||!shell||!summary||!sections)return;
+ const esc=value=>String(value).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+ const display=value=>value===undefined||value===null||String(value).trim()===''?'Unknown':String(value);
+ function section(title,items){
+  const list=items.length?'<ul class="json-breakdown-list">'+items.map(item=>'<li>'+esc(item)+'</li>').join('')+'</ul>':'<p class="json-breakdown-empty">No recognized values available.</p>';
+  return '<article class="json-breakdown-section"><h2>'+esc(title)+'</h2>'+list+'</article>';
+ }
+ function render(){
+  const account=window.IDLEON_ACCOUNT;
+  if(!account||typeof account!=='object'||Array.isArray(account)){
+   summary.textContent='No account JSON is currently loaded. Import an account first, then return here.';
+   sections.innerHTML='';return;
+  }
+  const data=window.IDLEON_PLAYER_MENU_DATA||{};
+  const names=Array.isArray(account.charNames)?account.charNames:[];
+  const indexSet=new Set(names.map((_,i)=>i));
+  Object.keys(account).forEach(key=>{const match=/^(?:CharacterClass|AFKtarget|CurrentMap)_(\d+)$/.exec(key);if(match)indexSet.add(Number(match[1]));});
+  const indices=[...indexSet].sort((a,b)=>a-b);
+  const characterNames=indices.map(i=>'Index '+i+': '+display(names[i]??('Character '+(i+1))));
+  const afkLocations=indices.map(i=>{
+   const raw=account['AFKtarget_'+i];
+   if(raw===undefined||raw===null||String(raw).trim()==='')return 'Index '+i+': Unknown';
+   const key=String(raw).trim(),meta=data.targetMeta?.[key];
+   return 'Index '+i+': '+(meta?.name||key.replace(/_/g,' '));
+  });
+  const classes=indices.map(i=>{
+   const raw=account['CharacterClass_'+i];
+   if(raw===undefined||raw===null||String(raw).trim()==='')return 'Index '+i+': Unknown';
+   const id=Number(raw),label=Number.isInteger(id)?data.classNames?.[id]:null;
+   return 'Index '+i+': '+(label?String(label).replace(/_/g,' '):'Unknown (class ID '+display(raw)+')');
+  });
+  const maps=indices.map(i=>{
+   const raw=account['CurrentMap_'+i];
+   if(raw===undefined||raw===null||String(raw).trim()==='')return 'Index '+i+': Unknown';
+   const map=Number(raw),ranges=data.mapRanges||{};
+   let world=null;
+   if(Number.isFinite(map))for(const [id,range] of Object.entries(ranges)){if(map>=range.min&&map<=range.max){world=Number(id);break;}}
+   const labels={1:'Blunder Hills',2:'Yum-Yum Desert',3:'Frostbite Tundra',4:'Hyperion Nebula',5:"Smolderin' Plateau",6:'Spirit Valley',7:'Shimmering Deep'};
+   return 'Index '+i+': Map '+display(raw)+(world?' · World '+world+' ('+(labels[world]||'Unknown world')+')':' · World unknown');
+  });
+  const raw=typeof window.IDLEON_ACCOUNT_RAW==='string'?window.IDLEON_ACCOUNT_RAW:'';
+  let parsedTopLevel=Object.keys(account).length;
+  try{if(raw){const parsed=JSON.parse(raw);parsedTopLevel=Object.keys(parsed).length;}}catch(error){}
+  summary.textContent='Recognized account fields: '+parsedTopLevel+' top-level keys · '+indices.length+' character index'+(indices.length===1?'':'es')+'. Character indices below follow the original JSON index order, beginning at 0.';
+  sections.innerHTML=section('Your character usernames',characterNames)+section('Where your characters are AFKing',afkLocations)+section('Character classes',classes)+section('Current map indices',maps);
+ }
+ button.addEventListener('click',()=>{
+  settings?.removeAttribute('open');
+  if(!window.confirm('Do you want a brief breakdown of your JSON file?'))return;
+  render();shell.hidden=true;view.hidden=false;window.scrollTo({top:0,left:0,behavior:'instant'});
+ });
+ back.addEventListener('click',()=>{view.hidden=true;shell.hidden=false;window.scrollTo({top:0,left:0,behavior:'instant'});});
+ window.addEventListener('idleon:account-loaded',()=>{if(!view.hidden)render();});
+})();
+</script>
 <script id="semi-automatic-confirmation-system">
 (function(){
  const KEY='idleonLaboratorySemiAutomaticConfirmation_v1';
