@@ -7092,7 +7092,7 @@ body *:not(i):not(svg):not(path):not(.icon):not([class*="icon-"]) {
    const groups=new Map(),unknown=[];
    const entries=Object.keys(questData).map(key=>{
     let npcName,questIndex;
-    if(key.startsWith('Fishpaste97')){npcName='Fishpaste97';questIndex=key.slice('Fishpaste97'.length);}
+    if(key.startsWith('Fishpaste97')){npcName='Fishpaste97';questIndex=key.slice('Fishpaste'.length);}
     else {const match=/^(.+?)(\d+)$/.exec(key);npcName=match?.[1];questIndex=match?.[2];}
     const npc=QUEST_META[npcName],meta=npc?.quests?.[questIndex];
     if(!npcName||!questIndex||!meta){unknown.push({key,value:questData[key]});return null;}
