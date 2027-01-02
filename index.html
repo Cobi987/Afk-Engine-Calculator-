@@ -1111,6 +1111,7 @@ body.in-players .site-nav{display:none!important}
     <h1>Bring your Idleon data into the Lab</h1>
     <p class="save-import-intro">Start with your player save JSON. You can upload the JSON file or paste its contents below.</p>
     <a class="save-import-toolbox-link" href="https://idleontoolbox.com/" target="_blank" rel="noopener noreferrer">OPEN IDLEON TOOLBOX <span aria-hidden="true">↗</span></a>
+    <button class="save-import-primary" id="openJsonGuide" type="button" style="margin-top:14px">LEAD ME TO MY JSON DATA</button>
     <section class="save-import-steps" aria-label="Optional Vivaldi direct transfer" style="margin-top:18px">
       <div class="save-import-step"><span>↗</span><div><strong>Optional: Vivaldi direct transfer</strong><p>Prefer the simple Chrome + clipboard method? Keep using the upload or paste options below. This optional browser extension is for users who want to transfer the JSON directly between the two open tabs.</p></div></div>
       <div class="save-import-step"><span>1</span><div><strong>Download and install the extension</strong><p><a href="assets/idleon-laboratory-android-transfer-v0.4.zip" download>Download IdleOn Laboratory Local Transfer v0.4 (ZIP)</a>. On Vivaldi for Android 8.2 or later, extract the ZIP, tap the Extensions icon in the address bar, open Manage Extensions, enable Developer Mode, tap “Load unpacked”, and select the extracted extension folder containing <code>manifest.json</code>. See <a href="https://help.vivaldi.com/android/android-tools/extensions-on-android/" target="_blank" rel="noopener noreferrer">Vivaldi's official Android extension instructions</a>.</p></div></div>
@@ -1147,6 +1148,19 @@ body.in-players .site-nav{display:none!important}
       <span id="saveJsonStatus" class="save-import-status" role="status" aria-live="polite">Your data stays in this browser tab. Nothing is uploaded.</span>
     </div>
     <p class="save-import-note">This basic import validates JSON syntax and retains the parsed account object for this browser tab. Game-specific field interpretation and calculations are not part of this step yet.</p>
+  </div>
+</section>
+<section id="jsonGuideScreen" aria-label="Guided instructions for finding Idleon JSON" hidden>
+  <div class="save-import-card json-guide-card">
+    <button class="save-import-back" id="backFromJsonGuide" type="button">← BACK TO IMPORT</button>
+    <div class="save-import-kicker">IDLEON LABORATORY · GUIDED JSON RETRIEVAL</div>
+    <h1>Let's find your IdleOn JSON data</h1>
+    <p class="save-import-intro">Follow these steps to obtain the complete player save JSON. You can return here whenever you need help.</p>
+    <div class="json-guide-step"><span class="json-guide-number">1</span><div><h2>Open IdleOn Toolbox</h2><p>Open your account in <a href="https://idleontoolbox.com/" target="_blank" rel="noopener noreferrer">IdleOn Toolbox</a>. Make sure the account data you want to bring into Laboratory is loaded.</p></div></div>
+    <div class="json-guide-step"><span class="json-guide-number">2</span><div><h2>Find your complete player JSON</h2><p>Use the save-data export or copy method provided by IdleOn Toolbox to obtain the complete player JSON. The exact controls may vary with the Toolbox interface.</p><p>Make sure you have the full account JSON, not a screenshot or a single character's details.</p></div></div>
+    <div class="json-guide-step"><span class="json-guide-number">3</span><div><h2>Return to Laboratory</h2><p>Come back to the import screen. You can paste the JSON into the text box or upload the JSON file.</p><p>If you use Vivaldi direct transfer, follow the optional extension instructions on the import screen instead.</p></div></div>
+    <div class="json-guide-tip"><strong>What should you have?</strong><p>A complete JSON object containing your account data. Laboratory validates the JSON before importing it. Your existing import methods remain available.</p></div>
+    <button class="save-import-primary" id="returnToJsonImport" type="button">I HAVE MY JSON · RETURN TO IMPORT</button>
   </div>
 </section>
 <div id="saveImportLoading" class="save-import-loading" hidden role="status" aria-live="polite" aria-label="Loading imported Idleon account">
@@ -6537,6 +6551,19 @@ body.show-save-import #saveImportScreen{display:flex}
 .save-import-status{flex:1 1 220px;color:#b9c8d7;font-size:12px}
 .save-import-status.is-good{color:#8ce0b1}.save-import-status.is-bad{color:#ffb0a8}
 .save-import-note{margin:18px 0 0;padding-top:14px;border-top:1px solid #344c63;color:#9fb2c5;font-size:12px;line-height:1.5}
+#jsonGuideScreen{min-height:100vh;padding:18px 16px 28px;align-items:flex-start;background:linear-gradient(180deg,rgba(5,12,22,.88),rgba(8,15,27,.96)),url('https://idleon.wiki/images/2/26/Background.png') center/cover fixed}
+.json-guide-card{width:min(100%,820px);margin:0 auto;padding:clamp(18px,4vw,32px);background:linear-gradient(180deg,rgba(22,34,49,.98),rgba(13,24,37,.98));border:2px solid #526c83;box-shadow:0 5px 0 #08121e}
+.json-guide-card h1{font-size:clamp(23px,4vw,34px);line-height:1.2;margin:12px 0}
+.json-guide-step{display:flex;gap:14px;padding:16px;margin:14px 0;background:rgba(28,43,61,.78);border:1px solid #40566d;border-radius:8px}
+.json-guide-number{display:flex;align-items:center;justify-content:center;flex:0 0 34px;width:34px;height:34px;border-radius:50%;background:#183d56;border:1px solid #76b9dc;color:#e8f7ff;font-size:17px}
+.json-guide-step h2{font-size:17px;margin:0 0 5px;color:#e8f3ff}
+.json-guide-step p,.json-guide-tip p{font-size:13px;line-height:1.6;color:#c3d2e1;margin:5px 0}
+.json-guide-step a{color:#8ed5ff;text-decoration:underline}
+.json-guide-tip{margin:18px 0;padding:16px;border:1px solid #6b8c79;border-radius:8px;background:rgba(30,60,48,.32)}
+.json-guide-tip strong{color:#a9e9c2}
+#jsonGuideScreen .save-import-primary{width:100%;margin-top:12px}
+@media(max-width:560px){#jsonGuideScreen{padding:10px}.json-guide-step{padding:12px;gap:10px}.json-guide-card{padding:16px}}
+
 @media(max-width:560px){.save-import-actions{align-items:stretch}.save-import-primary{width:100%}.save-import-status{flex-basis:100%}}
 </style>
 <style id="afk-pixel-operator-final">
@@ -6621,6 +6648,32 @@ body *:not(i):not(svg):not(path):not(.icon):not([class*="icon-"]) {
   try{history.pushState({labPage:'landing'},'', '#landingScreen');}catch(navError){}
   window.scrollTo({top:0,left:0,behavior:'instant'});
  });
+ const guideScreen=document.getElementById('jsonGuideScreen');
+ const guideOpen=document.getElementById('openJsonGuide');
+ const guideBack=document.getElementById('backFromJsonGuide');
+ const guideReturn=document.getElementById('returnToJsonImport');
+ function showJsonGuide(){
+  const importScreen=document.getElementById('saveImportScreen');
+  if(!guideScreen||!importScreen)return;
+  importScreen.hidden=true;importScreen.style.display='none';
+  guideScreen.hidden=false;guideScreen.style.removeProperty('display');
+  document.body.classList.add('show-json-guide');
+  try{history.pushState({labPage:'json-guide'},'', '#jsonGuideScreen');}catch(error){}
+  window.scrollTo({top:0,left:0,behavior:'instant'});
+ }
+ function returnToImport(){
+  const importScreen=document.getElementById('saveImportScreen');
+  if(!guideScreen||!importScreen)return;
+  guideScreen.hidden=true;guideScreen.style.display='none';
+  importScreen.hidden=false;importScreen.style.removeProperty('display');
+  document.body.classList.remove('show-json-guide');
+  try{history.pushState({labPage:'import'},'', '#saveImportScreen');}catch(error){}
+  window.scrollTo({top:0,left:0,behavior:'instant'});
+ }
+ if(guideOpen)guideOpen.addEventListener('click',showJsonGuide);
+ if(guideBack)guideBack.addEventListener('click',returnToImport);
+ if(guideReturn)guideReturn.addEventListener('click',returnToImport);
+
  textArea.addEventListener('input',function(){try{sessionStorage.setItem(draftKey,textArea.value);}catch(error){}});
  if(clipboardButton)clipboardButton.addEventListener('click',async function(){
   if(!navigator.clipboard||typeof navigator.clipboard.readText!=='function'){
