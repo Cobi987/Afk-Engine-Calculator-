@@ -6011,7 +6011,7 @@ const D=String.raw`<h3>Coin conversion</h3>
  // Result selection is handled by initLibrarySearch so long-press previews can suppress the follow-up click.
  // 
 window.__afkRecordsGraphBridge={getDatasets:()=>recordsDatasets,getRender:()=>renderRecordsUI,setRender:fn=>{renderRecordsUI=fn;}};
-function restoreLastPage(){const savedPage=readSavedPage();page(savedPage&&navIds[savedPage]?savedPage:'home');if(savedPage==='formulae')landing();}
+/* Obsolete duplicate restore path removed; startup is coordinated above. */
 /* Startup restoration is deferred until saved account restoration completes. */
 })();
 </script>
