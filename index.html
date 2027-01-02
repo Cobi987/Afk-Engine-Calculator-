@@ -6359,9 +6359,9 @@ body *:not(i):not(svg):not(path):not(.icon):not([class*="icon-"]) {
   if(navAccount){navAccount.hidden=false;navAccount.title=meta.sourceName||'Imported account';}
   if(navAccountStatus)navAccountStatus.textContent=meta.sourceName||'Imported account';
   openButton.textContent='LOAD ACCOUNT';
-  openButton.href='#playerMenuView';
-  openButton.setAttribute('aria-controls','playerMenuView');
-  openButton.setAttribute('aria-label','Load imported account and open Player Menu');
+  openButton.href='#homeScreen';
+  openButton.setAttribute('aria-controls','homeScreen');
+  openButton.setAttribute('aria-label','Return to homepage with imported account loaded');
  }
  function restoreAccount(){
   try{
