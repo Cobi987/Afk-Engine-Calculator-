@@ -7053,7 +7053,7 @@ body *:not(i):not(svg):not(path):not(.icon):not([class*="icon-"]) {
    return '<details class="json-breakdown-skill-character"><summary>'+esc(title)+'</summary><div class="json-breakdown-section-content">'+(worlds.length?worlds.join(''):'<p class="json-breakdown-empty">No world arrays found.</p>')+'</div></details>';
   };
   const unlockPointValue=groups[4]?.[0];
-  const daily=nested(groups[5],0);
+  const daily=Array.isArray(groups[5])?groups[5]:[];
   const dailyItems=daily.map((value,index)=>'World '+(index+1)+' daily task rotation index: '+display(value));
   const pointsItems=['Stored task points (Tasks[4][0]): '+display(unlockPointValue)];
   const recipeWorlds=nested(groups[3],0);
