@@ -6967,7 +6967,7 @@ body *:not(i):not(svg):not(path):not(.icon):not([class*="icon-"]) {
    recDeleteSelected:['Delete selected snapshots','The selected snapshots will be permanently removed from this Records dataset.'],
    recClearAll:['Clear current dataset','All snapshots in the selected Records dataset will be removed.'],
   };
-  const info=descriptions[target.id]|| (target.matches('[data-ds-action="delete"]')?['Delete Records dataset','This dataset and all snapshots stored inside it will be deleted.']:target.matches('.rec-del-one')?['Delete snapshot','This saved snapshot will be removed from Records.']:target.matches('[data-clear-recent-searches]')?['Clear recent search history','Your saved recent Library search terms will be cleared.']:['Reset graph preferences','Your graph display preferences will return to their defaults.']);
+  const info=descriptions[target.id]|| (target.matches('[data-ds-action="delete"]')?['Delete Records dataset','This dataset and all snapshots stored inside it will be deleted.']:target.matches('[data-ds-action="rename"]')?['Rename Records dataset','This will change the saved name of the selected Records dataset.']:target.matches('.rec-del-one')?['Delete snapshot','This saved snapshot will be removed from Records.']:target.matches('[data-clear-recent-searches]')?['Clear recent search history','Your saved recent Library search terms will be cleared.']:['Reset graph preferences','Your graph display preferences will return to their defaults.']);
   ask(info[0],info[1],{kind:'action',target});
  },true);
  refreshToggle();
