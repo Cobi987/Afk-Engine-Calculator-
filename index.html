@@ -7037,7 +7037,7 @@ body *:not(i):not(svg):not(path):not(.icon):not([class*="icon-"]) {
   }
   let source=account;
   const raw=typeof window.IDLEON_ACCOUNT_RAW==='string'?window.IDLEON_ACCOUNT_RAW:'';
-  try{if(raw){const parsed=JSON.parse(raw);if(parsed&&typeof parsed==='object'&&!Array.isArray(parsed))source=parsed;}}catch(error){}
+  try{if(raw){const parsed=JSON.parse(raw);if(parsed&&typeof parsed==='object'&&!Array.isArray(parsed)){source=parsed.data&&typeof parsed.data==='object'&&!Array.isArray(parsed.data)?parsed.data:parsed;if(Array.isArray(parsed.charNames)&&!Object.prototype.hasOwnProperty.call(source,'charNames'))source={...source,charNames:parsed.charNames};}}}catch(error){}
   const data=window.IDLEON_PLAYER_MENU_DATA||{};
   const names=Array.isArray(account.charNames)?account.charNames:[];
   const indexSet=new Set(names.map((_,i)=>i));
