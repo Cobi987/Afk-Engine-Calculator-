@@ -1121,7 +1121,10 @@ body.in-players .site-nav{display:none!important}
     </div>
     <label class="save-import-label" for="saveJsonFile">Upload JSON file</label>
     <input id="saveJsonFile" class="save-import-file" type="file" accept=".json,application/json,text/plain"/>
-    <label class="save-import-label" for="saveJsonText">Or paste your player JSON</label>
+    <div class="save-import-clipboard-row">
+      <label class="save-import-label" for="saveJsonText">Or paste your player JSON</label>
+      <button id="pasteSaveClipboard" class="save-import-clipboard" type="button">PASTE FROM CLIPBOARD</button>
+    </div>
     <textarea id="saveJsonText" class="save-import-textarea" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="Paste the complete JSON object here..."></textarea>
     <div class="save-import-actions">
       <button id="validateSaveJson" class="save-import-primary" type="button">IMPORT ACCOUNT</button>
@@ -6458,6 +6461,11 @@ body.show-save-import #saveImportScreen{display:flex}
 .save-import-step strong{display:block;color:#edf5fc;font-size:14px}
 .save-import-step p{margin:3px 0 0;color:#b9c8d7;font-size:13px}
 .save-import-label{display:block;margin:14px 0 6px;color:#cfe0ef;font-size:13px;font-weight:800}
+.save-import-clipboard-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px}
+.save-import-clipboard-row .save-import-label{margin:0 0 6px}
+.save-import-clipboard{flex:0 0 auto;margin:0 0 6px;padding:7px 11px;border:1px solid #78b7d8;background:#18364b;color:#eaf7ff;font-size:11px;font-weight:900;letter-spacing:.03em;cursor:pointer}
+.save-import-clipboard:disabled{opacity:.55;cursor:wait}
+@media(max-width:560px){.save-import-clipboard-row{align-items:flex-start;flex-wrap:wrap}.save-import-clipboard{margin:0 0 6px}}
 .save-import-file{display:block;width:100%;padding:10px;background:#0c1724;border:1px solid #526b83;color:#dce8f3}
 .save-import-textarea{display:block;width:100%;min-height:190px;resize:vertical;padding:13px;background:#09131f;border:1px solid #526b83;color:#e5edf7;font:12px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace}
 .save-import-textarea::placeholder{color:#7e91a5}
@@ -6480,6 +6488,7 @@ body *:not(i):not(svg):not(path):not(.icon):not([class*="icon-"]) {
 (function(){
  const openButton=document.getElementById('openSaveImport'),backButton=document.getElementById('backToLanding');
  const fileInput=document.getElementById('saveJsonFile'),textArea=document.getElementById('saveJsonText');
+ const clipboardButton=document.getElementById('pasteSaveClipboard');
  const importButton=document.getElementById('validateSaveJson'),status=document.getElementById('saveJsonStatus');
  const overlay=document.getElementById('saveImportLoading'),loadingLine=document.getElementById('saveImportLoadingLine'),progress=document.getElementById('saveImportProgress');
  const accountKey='idleonLaboratoryImportedAccount_v1',metaKey='idleonLaboratoryImportedAccountMeta_v1';
@@ -6550,6 +6559,24 @@ body *:not(i):not(svg):not(path):not(.icon):not([class*="icon-"]) {
   window.scrollTo({top:0,left:0,behavior:'instant'});
  });
  textArea.addEventListener('input',function(){try{sessionStorage.setItem(draftKey,textArea.value);}catch(error){}});
+ if(clipboardButton)clipboardButton.addEventListener('click',async function(){
+  if(!navigator.clipboard||typeof navigator.clipboard.readText!=='function'){
+   status.textContent='Clipboard access is unavailable here. Use your device’s Paste option in the text box instead.';
+   status.className='save-import-status is-bad';return;
+  }
+  clipboardButton.disabled=true;status.textContent='Requesting clipboard access...';status.className='save-import-status';
+  try{
+   const copied=await navigator.clipboard.readText();
+   if(!copied.trim())throw new Error('Your clipboard is empty.');
+   textArea.value=copied;fileInput.value='';
+   textArea.dispatchEvent(new Event('input',{bubbles:true}));
+   status.textContent='Clipboard text added. Review it, then select IMPORT ACCOUNT when ready.';
+   status.className='save-import-status';
+  }catch(error){
+   status.textContent=error&&error.message==='Your clipboard is empty.'?error.message:'Clipboard access was denied or unavailable. Use your device’s Paste option in the text box.';
+   status.className='save-import-status is-bad';
+  }finally{clipboardButton.disabled=false;}
+ });
  fileInput.addEventListener('change',async function(){
   const file=fileInput.files&&fileInput.files[0];if(!file)return;
   try{textArea.value=await file.text();try{sessionStorage.setItem(draftKey,textArea.value);}catch(storageError){}status.textContent='Loaded "'+file.name+'". Select IMPORT ACCOUNT when ready.';status.className='save-import-status';}
