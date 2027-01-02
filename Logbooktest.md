@@ -633,3 +633,34 @@ Started the dedicated Character Page flow from the Player Menu character cards.
 ### Commits
 - [9a04f549d3](https://github.com/Cobi987/Afk-Engine-Calculator-/commit/9a04f549d30cdb06d70c4295b765720bb16e2d83) · Add responsive character detail page and Basic Stats layout
 - [613b49110d](https://github.com/Cobi987/Afk-Engine-Calculator-/commit/613b49110da4c26b7615cfd1dbc30bd8c7596363) · Coordinate character page and JSON breakdown navigation
+
+## 2027-01-03 · Character Basic Stats: first save-data parser connection
+
+### Implemented
+- Connected the Character Page to the currently imported `window.IDLEON_ACCOUNT` object.
+- Added a defensive parser for per-character `PVStatList_<index>` and `Lv0_<index>` fields. It accepts already-parsed arrays and JSON-encoded array strings.
+- Parsed STR, AGI, WIS, and LUK from the verified Personal Values StatList positions 0–3.
+- Parsed the character level from `Lv0_<index>[0]`.
+- Added number formatting and clear unavailable states when source arrays or values are missing.
+- Added a source-credit link to Morta1/IdleonToolbox for the raw field mapping.
+
+### Important scope boundary
+- This is the first parser connection, **not completion of the full Basic Stats engine**.
+- Damage, HP, MP, Defence, Accuracy, Weapon Power, Critical Chance, Critical Damage, and Movement Speed are derived calculations. The inspected Morta1 implementation calculates these from extensive character and account-wide systems; the final values are not directly present in the sample raw save fields inspected.
+- Those combat tiles therefore remain explicitly marked as requiring the calculation engine. No fake values or guessed field names are used.
+- Damage must ultimately use the parser's exact minimum and maximum values, formatted with the tilde separator. The formula engine has not yet been ported.
+
+### Verification
+- JavaScript syntax check passed for the modified Player Menu script.
+- Tested the parser against Morta1/IdleonToolbox's public fresh-save fixture: character 0 parsed STR 3740, AGI 7489, WIS 3089, LUK 3338, and level 478 from the expected arrays.
+- Missing/malformed values return unavailable values rather than throwing or displaying fabricated numbers.
+- No live-browser interaction test was performed.
+
+### Source
+- Morta1/IdleonToolbox character field parsing: `parsers/character.ts`
+- Morta1/IdleonToolbox character stat display and mapping: `components/characters/statFacts.jsx`
+- Morta1/IdleonToolbox damage and derived-stat calculation: `parsers/damage.ts`
+
+### Commits
+- [`fc5a9e3debd2`](https://github.com/Cobi987/Afk-Engine-Calculator-/commit/fc5a9e3debd2aac34b46aad47e400c225c15abcd) · Parse character attributes and connect Basic Stats to imported save
+- [`424916a53cc8`](https://github.com/Cobi987/Afk-Engine-Calculator-/commit/424916a53cc8493efbb0273c5ea2e9019f64e326) · Credit character stat field mapping source
