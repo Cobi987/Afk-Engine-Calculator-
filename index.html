@@ -7081,10 +7081,10 @@ body *:not(i):not(svg):not(path):not(.icon):not([class*="icon-"]) {
   try{const parsed=JSON.parse(value);return parsed&&typeof parsed==='object'&&!Array.isArray(parsed)?parsed:null;}catch(error){return null;}
  }
  function questSection(source,names){
-  const characterKeys=Object.keys(source||{}).filter(key=>/^QuestComplete_\\d+$/.test(key)).sort((a,b)=>Number(a.split('_').at(-1))-Number(b.split('_').at(-1)));
+  const characterKeys=Object.keys(source||{}).filter(key=>/^QuestComplete_\d+$/.test(key)).sort((a,b)=>Number(a.split('_').at(-1))-Number(b.split('_').at(-1)));
   if(!characterKeys.length)return section('Quests',['No per-character QuestComplete fields were found.'],{});
   const worldOrder=['Blunder_Hills','Yum_Yum_Desert','Frostbite_Tundra','Hyperion_Nebula',"Smolderin'_Plateau",'Spirited_Valley','Shimmerfin_Deep'];
-  const pretty=value=>String(value||'').replace(/_/g,' ').replace(/\\s+/g,' ').trim();
+  const pretty=value=>String(value||'').replace(/_/g,' ').replace(/\s+/g,' ').trim();
   const characterDetails=characterKeys.map(field=>{
    const index=Number(field.split('_').at(-1)),rawValue=source[field],questData=parseJsonObject(rawValue);
    const characterName=display(names[index]??('Character '+(index+1)));
@@ -7093,7 +7093,7 @@ body *:not(i):not(svg):not(path):not(.icon):not([class*="icon-"]) {
    const entries=Object.keys(questData).map(key=>{
     let npcName,questIndex;
     if(key.startsWith('Fishpaste97')){npcName='Fishpaste97';questIndex=key.slice('Fishpaste97'.length);}
-    else {const match=/^(.+?)(\\d+)$/.exec(key);npcName=match?.[1];questIndex=match?.[2];}
+    else {const match=/^(.+?)(\d+)$/.exec(key);npcName=match?.[1];questIndex=match?.[2];}
     const npc=QUEST_META[npcName],meta=npc?.quests?.[questIndex];
     if(!npcName||!questIndex||!meta){unknown.push({key,value:questData[key]});return null;}
     return {key,npcName,questIndex,meta,raw:questData[key],world:npc.world||'Other / unassigned'};
@@ -7130,7 +7130,7 @@ body *:not(i):not(svg):not(path):not(.icon):not([class*="icon-"]) {
    const unknownBlock=unknown.length?'<details class="json-breakdown-skill-character"><summary>Unmapped QuestComplete keys · '+unknown.length+'</summary><div class="json-breakdown-section-content"><ul class="json-breakdown-list">'+unknown.map(item=>'<li>'+esc(item.key)+': '+esc(display(item.value))+'</li>').join('')+'</ul></div></details>':'';
    return '<details class="json-breakdown-skill-character"><summary>Index '+index+': '+esc(characterName)+' · '+completed+'/'+total+' completed</summary><div class="json-breakdown-section-content">'+overview+(worldSections.length?worldSections.join(''):'<p class="json-breakdown-empty">No catalogued quest entries were found.</p>')+unknownBlock+exactJson(field,questData)+'</div></details>';
   });
-  const rawFields=subset(source,key=>/^QuestComplete_\\d+$/.test(key));
+  const rawFields=subset(source,key=>/^QuestComplete_\d+$/.test(key));
   return '<details class="json-breakdown-section"><summary>Quests</summary><div class="json-breakdown-section-content">'+characterDetails.join('')+exactJson('All QuestComplete fields',rawFields)+'<p class="json-breakdown-skill-credit">Quest names, NPC groupings, and the reopened-quest exception are adapted from <a href="https://github.com/Morta1/IdleonToolbox/tree/e8b4ba065ad80d3f05bc96371edf7353e6a5d052" target="_blank" rel="noopener noreferrer">Morta1/IdleonToolbox</a>. Raw QuestComplete values are preserved alongside parser-derived labels. Unmapped keys are shown separately.</p></div></details>';
  }
  function render(){
