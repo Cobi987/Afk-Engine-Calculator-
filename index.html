@@ -7298,7 +7298,7 @@ body *:not(i):not(svg):not(path):not(.icon):not([class*="icon-"]) {
  button.addEventListener('click',()=>{
   settings?.removeAttribute('open');
   if(!window.confirm('Do you want a brief breakdown of your JSON file?'))return;
-  render();shell.hidden=true;view.hidden=false;window.scrollTo({top:0,left:0,behavior:'instant'});
+  render();const characterView=$('playerMenuCharacterView');if(characterView)characterView.hidden=true;shell.hidden=true;view.hidden=false;window.scrollTo({top:0,left:0,behavior:'instant'});
  });
  back.addEventListener('click',()=>{view.hidden=true;shell.hidden=false;window.scrollTo({top:0,left:0,behavior:'instant'});});
  window.addEventListener('idleon:account-loaded',()=>{if(!view.hidden)render();});
