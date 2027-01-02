@@ -70,3 +70,14 @@
 - The existing LOAD ACCOUNT behavior remains: with an imported account loaded, it opens the Player Menu view. The Player Menu tab also remains directly accessible in the navigation.
 - **Affected file:** `index.html` (navigation markup); `Logbooktest.md`.
 - **Verification:** Compared both branch versions and confirmed the revision sections already exist in the testing file. Confirmed the existing account-loading handler targets `navPlayers`. Source update committed. No browser interaction, mobile layout, or sprite rendering test has been performed. Revision branch, main branch, and live deployment were not modified.
+
+
+### 2027-01-02 | Keep LOAD ACCOUNT on the homepage
+
+**Status:** Implemented on `JSON-extract-LITE-test`; source flow inspected after update; browser verification pending.
+
+- Corrected the loaded-account `LOAD ACCOUNT` click handler. When an account is already loaded, it now navigates to HOME rather than programmatically clicking the Player Menu tab.
+- Corrected successful JSON import navigation. After the account is parsed and stored, the import flow now returns to HOME, makes HOME the active navigation tab, and leaves the Player Menu view hidden.
+- The imported account remains available, the account-loaded notice is retained, and users can open the Player Menu independently through its navigation tab.
+- **Affected file:** `index.html` (account-loaded CTA handler and successful import completion navigation).
+- **Verification:** Confirmed both old Player Menu auto-navigation paths were replaced in source. Browser testing of import, reload/restore, and navigation remains pending. Revision branch, main branch, and live deployment were not modified.
