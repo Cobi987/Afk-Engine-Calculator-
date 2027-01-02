@@ -599,4 +599,6 @@
 - [`e9c90ff68d`](https://github.com/Cobi987/Afk-Engine-Calculator-/commit/e9c90ff68d580b11e85a45395f67bceb64cb9e98) · Fix quest JSON field matching
 - [`b42e995e62`](https://github.com/Cobi987/Afk-Engine-Calculator-/commit/b42e995e62204f62d28b66f727577c5e26425eeb) · Correct Fishpaste quest key mapping
 - [`7dc37aaca8`](https://github.com/Cobi987/Afk-Engine-Calculator-/commit/7dc37aaca875e66bd2517e4e133d975a52075939) · Format complete quest JSON as nested objects
+### Logbook register creation
 
+- [`807ca295f5`](https://github.com/Cobi987/Afk-Engine-Calculator-/commit/807ca295f5251b4ecfe96286b34fa7f119ad7cd7) · Create the complete testing-branch commit history register (the preceding 479 commits are indexed above; this entry records the register-creation commit without duplicating any indexed SHA).
